@@ -49,7 +49,8 @@ exports.MAX_STRIPE_CUSTOMER_IDS = 20;
 // These stay readable by any user session — the webapp gates features on them client-side.
 var SUPER_ADMIN_ONLY_ORGANIZATION_FIELDS = [
     'bedrockAIAllowed', 'stediAllowed', 'subscriptionExpiresAt', 'subscriptionPeriod',
-    'allowCreateSuborganizations', 'customPortalURLs', 'subdomains', 'plan',
+    'allowCreateSuborganizations', 'customPortalURL', 'customPortalURLs', 'subdomains', 'plan',
+    'skipActivePatientBilling', // an input to Tellescope's usage report
 ];
 // Per-user AI credit fields. Credits a user holds are minted, not transferred from the
 // organization's balance, so letting an organization admin write either of these would let them
@@ -217,14 +218,19 @@ exports.schema = (0, exports.build_schema)({
                     explanation: 'invalidateSessionsBefore can only be set forward in time, never backwards',
                     evaluate: function (_v, _deps, _session, method, _a) {
                         var updates = _a.updates, original = _a.original;
+                        // Same rule as on `users` (below); keep the two identical, including the order of the checks.
+                        // Regression: sdk/src/tests/api_tests/enduser_session_invalidation.test.ts steps 4b–4e.
+                        if ((updates === null || updates === void 0 ? void 0 : updates.invalidateSessionsBefore) === undefined)
+                            return;
+                        var next = new Date(updates.invalidateSessionsBefore);
+                        if (isNaN(next.getTime()))
+                            return "invalidateSessionsBefore must be a valid date";
                         if (method === 'create')
-                            return;
-                        if (!(updates === null || updates === void 0 ? void 0 : updates.invalidateSessionsBefore))
-                            return;
+                            return; // nothing to compare against
                         var orig = original;
                         if (!(orig === null || orig === void 0 ? void 0 : orig.invalidateSessionsBefore))
                             return;
-                        if (new Date(updates.invalidateSessionsBefore) < new Date(orig.invalidateSessionsBefore)) {
+                        if (next < new Date(orig.invalidateSessionsBefore)) {
                             return "invalidateSessionsBefore can only be set forward in time";
                         }
                     }
@@ -249,7 +255,11 @@ exports.schema = (0, exports.build_schema)({
                 validator: validation_1.emailValidatorEmptyOkay,
                 examples: ['test@tellescope.com'],
                 redactions: ['enduser'],
-            }, unsubscribedFromMarketing: { validator: validation_1.booleanValidator }, alternateEmails: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)(validation_1.emailValidator), redactions: ['enduser'] }, alternatePhones: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'] }, emailConsent: {
+            }, unsubscribedFromMarketing: { validator: validation_1.booleanValidator }, 
+            // email, phone and landline (below) identify the patient to login and to inbound call / email
+            // matching: an enduser session may re-send its stored value but cannot change it. The alternate
+            // lists are matched on the same way and are not enduser-writable at all.
+            alternateEmails: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)(validation_1.emailValidator), redactions: ['enduser'], enduserUpdatesDisabled: true }, alternatePhones: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'], enduserUpdatesDisabled: true }, emailConsent: {
                 validator: validation_1.booleanValidator,
                 examples: BOOLEAN_EXAMPLES,
                 initializer: function (e) { return !!e.email; },
@@ -359,7 +369,9 @@ exports.schema = (0, exports.build_schema)({
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     id: validation_1.mongoIdStringRequired,
                     type: validation_1.stringValidator100,
-                }))
+                })),
+                // each entry is mirrored onto the enduser it names, so an enduser session cannot write it
+                enduserUpdatesDisabled: true,
             }, markedReadAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, markedUnreadAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, note: { validator: validation_1.stringValidator25000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true }, noteIsFlagged: { validator: validation_1.booleanValidator }, insurance: { validator: validation_1.insuranceOptionalValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, insuranceSecondary: { validator: validation_1.insuranceOptionalValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, bookingNotes: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     bookingPageId: validation_1.mongoIdStringRequired,
@@ -659,25 +671,6 @@ exports.schema = (0, exports.build_schema)({
                     report: { validator: (0, validation_1.listValidator)((0, validation_1.objectValidator)({ enduserId: validation_1.stringValidator, count: validation_1.numberValidator })), required: true }
                 },
             },
-            get_report: {
-                op: "custom", access: 'read', method: "get",
-                name: 'Report',
-                path: '/endusers/report',
-                description: "Builds a report",
-                parameters: {
-                    queries: { validator: validation_1.endusersReportQueriesValidator, required: true },
-                    activeSince: { validator: validation_1.dateValidator, },
-                    customTypeId: { validator: validation_1.stringValidator100 },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    // mmddyyyyRangeField: { validator: stringValidator },
-                    fields: {
-                        validator: (0, validation_1.listValidatorEmptyOk)((0, validation_1.objectValidator)({ field: validation_1.stringValidator, value: validation_1.stringValidator }))
-                    }
-                },
-                returns: {
-                    report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
-                },
-            },
             get_engagement_statistics: {
                 op: "custom", access: 'read', method: "get",
                 name: 'Get Engagement Statistics',
@@ -692,26 +685,6 @@ exports.schema = (0, exports.build_schema)({
                     },
                     endusersFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
                     groupBy: { validator: validation_1.stringValidator },
-                    includeLinkClicks: { validator: validation_1.booleanValidator },
-                },
-                returns: {
-                    count: { validator: validation_1.numberValidator, required: true },
-                    grouped: { validator: validation_1.objectAnyFieldsAnyValuesValidator, },
-                },
-            },
-            get_engagement_statistics_by_userId: {
-                op: "custom", access: 'read', method: "get",
-                name: 'Get Engagement Statistics',
-                path: '/endusers/engagement-by-userid',
-                description: "Gets the number of active endusers over a period of time (only includes chats if enduserId is set). Uses default entity only by default. Groups by userId as submitter of form responses or recipient of messages.",
-                parameters: {
-                    formIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    customTypeId: { validator: validation_1.mongoIdStringOptional },
-                    enduserFields: {
-                        validator: (0, validation_1.listValidatorEmptyOk)((0, validation_1.objectValidator)({ field: validation_1.stringValidator, value: validation_1.stringValidator }))
-                    },
-                    endusersFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
                     includeLinkClicks: { validator: validation_1.booleanValidator },
                 },
                 returns: {
@@ -866,6 +839,7 @@ exports.schema = (0, exports.build_schema)({
                 parameters: {
                     enduserId: { validator: validation_1.mongoIdStringRequired, required: true },
                     unsubscribeFrom: { validator: validation_1.listOfStringsValidator, required: true },
+                    token: { validator: validation_1.stringValidator250 }, // from the unsubscribe link, when the link has one
                 },
                 returns: {},
             },
@@ -1052,7 +1026,13 @@ exports.schema = (0, exports.build_schema)({
                 op: 'custom', access: 'read', method: 'get',
                 path: '/integrations/proxy-read',
                 name: 'Proxies a request for a given integration and returns the result',
-                description: "",
+                description: ("Stripe billing for enduser sessions (integration: 'Stripe') covers every Stripe account the enduser is linked to. "
+                    + "type 'stripe-accounts' returns { data: { accounts: [{ stripeKey }] } }: the publishable keys of those accounts, never customer ids. "
+                    + "type 'subscriptions' returns { data: { subscriptions } } and type 'invoices' returns { data: { invoices } }, each item tagged with the stripeKey of its account and sorted newest first across accounts. "
+                    + "Pass query: JSON.stringify({ stripeKey }) to limit either to one account. "
+                    + "Without a key, an account that fails is skipped and the request fails only if every account does. "
+                    + "type 'setup-intent' returns { data: { clientSecret, publishableKey } } for one account: the one named by query: JSON.stringify({ stripeKey }), or else the account of the enduser's stripeKey/stripeCustomerId pair (400 if that pair isn't set). "
+                    + "Its payment method can only be used with subscriptions on that same account."),
                 parameters: {
                     integration: { validator: validation_1.stringValidator, required: true },
                     type: { validator: validation_1.stringValidator, required: true },
@@ -1069,7 +1049,11 @@ exports.schema = (0, exports.build_schema)({
                 op: 'custom', access: 'update', method: 'post',
                 path: '/integrations/proxy-write',
                 name: 'Proxies a write request to a given integration and returns the result',
-                description: "",
+                description: ("Stripe subscription management for enduser sessions (integration: 'Stripe'). "
+                    + "The type is one of 'subscription-cancel', 'subscription-undo-cancel', 'subscription-pause', 'subscription-resume' or 'subscription-update-payment-method', with id set to the subscription id. "
+                    + "query.stripeKey (optional) names the account the subscription is on. Without it, every account the enduser is linked to is checked. "
+                    + "The subscription must belong to the enduser's customer on that account. "
+                    + "For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account."),
                 parameters: {
                     integration: { validator: validation_1.stringValidator, required: true },
                     type: { validator: validation_1.stringValidator, required: true },
@@ -1209,7 +1193,7 @@ exports.schema = (0, exports.build_schema)({
                 returns: {}
             },
             add_api_key_integration: {
-                op: 'custom', access: 'create', method: 'post',
+                op: 'custom', access: 'create', method: 'post', adminOnly: true,
                 path: '/integrations/add-api-key',
                 name: 'Add an API-Key based integration',
                 description: "",
@@ -1225,7 +1209,7 @@ exports.schema = (0, exports.build_schema)({
                 returns: { integration: { validator: 'integration' } }
             },
             remove_api_key_integration: {
-                op: 'custom', access: 'delete', method: 'delete',
+                op: 'custom', access: 'delete', method: 'delete', adminOnly: true,
                 path: '/integrations/remove-api-key',
                 name: 'Remove an API-Key based integration',
                 description: "",
@@ -1326,9 +1310,21 @@ exports.schema = (0, exports.build_schema)({
             }, fields: {
                 validator: validation_1.fieldsValidator,
             } }),
-        constraints: { unique: [], relationship: [] },
+        constraints: {
+            unique: [],
+            relationship: [
+                {
+                    explanation: 'When created by an enduser, enduserId must match their id',
+                    evaluate: function (_a, _, session) {
+                        var enduserId = _a.enduserId;
+                        if (session.type === constants_1.ENDUSER_SESSION_TYPE && session.id !== enduserId)
+                            return "enduserId does not match creator id for enduser session";
+                    }
+                },
+            ],
+        },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
-        enduserActions: { create: {}, createMany: {}, read: {}, readMany: {} },
+        enduserActions: { create: {} },
         customActions: {},
     },
     journeys: {
@@ -1827,6 +1823,27 @@ exports.schema = (0, exports.build_schema)({
                         }
                     }
                 },
+                {
+                    // Integration webhooks (e.g. Beluga) route provider messages by source + externalId, so a
+                    // patient must not choose the linkage of a room they create.
+                    explanation: 'Endusers cannot set externalId on chat rooms',
+                    evaluate: function (doc, _, session, method) {
+                        if (session.type !== constants_1.ENDUSER_SESSION_TYPE)
+                            return;
+                        if (method === 'create' && doc.externalId !== undefined)
+                            return "externalId cannot be set by endusers";
+                    }
+                },
+                {
+                    // aboutEnduserId marks a staff team chat about a patient, so only staff and API keys set it.
+                    explanation: 'Endusers cannot set aboutEnduserId on chat rooms',
+                    evaluate: function (doc, _, session, method) {
+                        if (session.type !== constants_1.ENDUSER_SESSION_TYPE)
+                            return;
+                        if (method === 'create' && doc.aboutEnduserId !== undefined)
+                            return "aboutEnduserId cannot be set by endusers";
+                    }
+                },
             ],
             access: [
                 { type: 'filter', field: 'userIds' },
@@ -1878,6 +1895,7 @@ exports.schema = (0, exports.build_schema)({
                 validator: validation_1.chatRoomUserInfoValidator,
             }, aboutEnduserId: {
                 validator: validation_1.mongoIdStringRequired,
+                enduserUpdatesDisabled: true,
                 dependencies: [{
                         dependsOn: ['endusers'],
                         dependencyField: '_id',
@@ -1892,20 +1910,10 @@ exports.schema = (0, exports.build_schema)({
             mutedBy: { validator: validation_1.idStringToDateValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, fields: { validator: validation_1.fieldsValidator }, 
             // chat_rooms is enduser-readable (see enduserActions + the enduserIds access filter below), so
             // this staff-facing draft must be redacted — a patient should never see an unsent reply.
-            suggestedReply: { validator: validation_1.stringValidator5000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true }, suggestedReplyIsAIGenerated: { validator: validation_1.booleanValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, discussionRoomId: { validator: validation_1.mongoIdStringRequired }, identifier: { validator: validation_1.stringValidator100 }, externalId: { validator: validation_1.stringValidator100 }, emoji: { validator: validation_1.stringValidator100 }, source: { validator: validation_1.stringValidator100 }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, trashedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, groupMentions: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk } }),
+            suggestedReply: { validator: validation_1.stringValidator5000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true }, suggestedReplyIsAIGenerated: { validator: validation_1.booleanValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, discussionRoomId: { validator: validation_1.mongoIdStringRequired }, identifier: { validator: validation_1.stringValidator100 }, externalId: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, emoji: { validator: validation_1.stringValidator100 }, source: { validator: validation_1.stringValidator100 }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, trashedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, groupMentions: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk } }),
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         enduserActions: { create: {}, read: {}, readMany: {}, display_info: {}, mark_read: {} },
         customActions: {
-            join_room: {
-                op: "custom", access: 'update', method: "post",
-                name: 'Join chat room',
-                path: '/join-chat-room',
-                description: "Allows a user to join a chat room with no other users, for use in accepting support chats.",
-                parameters: { id: { validator: validation_1.mongoIdStringRequired, required: true } },
-                returns: {
-                    room: { validator: 'Room' },
-                } // add room eventually, when validator defined
-            },
             mark_read: {
                 op: "custom", access: 'update', method: "post",
                 name: 'Mark Read',
@@ -1977,7 +1985,18 @@ exports.schema = (0, exports.build_schema)({
         },
         constraints: {
             unique: [],
-            relationship: [],
+            relationship: [
+                {
+                    // canvasId links a message to a Canvas record; a patient must not choose that linkage.
+                    explanation: 'Endusers cannot set canvasId on messages',
+                    evaluate: function (doc, _, session, method) {
+                        if (session.type !== constants_1.ENDUSER_SESSION_TYPE)
+                            return;
+                        if (method === 'create' && doc.canvasId !== undefined)
+                            return "canvasId cannot be set by endusers";
+                    }
+                },
+            ],
             access: [{ type: 'dependency', foreignModel: 'chat_rooms', foreignField: '_id', accessField: 'roomId' }]
         },
         defaultActions: { create: {}, update: {}, read: {}, readMany: {}, delete: {} },
@@ -1986,7 +2005,7 @@ exports.schema = (0, exports.build_schema)({
         },
         enduserActions: { create: {}, read: {}, readMany: {} },
         customActions: {},
-        fields: __assign(__assign({}, BuiltInFields), { journeyId: { validator: validation_1.mongoIdStringRequired }, roomId: {
+        fields: __assign(__assign({}, BuiltInFields), { journeyId: { validator: validation_1.mongoIdStringRequired, enduserCreateDisabled: true }, roomId: {
                 validator: validation_1.mongoIdStringRequired,
                 required: true,
                 updatesDisabled: true,
@@ -2006,6 +2025,7 @@ exports.schema = (0, exports.build_schema)({
                 // if changing readonly to false, need to update side effect for track_chats_timestamp
                 // readonly: true, // create a separate endpoint for storing enduser chats
                 initializer: function (a, s) { return s.id; },
+                enduserCreateDisabled: true,
                 examples: [constants_1.PLACEHOLDER_ID],
                 dependencies: [{
                         dependsOn: ['users', 'endusers'],
@@ -2017,6 +2037,7 @@ exports.schema = (0, exports.build_schema)({
                 validator: validation_1.mongoIdStringRequired,
                 // don't use initializer to avoid setting userId by Admin API caller
                 // initializer: (a, s) => s.type === 'user' ? s.id : undefined,
+                enduserCreateDisabled: true,
             }, message: {
                 validator: validation_1.stringValidator5000,
                 required: true,
@@ -2030,15 +2051,16 @@ exports.schema = (0, exports.build_schema)({
                         relationship: 'foreignKey',
                         onDependencyDelete: 'setNull',
                     }]
-            }, readBy: { validator: validation_1.idStringToDateValidator }, hiddenBy: { validator: validation_1.idStringToDateValidator }, hiddenForAll: { validator: validation_1.booleanValidator }, attachments: {
+            }, readBy: { validator: validation_1.idStringToDateValidator, enduserCreateDisabled: true }, hiddenBy: { validator: validation_1.idStringToDateValidator, enduserCreateDisabled: true }, hiddenForAll: { validator: validation_1.booleanValidator, enduserCreateDisabled: true }, attachments: {
                 validator: validation_1.listOfChatAttachmentsValidator,
-            }, templateId: { validator: validation_1.mongoIdStringRequired }, automationStepId: { validator: validation_1.mongoIdStringRequired }, linkOpenTrackingIds: {
+            }, templateId: { validator: validation_1.mongoIdStringRequired, enduserCreateDisabled: true }, automationStepId: { validator: validation_1.mongoIdStringRequired, enduserCreateDisabled: true }, linkOpenTrackingIds: {
                 validator: validation_1.listOfStringsValidatorEmptyOk,
                 initializer: function () { return []; },
-            }, timestamp: { validator: validation_1.dateValidator }, ticketIds: { validator: validation_1.listOfStringsValidatorEmptyOk }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, enduserId: {
+            }, timestamp: { validator: validation_1.dateValidator, enduserCreateDisabled: true }, ticketIds: { validator: validation_1.listOfStringsValidatorEmptyOk }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, enduserId: {
                 validator: validation_1.mongoIdStringOptional,
-                initializer: function (_, s) { return s.type === 'enduser' ? s.id : undefined; }
-            }, mentions: { validator: validation_1.listOfMongoIdStringValidatorEmptyOk }, canvasId: { validator: validation_1.stringValidator100 }, quote: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)(validation_1.stringValidator5000OptionalEmptyOkay) }, sendAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, isDraft: { validator: validation_1.booleanValidator }, source: { validator: validation_1.stringValidator100 } }),
+                initializer: function (_, s) { return s.type === 'enduser' ? s.id : undefined; },
+                enduserCreateDisabled: true,
+            }, mentions: { validator: validation_1.listOfMongoIdStringValidatorEmptyOk }, canvasId: { validator: validation_1.stringValidator100 }, quote: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)(validation_1.stringValidator5000OptionalEmptyOkay) }, sendAt: { validator: validation_1.dateOptionalOrEmptyStringValidator, enduserCreateDisabled: true }, isDraft: { validator: validation_1.booleanValidator, enduserCreateDisabled: true }, source: { validator: validation_1.stringValidator100 } }),
     },
     users: {
         info: {
@@ -2109,8 +2131,8 @@ exports.schema = (0, exports.build_schema)({
                             return; // admin can do this
                         if (method === 'create')
                             return; // create already admin restricted
-                        if (!(updates === null || updates === void 0 ? void 0 : updates.email))
-                            return; // roles not provided (empty array is blocked by validator)
+                        if ((updates === null || updates === void 0 ? void 0 : updates.email) === undefined)
+                            return; // refused whenever the key is present
                         return "Only admin users can update user email";
                     }
                 },
@@ -2223,8 +2245,8 @@ exports.schema = (0, exports.build_schema)({
                             return; // admin can do this
                         if (method === 'create')
                             return; // create already admin restricted
-                        if (!(updates === null || updates === void 0 ? void 0 : updates.elationUserId))
-                            return; // elationUserId not provided
+                        if ((updates === null || updates === void 0 ? void 0 : updates.elationUserId) === undefined)
+                            return; // refused whenever the key is present
                         return "Only admin users can update elationUserId";
                     }
                 },
@@ -2238,8 +2260,8 @@ exports.schema = (0, exports.build_schema)({
                             return; // admin can do this
                         if (method === 'create')
                             return; // create already admin restricted
-                        if (!(updates === null || updates === void 0 ? void 0 : updates.doseSpotUserId))
-                            return; // doseSpotUserId not provided
+                        if ((updates === null || updates === void 0 ? void 0 : updates.doseSpotUserId) === undefined)
+                            return; // refused whenever the key is present
                         return "Only admin users can update doseSpotUserId";
                     }
                 },
@@ -2253,8 +2275,8 @@ exports.schema = (0, exports.build_schema)({
                             return; // admin can do this
                         if (method === 'create')
                             return; // create already admin restricted
-                        if (!(updates === null || updates === void 0 ? void 0 : updates.scriptSurePrescriberId))
-                            return; // scriptSurePrescriberId not provided
+                        if ((updates === null || updates === void 0 ? void 0 : updates.scriptSurePrescriberId) === undefined)
+                            return; // refused whenever the key is present
                         return "Only admin users can update scriptSurePrescriberId";
                     }
                 },
@@ -2512,10 +2534,11 @@ exports.schema = (0, exports.build_schema)({
                 op: "custom", access: 'update', method: "post",
                 name: 'Configure MFA',
                 path: '/users/configure-mfa',
-                description: "Configures MFA (or removes it, when allowed by an organization)",
+                description: "Configures MFA (or removes it, when allowed by an organization). When the account already has an MFA method, removing one requires `code`: a current authenticator code, emailed code or recovery code, which is used up.",
                 parameters: {
                     disable: { validator: validation_1.booleanValidator },
                     method: { validator: (0, validation_1.exactMatchValidator)(['email', 'authenticator']) },
+                    code: { validator: validation_1.stringValidator100 },
                 },
                 returns: {
                     recoveryCodes: { validator: validation_1.listOfStringsValidator, required: true },
@@ -2527,8 +2550,10 @@ exports.schema = (0, exports.build_schema)({
                 op: "custom", access: 'update', method: "post",
                 name: 'Begin TOTP Configuration',
                 path: '/users/begin-totp-configuration',
-                description: "Begins authenticator-app (TOTP) MFA enrollment, returning the otpauth URL and secret to display",
-                parameters: {},
+                description: "Begins authenticator-app (TOTP) MFA enrollment, returning the otpauth URL and secret to display. When the account already has an MFA method, requires `code`: a current authenticator code, emailed code or recovery code, which is used up.",
+                parameters: {
+                    code: { validator: validation_1.stringValidator100 },
+                },
                 returns: {
                     otpauthURL: { validator: validation_1.stringValidator, required: true },
                     secret: { validator: validation_1.stringValidator, required: true },
@@ -2779,7 +2804,7 @@ exports.schema = (0, exports.build_schema)({
                 },
             },
         },
-        fields: __assign(__assign({}, BuiltInFields), { billingTags: { validator: validation_1.labeledFieldsValidator }, defaultLocationId: { validator: validation_1.mongoIdStringRequired }, email: {
+        fields: __assign(__assign({}, BuiltInFields), { billingTags: { validator: validation_1.labeledFieldsValidator, redactions: ['enduser'] }, defaultLocationId: { validator: validation_1.mongoIdStringRequired, redactions: ['enduser'] }, email: {
                 validator: validation_1.emailValidator,
                 required: true,
                 updatesDisabled: true,
@@ -2799,26 +2824,33 @@ exports.schema = (0, exports.build_schema)({
                 redactions: ['enduser'],
             }, externalId: {
                 validator: validation_1.stringValidator250,
+                redactions: ['enduser'],
             }, fname: { validator: validation_1.nameValidator, }, lname: { validator: validation_1.nameValidator, }, displayName: { validator: validation_1.stringValidatorOptionalEmptyOkay }, internalDisplayName: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, suffixes: { validator: validation_1.listOfStringsValidatorEmptyOk }, organization: {
                 validator: validation_1.mongoIdStringRequired,
                 updatesDisabled: true,
+                redactions: ['enduser'],
             }, orgEmail: {
                 validator: validation_1.emailValidator,
-                readonly: true, // able to set once, then not change (for now, due to email configuration)
+                readonly: true,
+                redactions: ['enduser'],
             }, pauboxEmail: {
                 validator: validation_1.emailValidator,
+                redactions: ['enduser'],
             }, accountType: {
                 validator: validation_1.stringValidator,
                 readonly: true,
+                redactions: ['enduser'],
             }, roles: {
                 validator: validation_1.listOfStringsValidator, // important that this doesn't allow empty roles (would grant default permissions which may be higher)
                 // unredacted March 1, 2024 -- useful for filtering scheduling and/or care team display for enduser by role
                 // redactions: ['enduser'],
-            }, acknowledgedIntegrations: { validator: validation_1.dateValidator }, disableIncomingPhoneCalls: { validator: validation_1.booleanValidator }, skills: {
+            }, acknowledgedIntegrations: { validator: validation_1.dateValidator, redactions: ['enduser'] }, disableIncomingPhoneCalls: { validator: validation_1.booleanValidator, redactions: ['enduser'] }, skills: {
                 validator: validation_1.listOfStringsValidatorEmptyOk,
-            }, careTeamRole: { validator: validation_1.stringValidator100 }, verifiedEmail: {
+                redactions: ['enduser'],
+            }, careTeamRole: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, verifiedEmail: {
                 updatesDisabled: true,
                 validator: validation_1.booleanValidator,
+                redactions: ['enduser'],
             }, hashedPass: {
                 validator: validation_1.stringValidator,
                 readonly: true,
@@ -2831,7 +2863,7 @@ exports.schema = (0, exports.build_schema)({
             }, preferences: {
                 validator: validation_1.userPreferencesValidator,
                 redactions: ['enduser'], // frontend-only settings; endusers have no business reading them
-            }, notificationEmailsDisabled: { validator: validation_1.booleanValidator }, 
+            }, notificationEmailsDisabled: { validator: validation_1.booleanValidator, redactions: ['enduser'] }, 
             // Per-user AI credit balance, same unit as organizations.creditCount. Deliberately NOT
             // `readonly: true` (which organizations.creditCount uses): a super admin has to be able to
             // top it up and zero it repeatedly, and readonly would lock them out too. Writes are gated
@@ -2860,12 +2892,13 @@ exports.schema = (0, exports.build_schema)({
                 // ]
             }, credentialedStates: {
                 validator: validation_1.stateCredentialsValidator,
-            }, timezone: { validator: validation_1.timezoneValidator }, weeklyAvailabilities: { validator: validation_1.weeklyAvailabilitiesValidator }, calendarEventLimits: { validator: validation_1.calendarEventLimitsValidator }, autoReplyEnabled: { validator: validation_1.booleanValidatorOptional }, pushNotificationIosTokens: { validator: validation_1.listOfStringsValidatorEmptyOk }, pushNotificationFirebaseTokens: { validator: validation_1.listOfStringsValidatorEmptyOk }, callRouting: { validator: validation_1.userCallRoutingBehaviorValidator }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, emailSignature: { validator: validation_1.stringValidator1000 }, disableTicketAutoAssignment: { validator: validation_1.booleanValidator }, ticketAssignmentPriority: { validator: validation_1.nonNegNumberValidator }, specialties: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, bio: { validator: validation_1.stringValidator25000EmptyOkay }, TIN: { validator: validation_1.stringValidatorOptionalEmptyOkay }, NPI: { validator: validation_1.stringValidatorOptionalEmptyOkay }, DEA: { validator: validation_1.stringValidatorOptionalEmptyOkay }, voicemailPlayback: { validator: validation_1.phonePlaybackValidatorOptional }, lockedOutUntil: { validator: validation_1.numberValidator }, invalidateSessionsBefore: { validator: validation_1.dateValidator }, failedLoginAttempts: { validator: validation_1.nonNegNumberValidator }, elationUserId: { validator: validation_1.numberValidator }, iOSBadgeCount: { validator: validation_1.nonNegNumberValidator }, availableFromNumbers: { validator: validation_1.listOfStringsValidatorEmptyOk }, availableFromEmails: { validator: validation_1.listOfStringsValidatorEmptyOk }, doseSpotUserId: { validator: validation_1.stringValidator100 }, scriptSurePrescriberId: { validator: validation_1.stringValidator100 }, isScriptsureProvider: { validator: validation_1.booleanValidatorOptional }, url: { validator: validation_1.stringValidator1000 }, templateFields: {
+            }, timezone: { validator: validation_1.timezoneValidator, redactions: ['enduser'] }, weeklyAvailabilities: { validator: validation_1.weeklyAvailabilitiesValidator, redactions: ['enduser'] }, calendarEventLimits: { validator: validation_1.calendarEventLimitsValidator, redactions: ['enduser'] }, autoReplyEnabled: { validator: validation_1.booleanValidatorOptional, redactions: ['enduser'] }, pushNotificationIosTokens: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'] }, pushNotificationFirebaseTokens: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'] }, callRouting: { validator: validation_1.userCallRoutingBehaviorValidator, redactions: ['enduser'] }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, emailSignature: { validator: validation_1.stringValidator1000, redactions: ['enduser'] }, disableTicketAutoAssignment: { validator: validation_1.booleanValidator, redactions: ['enduser'] }, ticketAssignmentPriority: { validator: validation_1.nonNegNumberValidator, redactions: ['enduser'] }, specialties: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk, redactions: ['enduser'] }, bio: { validator: validation_1.stringValidator25000EmptyOkay }, TIN: { validator: validation_1.stringValidatorOptionalEmptyOkay, redactions: ['enduser'] }, NPI: { validator: validation_1.stringValidatorOptionalEmptyOkay, redactions: ['enduser'] }, DEA: { validator: validation_1.stringValidatorOptionalEmptyOkay, redactions: ['enduser'] }, voicemailPlayback: { validator: validation_1.phonePlaybackValidatorOptional, redactions: ['enduser'] }, lockedOutUntil: { validator: validation_1.numberValidator, redactions: ['enduser'] }, invalidateSessionsBefore: { validator: validation_1.dateValidator, redactions: ['enduser'] }, failedLoginAttempts: { validator: validation_1.nonNegNumberValidator, redactions: ['enduser'] }, failedMFAAttempts: { validator: validation_1.nonNegNumberValidator, readonly: true, redactions: ['enduser'] }, elationUserId: { validator: validation_1.numberValidator, redactions: ['enduser'] }, iOSBadgeCount: { validator: validation_1.nonNegNumberValidator, redactions: ['enduser'] }, availableFromNumbers: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'] }, availableFromEmails: { validator: validation_1.listOfStringsValidatorEmptyOk, redactions: ['enduser'] }, doseSpotUserId: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, scriptSurePrescriberId: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, isScriptsureProvider: { validator: validation_1.booleanValidatorOptional, redactions: ['enduser'] }, url: { validator: validation_1.stringValidator1000 }, templateFields: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     field: validation_1.stringValidator100,
                     value: validation_1.stringValidator5000,
-                }))
-            }, canvasId: { validator: validation_1.stringValidator100 }, medplumId: { validator: validation_1.stringValidator100 }, athenaId: { validator: validation_1.stringValidator100 }, dashboardView: { validator: validation_1.customDashboardViewValidator }, hideFromCalendarView: { validator: validation_1.booleanValidator }, requireSSO: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, switchOnly: { validator: validation_1.booleanValidatorOptional }, allowedMFAMethods: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.exactMatchValidator)(['email', 'authenticator'])) }, linkedAccountAccess: { validator: validation_1.linkedAccountAccessValidator } })
+                })),
+                redactions: ['enduser'],
+            }, canvasId: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, medplumId: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, athenaId: { validator: validation_1.stringValidator100, redactions: ['enduser'] }, dashboardView: { validator: validation_1.customDashboardViewValidator, redactions: ['enduser'] }, hideFromCalendarView: { validator: validation_1.booleanValidator, redactions: ['enduser'] }, requireSSO: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay, redactions: ['enduser'] }, switchOnly: { validator: validation_1.booleanValidatorOptional, redactions: ['enduser'] }, allowedMFAMethods: { validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.exactMatchValidator)(['email', 'authenticator'])), redactions: ['enduser'] }, linkedAccountAccess: { validator: validation_1.linkedAccountAccessValidator, redactions: ['enduser'] } })
     },
     templates: {
         info: {},
@@ -2896,41 +2929,6 @@ exports.schema = (0, exports.build_schema)({
                     html: { validator: validation_1.stringValidator25000, required: true },
                     subject: { validator: validation_1.stringValidator },
                     linkOpenTrackingIds: { validator: validation_1.listOfStringsValidatorEmptyOk, required: true },
-                },
-            },
-            get_suggested_reply: {
-                op: "custom", access: 'read', method: "post",
-                name: 'Get suggested reply',
-                path: '/templates/suggested-reply',
-                description: "Returns an AI-generated suggested reply to a conversation.",
-                parameters: {
-                    messages: { validator: validation_1.externalChatGPTMessagesValidator, required: true },
-                },
-                returns: {
-                    completion: { validator: validation_1.stringValidator, required: true }
-                },
-            },
-            create_embedding: {
-                op: "custom", access: 'update', method: "post",
-                name: 'Generate Embedding',
-                path: '/templates/create-embedding',
-                description: "Generates an embedding for AI search",
-                parameters: {
-                    templateId: { validator: validation_1.mongoIdStringRequired, required: true }
-                },
-                returns: {},
-            },
-            embedding_search: {
-                op: "custom", access: 'read', method: "post",
-                name: 'Embedding Search',
-                path: '/templates/embedding-search',
-                description: "Performs an AI search",
-                parameters: {
-                    content: { validator: validation_1.stringValidator25000, required: true },
-                },
-                returns: {
-                    templateIds: { validator: validation_1.listOfMongoIdStringValidator, required: true },
-                    message: { validator: validation_1.stringValidator },
                 },
             },
         },
@@ -2982,8 +2980,9 @@ exports.schema = (0, exports.build_schema)({
                 readonly: true,
             }, hideFromEnduserPortal: { validator: validation_1.booleanValidator }, pushedToClientPortal: { validator: validation_1.booleanValidator }, hiddenFromEnduser: { validator: validation_1.booleanValidator }, isCalledOut: { validator: validation_1.booleanValidator }, externalId: {
                 validator: validation_1.stringValidator250,
+                enduserUpdatesDisabled: true,
                 examples: ['addfed3e-ddea-415b-b52b-df820c944dbb'],
-            }, publicRead: { validator: validation_1.booleanValidator, readonly: true } }),
+            }, publicRead: { validator: validation_1.booleanValidator, readonly: true }, fromPublicSession: { validator: validation_1.booleanValidator, readonly: true } }),
         customActions: {
             prepare_file_upload: {
                 op: "custom", access: 'create', method: "post",
@@ -3119,6 +3118,16 @@ exports.schema = (0, exports.build_schema)({
                             return "enduserId does not match creator id for enduser session";
                     }
                 },
+                {
+                    // relatedRecords holds { type, id } references to other (including integration) records.
+                    explanation: 'Endusers cannot set relatedRecords on tickets they create',
+                    evaluate: function (doc, _, session, method) {
+                        if (session.type !== constants_1.ENDUSER_SESSION_TYPE)
+                            return;
+                        if (method === 'create' && doc.relatedRecords !== undefined)
+                            return "relatedRecords cannot be set by endusers";
+                    }
+                },
             ],
             access: [
                 { type: 'filter', field: 'owner' },
@@ -3223,7 +3232,7 @@ exports.schema = (0, exports.build_schema)({
                 },
             },
         },
-        enduserActions: { create: {}, read: {}, readMany: {} },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { title: {
                 validator: validation_1.stringValidator1000,
                 required: true,
@@ -3490,7 +3499,7 @@ exports.schema = (0, exports.build_schema)({
                     language: validation_1.stringValidator100,
                     configurationId: validation_1.mongoIdStringRequired,
                 }))
-            }, isNonVisitElationNote: { validator: validation_1.booleanValidator }, elationVisitNotePractitionerIds: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, elationVisitNoteType: { validator: validation_1.stringValidator100 }, elationSkipBlankResponses: { validator: validation_1.booleanValidator }, publicShowLanguage: { validator: validation_1.booleanValidator }, publicShowDownload: { validator: validation_1.booleanValidator }, canvasId: { validator: validation_1.stringValidator100 }, canvasQuestionId: { validator: validation_1.stringValidator100 }, syncToOLH: { validator: validation_1.booleanValidator }, syncWithResponsesFromFormIds: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk }, syncAnswersAsHtml: { validator: validation_1.booleanValidator }, syncAddressAsPlainText: { validator: validation_1.booleanValidator }, scoresSync: {
+            }, isNonVisitElationNote: { validator: validation_1.booleanValidator }, elationVisitNotePractitionerIds: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, elationVisitNoteType: { validator: validation_1.stringValidator100 }, elationSkipBlankResponses: { validator: validation_1.booleanValidator }, publicShowLanguage: { validator: validation_1.booleanValidator }, publicShowDownload: { validator: validation_1.booleanValidator }, canvasId: { validator: validation_1.stringValidator100 }, canvasQuestionId: { validator: validation_1.stringValidator100 }, syncToOLH: { validator: validation_1.booleanValidator }, syncToOLHPartnersAPI: { validator: validation_1.booleanValidator }, syncWithResponsesFromFormIds: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk }, syncAnswersAsHtml: { validator: validation_1.booleanValidator }, syncAddressAsPlainText: { validator: validation_1.booleanValidator }, scoresSync: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     score: validation_1.stringValidator100,
                     externalId: validation_1.stringValidator100,
@@ -3500,7 +3509,7 @@ exports.schema = (0, exports.build_schema)({
                     field: validation_1.stringValidator100,
                     externalId: validation_1.stringValidator100,
                 }))
-            }, hideAfterUnsubmittedInMS: { validator: validation_1.numberValidator }, hideFromCompose: { validator: validation_1.booleanValidator }, hideFromBulkSubmission: { validator: validation_1.booleanValidator }, enduserFieldsToAppendForSync: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk }, allowPortalSubmission: { validator: validation_1.booleanValidator }, allowPortalSubmissionEnduserCondition: { validator: validation_1.optionalAnyObjectValidator }, canvasNoteCoding: { validator: validation_1.canvasCodingValidatorOptional }, syncToCanvasAsDataImport: { validator: validation_1.booleanValidator }, matchCareTeamTagsForCanvasPractitionerResolution: { validator: validation_1.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay }, ipAddressCustomField: { validator: validation_1.stringValidatorOptionalEmptyOkay }, version: { validator: (0, validation_1.exactMatchValidatorOptional)(['v1', 'v2']) }, aiSummaryConfiguration: { validator: validation_1.aiSummaryConfigurationValidator }, responseAISummaryConfiguration: { validator: validation_1.aiSummaryConfigurationValidator } })
+            }, hideAfterUnsubmittedInMS: { validator: validation_1.numberValidator }, hideUnsubmittedCreatedAtRange: { validator: validation_1.dateRangeOptionalValidator }, hideFromCompose: { validator: validation_1.booleanValidator }, hideFromBulkSubmission: { validator: validation_1.booleanValidator }, enduserFieldsToAppendForSync: { validator: validation_1.listOfUniqueStringsValidatorEmptyOk }, allowPortalSubmission: { validator: validation_1.booleanValidator }, allowPortalSubmissionEnduserCondition: { validator: validation_1.optionalAnyObjectValidator }, canvasNoteCoding: { validator: validation_1.canvasCodingValidatorOptional }, syncToCanvasAsDataImport: { validator: validation_1.booleanValidator }, matchCareTeamTagsForCanvasPractitionerResolution: { validator: validation_1.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay }, ipAddressCustomField: { validator: validation_1.stringValidatorOptionalEmptyOkay }, version: { validator: (0, validation_1.exactMatchValidatorOptional)(['v1', 'v2']) }, aiSummaryConfiguration: { validator: validation_1.aiSummaryConfigurationValidator }, responseAISummaryConfiguration: { validator: validation_1.aiSummaryConfigurationValidator } })
     },
     form_fields: {
         info: {
@@ -3601,6 +3610,9 @@ exports.schema = (0, exports.build_schema)({
         fields: __assign(__assign({}, BuiltInFields), { discussionRoomId: { validator: validation_1.mongoIdStringRequired }, hiddenFromTimeline: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, lockedAt: { validator: validation_1.dateValidator, enduserUpdatesDisabled: true }, formId: {
                 validator: validation_1.stringValidator100,
                 required: true,
+                // set when the response is prepared: it decides which form scores the answers and what they
+                // write onto the patient record. Staff may move a response to another form; an enduser may not
+                enduserUpdatesDisabled: true,
                 dependencies: [
                     {
                         dependsOn: ['forms'],
@@ -3635,7 +3647,12 @@ exports.schema = (0, exports.build_schema)({
             // portal patient could stamp copiedFrom on their own draft to silently suppress the intake
             // sync of everything they answer, or point the staff-facing link at an arbitrary patient id.
             // Same reasoning as enduserId above.
-            copiedFrom: { validator: validation_1.mongoIdStringOptional, enduserUpdatesDisabled: true }, copiedFromEnduserId: { validator: validation_1.mongoIdStringOptional, enduserUpdatesDisabled: true }, publicSubmit: { validator: validation_1.booleanValidator }, submittedBy: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, submittedByIsPlaceholder: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, markedAsSubmitted: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, viewedInLanguage: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, accessCode: { validator: validation_1.stringValidator250 }, userEmail: { validator: validation_1.emailValidator, enduserUpdatesDisabled: true }, submittedAt: { validator: validation_1.dateValidator, enduserUpdatesDisabled: true }, formTitle: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, responses: { validator: validation_1.formResponsesValidator }, draftSavedAt: { validator: validation_1.dateValidator }, draftSavedBy: { validator: validation_1.mongoIdStringRequired }, hideFromEnduserPortal: { validator: validation_1.booleanValidator }, sharedVia: { validator: validation_1.communicationsChannelValidator }, isInternalNote: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, pinnedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator, enduserUpdatesDisabled: true }, publicIdentifier: { validator: validation_1.stringValidator250 }, source: { validator: validation_1.stringValidator250 }, externalId: { validator: validation_1.stringValidator250 }, rootResponseId: { validator: validation_1.mongoIdStringRequired }, parentResponseId: { validator: validation_1.mongoIdStringRequired }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk, enduserUpdatesDisabled: true }, carePlanId: { validator: validation_1.mongoIdStringRequired }, context: { validator: validation_1.stringValidator1000 }, logoURL: { validator: validation_1.stringValidator5000, enduserUpdatesDisabled: true }, logoHeight: { validator: validation_1.numberValidator, enduserUpdatesDisabled: true }, calendarEventId: { validator: validation_1.mongoIdStringRequired }, references: { validator: validation_1.listOfRelatedRecordsValidator, readonly: true }, releasedAfterPaymentAt: { validator: validation_1.dateValidator, readonly: true }, groupId: { validator: validation_1.mongoIdStringRequired }, groupInstance: { validator: validation_1.stringValidator100 }, groupPosition: { validator: validation_1.nonNegNumberValidator }, hideAfterUnsubmittedInMS: { validator: validation_1.numberValidator }, addenda: {
+            copiedFrom: { validator: validation_1.mongoIdStringOptional, enduserUpdatesDisabled: true }, copiedFromEnduserId: { validator: validation_1.mongoIdStringOptional, enduserUpdatesDisabled: true }, publicSubmit: { validator: validation_1.booleanValidator }, submittedBy: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, submittedByIsPlaceholder: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, markedAsSubmitted: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, viewedInLanguage: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, accessCode: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, userEmail: { validator: validation_1.emailValidator, enduserUpdatesDisabled: true }, submittedAt: { validator: validation_1.dateValidator, enduserUpdatesDisabled: true }, formTitle: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, responses: { validator: validation_1.formResponsesValidator }, draftSavedAt: { validator: validation_1.dateValidator }, draftSavedBy: { validator: validation_1.mongoIdStringRequired }, hideFromEnduserPortal: { validator: validation_1.booleanValidator }, sharedVia: { validator: validation_1.communicationsChannelValidator }, isInternalNote: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, pinnedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator, enduserUpdatesDisabled: true }, publicIdentifier: { validator: validation_1.stringValidator250 }, 
+            // Written server-side (the Formsort / form-ingestion upsert sets it, prepare_form_response and the
+            // portal do not send it) and read as a trust signal: an answer may only carry its own OpenLoop
+            // mapping on an ingestion-sourced response (see INGESTED_RESPONSE_SOURCE in integrations/openloop).
+            // An enduser session could otherwise set it on a draft response of its own and forge that.
+            source: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, externalId: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, rootResponseId: { validator: validation_1.mongoIdStringRequired }, parentResponseId: { validator: validation_1.mongoIdStringRequired }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk, enduserUpdatesDisabled: true }, carePlanId: { validator: validation_1.mongoIdStringRequired }, context: { validator: validation_1.stringValidator1000 }, logoURL: { validator: validation_1.stringValidator5000, enduserUpdatesDisabled: true }, logoHeight: { validator: validation_1.numberValidator, enduserUpdatesDisabled: true }, calendarEventId: { validator: validation_1.mongoIdStringRequired }, references: { validator: validation_1.listOfRelatedRecordsValidator, readonly: true }, releasedAfterPaymentAt: { validator: validation_1.dateValidator, readonly: true }, groupId: { validator: validation_1.mongoIdStringRequired }, groupInstance: { validator: validation_1.stringValidator100 }, groupPosition: { validator: validation_1.nonNegNumberValidator }, hideAfterUnsubmittedInMS: { validator: validation_1.numberValidator }, hideUnsubmittedCreatedAtRange: { validator: validation_1.dateRangeOptionalValidator }, addenda: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     text: validation_1.stringValidator25000EmptyOkay,
                     timestamp: validation_1.dateValidator,
@@ -3648,7 +3665,7 @@ exports.schema = (0, exports.build_schema)({
                     formResponseId: validation_1.mongoIdStringOptional,
                     completedAt: validation_1.dateValidatorOptional,
                 }))
-            }, canvasEncounterId: { validator: validation_1.stringValidator100 }, pushedToPortalAt: { validator: validation_1.dateValidatorOptional }, belugaScheduleLink: { validator: validation_1.stringValidator1000 }, mdiStatus: { validator: validation_1.stringValidator }, mdiSyncError: {
+            }, canvasEncounterId: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, pushedToPortalAt: { validator: validation_1.dateValidatorOptional }, belugaScheduleLink: { validator: validation_1.stringValidator1000, enduserUpdatesDisabled: true }, mdiStatus: { validator: validation_1.stringValidator }, mdiSyncError: {
                 validator: (0, validation_1.objectValidator)({
                     message: validation_1.stringValidator5000,
                     missingFields: validation_1.listOfStringsValidatorOptionalOrEmptyOk,
@@ -3860,82 +3877,6 @@ exports.schema = (0, exports.build_schema)({
                     hasPaymentMethod: { validator: validation_1.booleanValidator },
                 },
             },
-            get_report: {
-                op: "custom", access: 'read', method: "all",
-                name: 'Report',
-                path: '/form-responses/report',
-                description: "Builds a report",
-                parameters: {
-                    queries: { validator: validation_1.formResponsesReportQueriesValidator, required: true },
-                    formIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk },
-                    submittedAtRange: { validator: validation_1.dateRangeOptionalValidator },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    enduserFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                    submittedOnly: { validator: validation_1.booleanValidatorOptional },
-                    includeIds: { validator: validation_1.booleanValidator },
-                },
-                returns: {
-                    report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
-                },
-            },
-            get_related_forms_report: {
-                op: "custom", access: 'read', method: "all",
-                name: 'Related Forms Report',
-                path: '/form-responses/related-forms-report',
-                description: "Builds a report on related forms (parent-child)",
-                parameters: {
-                    formIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk },
-                    submittedAtRange: { validator: validation_1.dateRangeOptionalValidator },
-                    childSubmittedAtRange: { validator: validation_1.dateRangeOptionalValidator },
-                    answers: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                    groupBy: { validator: validation_1.stringValidator },
-                    enduserFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                },
-                returns: {
-                    report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
-                },
-            },
-            get_enduser_statistics: {
-                op: "custom", access: 'read', method: "all",
-                name: 'Get Enduser Statistics',
-                path: '/form-responses/enduser-statistics',
-                description: "Get statistics on the number of *unique* endusers who have submitted forms",
-                parameters: {
-                    formIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    customTypeId: { validator: validation_1.mongoIdStringOptional },
-                    enduserFields: {
-                        validator: (0, validation_1.listValidatorEmptyOk)((0, validation_1.objectValidator)({ field: validation_1.stringValidator, value: validation_1.stringValidator }))
-                    },
-                    endusersFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                    groupBy: { validator: validation_1.stringValidator },
-                    includeCalendarEventTemplateIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                },
-                returns: {
-                    count: { validator: validation_1.numberValidator, required: true },
-                    grouped: { validator: validation_1.objectAnyFieldsAnyValuesValidator, },
-                },
-            },
-            get_enduser_statistics_by_submitter: {
-                op: "custom", access: 'read', method: "all",
-                name: 'Get Enduser Statistics By Submitter',
-                path: '/form-responses/enduser-statistics-by-submitter',
-                description: "Get statistics on the number of *unique* endusers who have submitted forms, grouped by form submitter ID",
-                parameters: {
-                    formIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    customTypeId: { validator: validation_1.mongoIdStringOptional },
-                    enduserFields: {
-                        validator: (0, validation_1.listValidatorEmptyOk)((0, validation_1.objectValidator)({ field: validation_1.stringValidator, value: validation_1.stringValidator }))
-                    },
-                    endusersFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                    includeCalendarEventTemplateIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                },
-                returns: {
-                    count: { validator: validation_1.numberValidator, required: true },
-                    grouped: { validator: validation_1.objectAnyFieldsAnyValuesValidator, },
-                },
-            },
             get_distribution_report: {
                 op: "custom", access: 'read', method: "all",
                 name: 'Get Distribution of Answers for Forms',
@@ -3960,6 +3901,7 @@ exports.schema = (0, exports.build_schema)({
                     formId: { validator: validation_1.mongoIdStringRequired, required: true },
                     businessId: { validator: validation_1.mongoIdStringRequired, required: true },
                     enduserId: { validator: validation_1.mongoIdStringRequired },
+                    resumeAccessCode: { validator: validation_1.stringValidator250 },
                     email: { validator: validation_1.emailValidator },
                     dateOfBirth: { validator: validation_1.stringValidator100 },
                     phone: { validator: validation_1.phoneValidator },
@@ -4108,6 +4050,26 @@ exports.schema = (0, exports.build_schema)({
                         }
                         if (!unchanged(othersKey((_b = options === null || options === void 0 ? void 0 : options.original) === null || _b === void 0 ? void 0 : _b.cancelledGroupAttendees), othersKey(r.cancelledGroupAttendees))) {
                             return "Endusers may only cancel themselves out of a group event";
+                        }
+                    }
+                }, {
+                    // `attendees` decides who the event's video links sign in as, and an enduser attendee can
+                    // PATCH the whole event. Endusers may only add or remove their OWN entry, which is all the
+                    // portal's group-event self-cancel does: every other entry must be unchanged, in the same
+                    // order (the first `user` entry is the host). Staff sessions are unrestricted.
+                    explanation: 'enduser may only add or remove their own attendee entry',
+                    evaluate: function (r, t, s, method, options) {
+                        var _a;
+                        if (s.type === 'user')
+                            return;
+                        var enduserId = s.id;
+                        var others = function (entries) { return ((entries || [])
+                            .filter(function (e) { return e.id !== enduserId; })
+                            .map(function (e) { var _a, _b, _c; return "".concat((_a = e.type) !== null && _a !== void 0 ? _a : '', "|").concat((_b = e.id) !== null && _b !== void 0 ? _b : '', "|").concat((_c = e.joinLinkToken) !== null && _c !== void 0 ? _c : ''); })); };
+                        var before = others((_a = options === null || options === void 0 ? void 0 : options.original) === null || _a === void 0 ? void 0 : _a.attendees);
+                        var after = others(r.attendees);
+                        if (before.length !== after.length || before.some(function (k, i) { return k !== after[i]; })) {
+                            return "Endusers may only add or remove themselves as an attendee";
                         }
                     }
                 }]
@@ -4307,23 +4269,6 @@ exports.schema = (0, exports.build_schema)({
                     report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
                 },
             },
-            get_enduser_report: {
-                op: "custom", access: 'read', method: "all",
-                name: 'Report',
-                path: '/calendar-events/enduser-report',
-                description: "Builds a report",
-                parameters: {
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    templateIds: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk },
-                    groupBy: { validator: validation_1.stringValidator },
-                    enduserGroupBy: { validator: validation_1.stringValidator },
-                    countDuplicates: { validator: validation_1.booleanValidatorOptional },
-                    enduserFields: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                },
-                returns: {
-                    report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
-                },
-            },
             get_status_report: {
                 op: "custom", access: 'read', method: "all",
                 name: 'Report',
@@ -4453,7 +4398,7 @@ exports.schema = (0, exports.build_schema)({
             get_appointment_availability: {}, book_appointment: {}, stripe_details: {},
             session_for_public_appointment_booking: {}, download_ics_file: {},
         },
-        fields: __assign(__assign({}, BuiltInFields), { sendIcsEmail: { validator: validation_1.booleanValidator }, athenaDepartmentId: { validator: validation_1.stringValidator1000 }, generateAthenaTelehealthLink: { validator: validation_1.booleanValidator }, athenaTypeId: { validator: validation_1.stringValidator1000 }, athenaBookingTypeId: { validator: validation_1.stringValidator1000 }, preventCancelMinutesInAdvance: { validator: validation_1.numberValidator }, preventRescheduleMinutesInAdvance: { validator: validation_1.numberValidator }, preventCancelInPortal: { validator: validation_1.booleanValidator }, preventRescheduleInPortal: { validator: validation_1.booleanValidator }, actualDuration: { validator: validation_1.nonNegNumberValidator }, dontSyncToCanvas: { validator: validation_1.booleanValidator }, title: {
+        fields: __assign(__assign({}, BuiltInFields), { sendIcsEmail: { validator: validation_1.booleanValidator }, athenaDepartmentId: { validator: validation_1.stringValidator1000, enduserUpdatesDisabled: true }, generateAthenaTelehealthLink: { validator: validation_1.booleanValidator }, athenaTypeId: { validator: validation_1.stringValidator1000, enduserUpdatesDisabled: true }, athenaBookingTypeId: { validator: validation_1.stringValidator1000, enduserUpdatesDisabled: true }, preventCancelMinutesInAdvance: { validator: validation_1.numberValidator }, preventRescheduleMinutesInAdvance: { validator: validation_1.numberValidator }, preventCancelInPortal: { validator: validation_1.booleanValidator }, preventRescheduleInPortal: { validator: validation_1.booleanValidator }, actualDuration: { validator: validation_1.nonNegNumberValidator }, dontSyncToCanvas: { validator: validation_1.booleanValidator }, title: {
                 validator: validation_1.stringValidator250,
                 required: true,
                 examples: ["Text"],
@@ -4495,7 +4440,9 @@ exports.schema = (0, exports.build_schema)({
                         relationship: 'foreignKey',
                         onDependencyDelete: 'nop',
                     }]
-            }, publicRead: { validator: validation_1.booleanValidator }, wasSelfScheduled: { validator: validation_1.booleanValidator }, enableVideoCall: { validator: validation_1.booleanValidator }, fields: { validator: validation_1.fieldsValidator }, numRSVPs: { validator: validation_1.nonNegNumberValidator }, image: { validator: validation_1.stringValidator5000 }, sharedContentIds: { validator: validation_1.listOfMongoIdStringValidatorEmptyOk }, enduserFormResponses: { validator: validation_1.enduserFormResponsesForEventValidator }, enduserTasks: { validator: validation_1.enduserTasksForEventValidator }, color: { validator: validation_1.stringValidator1000 }, location: { validator: validation_1.stringValidator1000 }, locationURL: { validator: validation_1.stringValidator1000 }, locationNotes: { validator: validation_1.stringValidator5000 }, phone: { validator: validation_1.stringValidator100 }, portalSettings: { validator: validation_1.calendarEventPortalSettingsValidator }, externalId: { validator: validation_1.stringValidator }, source: { validator: validation_1.stringValidator }, 
+            }, publicRead: { validator: validation_1.booleanValidator }, wasSelfScheduled: { validator: validation_1.booleanValidator }, enableVideoCall: { validator: validation_1.booleanValidator }, fields: { validator: validation_1.fieldsValidator }, numRSVPs: { validator: validation_1.nonNegNumberValidator }, image: { validator: validation_1.stringValidator5000 }, 
+            // staff share content with an event's attendees through this list; an attendee must not add to it
+            sharedContentIds: { validator: validation_1.listOfMongoIdStringValidatorEmptyOk, enduserUpdatesDisabled: true }, enduserFormResponses: { validator: validation_1.enduserFormResponsesForEventValidator }, enduserTasks: { validator: validation_1.enduserTasksForEventValidator }, color: { validator: validation_1.stringValidator1000 }, location: { validator: validation_1.stringValidator1000 }, locationURL: { validator: validation_1.stringValidator1000 }, locationNotes: { validator: validation_1.stringValidator5000 }, phone: { validator: validation_1.stringValidator100 }, portalSettings: { validator: validation_1.calendarEventPortalSettingsValidator }, externalId: { validator: validation_1.stringValidator, enduserUpdatesDisabled: true }, source: { validator: validation_1.stringValidator }, 
             // The four video fields are enduserUpdatesDisabled because an enduser attendee can PATCH the
             // event (enduserActions.update, for cancelling) and these are server-side state, not patient
             // input: book_appointment keys the "has this event already got a meeting?" decision off
@@ -4507,7 +4454,11 @@ exports.schema = (0, exports.build_schema)({
             // the Zoom host start_url: opening it STARTS the meeting as host, so it must never reach a
             // patient attendee. Note that custom actions returning a calendar event (book_appointment)
             // bypass applyRedactions and have to strip it themselves.
-            videoStartURL: { validator: validation_1.stringValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, externalVideoURL: { validator: validation_1.stringValidator }, timezone: { validator: validation_1.timezoneValidator }, copiedFrom: { validator: validation_1.mongoIdStringRequired }, internalNotes: { validator: validation_1.stringValidator5000EmptyOkay }, hiddenFromPortal: { validator: validation_1.booleanValidatorOptional }, enduserAttendeeLimit: { validator: validation_1.numberValidator }, bufferEndMinutes: { validator: validation_1.numberValidator }, bufferStartMinutes: { validator: validation_1.numberValidator }, canvasCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasReasonCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasLocationId: { validator: validation_1.stringValidator100 }, references: { validator: validation_1.listOfRelatedRecordsValidator, enduserUpdatesDisabled: true }, completedAt: { validator: validation_1.dateValidatorOptional }, completedBy: { validator: validation_1.stringValidator }, confirmedAt: { validator: validation_1.dateValidatorOptional }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, cancelledGroupAttendees: {
+            videoStartURL: { validator: validation_1.stringValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, externalVideoURL: { validator: validation_1.stringValidator }, timezone: { validator: validation_1.timezoneValidator }, copiedFrom: { validator: validation_1.mongoIdStringRequired }, 
+            // Staff-facing. book_appointment fills it from enduser.bookingNotes, which is itself redacted for
+            // endusers, and on a group event every attendee reads the same record — so without this the
+            // note about one patient reached that patient and everyone who joined after them.
+            internalNotes: { validator: validation_1.stringValidator5000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true }, hiddenFromPortal: { validator: validation_1.booleanValidatorOptional }, enduserAttendeeLimit: { validator: validation_1.numberValidator }, bufferEndMinutes: { validator: validation_1.numberValidator }, bufferStartMinutes: { validator: validation_1.numberValidator }, canvasCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasReasonCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasLocationId: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, references: { validator: validation_1.listOfRelatedRecordsValidator, enduserUpdatesDisabled: true }, completedAt: { validator: validation_1.dateValidatorOptional }, completedBy: { validator: validation_1.stringValidator }, confirmedAt: { validator: validation_1.dateValidatorOptional }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, cancelledGroupAttendees: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     id: validation_1.mongoIdStringRequired,
                     at: validation_1.dateValidator,
@@ -4526,7 +4477,9 @@ exports.schema = (0, exports.build_schema)({
                     identifier: validation_1.stringValidator100,
                     byEnduserExternal: validation_1.booleanValidatorOptional,
                 }),
-            }, cancelReason: { validator: validation_1.stringValidator5000 }, dontAutoSyncPatientToHealthie: { validator: validation_1.booleanValidator }, healthieInsuranceBillingEnabled: { validator: validation_1.booleanValidator }, dontBlockAvailability: { validator: validation_1.booleanValidator }, outOfOffice: { validator: validation_1.booleanValidator }, previousStartTimes: { validator: validation_1.listOfNumbersValidatorUniqueOptionalOrEmptyOkay }, requirePortalCancelReason: { validator: validation_1.booleanValidator }, startLinkToken: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true, redactions: ['all'] }, canvasEncounterId: { validator: validation_1.stringValidator100 }, allowGroupReschedule: { validator: validation_1.booleanValidator }, joinedVideoCall: {
+            }, cancelReason: { validator: validation_1.stringValidator5000 }, dontAutoSyncPatientToHealthie: { validator: validation_1.booleanValidator }, healthieInsuranceBillingEnabled: { validator: validation_1.booleanValidator }, 
+            // staff/API only: a patient attendee could otherwise reopen the host's slot for their own appointment
+            dontBlockAvailability: { validator: validation_1.booleanValidator, enduserUpdatesDisabled: true }, outOfOffice: { validator: validation_1.booleanValidator }, previousStartTimes: { validator: validation_1.listOfNumbersValidatorUniqueOptionalOrEmptyOkay }, requirePortalCancelReason: { validator: validation_1.booleanValidator }, startLinkToken: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true, redactions: ['all'] }, canvasEncounterId: { validator: validation_1.stringValidator100, enduserUpdatesDisabled: true }, allowGroupReschedule: { validator: validation_1.booleanValidator }, joinedVideoCall: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     id: validation_1.mongoIdStringRequired,
                     at: validation_1.dateValidator,
@@ -4542,7 +4495,7 @@ exports.schema = (0, exports.build_schema)({
         },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {},
-        enduserActions: { read: {}, readMany: {} },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { accessTags: { redactions: ['enduser'], validator: validation_1.listOfStringsValidatorEmptyOk }, dontSyncToElation: { validator: validation_1.booleanValidator }, sendIcsEmail: { validator: validation_1.booleanValidator }, createAndBookAthenaSlot: { validator: validation_1.booleanValidator }, athenaDepartmentId: { validator: validation_1.stringValidator1000 }, generateAthenaTelehealthLink: { validator: validation_1.booleanValidator }, athenaTypeId: { validator: validation_1.stringValidator1000 }, athenaBookingTypeId: { validator: validation_1.stringValidator1000 }, preventCancelMinutesInAdvance: { validator: validation_1.numberValidator }, preventRescheduleMinutesInAdvance: { validator: validation_1.numberValidator }, preventCancelInPortal: { validator: validation_1.booleanValidator }, preventRescheduleInPortal: { validator: validation_1.booleanValidator }, preventBookingWhenUpcomingExists: { validator: validation_1.booleanValidator }, dontSyncToCanvas: { validator: validation_1.booleanValidator }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, allowGroupReschedule: { validator: validation_1.booleanValidator }, dontAutoSyncPatientToHealthie: { validator: validation_1.booleanValidator }, title: {
                 validator: validation_1.stringValidator250,
                 required: true,
@@ -4556,7 +4509,7 @@ exports.schema = (0, exports.build_schema)({
                 initializer: function () { return []; },
             }, publicRead: { validator: validation_1.booleanValidator }, enableVideoCall: { validator: validation_1.booleanValidator }, enableSelfScheduling: { validator: validation_1.booleanValidator }, restrictedByState: { validator: validation_1.booleanValidator }, image: { validator: validation_1.stringValidator5000 }, confirmationEmailDisabled: { validator: validation_1.booleanValidatorOptional }, confirmationSMSDisabled: { validator: validation_1.booleanValidatorOptional }, 
             // confirmationSenderId: { validator: mongoIdStringValidator },
-            carePlanForms: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanContent: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanFiles: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanTasks: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, videoIntegration: { validator: validation_1.videoIntegrationTypesValidator }, generateZoomLinkWhenBooked: { validator: validation_1.booleanValidator }, color: { validator: validation_1.stringValidator1000 }, apiOnly: { validator: validation_1.booleanValidator }, enduserAttendeeLimit: { validator: validation_1.numberValidator }, bufferEndMinutes: { validator: validation_1.numberValidator }, bufferStartMinutes: { validator: validation_1.numberValidator }, canvasCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasReasonCoding: { validator: validation_1.canvasCodingValidatorOptional }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, matchToHealthieTemplate: { validator: validation_1.booleanValidator }, healthieTemplateId: { validator: validation_1.stringValidator }, healthieInsuranceBillingEnabled: { validator: validation_1.booleanValidator }, useUserURL: { validator: validation_1.booleanValidator }, instructions: { validator: validation_1.stringValidator5000EmptyOkay }, requiresEnduser: { validator: validation_1.booleanValidator }, requirePortalCancelReason: { validator: validation_1.booleanValidator }, replaceHostOnReschedule: { validator: validation_1.booleanValidator }, resendRemindersOnAttendeeAdd: { validator: validation_1.booleanValidator } })
+            carePlanForms: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanContent: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanFiles: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk }, carePlanTasks: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, videoIntegration: { validator: validation_1.videoIntegrationTypesValidator }, generateZoomLinkWhenBooked: { validator: validation_1.booleanValidator }, color: { validator: validation_1.stringValidator1000 }, apiOnly: { validator: validation_1.booleanValidator }, enduserAttendeeLimit: { validator: validation_1.numberValidator }, bufferEndMinutes: { validator: validation_1.numberValidator }, bufferStartMinutes: { validator: validation_1.numberValidator }, dontBlockAvailability: { validator: validation_1.booleanValidator }, canvasCoding: { validator: validation_1.canvasCodingValidatorOptional }, canvasReasonCoding: { validator: validation_1.canvasCodingValidatorOptional }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, matchToHealthieTemplate: { validator: validation_1.booleanValidator }, healthieTemplateId: { validator: validation_1.stringValidator }, healthieInsuranceBillingEnabled: { validator: validation_1.booleanValidator }, useUserURL: { validator: validation_1.booleanValidator }, instructions: { validator: validation_1.stringValidator5000EmptyOkay }, requiresEnduser: { validator: validation_1.booleanValidator }, requirePortalCancelReason: { validator: validation_1.booleanValidator }, replaceHostOnReschedule: { validator: validation_1.booleanValidator }, resendRemindersOnAttendeeAdd: { validator: validation_1.booleanValidator } })
     },
     calendar_event_RSVPs: {
         info: {},
@@ -4568,7 +4521,7 @@ exports.schema = (0, exports.build_schema)({
         },
         customActions: {},
         defaultActions: __assign(__assign({}, constants_1.DEFAULT_OPERATIONS), { update: { creatorOnly: true }, delete: { creatorOnly: true } }),
-        enduserActions: { create: {}, read: {}, readMany: {}, update: {}, delete: {} },
+        enduserActions: { create: {}, read: {}, readMany: {}, delete: {} },
         fields: __assign(__assign({}, BuiltInFields), { eventId: {
                 validator: validation_1.mongoIdStringRequired,
                 required: true,
@@ -4810,18 +4763,6 @@ exports.schema = (0, exports.build_schema)({
         },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {
-            send_user_email_notification: {
-                op: "custom", access: 'create', method: "post",
-                name: 'Send Team Email Notification',
-                path: '/send-user-email-notification',
-                description: "Sends an email notification to a team member (user)",
-                parameters: {
-                    userId: { validator: validation_1.mongoIdStringRequired, required: true },
-                    message: { validator: validation_1.stringValidator5000, required: true },
-                    subject: { validator: validation_1.stringValidator250 },
-                },
-                returns: {},
-            },
             bulk_update: {
                 op: "custom", access: 'create', method: "post",
                 name: 'Bulk update (read or delete)',
@@ -4857,6 +4798,16 @@ exports.schema = (0, exports.build_schema)({
                         var enduserId = _a.enduserId;
                         if (session.type === constants_1.ENDUSER_SESSION_TYPE && session.id !== enduserId)
                             return "enduserId does not match creator id for enduser session";
+                    }
+                },
+                {
+                    // externalId links an observation to an integration record (updates: enduserUpdatesDisabled).
+                    explanation: 'Endusers cannot set externalId on observations they create',
+                    evaluate: function (doc, _, session, method) {
+                        if (session.type !== constants_1.ENDUSER_SESSION_TYPE)
+                            return;
+                        if (method === 'create' && doc.externalId !== undefined)
+                            return "externalId cannot be set by endusers";
                     }
                 },
             ],
@@ -4928,7 +4879,7 @@ exports.schema = (0, exports.build_schema)({
                         relationship: 'foreignKey',
                         onDependencyDelete: 'delete',
                     }]
-            }, code: { validator: validation_1.stringValidator }, source: { validator: validation_1.stringValidator }, type: { validator: validation_1.stringValidator }, notes: { validator: validation_1.stringValidator }, qualitativeResult: { validator: validation_1.stringValidator250 }, refRange: { validator: validation_1.stringValidator250 }, statusIndicator: { validator: validation_1.stringValidator100 }, recordedAt: { validator: validation_1.dateValidator }, reviewedAt: { validator: validation_1.dateValidatorOptional }, timestamp: { validator: validation_1.dateValidator, initializer: function () { return new Date(); } }, statusChangedBy: { validator: validation_1.mongoIdStringRequired }, beforeMeal: { validator: validation_1.booleanValidator }, medStatus: { validator: validation_1.stringValidator }, flags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay, enduserUpdatesDisabled: true }, irregularHeartbeat: { validator: validation_1.booleanValidator }, dontTrigger: { validator: validation_1.booleanValidator }, references: { validator: validation_1.listOfRelatedRecordsValidator, readonly: true }, showWithPlotsByUnit: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, invalidationReason: { validator: validation_1.stringValidatorOptionalEmptyOkay }, externalId: { validator: validation_1.stringValidator250 }, programs: { validator: validation_1.recordProgramsValidator } })
+            }, code: { validator: validation_1.stringValidator }, source: { validator: validation_1.stringValidator }, type: { validator: validation_1.stringValidator }, notes: { validator: validation_1.stringValidator }, qualitativeResult: { validator: validation_1.stringValidator250 }, refRange: { validator: validation_1.stringValidator250 }, statusIndicator: { validator: validation_1.stringValidator100 }, recordedAt: { validator: validation_1.dateValidator }, reviewedAt: { validator: validation_1.dateValidatorOptional }, timestamp: { validator: validation_1.dateValidator, initializer: function () { return new Date(); } }, statusChangedBy: { validator: validation_1.mongoIdStringRequired }, beforeMeal: { validator: validation_1.booleanValidator }, medStatus: { validator: validation_1.stringValidator }, flags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay, enduserUpdatesDisabled: true }, irregularHeartbeat: { validator: validation_1.booleanValidator }, dontTrigger: { validator: validation_1.booleanValidator }, references: { validator: validation_1.listOfRelatedRecordsValidator, readonly: true }, showWithPlotsByUnit: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, invalidationReason: { validator: validation_1.stringValidatorOptionalEmptyOkay }, externalId: { validator: validation_1.stringValidator250, enduserUpdatesDisabled: true }, programs: { validator: validation_1.recordProgramsValidator } })
     },
     managed_content_records: {
         info: {},
@@ -4964,30 +4915,6 @@ exports.schema = (0, exports.build_schema)({
                 },
                 returns: {},
             },
-            generate_embedding: {
-                op: 'custom', access: 'delete', method: 'post',
-                path: '/managed-content-records/generate-embedding',
-                description: "",
-                parameters: { id: { validator: validation_1.mongoIdStringRequired, required: true } },
-                returns: {
-                    updated: { validator: 'managed_content_record' },
-                }
-            },
-            search: {
-                op: 'custom', access: 'read', method: 'post',
-                path: '/managed-content-records/search',
-                name: "Search content using AI integration",
-                description: "",
-                parameters: {
-                    query: { validator: validation_1.stringValidator, required: true },
-                    type: { validator: (0, validation_1.exactMatchValidator)(['enduser', 'internal']) },
-                },
-                returns: {
-                    record: { validator: 'managed_content_record', required: true },
-                    matches: { validator: 'managed_content_records', required: true },
-                    response: { validator: validation_1.stringValidator, required: true, }
-                }
-            },
         },
         publicActions: {
             load_unauthenticated: {
@@ -5004,8 +4931,8 @@ exports.schema = (0, exports.build_schema)({
             },
         },
         enduserActions: {
-            create: {}, createMany: {}, read: {}, readMany: {},
-            search: {},
+            // Content attachments grant file access, so only staff may create content.
+            read: {}, readMany: {},
         },
         fields: __assign(__assign({}, BuiltInFields), { accessTags: { redactions: ['enduser'], validator: validation_1.listOfStringsValidatorEmptyOk }, slug: { validator: validation_1.stringValidator250 }, title: {
                 validator: validation_1.stringValidator1000,
@@ -5052,7 +4979,7 @@ exports.schema = (0, exports.build_schema)({
         },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {},
-        enduserActions: { read: {}, readMany: {} },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { contentId: {
                 validator: validation_1.mongoIdStringRequired,
                 required: true,
@@ -5115,7 +5042,9 @@ exports.schema = (0, exports.build_schema)({
                     }]
             }, postedBy: {
                 validator: validation_1.userIdentityValidator,
-                initializer: function (_, s) { return ({ type: s.type, id: s.id }); }
+                initializer: function (_, s) { return ({ type: s.type, id: s.id }); },
+                enduserCreateDisabled: true,
+                enduserUpdatesDisabled: true,
             }, numComments: {
                 validator: validation_1.nonNegNumberValidator,
                 initializer: function () { return 0; },
@@ -5199,6 +5128,7 @@ exports.schema = (0, exports.build_schema)({
             }, postedBy: {
                 validator: validation_1.userIdentityValidator,
                 initializer: function (_, s) { return ({ type: s.type, id: s.id }); },
+                enduserCreateDisabled: true,
             }, attachments: { validator: validation_1.listOfStringsValidator }, textContent: {
                 validator: validation_1.stringValidator25000,
                 required: true,
@@ -5355,6 +5285,22 @@ exports.schema = (0, exports.build_schema)({
                     }
                 },
                 {
+                    // Who must pass MFA, whether Okta's MFA stands in for Tellescope's, and who may switch is the
+                    // organization's sign-in policy. A switched session (actorUserId: someone operating an account
+                    // on a grant) changing it would widen what every later switch may do, including its own after
+                    // the grant ends. Key presence, so false counts.
+                    explanation: "A switched session cannot change the organization's sign-in policy",
+                    evaluate: function (updated, lookup, session, type, options) {
+                        if (type !== 'update')
+                            return;
+                        if (!(session === null || session === void 0 ? void 0 : session.actorUserId))
+                            return;
+                        if (['oktaSatisfiesMFA', 'enforceMFA', 'accountSwitchingEnabled'].some(function (f) { var _a; return f in ((_a = options === null || options === void 0 ? void 0 : options.updates) !== null && _a !== void 0 ? _a : {}); })) {
+                            return "Only the account owner's own session can change the organization's sign-in policy, not a switched account";
+                        }
+                    }
+                },
+                {
                     explanation: 'Subscription date, period, and feature enablement cannot be updated',
                     evaluate: function (updated, lookup, session, type, options) {
                         if (type !== 'update')
@@ -5467,20 +5413,6 @@ exports.schema = (0, exports.build_schema)({
             delete: {}
         },
         customActions: {
-            create_suborganization: {
-                op: "custom", access: 'create', method: "post",
-                adminOnly: true,
-                name: 'Create Sub Organization',
-                path: '/sub-organization',
-                description: "Creates a sub organization",
-                parameters: {
-                    name: { validator: validation_1.stringValidator250, required: true },
-                    subdomain: { validator: validation_1.slugValidator, required: true },
-                },
-                returns: {
-                    created: { validator: 'organization', required: true },
-                }
-            },
             create_and_join: {
                 op: "custom", access: 'create', method: "post",
                 name: 'Create and Join Organization',
@@ -5651,7 +5583,7 @@ exports.schema = (0, exports.build_schema)({
                     id: validation_1.stringValidator100,
                     questionId: validation_1.stringValidator100,
                 })
-            }, canvasSyncEmailConsent: { validator: validation_1.booleanValidator }, canvasSyncPhoneConsent: { validator: validation_1.booleanValidator }, canvasStateToLocationId: { validator: (0, validation_1.objectAnyFieldsValidator)(validation_1.stringValidator100) }, enforceMFA: { validator: validation_1.booleanValidator }, accountSwitchingEnabled: { validator: validation_1.booleanValidator }, replyToEnduserTransactionalEmails: { validator: validation_1.emailValidator }, customTermsOfService: { validator: validation_1.stringValidator }, customPrivacyPolicy: { validator: validation_1.stringValidator }, customPolicies: { validator: validation_1.customPoliciesValidator }, customPoliciesVersion: { validator: validation_1.stringValidator }, requireCustomTermsOnMagicLink: { validator: validation_1.booleanValidator }, allowCreateSuborganizations: { validator: validation_1.booleanValidator }, answersSyncToPortal: {
+            }, canvasSyncEmailConsent: { validator: validation_1.booleanValidator }, canvasSyncPhoneConsent: { validator: validation_1.booleanValidator }, canvasStateToLocationId: { validator: (0, validation_1.objectAnyFieldsValidator)(validation_1.stringValidator100) }, enforceMFA: { validator: validation_1.booleanValidator }, accountSwitchingEnabled: { validator: validation_1.booleanValidator }, oktaSatisfiesMFA: { validator: validation_1.booleanValidator, redactions: ['enduser'] }, replyToEnduserTransactionalEmails: { validator: validation_1.emailValidator }, customTermsOfService: { validator: validation_1.stringValidator }, customPrivacyPolicy: { validator: validation_1.stringValidator }, customPolicies: { validator: validation_1.customPoliciesValidator }, customPoliciesVersion: { validator: validation_1.stringValidator }, requireCustomTermsOnMagicLink: { validator: validation_1.booleanValidator }, allowCreateSuborganizations: { validator: validation_1.booleanValidator }, answersSyncToPortal: {
                 validator: (0, validation_1.listValidatorOptionalOrEmptyOk)((0, validation_1.objectValidator)({
                     id: validation_1.stringValidator100,
                     questions: (0, validation_1.listValidatorEmptyOk)(validation_1.stringValidator1000),
@@ -5958,7 +5890,7 @@ exports.schema = (0, exports.build_schema)({
                 validator: validation_1.stringValidator100,
                 required: true,
                 examples: ["Appointment Booking Title"]
-            }, address: { validator: validation_1.stringValidator1000 }, city: { validator: validation_1.stringValidator }, zipCode: { validator: validation_1.stringValidator1000 }, phone: { validator: validation_1.stringValidator }, state: { validator: validation_1.stateValidator }, timezone: { validator: validation_1.timezoneValidator }, canvasLocationId: { validator: validation_1.stringValidator1000 }, canvasUseHostDefaultLocation: { validator: validation_1.booleanValidator }, healthieContactType: { validator: validation_1.stringValidator100 }, healthieLocationId: { validator: validation_1.stringValidator100 }, healthieUseZoom: { validator: validation_1.booleanValidator }, instructions: { validator: validation_1.stringValidator5000EmptyOkay }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay } })
+            }, address: { validator: validation_1.stringValidator1000 }, city: { validator: validation_1.stringValidator }, zipCode: { validator: validation_1.stringValidator1000 }, phone: { validator: validation_1.stringValidator }, state: { validator: validation_1.stateValidator }, timezone: { validator: validation_1.timezoneValidator }, canvasLocationId: { validator: validation_1.stringValidator1000 }, canvasUseHostDefaultLocation: { validator: validation_1.booleanValidator }, healthieContactType: { validator: validation_1.stringValidator100 }, healthieLocationId: { validator: validation_1.stringValidator100 }, healthieUseZoom: { validator: validation_1.booleanValidator }, instructions: { validator: validation_1.stringValidator5000EmptyOkay }, tags: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator } })
     },
     products: {
         info: {},
@@ -5996,7 +5928,10 @@ exports.schema = (0, exports.build_schema)({
                 op: "custom", access: 'read', method: "get",
                 name: 'Get Stripe Portal Session (Enduser Only)',
                 path: '/products/stripe-portal-session',
-                description: "Prepares a Stripe checkout process",
+                description: ("Returns a Stripe billing portal URL for the enduser. "
+                    + "With stripeKey, the portal is for the enduser's customer on that Stripe account, looked up on the server. "
+                    + "stripeCustomerId is optional; if sent, it must be a customer the enduser is linked to on that account. "
+                    + "Without stripeKey, the organization's legacy Stripe Custom configuration is used, and stripeCustomerId must match the enduser's."),
                 parameters: {
                     stripeKey: { validator: validation_1.stringValidator250, },
                     stripeCustomerId: { validator: validation_1.stringValidator100, },
@@ -6098,7 +6033,10 @@ exports.schema = (0, exports.build_schema)({
                 examples: ['Stripe'],
             }, 
             // for timestamp of old/imported data processed before Tellescope
-            processedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, description: { validator: validation_1.stringValidator5000EmptyOkay }, refundedAmount: { validator: validation_1.nonNegNumberValidator }, source: { validator: validation_1.stringValidatorOptional }, externalId: { validator: validation_1.stringValidator }, cptCode: { validator: validation_1.billingCodeValidatorOptional }, notes: { validator: validation_1.stringValidator5000EmptyOkay }, stripeProductName: { validator: validation_1.stringValidator5000EmptyOkay }, couponCodes: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, formResponseIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk, readonly: true } })
+            processedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, description: { validator: validation_1.stringValidator5000EmptyOkay }, refundedAmount: { validator: validation_1.nonNegNumberValidator }, source: { validator: validation_1.stringValidatorOptional }, externalId: { validator: validation_1.stringValidator }, cptCode: { validator: validation_1.billingCodeValidatorOptional }, notes: { validator: validation_1.stringValidator5000EmptyOkay }, stripeProductName: { validator: validation_1.stringValidator5000EmptyOkay }, couponCodes: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, formResponseIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk, readonly: true }, 
+            // publishable key of the Stripe Custom account charged; written only by the Stripe Custom webhook.
+            // Hidden from patient sessions, like Enduser.stripeKey and Enduser.stripeCustomerIds.
+            stripeKey: { validator: validation_1.stringValidator, readonly: true, redactions: ['enduser'] } })
     },
     purchase_credits: {
         info: {},
@@ -6152,20 +6090,6 @@ exports.schema = (0, exports.build_schema)({
                     accessToken: { validator: validation_1.stringValidator, required: true },
                     identity: { validator: validation_1.stringValidator, required: true },
                 }
-            },
-            get_report: {
-                op: "custom", access: 'read', method: "get",
-                name: 'Report',
-                path: '/phone-calls/report',
-                description: "Builds a report",
-                parameters: {
-                    queries: { validator: validation_1.phoneCallsReportQueriesValidator, required: true },
-                    range: { validator: validation_1.dateRangeOptionalValidator },
-                    enduserFilter: { validator: validation_1.objectAnyFieldsAnyValuesValidator },
-                },
-                returns: {
-                    report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true }
-                },
             },
             get_number_report: {
                 op: "custom", access: 'read', method: "get",
@@ -6292,7 +6216,9 @@ exports.schema = (0, exports.build_schema)({
                         relationship: 'foreignKey',
                         onDependencyDelete: 'delete',
                     }]
-            }, inbound: { validator: validation_1.booleanValidator, required: true, examples: [true] }, externalId: { validator: validation_1.stringValidator100 }, to: { validator: validation_1.stringValidator100 }, from: { validator: validation_1.stringValidator100 }, isVoicemail: { validator: validation_1.booleanValidator }, recordingURI: { validator: validation_1.stringValidator1000 }, recordingId: { validator: validation_1.stringValidator100 }, transcriptionId: { validator: validation_1.stringValidator100 }, recordingDurationInSeconds: { validator: validation_1.nonNegNumberValidator }, transcription: { validator: validation_1.stringValidator25000 }, translations: { validator: validation_1.translationsValidator }, recordingTranscriptionData: { validator: validation_1.stringValidator25000 }, aiSummary: { validator: validation_1.stringValidator5000 }, note: { validator: validation_1.stringValidator5000EmptyOkay }, unread: { validator: validation_1.booleanValidator }, userId: { validator: validation_1.mongoIdStringRequired }, dialedUserIds: { validator: validation_1.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk, updatesDisabled: true }, ignoredUserIds: { validator: validation_1.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk, updatesDisabled: true }, lastDialedUserIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk, updatesDisabled: true }, coldTransfers: { validator: validation_1.coldTransfersValidator, updatesDisabled: true }, ticketId: { validator: validation_1.mongoIdStringRequired }, pinnedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, readBy: { validator: validation_1.idStringToDateValidator }, hiddenBy: { validator: validation_1.idStringToDateValidator }, hiddenForAll: { validator: validation_1.booleanValidator }, ticketIds: { validator: validation_1.listOfStringsValidatorEmptyOk }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, assignedTo: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, callDurationInSeconds: { validator: validation_1.numberValidator }, timestamp: { validator: validation_1.dateValidator }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, trashedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator } }),
+            }, inbound: { validator: validation_1.booleanValidator, required: true, examples: [true] }, externalId: { validator: validation_1.stringValidator100 }, to: { validator: validation_1.stringValidator100 }, from: { validator: validation_1.stringValidator100 }, isVoicemail: { validator: validation_1.booleanValidator }, recordingURI: { validator: validation_1.stringValidator1000 }, recordingId: { validator: validation_1.stringValidator100 }, 
+            // set by the recording webhook when the org copies call recordings into files; never client-written
+            recordingFileId: { validator: validation_1.mongoIdStringRequired, readonly: true }, transcriptionId: { validator: validation_1.stringValidator100 }, recordingDurationInSeconds: { validator: validation_1.nonNegNumberValidator }, transcription: { validator: validation_1.stringValidator25000 }, translations: { validator: validation_1.translationsValidator }, recordingTranscriptionData: { validator: validation_1.stringValidator25000 }, aiSummary: { validator: validation_1.stringValidator5000 }, note: { validator: validation_1.stringValidator5000EmptyOkay }, unread: { validator: validation_1.booleanValidator }, userId: { validator: validation_1.mongoIdStringRequired }, dialedUserIds: { validator: validation_1.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk, updatesDisabled: true }, ignoredUserIds: { validator: validation_1.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk, updatesDisabled: true }, lastDialedUserIds: { validator: validation_1.listOfMongoIdStringValidatorOptionalOrEmptyOk, updatesDisabled: true }, coldTransfers: { validator: validation_1.coldTransfersValidator, updatesDisabled: true }, ticketId: { validator: validation_1.mongoIdStringRequired }, pinnedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, readBy: { validator: validation_1.idStringToDateValidator }, hiddenBy: { validator: validation_1.idStringToDateValidator }, hiddenForAll: { validator: validation_1.booleanValidator }, ticketIds: { validator: validation_1.listOfStringsValidatorEmptyOk }, tags: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, assignedTo: { validator: validation_1.listOfStringsValidatorUniqueOptionalOrEmptyOkay }, callDurationInSeconds: { validator: validation_1.numberValidator }, timestamp: { validator: validation_1.dateValidator }, archivedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator }, trashedAt: { validator: validation_1.dateOptionalOrEmptyStringValidator } }),
     },
     analytics_frames: {
         info: {},
@@ -6341,19 +6267,6 @@ exports.schema = (0, exports.build_schema)({
                     percentage: { validator: validation_1.stringValidator },
                     values: { validator: validation_1.analyticsQueryResultsValidator },
                 }
-            },
-            get_custom_report: {
-                op: "custom", access: 'read', method: "get",
-                adminOnly: true,
-                name: 'Get custom report',
-                path: '/analytics/custom-report',
-                description: "For customized analytics reporting, pre-configured by the Tellescope team for a given organization",
-                parameters: {
-                    key: { validator: validation_1.stringValidator, required: true },
-                    lastId: { validator: validation_1.stringValidator },
-                    limit: { validator: validation_1.numberValidator },
-                },
-                returns: { report: { validator: validation_1.objectAnyFieldsAnyValuesValidator, required: true } }
             },
             custom_aggregation: {
                 op: "custom", access: 'read', method: "post",
@@ -6833,9 +6746,7 @@ exports.schema = (0, exports.build_schema)({
                 returns: {}
             }
         },
-        enduserActions: {
-            read: {}, readMany: {},
-        },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { title: { validator: validation_1.stringValidator }, number: {
                 required: true,
                 validator: validation_1.stringValidator,
@@ -6872,9 +6783,7 @@ exports.schema = (0, exports.build_schema)({
         constraints: { unique: [], relationship: [], },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {},
-        enduserActions: {
-            read: {}, readMany: {},
-        },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { title: {
                 validator: validation_1.stringValidator,
                 required: true,
@@ -7295,7 +7204,7 @@ exports.schema = (0, exports.build_schema)({
             access: [{ type: 'filter', field: 'userId' }]
         },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
-        enduserActions: { create: {}, /* for importing historical labs in portal */ read: {}, readMany: {} },
+        enduserActions: { read: {}, readMany: {} },
         customActions: {
             get_available_tests: {
                 op: "custom", access: 'read', method: "get",
@@ -7493,7 +7402,7 @@ exports.schema = (0, exports.build_schema)({
         constraints: { unique: ['title'], relationship: [], access: [] },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {},
-        enduserActions: { read: {}, readMany: {} },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { title: { validator: validation_1.stringValidator, required: true, examples: ['Title'] }, formIds: { validator: validation_1.listOfMongoIdStringValidator, required: true, examples: [[constants_1.PLACEHOLDER_ID]] } })
     },
     portal_brandings: {
@@ -7506,11 +7415,18 @@ exports.schema = (0, exports.build_schema)({
     },
     message_template_snippets: {
         info: { description: '' },
-        constraints: { unique: ['key'], relationship: [], access: [] },
+        constraints: {
+            // one row per key per brand: the brand-less row is the default for a key, and each brand may
+            // carry at most one override sharing that key. Compound (rather than unique: ['key']) because an
+            // override MUST share its key with the default it overrides
+            unique: [['key', 'brandId']],
+            relationship: [],
+            access: [],
+        },
         defaultActions: constants_1.DEFAULT_OPERATIONS,
         customActions: {},
         enduserActions: {},
-        fields: __assign(__assign({}, BuiltInFields), { key: { validator: validation_1.stringValidator, required: true, examples: ['Unique Key'] }, value: { validator: validation_1.stringValidator, required: true, examples: ['Value'] } })
+        fields: __assign(__assign({}, BuiltInFields), { key: { validator: validation_1.stringValidator, required: true, examples: ['Unique Key'] }, value: { validator: validation_1.stringValidator, required: true, examples: ['Value'] }, brandId: { validator: validation_1.mongoIdStringRequired, examples: [constants_1.PLACEHOLDER_ID] } })
     },
     fax_logs: {
         info: { description: '' },
@@ -7587,7 +7503,9 @@ exports.schema = (0, exports.build_schema)({
     integration_logs: {
         info: { description: 'Read Only' },
         constraints: { unique: [], relationship: [], access: [] },
-        defaultActions: { read: {}, readMany: {} },
+        // Admin-only on every read surface: the routes here, the staff bulk loader (which follows
+        // readMany), and custom_aggregation / $lookup (aggregation-security.ts).
+        defaultActions: { read: { adminOnly: true }, readMany: { adminOnly: true } },
         customActions: {},
         enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { integration: { validator: validation_1.stringValidator, readonly: true, examples: ['Canvas'] }, status: { validator: (0, validation_1.exactMatchValidator)(['Success', 'Error', 'Info']), readonly: true, examples: ['Error'] }, type: { validator: validation_1.stringValidator, readonly: true, examples: ['Patient Create'] }, payload: { validator: validation_1.stringValidator, readonly: true, examples: ['{}'] }, response: { validator: validation_1.stringValidator, readonly: true, examples: ['{}'] }, url: { validator: validation_1.stringValidator, readonly: true, examples: ['https://www.tellescope.com'] }, enduserId: { validator: validation_1.mongoIdStringRequired, readonly: true } })
@@ -7637,9 +7555,7 @@ exports.schema = (0, exports.build_schema)({
                 }
             }
         },
-        enduserActions: {
-            read: {}, readMany: {},
-        },
+        enduserActions: {},
         fields: __assign(__assign({}, BuiltInFields), { enduserId: {
                 validator: validation_1.mongoIdStringRequired,
                 required: true,
@@ -7652,25 +7568,6 @@ exports.schema = (0, exports.build_schema)({
                         onDependencyDelete: 'delete',
                     }]
             }, title: { validator: validation_1.stringValidator, required: true, examples: ["Drug Name (20mg, x8)"] }, type: { validator: validation_1.stringValidator250, required: true, examples: ["Prescription"] }, externalId: { validator: validation_1.stringValidator250, required: true, examples: [constants_1.PLACEHOLDER_ID] }, source: { validator: validation_1.stringValidator250, required: true, examples: [constants_1.DEVELOP_HEALTH_TITLE] }, status: { validator: validation_1.stringValidator250, required: true, examples: ["Pending"] } })
-    },
-    agent_records: {
-        info: { description: '' },
-        constraints: { unique: [], relationship: [], access: [] },
-        defaultActions: constants_1.DEFAULT_OPERATIONS,
-        customActions: {
-            submit_support_ticket: {
-                op: "custom", access: 'create', method: "post",
-                name: 'Submit Support Ticket',
-                path: '/agent-records/submit-ticket',
-                description: "Submits a support ticket to Tellescope",
-                parameters: {
-                    priority: { validator: validation_1.stringValidator, required: true },
-                    message: { validator: validation_1.stringValidator25000, required: true },
-                },
-                returns: {}
-            },
-        },
-        fields: __assign(__assign({}, BuiltInFields), { type: { validator: validation_1.stringValidator, required: true, examples: ['Article'] }, title: { validator: validation_1.stringValidator, required: true, examples: ['Article Title'] }, description: { validator: validation_1.stringValidator, required: true, examples: ["Article Description"] }, url: { validator: validation_1.stringValidator1000 }, content: { validator: validation_1.stringValidator100000OptionalEmptyOkay, examples: ["Article Content"] }, source: { validator: validation_1.stringValidator100 }, externalId: { validator: validation_1.stringValidator100 }, pages: { validator: validation_1.listOfStringsValidatorOptionalOrEmptyOk }, embedding: { validator: (0, validation_1.listValidator)(validation_1.numberValidator) } })
     },
     waitlists: {
         info: { description: '' },
@@ -8051,8 +7948,9 @@ exports.schema = (0, exports.build_schema)({
             // without this every version in the tenant would be readable at Default.
             //
             // Because that rule is a POST-filter, it cannot bound a query: below 'All' read, a list or
-            // count of versions must name one documentId (or read by id), and aggregating versions is
-            // refused (assertAIDocumentVersionsReadIsScoped in routing.ts, denialForParentScopedCollection).
+            // count of versions must name one documentId (or read by id) (assertAIDocumentVersionsReadIsScoped
+            // in routing.ts), and aggregating versions requires Full Access read on ai_documents
+            // (denialForParentScopedCollection).
             access: [{ type: 'dependency', foreignModel: 'ai_documents', foreignField: '_id', accessField: 'documentId' }],
         },
         defaultActions: { read: {}, readMany: {} },
@@ -8177,6 +8075,13 @@ exports.schema = (0, exports.build_schema)({
  */
 var AGGREGATION_JOIN_EXCLUDED_FIELDS = ['organizationIds'];
 /**
+ * Models whose foreign keys yield only the FORWARD join (this model joining out), never the
+ * reverse (the pointed-at model joining in). The API refuses these as $lookup targets — an
+ * ai_conversation's token counts are converted to credits only when it is the base collection —
+ * so offering the reverse pair would only advertise a join that is always refused.
+ */
+var AGGREGATION_JOIN_FORWARD_ONLY_MODELS = ['ai_conversations'];
+/**
  * Foreign keys that carry no `dependencies` entry but are worth joining on. Hand-written because a
  * dependency cannot sit on a nested path (attendees.id), and on a scalar field it would add
  * create/update validation (ensureValidDependentKeys) that existing stale ids would start failing.
@@ -8246,6 +8151,8 @@ var buildAggregationJoins = function () {
                     if (!allModels[foreignModel])
                         continue;
                     push(model, { from: foreignModel, localField: field, foreignField: foreignField, direction: 'forward' });
+                    if (AGGREGATION_JOIN_FORWARD_ONLY_MODELS.includes(model))
+                        continue;
                     push(foreignModel, { from: model, localField: foreignField, foreignField: field, direction: 'reverse' });
                 }
             }

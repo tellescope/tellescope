@@ -41,5 +41,5 @@ Public npm packages providing shared functionality across Tellescope application
 ## Publishing
 - Published to public npm registry
 - Semantic versioning with coordinated releases (lerna fixed mode: one version across all packages, internal pins exact)
-- The next release is the **2.0 beta line** — `2.0.0-beta.N` under the `beta` dist-tag, with `latest` left on 1.256.16. Runbook, breaking-change list and the post-publish audit check: `docs/releases/v2.md`. Arguments to `publish.sh` are forwarded to `lerna publish`; never hand-edit versions.
+- The next release is the **2.0 beta line** — `2.0.0-beta.N` under the `beta` dist-tag, with `latest` left on 1.256.16. Breaking changes are recorded on the PR and its ClickUp task, not in a repo file. Arguments to `publish.sh` are forwarded to `lerna publish`; never hand-edit versions.
 - `utilities`, `validation`, `schema`, `sdk`, `react-components`, `chat` and `video-chat` declare `engines.node >= 22.12.0` (inherited from `sanitize-html@2.17.7`). Adding a dependency with a higher floor means updating those fields.

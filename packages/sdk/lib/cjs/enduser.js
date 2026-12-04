@@ -72,12 +72,20 @@ var defaultQueries = function (s, n) {
     return {
         createOne: function (o) { return s._POST("/v1/".concat(singularName), o); },
         createSome: function (os) { return s._POST("/v1/".concat(safeName), { create: os }); },
-        getOne: function (argument) { return typeof argument === 'string' ? s._GET("/v1/".concat(singularName, "/").concat(argument))
-            : s._GET("/v1/".concat(singularName), { filter: argument }); },
+        getOne: function (argument) { return __awaiter(void 0, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, typeof argument === 'string' ? s._GET("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(argument)))
+                        : s._GET("/v1/".concat(singularName), { filter: argument })];
+            });
+        }); },
         getSome: function (o) { return s._GET("/v1/".concat(safeName), o); },
         getByIds: function (o) { return s._POST("/v1/".concat(safeName, "/bulk-read"), o); },
-        updateOne: function (id, updates, options) { return s._PATCH("/v1/".concat(singularName, "/").concat(id), { updates: updates, options: options }); },
-        deleteOne: function (id) { return s._DELETE("/v1/".concat(singularName, "/").concat(id)); },
+        updateOne: function (id, updates, options) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+            return [2 /*return*/, s._PATCH("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(id)), { updates: updates, options: options })];
+        }); }); },
+        deleteOne: function (id) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+            return [2 /*return*/, s._DELETE("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(id)))];
+        }); }); },
     };
 };
 exports.defaultQueries = defaultQueries;
@@ -113,8 +121,6 @@ var loadDefaultQueries = function (s) { return ({
     purchases: (0, exports.defaultQueries)(s, 'purchases'),
     appointment_locations: (0, exports.defaultQueries)(s, 'appointment_locations'),
     enduser_medications: (0, exports.defaultQueries)(s, 'enduser_medications'),
-    ticket_threads: (0, exports.defaultQueries)(s, 'ticket_threads'),
-    ticket_thread_comments: (0, exports.defaultQueries)(s, 'ticket_thread_comments'),
     enduser_orders: (0, exports.defaultQueries)(s, 'enduser_orders'),
     enduser_problems: (0, exports.defaultQueries)(s, 'enduser_problems'),
     diagnosis_codes: (0, exports.defaultQueries)(s, 'diagnosis_codes'),
@@ -128,17 +134,6 @@ var EnduserSession = /** @class */ (function (_super) {
     function EnduserSession(o) {
         var _this = _super.call(this, __assign(__assign({}, o), { cacheKey: (o === null || o === void 0 ? void 0 : o.cacheKey) || "tellescope_enduser", type: 'enduser' })) || this;
         _this.type = 'enduser';
-        _this.bulk_load = function (args) { return __awaiter(_this, void 0, void 0, function () {
-            return __generator(this, function (_a) {
-                switch (_a.label) {
-                    case 0: return [4 /*yield*/, this.refresh_session_if_expiring_soon()];
-                    case 1:
-                        _a.sent();
-                        return [4 /*yield*/, this.POST("/v1/bulk-actions/read", args, true)];
-                    case 2: return [2 /*return*/, _a.sent()];
-                }
-            });
-        }); };
         _this._POST = function (endpoint, args, authenticated) {
             if (authenticated === void 0) { authenticated = true; }
             return __awaiter(_this, void 0, void 0, function () {
@@ -332,7 +327,6 @@ var EnduserSession = /** @class */ (function (_super) {
         _this.api.files.file_download_URL = function (a) { return _this._GET('/v1/file-download-URL', a); };
         _this.api.post_likes.createOne = function (args) { return _this._POST("/v1".concat(schema_1.schema.post_likes.customActions.create.path), args); };
         _this.api.post_likes.unlike_post = function (args) { return _this._POST("/v1".concat(schema_1.schema.post_likes.customActions.unlike_post.path), args); };
-        _this.api.managed_content_records.search = function (args) { return _this._POST("/v1".concat(schema_1.schema.managed_content_records.customActions.search.path), args); };
         _this.api.forms.public_form_details = function (args) { return _this._GET("/v1".concat(schema_1.schema.forms.publicActions.public_form_details.path), args); };
         _this.api.sms_messages = {
             leave_message: function (args) { return _this._POST("/v1".concat(schema_1.schema.sms_messages.publicActions.leave_message.path), args); }

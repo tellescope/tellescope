@@ -216,6 +216,7 @@ exports.ORGANIZATION_WIDE_INTEGRATIONS = [
     exports.PUPPETEER_TITLE,
     exports.BELUGA_TITLE,
     exports.VITL_TITLE,
+    exports.OPEN_LOOP_TITLE,
 ];
 exports.ONE_MINUTE_IN_MS = 1000 * 60;
 exports.ONE_HOUR_IN_MS = 60 * exports.ONE_MINUTE_IN_MS; // 1hr
@@ -294,7 +295,6 @@ exports.PROVIDER_PERMISSIONS = {
     inbox_threads: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     ai_conversations: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     waitlists: exports.READ_ONLY_ALL,
-    agent_records: exports.READ_ONLY_ALL,
     integration_logs: exports.READ_ONLY_ALL,
     organization_payments: exports.READ_ONLY_ALL,
     allergy_codes: exports.READ_ONLY_ALL,
@@ -453,7 +453,6 @@ exports.ADMIN_PERMISSIONS = {
     waitlists: exports.FULL_ACCESS,
     integration_logs: exports.READ_ONLY_ALL,
     organization_payments: exports.READ_ONLY_ALL,
-    agent_records: exports.FULL_ACCESS,
     enduser_eligibility_results: exports.FULL_ACCESS,
     allergy_codes: exports.FULL_ACCESS,
     diagnosis_codes: exports.FULL_ACCESS,
@@ -1318,13 +1317,11 @@ exports.AI_DOCUMENT_VERSIONS_PAGE_LIMIT = 20;
  * Models whose readMany page size is capped BELOW the platform's defaults, because one record is
  * large enough that an ordinary page is a memory problem rather than a slow query.
  *
- * Shared deliberately, by all three places that decide a page size: api/v1/api.ts passes it to
- * createDefaultEndpoints as the readManyLimit an explicit `limit` is validated against,
- * database.ts's default_page_limit applies it to a caller that sends no limit at all, and the
- * React list hook clamps every request it builds to it — the mount fetch, `loadMore`, and the id batches behind
- * `findById({ batch: true })`. A client that asks for more is refused with a 400, not truncated, so
- * the two sides cannot be allowed to drift: a hook sending the platform default of 500 against a
- * model capped at 20 does not return 20 records, it returns nothing at all.
+ * api/v1/api.ts passes it to createDefaultEndpoints as the readManyLimit an explicit `limit` is
+ * validated against, and database.ts's default_page_limit applies it to a caller that sends no
+ * limit at all. Exported so clients can size their pages to it: a request for more is refused with
+ * a 400, not truncated, so a client sending a default of 500 against a model capped at 20 gets
+ * nothing back, not 20 records.
  */
 exports.MODEL_READ_MANY_LIMITS = {
     ai_document_versions: exports.AI_DOCUMENT_VERSIONS_PAGE_LIMIT,

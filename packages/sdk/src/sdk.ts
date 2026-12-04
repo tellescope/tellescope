@@ -37,7 +37,7 @@ import {
 import { CustomUpdateOptions, SortOption, UserIdentity, FileDetails, ReactNativeFile, SessionType } from "@tellescope/types-utilities"
 import { url_safe_path } from "@tellescope/utilities"
 
-import { Session as SessionManager, SessionOptions } from "./session"
+import { Session as SessionManager, SessionOptions, id_path_segment } from "./session"
 
 export * from "./public"
 export * from "./enduser"
@@ -127,20 +127,19 @@ export const defaultQueries = <N extends keyof ClientModelForName>(
   return {
     createOne: o => s._POST(`/v1/${singularName}`, o),
     createSome: (os, o) => s._POST(`/v1/${safeName}`, { create: os, ...o }),
-    getOne: (argument, mdbFilter) => (
+    getOne: async (argument, mdbFilter) => (
       (typeof argument === 'string' && argument !== '')
-        ? s._GET(`/v1/${singularName}/${argument}`)
+        ? s._GET(`/v1/${singularName}/${id_path_segment(argument)}`)
         : s._GET(`/v1/${singularName}`, { filter: argument, mdbFilter })
     ),
     getSome: (o) => s._GET(`/v1/${safeName}`, o),
     getByIds: (o) => s._POST(`/v1/${safeName}/bulk-read`, o),
-    updateOne: (id, updates, options, _overrideUnique) => s._PATCH(`/v1/${singularName}/${id}`, { updates, options, _overrideUnique }),
-    deleteOne: id => s._DELETE(`/v1/${singularName}/${id}`),
+    updateOne: async (id, updates, options, _overrideUnique) => s._PATCH(`/v1/${singularName}/${id_path_segment(id)}`, { updates, options, _overrideUnique }),
+    deleteOne: async id => s._DELETE(`/v1/${singularName}/${id_path_segment(id)}`),
   }
 }
 
 const loadDefaultQueries = (s: Session): { [K in keyof ClientModelForName] : APIQuery<K> } => ({
-  agent_records: defaultQueries(s, 'agent_records'),
   form_groups: defaultQueries(s, 'form_groups'),
   automation_triggers: defaultQueries(s, 'automation_triggers'),
   availability_blocks: defaultQueries(s, 'availability_blocks'),
@@ -391,14 +390,8 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     related_contacts_report: (args: extractFields<CustomActions['endusers']['related_contacts_report']['parameters']>) => (
       Promise<extractFields<CustomActions['endusers']['related_contacts_report']['returns']>>
     ),
-    get_report: (args: extractFields<CustomActions['endusers']['get_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['endusers']['get_report']['returns']>>
-    ),
     get_engagement_statistics: (args: extractFields<CustomActions['endusers']['get_engagement_statistics']['parameters']>) => (
       Promise<extractFields<CustomActions['endusers']['get_engagement_statistics']['returns']>>
-    ),
-    get_engagement_statistics_by_userId: (args: extractFields<CustomActions['endusers']['get_engagement_statistics_by_userId']['parameters']>) => (
-      Promise<extractFields<CustomActions['endusers']['get_engagement_statistics_by_userId']['returns']>>
     ),
     sync_zendesk: (args: extractFields<CustomActions['endusers']['sync_zendesk']['parameters']>) => (
       Promise<extractFields<CustomActions['endusers']['sync_zendesk']['returns']>>
@@ -542,21 +535,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     create_canvas_note: (args: extractFields<CustomActions['form_responses']['create_canvas_note']['parameters']>) => (
       Promise<extractFields<CustomActions['form_responses']['create_canvas_note']['returns']>>
     ),
-    get_report: (args: extractFields<CustomActions['form_responses']['get_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['form_responses']['get_report']['returns']>>
-    ),
-    get_related_forms_report: (args: extractFields<CustomActions['form_responses']['get_related_forms_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['form_responses']['get_related_forms_report']['returns']>>
-    ),
-    get_report_as_post: (args: extractFields<CustomActions['form_responses']['get_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['form_responses']['get_report']['returns']>>
-    ),
-    get_enduser_statistics: (args: extractFields<CustomActions['form_responses']['get_enduser_statistics']['parameters']>) => (
-      Promise<extractFields<CustomActions['form_responses']['get_enduser_statistics']['returns']>>
-    ),
-    get_enduser_statistics_by_submitter: (args: extractFields<CustomActions['form_responses']['get_enduser_statistics_by_submitter']['parameters']>) => (
-      Promise<extractFields<CustomActions['form_responses']['get_enduser_statistics_by_submitter']['returns']>>
-    ),
     get_distribution_report: (args: extractFields<CustomActions['form_responses']['get_distribution_report']['parameters']>) => (
       Promise<extractFields<CustomActions['form_responses']['get_distribution_report']['returns']>>
     ),
@@ -580,7 +558,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     ),
   },
   chat_rooms: {
-    join_room: (args: { id: string }) => Promise<{ room: ChatRoom }>,
     mark_read: (args: extractFields<CustomActions['chat_rooms']['mark_read']['parameters']>) => (
       Promise<extractFields<CustomActions['chat_rooms']['mark_read']['returns']>>
     ),
@@ -601,8 +578,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
       Promise<extractFields<CustomActions['webhooks']['get_configuration']['returns']>>,
   },
   user_notifications: {
-    send_user_email_notification: (args: extractFields<CustomActions['user_notifications']['send_user_email_notification']['parameters']>) => 
-      Promise<extractFields<CustomActions['user_notifications']['send_user_email_notification']['returns']>>,
     bulk_update: ((args: extractFields<CustomActions['user_notifications']['bulk_update']['parameters']>) => 
       Promise<extractFields<CustomActions['user_notifications']['bulk_update']['returns']>>
     ),
@@ -634,9 +609,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     ),
     get_theme: (args: extractFields<PublicActions['organizations']['get_theme']['parameters']>) => (
       Promise<extractFields<PublicActions['organizations']['get_theme']['returns']>>
-    ),
-    create_suborganization: (args: extractFields<CustomActions['organizations']['create_suborganization']['parameters']>) => (
-      Promise<extractFields<CustomActions['organizations']['create_suborganization']['returns']>>
     ),
     create_and_join: (args: extractFields<CustomActions['organizations']['create_and_join']['parameters']>) => (
       Promise<extractFields<CustomActions['organizations']['create_and_join']['returns']>>
@@ -718,9 +690,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     authenticate_calling: (args: extractFields<CustomActions['phone_calls']['authenticate_calling']['parameters']>) => (
       Promise<extractFields<CustomActions['phone_calls']['authenticate_calling']['returns']>>
     ),
-    get_report: (args: extractFields<CustomActions['phone_calls']['get_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['phone_calls']['get_report']['returns']>>
-    ),
     upgrade_to_conference: (args: extractFields<CustomActions['phone_calls']['upgrade_to_conference']['parameters']>) => (
       Promise<extractFields<CustomActions['phone_calls']['upgrade_to_conference']['returns']>>
     ),
@@ -770,22 +739,10 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     get_templated_message: (args: extractFields<CustomActions['templates']['get_templated_message']['parameters']>) => (
       Promise<extractFields<CustomActions['templates']['get_templated_message']['returns']>>
     ),
-    get_suggested_reply: (args: extractFields<CustomActions['templates']['get_suggested_reply']['parameters']>) => (
-      Promise<extractFields<CustomActions['templates']['get_suggested_reply']['returns']>>
-    ),
-    create_embedding: (args: extractFields<CustomActions['templates']['create_embedding']['parameters']>) => (
-      Promise<extractFields<CustomActions['templates']['create_embedding']['returns']>>
-    ),
-    embedding_search: (args: extractFields<CustomActions['templates']['embedding_search']['parameters']>) => (
-      Promise<extractFields<CustomActions['templates']['embedding_search']['returns']>>
-    ),
   },
   analytics_frames: {
     get_result_for_query: (args: extractFields<CustomActions['analytics_frames']['get_result_for_query']['parameters']>) => (
       Promise<extractFields<CustomActions['analytics_frames']['get_result_for_query']['returns']>>
-    ),
-    get_custom_report: (args: extractFields<CustomActions['analytics_frames']['get_custom_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['analytics_frames']['get_custom_report']['returns']>>
     ),
     custom_aggregation: (args: extractFields<CustomActions['analytics_frames']['custom_aggregation']['parameters']>) => (
       Promise<extractFields<CustomActions['analytics_frames']['custom_aggregation']['returns']>>
@@ -842,9 +799,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     get_report: (args: extractFields<CustomActions['calendar_events']['get_report']['parameters']>) => (
       Promise<extractFields<CustomActions['calendar_events']['get_report']['returns']>>
     ),
-    get_enduser_report: (args: extractFields<CustomActions['calendar_events']['get_enduser_report']['parameters']>) => (
-      Promise<extractFields<CustomActions['calendar_events']['get_enduser_report']['returns']>>
-    ),
     get_status_report: (args: extractFields<CustomActions['calendar_events']['get_status_report']['parameters']>) => (
       Promise<extractFields<CustomActions['calendar_events']['get_status_report']['returns']>>
     ),
@@ -858,12 +812,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
   managed_content_records: {
     load_unauthenticated: (args: extractFields<PublicActions['managed_content_records']['load_unauthenticated']['parameters']>) => (
       Promise<extractFields<PublicActions['managed_content_records']['load_unauthenticated']['returns']>>
-    ),
-    generate_embedding: (args: extractFields<CustomActions['managed_content_records']['generate_embedding']['parameters']>) => (
-      Promise<extractFields<CustomActions['managed_content_records']['generate_embedding']['returns']>>
-    ),
-    search: (args: extractFields<CustomActions['managed_content_records']['search']['parameters']>) => (
-      Promise<extractFields<CustomActions['managed_content_records']['search']['returns']>>
     ),
     update_indexes: (args: extractFields<CustomActions['managed_content_records']['update_indexes']['parameters']>) => (
       Promise<extractFields<CustomActions['managed_content_records']['update_indexes']['returns']>>
@@ -931,11 +879,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
   enduser_eligibility_results: {
     develop_health_run_benefit_verification: (args: extractFields<CustomActions['enduser_eligibility_results']['develop_health_run_benefit_verification']['parameters']>) => (
       Promise<extractFields<CustomActions['enduser_eligibility_results']['develop_health_run_benefit_verification']['returns']>>
-    ),
-  },
-  agent_records: {
-    submit_support_ticket: (args: extractFields<CustomActions['agent_records']['submit_support_ticket']['parameters']>) => (
-      Promise<extractFields<CustomActions['agent_records']['submit_support_ticket']['returns']>>
     ),
   },
   waitlists: {
@@ -1014,15 +957,15 @@ export class Session extends SessionManager {
 
     // removed
     // queries.journeys.update_state = ({id, name, updates}) => this._PATCH(`/v1/journey/${id}/state/${name}`, { updates })
-    queries.journeys.delete_states = ({ id, states }) => this._DELETE(`/v1/journey/${id}/states`, { states })
+    queries.journeys.delete_states = async ({ id, states }) => this._DELETE(`/v1/journey/${id_path_segment(id)}/states`, { states })
     queries.journeys.handle_incoming_communication = a => (
       this._POST(`/v1${schema.journeys.customActions.handle_incoming_communication.path}`, a)
     )
     queries.journeys.get_journey_statistics = a => this._GET(`/v1${schema.journeys.customActions.get_journey_statistics.path}`, a)
 
     queries.api_keys.get_organization_api_keys = () => this._GET(`/v1${schema.api_keys.customActions.get_organization_api_keys.path}`)
-    queries.api_keys.update_organization_api_key = ({ id, description }) => this._PATCH(`/v1/organization-api-key/${id}`, { description })
-    queries.api_keys.delete_organization_api_key = ({ id }) => this._DELETE(`/v1/organization-api-key/${id}`)
+    queries.api_keys.update_organization_api_key = async ({ id, description }) => this._PATCH(`/v1/organization-api-key/${id_path_segment(id)}`, { description })
+    queries.api_keys.delete_organization_api_key = async ({ id }) => this._DELETE(`/v1/organization-api-key/${id_path_segment(id)}`)
 
     queries.user_logs.restore_deleted = a => this._POST(`/v1${schema.user_logs.customActions.restore_deleted.path}`, a)
     queries.enduser_orders.get_available_tests = a => this._GET(`/v1${schema.enduser_orders.customActions.get_available_tests.path}`, a)
@@ -1041,10 +984,8 @@ export class Session extends SessionManager {
     queries.endusers.push = a => this._POST(`/v1${schema.endusers.customActions.push.path}`, a)
     queries.endusers.bulk_update = a => this._PATCH(`/v1${schema.endusers.customActions.bulk_update.path}`, a)
     queries.endusers.bulk_assignment = a => this._PATCH(`/v1${schema.endusers.customActions.bulk_assignment.path}`, a)
-    queries.endusers.get_report = a => this._GET(`/v1/${schema.endusers.customActions.get_report.path}`, a)
     queries.endusers.related_contacts_report = a => this._GET(`/v1/${schema.endusers.customActions.related_contacts_report.path}`, a)
     queries.endusers.get_engagement_statistics = a => this._GET(`/v1/${schema.endusers.customActions.get_engagement_statistics.path}`, a)
-    queries.endusers.get_engagement_statistics_by_userId = a => this._GET(`/v1/${schema.endusers.customActions.get_engagement_statistics_by_userId.path}`, a)
     queries.endusers.sync_zendesk = a => this._POST(`/v1${schema.endusers.customActions.sync_zendesk.path}`, a)
     queries.endusers.get_journeys_report = a => this._POST(`/v1${schema.endusers.customActions.get_journeys_report.path}`, a)
     queries.endusers.check_eligibility = a => this._POST(`/v1${schema.endusers.customActions.check_eligibility.path}`, a)
@@ -1098,10 +1039,6 @@ export class Session extends SessionManager {
     queries.form_responses.chargebee_details = (args) => this._GET(`/v1${schema.form_responses.customActions.chargebee_details.path}`, args)
     queries.form_responses.push_to_EHR = (args) => this._POST(`/v1${schema.form_responses.customActions.push_to_EHR.path}`, args)
     queries.form_responses.create_canvas_note = (args) => this._POST(`/v1${schema.form_responses.customActions.create_canvas_note.path}`, args)
-    queries.form_responses.get_report = a => this._POST(`/v1/${schema.form_responses.customActions.get_report.path}`, a)
-    queries.form_responses.get_enduser_statistics = a => this._POST(`/v1/${schema.form_responses.customActions.get_enduser_statistics.path}`, a)
-    queries.form_responses.get_enduser_statistics_by_submitter = a => this._POST(`/v1/${schema.form_responses.customActions.get_enduser_statistics_by_submitter.path}`, a)
-    queries.form_responses.get_related_forms_report = a => this._POST(`/v1/${schema.form_responses.customActions.get_related_forms_report.path}`, a)
     queries.form_responses.get_distribution_report = a => this._POST(`/v1/${schema.form_responses.customActions.get_distribution_report.path}`, a)
     
     // need arraybuffer response type, see tests.ts
@@ -1116,7 +1053,6 @@ export class Session extends SessionManager {
     queries.files.run_ocr = a => this._POST(`/v1${schema.files.customActions.run_ocr.path}`, a)
     queries.files.push = a => this._POST(`/v1${schema.files.customActions.push.path}`, a)
 
-    queries.chat_rooms.join_room = a => this._POST('/v1/join-chat-room', a)
     queries.chat_rooms.display_info = a => this._GET(`/v1${schema.chat_rooms.customActions.display_info.path}`, a)
     queries.chat_rooms.mark_read = a => this._POST(`/v1${schema.chat_rooms.customActions.mark_read.path}`, a)
     queries.chat_rooms.send_healthie_chat = a => this._POST(`/v1${schema.chat_rooms.customActions.send_healthie_chat.path}`, a)
@@ -1136,14 +1072,12 @@ export class Session extends SessionManager {
     queries.webhooks.send_automation_webhook = a => this._POST(`/v1${schema.webhooks.customActions.send_automation_webhook.path}`, a)
     queries.webhooks.get_configuration = a => this._GET(`/v1${schema.webhooks.customActions.get_configuration.path}`, a)
 
-    queries.user_notifications.send_user_email_notification = a => this._POST(`/v1${schema.user_notifications.customActions.send_user_email_notification.path}`, a),
     queries.user_notifications.bulk_update = a => this._POST(`/v1${schema.user_notifications.customActions.bulk_update.path}`, a),
 
     queries.post_likes.create = args => this._POST(`/v1${schema.post_likes.customActions.create.path}`, args)
     queries.post_likes.unlike_post = args => this._POST(`/v1${schema.post_likes.customActions.unlike_post.path}`, args)
 
     queries.organizations.get_theme = a => this._GET(`/v1/${schema.organizations.publicActions.get_theme.path}`, a)
-    queries.organizations.create_suborganization = a => this._POST(`/v1/${schema.organizations.customActions.create_suborganization.path}`, a)
     queries.organizations.create_and_join = a => this._POST(`/v1${schema.organizations.customActions.create_and_join.path}`, a)
     queries.organizations.add_athena_subscription = a => this._POST(`/v1${schema.organizations.customActions.add_athena_subscription.path}`, a)
     queries.organizations.sync_athena_subscription = a => this._POST(`/v1${schema.organizations.customActions.sync_athena_subscription.path}`, a)
@@ -1188,7 +1122,6 @@ export class Session extends SessionManager {
     queries.calendar_events.generate_zoom_meeting = a => this._POST(`/v1/${schema.calendar_events.customActions.generate_zoom_meeting.path}`, a)
     queries.calendar_events.change_zoom_host = a => this._POST(`/v1/${schema.calendar_events.customActions.change_zoom_host.path}`, a)
     queries.calendar_events.get_report = a => this._POST(`/v1${schema.calendar_events.customActions.get_report.path}`, a)
-    queries.calendar_events.get_enduser_report = a => this._POST(`/v1${schema.calendar_events.customActions.get_enduser_report.path}`, a)
     queries.calendar_events.get_status_report = a => this._POST(`/v1${schema.calendar_events.customActions.get_status_report.path}`, a)
     queries.calendar_events.get_appointment_availability = a => this._GET(`/v1${schema.calendar_events.customActions.get_appointment_availability.path}`, a)
     queries.calendar_events.push = a => this._POST(`/v1${schema.calendar_events.customActions.push.path}`, a)
@@ -1198,7 +1131,6 @@ export class Session extends SessionManager {
     queries.calendar_events.download_ics_file = a => this._GET(`/v1${schema.calendar_events.customActions.download_ics_file.path}`, a, true, { responseType: 'arraybuffer' })
     // 
 
-    queries.phone_calls.get_report = a => this._GET(`/v1/${schema.phone_calls.customActions.get_report.path}`, a)
     queries.phone_calls.authenticate_calling = a => this._POST(`/v1${schema.phone_calls.customActions.authenticate_calling.path}`, a)
     queries.phone_calls.upgrade_to_conference = a => this._POST(`/v1${schema.phone_calls.customActions.upgrade_to_conference.path}`, a)
     queries.phone_calls.cold_transfer = a => this._POST(`/v1${schema.phone_calls.customActions.cold_transfer.path}`, a)
@@ -1211,12 +1143,8 @@ export class Session extends SessionManager {
     queries.phone_calls.get_number_report = a => this._GET(`/v1${schema.phone_calls.customActions.get_number_report.path}`, a)
 
     queries.templates.get_templated_message = a => this._POST(`/v1/${schema.templates.customActions.get_templated_message.path}`, a)
-    queries.templates.get_suggested_reply = a => this._POST(`/v1/${schema.templates.customActions.get_suggested_reply.path}`, a)
-    queries.templates.create_embedding = a => this._POST(`/v1/${schema.templates.customActions.create_embedding.path}`, a)
-    queries.templates.embedding_search = a => this._POST(`/v1/${schema.templates.customActions.embedding_search.path}`, a)
     
     queries.analytics_frames.get_result_for_query = a => this._GET(`/v1${schema.analytics_frames.customActions.get_result_for_query.path}`, a)
-    queries.analytics_frames.get_custom_report = a => this._GET(`/v1${schema.analytics_frames.customActions.get_custom_report.path}`, a)
     queries.analytics_frames.custom_aggregation = a => this._POST(`/v1${schema.analytics_frames.customActions.custom_aggregation.path}`, a)
     queries.analytics_frames.update_indexes = a => this._PATCH(`/v1${schema.analytics_frames.customActions.update_indexes.path}`, a)
 
@@ -1228,8 +1156,6 @@ export class Session extends SessionManager {
     queries.availability_blocks.handle_autoreply = a => this._POST(`/v1/${schema.availability_blocks.customActions.handle_autoreply.path}`, a)
 
     queries.managed_content_records.load_unauthenticated = a => this._GET(`/v1/${schema.managed_content_records.publicActions.load_unauthenticated.path}`, a)
-    queries.managed_content_records.generate_embedding = a => this._POST(`/v1/${schema.managed_content_records.customActions.generate_embedding.path}`, a)
-    queries.managed_content_records.search = a => this._POST(`/v1/${schema.managed_content_records.customActions.search.path}`, a)
     queries.managed_content_records.update_indexes = a => this._PATCH(`/v1/${schema.managed_content_records.customActions.update_indexes.path}`, a)
 
     queries.automation_triggers.trigger_events = a => this._POST(`/v1/${schema.automation_triggers.customActions.trigger_events.path}`, a)
@@ -1275,7 +1201,6 @@ export class Session extends SessionManager {
 
     queries.enduser_eligibility_results.develop_health_run_benefit_verification = args => this._POST(`/v1${schema.enduser_eligibility_results.customActions.develop_health_run_benefit_verification.path}`, args)
 
-    queries.agent_records.submit_support_ticket = args => this._POST(`/v1${schema.agent_records.customActions.submit_support_ticket.path}`, args)
 
     queries.waitlists.grant_access_from_waitlist = args => this._POST(`/v1${schema.waitlists.customActions.grant_access_from_waitlist.path}`, args)
 

@@ -67,10 +67,11 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 };
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import React, { useEffect, useCallback, useMemo, useState, useRef } from "react";
+import { LoadingStatus } from "@tellescope/types-utilities";
 import { is_full_iso_string_heuristic, object_is_empty, objects_equivalent, read_local_storage, replace_keys_and_values_in_object, safeJSONParse, to_human_readable_phone_number, update_local_storage, user_display_name, user_is_locked_out, value_for_dotted_key } from "@tellescope/utilities";
 import { ALL_ACCESS, HEALTHIE_TITLE, UNSEARCHABLE_FIELDS } from "@tellescope/constants";
 import { useSearchAPI } from "./hooks";
-import { Button, Checkbox, Flex, HoverPaper, LoadingButton, LoadingData, ScrollingList, SearchTextInput, Typography, useAgentRecords, useAllergyCodes, useAppointmentBookingPages, useAppointmentLocations, useAutomationTriggers, useCalendarEventTemplates, useCallHoldQueues, useChatRooms, useDatabaseRecords, useDatabases, useDiagnosisCodes, useEnduserCustomTypes, useEnduserOrders, useEndusers, useFaxLogs, useFiles, useFormGroups, useForms, useForums, useJourneys, useManagedContentRecords, useMessageTemplateSnippets, useNotifications, useOrganization, useOrganizations, usePrescriptionRoutes, useResolvedSession, useSession, useSuggestedContacts, useTemplates, useTicketQueues, useTickets, useUsers, useWaitlists, value_is_loaded } from ".";
+import { Button, Checkbox, Flex, HoverPaper, LoadingButton, LoadingData, ScrollingList, SearchTextInput, Typography, useAllergyCodes, useAppointmentBookingPages, useAppointmentLocations, useAutomationTriggers, useCalendarEventTemplates, useCallHoldQueues, useChatRooms, useDatabaseRecords, useDatabases, useDiagnosisCodes, useEnduserCustomTypes, useEnduserOrders, useEndusers, useFaxLogs, useFiles, useFormGroups, useForms, useForums, useJourneys, useManagedContentRecords, useMessageTemplateSnippets, useNotifications, useOrganization, useOrganizations, usePrescriptionRoutes, useResolvedSession, useSession, useSuggestedContacts, useTemplates, useTicketQueues, useTickets, useUsers, useWaitlists, value_is_loaded } from ".";
 import { phoneValidator } from "@tellescope/validation";
 export var enduser_condition_to_mongodb_filter = function (condition, customFields) {
     var _a, _b;
@@ -1048,11 +1049,6 @@ export var WaitlistSearch = function (props) {
     var _a = useWaitlists({ dontFetch: true }), addLocalElements = _a[1].addLocalElements;
     return (_jsx(ModelSearchInput, __assign({ filterKey: "waitlist" }, props, { searchAPI: session.api.waitlists.getSome, onLoad: addLocalElements })));
 };
-export var AgentRecordSearch = function (props) {
-    var session = useSession();
-    var _a = useAgentRecords({ dontFetch: true }), addLocalElements = _a[1].addLocalElements;
-    return (_jsx(ModelSearchInput, __assign({ filterKey: "agent-record" }, props, { searchAPI: session.api.agent_records.getSome, onLoad: addLocalElements })));
-};
 export var AllergyCodeSearch = function (props) {
     var session = useSession();
     var _a = useAllergyCodes({ dontFetch: true }), addLocalElements = _a[1].addLocalElements;
@@ -1233,7 +1229,12 @@ export var UserAndEnduserSelector = function (_a) {
         : value_is_loaded(usersLoading)
             ? usersLoading.value
             : []);
-    return (_jsx(LoadingData, { data: { endusers: endusersLoading }, render: function (_a) {
+    // A patient session never loads the patient list (see useEndusers in state.tsx), so there is
+    // nothing to wait for. Without this the selector would show a progress bar that never ends.
+    var endusersToShow = (session.type === 'enduser' && !value_is_loaded(endusersLoading)
+        ? { status: LoadingStatus.Loaded, value: [] }
+        : endusersLoading);
+    return (_jsx(LoadingData, { data: { endusers: endusersToShow }, render: function (_a) {
             var endusers = _a.endusers;
             var itemsUnfiltered = __spreadArray(__spreadArray([], excludeUsers ? [] : users.filter(function (u) { return selected.includes(u.id) || !user_is_locked_out(u); }), true), excludeEndusers ? [] : endusers, true).filter(function (i) { return !(hiddenIds === null || hiddenIds === void 0 ? void 0 : hiddenIds.includes(i.id)); });
             var items = applyFilters(filter

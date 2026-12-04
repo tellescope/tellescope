@@ -96,7 +96,6 @@ exports.modelNameChecker = {
     ai_document_versions: true,
     ai_conversations: true,
     waitlists: true,
-    agent_records: true,
     enduser_eligibility_results: true,
     integration_logs: true,
     organization_payments: true,

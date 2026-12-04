@@ -245,6 +245,7 @@ export const ORGANIZATION_WIDE_INTEGRATIONS = [
   PUPPETEER_TITLE,
   BELUGA_TITLE,
   VITL_TITLE,
+  OPEN_LOOP_TITLE,
 ]
 
 export const ONE_MINUTE_IN_MS = 1000 * 60
@@ -329,7 +330,6 @@ export const PROVIDER_PERMISSIONS: AccessPermissions = {
   inbox_threads: ASSIGNED_AND_DEFAULT_ACCESS,
   ai_conversations: ASSIGNED_AND_DEFAULT_ACCESS,
   waitlists: READ_ONLY_ALL,
-  agent_records: READ_ONLY_ALL,
   integration_logs: READ_ONLY_ALL,
   organization_payments: READ_ONLY_ALL,
   allergy_codes: READ_ONLY_ALL,
@@ -510,7 +510,6 @@ export const ADMIN_PERMISSIONS: AccessPermissions = {
   waitlists: FULL_ACCESS,
   integration_logs: READ_ONLY_ALL,
   organization_payments: READ_ONLY_ALL,
-  agent_records: FULL_ACCESS,
   enduser_eligibility_results: FULL_ACCESS,
   allergy_codes: FULL_ACCESS,
   diagnosis_codes: FULL_ACCESS,
@@ -1448,13 +1447,11 @@ export const AI_DOCUMENT_VERSIONS_PAGE_LIMIT = 20
  * Models whose readMany page size is capped BELOW the platform's defaults, because one record is
  * large enough that an ordinary page is a memory problem rather than a slow query.
  *
- * Shared deliberately, by all three places that decide a page size: api/v1/api.ts passes it to
- * createDefaultEndpoints as the readManyLimit an explicit `limit` is validated against,
- * database.ts's default_page_limit applies it to a caller that sends no limit at all, and the
- * React list hook clamps every request it builds to it — the mount fetch, `loadMore`, and the id batches behind
- * `findById({ batch: true })`. A client that asks for more is refused with a 400, not truncated, so
- * the two sides cannot be allowed to drift: a hook sending the platform default of 500 against a
- * model capped at 20 does not return 20 records, it returns nothing at all.
+ * api/v1/api.ts passes it to createDefaultEndpoints as the readManyLimit an explicit `limit` is
+ * validated against, and database.ts's default_page_limit applies it to a caller that sends no
+ * limit at all. Exported so clients can size their pages to it: a request for more is refused with
+ * a 400, not truncated, so a client sending a default of 500 against a model capped at 20 gets
+ * nothing back, not 20 records.
  */
 export const MODEL_READ_MANY_LIMITS: Partial<Record<ModelName, number>> = {
   ai_document_versions: AI_DOCUMENT_VERSIONS_PAGE_LIMIT,

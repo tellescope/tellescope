@@ -2669,6 +2669,18 @@ export const fullscriptDisabledForEnduser = (enduser: Pick<Enduser, 'email' | 'f
   enduser.fname && enduser.lname && enduser.email
 )
 
+export const canvasCodingValidator = objectValidator<CanvasCoding>({
+  code: stringValidator,
+  display: stringValidator,
+  system: stringValidator,
+}, { })
+
+export const canvasCodingValidatorOptional = objectValidator<CanvasCoding>({
+  code: stringValidatorOptional,
+  display: stringValidatorOptional,
+  system: stringValidatorOptional,
+}, { })
+
 export const formResponseValidator = objectValidator<FormResponseValue>({
   fieldId: stringValidatorOptionalEmptyOkay,
   fieldTitle: stringValidator5000EmptyOkay,
@@ -2683,6 +2695,12 @@ export const formResponseValidator = objectValidator<FormResponseValue>({
   computedValueKey: stringValidatorOptional,
   disabled: booleanValidatorOptional,
   intakeField: stringValidatorOptionalEmptyOkay,
+  // OpenLoop Partners API, answer-level mapping - see FormResponseValue
+  // Optional, not canvasCodingValidator: an ingested coding may arrive with only a code, and the
+  // ingestion endpoint stores '' for the rest - which the all-required variant rejects, hard-failing any
+  // later validated write that carries the stored answers back.
+  openLoopCodings: listValidatorOptionalOrEmptyOk(canvasCodingValidatorOptional),
+  openLoopValueType: exactMatchValidatorOptional<'integer' | 'decimal'>(['integer', 'decimal']),
 })
 export const formResponsesValidator = listValidator(formResponseValidator)
 
@@ -3324,18 +3342,6 @@ export const developHealthMockResultValidator = objectValidator<{ status: string
   status: stringValidator,
   case: stringValidator,
 }, { emptyOk: true, isOptional: true })
-
-export const canvasCodingValidator = objectValidator<CanvasCoding>({
-  code: stringValidator,
-  display: stringValidator,
-  system: stringValidator,
-}, { })
-
-export const canvasCodingValidatorOptional = objectValidator<CanvasCoding>({
-  code: stringValidatorOptional,
-  display: stringValidatorOptional,
-  system: stringValidatorOptional,
-}, { })
 
 const sharedAutomationActionValidators = {
   continueOnError: booleanValidatorOptional,
@@ -5023,6 +5029,7 @@ export const formFieldOptionsValidator = objectValidator<FormFieldOptions>({
   optionDetails: listValidatorOptionalOrEmptyOk(formFieldOptionDetailsValidator),
   radioChoices: listOfStringsValidatorOptionalOrEmptyOk,
   canvasCodings: listValidatorOptionalOrEmptyOk(canvasCodingValidator),
+  openLoopValueType: exactMatchValidatorOptional<'integer' | 'decimal'>(['integer', 'decimal']),
   from: numberValidatorOptional,
   to: numberValidatorOptional,
   other: booleanValidatorOptional,
@@ -5838,6 +5845,8 @@ export const organizationSettingsValidator = objectValidator<OrganizationSetting
     recordCalls: booleanValidatorOptional,
     transcribeCalls: booleanValidatorOptional,
     transcribeVoicemails: booleanValidatorOptional,
+    copyCallRecordingsToFiles: booleanValidatorOptional,
+    deleteTwilioRecordingsAfterCopy: booleanValidatorOptional,
     summarizeCallRecordings: booleanValidatorOptional,
     summarizeCallRecordingsPrompt: stringValidatorOptionalEmptyOkay,
     summarizeCallRecordingsMaxTokens: numberValidatorOptional,
@@ -5873,6 +5882,7 @@ export const organizationSettingsValidator = objectValidator<OrganizationSetting
     disablePublicFormStarts: booleanValidatorOptional,
     disablePublicBookingStarts: booleanValidatorOptional,
     disablePhoneLogin: booleanValidatorOptional,
+    disablePortalLogin: booleanValidatorOptional,
     hideNotesFromComposeForm: booleanValidatorOptional,
     showSalesforceId: booleanValidatorOptional,
     loopQueueCallSound: booleanValidatorOptional,
@@ -6803,7 +6813,6 @@ export const accessPermissionsValidator = objectValidator<AccessPermissions>({
   integration_logs: accessPermissionValidator,
   organization_payments: accessPermissionValidator,
   enduser_eligibility_results: accessPermissionValidator,
-  agent_records: accessPermissionValidator,
   waitlists: accessPermissionValidator,
   ai_conversations: accessPermissionValidator,
   inbox_threads: accessPermissionValidator,
@@ -6904,7 +6913,6 @@ export const organizationLimitsValidator = objectValidator<OrganizationLimits>({
   integration_logs: numberValidatorOptional,
   organization_payments: numberValidatorOptional,
   enduser_eligibility_results: numberValidatorOptional,
-  agent_records: numberValidatorOptional,
   waitlists: numberValidatorOptional,
   inbox_threads: numberValidatorOptional,
   ai_documents: numberValidatorOptional,

@@ -50,7 +50,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Session = exports.SOCKET_POLLING_DELAY = exports.wait = exports.DEFAULT_HOST = void 0;
+exports.Session = exports.SOCKET_POLLING_DELAY = exports.id_path_segment = exports.wait = exports.DEFAULT_HOST = void 0;
 var axios_1 = __importDefault(require("axios"));
 var form_data_1 = __importDefault(require("form-data"));
 exports.DEFAULT_HOST = 'https://api.tellescope.com';
@@ -61,6 +61,21 @@ var wait = function (f, ms) {
     });
 };
 exports.wait = wait;
+/**
+ * Writes a record id as exactly one request path segment. A 24-hex id comes back unchanged.
+ *
+ * Throws for "." and "..", which no URL can carry as a segment of its own (parsers resolve them, and
+ * their percent-encoded forms, as dot segments), and for a string encodeURIComponent cannot encode.
+ * Call it only inside an async function, so callers see a rejected promise, never a synchronous throw.
+ */
+var id_path_segment = function (id) {
+    var value = String(id);
+    if (value === '.' || value === '..') {
+        throw new Error("Invalid id: ".concat(JSON.stringify(value)));
+    }
+    return encodeURIComponent(value);
+};
+exports.id_path_segment = id_path_segment;
 var generateBearer = function (authToken) { return "Bearer ".concat(authToken); };
 var generateAPIKeyHeader = function (authToken) { return "API_KEY ".concat(authToken); };
 var parseError = function (err) {

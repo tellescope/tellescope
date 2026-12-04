@@ -71,6 +71,7 @@ export declare const useFormDisplayLanguage: ({ form, initialLanguage, detectBro
         canvasId?: string | undefined;
         canvasQuestionId?: string | undefined;
         syncToOLH?: boolean | undefined;
+        syncToOLHPartnersAPI?: boolean | undefined;
         syncWithResponsesFromFormIds?: string[] | undefined;
         scoresSync?: {
             score: string;
@@ -84,6 +85,7 @@ export declare const useFormDisplayLanguage: ({ form, initialLanguage, detectBro
         syncAnswersAsHtml?: boolean | undefined;
         syncAddressAsPlainText?: boolean | undefined;
         hideAfterUnsubmittedInMS?: number | undefined;
+        hideUnsubmittedCreatedAtRange?: import("@tellescope/types-models").DateRange | undefined;
         hideFromCompose?: boolean | undefined;
         hideFromBulkSubmission?: boolean | undefined;
         enduserFieldsToAppendForSync?: string[] | undefined;
@@ -163,6 +165,22 @@ export declare const getNextField: (activeField: FormFieldNode, currentValue: Re
     id: string;
     createdAt: Date;
 }> | undefined;
+/**
+ * The display copy of a field: the raw field, with only its three text strings taken from the
+ * templated response produced by useTellescopeForm's templatedResponses memo.
+ *
+ * Only the text is taken. `response.field` is a snapshot captured once in initializeFields and
+ * refreshed only when formId changes, so it can be stale for `options`, `type`, `previousFields`,
+ * `flowLogic` and the rest — which is exactly why templatedResponses re-resolves the text from the
+ * current `fields` array before templating it. The raw field stays authoritative for everything the
+ * renderer uses to navigate, validate or pick an input component.
+ *
+ * Needed wherever a renderer reaches into the raw `fields` array instead of rendering the hook's
+ * templated `activeField`: Question Group children and the single-page field list. Without it,
+ * {{form_response.score.*}} and {{enduser.*}} render literally in those two layouts, and dynamic
+ * translations do not apply to them.
+ */
+export declare const field_with_templated_text: (field: FormField, response?: Response) => FormField;
 export declare const useListForFormFields: (fields: FormField[], responses: Response[], options?: {
     dateOfBirth?: string;
     urlLogicValue?: string;
@@ -291,6 +309,8 @@ export declare const useTellescopeForm: ({ dontAutoadvance, isPublicForm, form, 
         isHighlightedOnTimeline?: boolean | undefined;
         computedValueKey?: "Height" | "Weight" | "Date of Birth" | "Gender" | "State" | undefined;
         intakeField?: string | undefined;
+        openLoopCodings?: import("@tellescope/types-models").CanvasCoding[] | undefined;
+        openLoopValueType?: "decimal" | "integer" | undefined;
         touched: boolean;
         includeInSubmit: boolean;
     } | undefined;
@@ -359,6 +379,8 @@ export declare const useTellescopeForm: ({ dontAutoadvance, isPublicForm, form, 
         isHighlightedOnTimeline?: boolean | undefined;
         computedValueKey?: "Height" | "Weight" | "Date of Birth" | "Gender" | "State" | undefined;
         intakeField?: string | undefined;
+        openLoopCodings?: import("@tellescope/types-models").CanvasCoding[] | undefined;
+        openLoopValueType?: "decimal" | "integer" | undefined;
         touched: boolean;
         includeInSubmit: boolean;
     }[];
@@ -405,7 +427,9 @@ export declare const useTellescopeForm: ({ dontAutoadvance, isPublicForm, form, 
     }[]>>;
     handleFileUpload: (blob: FileBlob, fieldId: string) => Promise<void>;
     isAutoAdvancing: boolean;
+    cancelPendingAutoAdvance: () => void;
     lastNavigationDirectionRef: import("react").MutableRefObject<"forward" | "backward" | null>;
+    setBookedAppointmentJoinLink: (link: string) => void;
 };
 /**
  * Hook for conditional visibility of multiple choice options.

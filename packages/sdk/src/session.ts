@@ -42,6 +42,21 @@ export const wait = (f?: Promise<void>, ms=1000) => new Promise<void>((resolve, 
   setTimeout(() => f ? f.then(resolve).catch(reject) : resolve(), ms)
 })
 
+/**
+ * Writes a record id as exactly one request path segment. A 24-hex id comes back unchanged.
+ *
+ * Throws for "." and "..", which no URL can carry as a segment of its own (parsers resolve them, and
+ * their percent-encoded forms, as dot segments), and for a string encodeURIComponent cannot encode.
+ * Call it only inside an async function, so callers see a rejected promise, never a synchronous throw.
+ */
+export const id_path_segment = (id: string): string => {
+  const value = String(id)
+  if (value === '.' || value === '..') {
+    throw new Error(`Invalid id: ${JSON.stringify(value)}`)
+  }
+  return encodeURIComponent(value)
+}
+
 interface RequestOptions {
   refresh_session?: () => Promise<any>,
 }

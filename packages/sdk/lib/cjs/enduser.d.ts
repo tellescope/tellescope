@@ -1,16 +1,16 @@
 /// <reference types="node" />
 /// <reference types="node" />
 import { Session, SessionOptions } from "./session";
-import { APIQuery, BulkLoadOptions } from "./sdk";
+import { APIQuery } from "./sdk";
 import { FileDetails, ReactNativeFile, S3PresignedPost, SessionType, UserIdentity } from "@tellescope/types-utilities";
-import { Attendee, ModelName } from "@tellescope/types-models";
+import { Attendee } from "@tellescope/types-models";
 import { ClientModelForName_required, Enduser, File, Meeting, UserDisplayInfo } from "@tellescope/types-client";
 import { CustomActions, extractFields, PublicActions } from '@tellescope/schema';
 export interface EnduserSessionOptions extends SessionOptions {
     enduser?: Enduser;
     businessId: string;
 }
-type EnduserAccessibleModels = ('endusers' | 'appointment_booking_pages' | 'users' | 'form_responses' | "chat_rooms" | 'chats' | 'files' | 'form_fields' | 'tickets' | 'calendar_events' | 'calendar_event_templates' | 'engagement_events' | "enduser_observations" | "forum_posts" | "forums" | "managed_content_records" | "managed_content_record_assignments" | "post_comments" | "post_likes" | "comment_likes" | 'meetings' | 'portal_customizations' | "calendar_event_RSVPs" | "care_plans" | "enduser_tasks" | 'integrations' | 'products' | 'purchases' | 'purchase_credits' | 'appointment_locations' | 'enduser_medications' | 'ticket_threads' | 'ticket_thread_comments' | 'enduser_orders' | 'enduser_problems' | 'diagnosis_codes' | 'allergy_codes' | 'forms' | 'enduser_eligibility_results' | 'configurations');
+type EnduserAccessibleModels = ('endusers' | 'appointment_booking_pages' | 'users' | 'form_responses' | "chat_rooms" | 'chats' | 'files' | 'form_fields' | 'tickets' | 'calendar_events' | 'calendar_event_templates' | 'engagement_events' | "enduser_observations" | "forum_posts" | "forums" | "managed_content_records" | "managed_content_record_assignments" | "post_comments" | "post_likes" | "comment_likes" | 'meetings' | 'portal_customizations' | "calendar_event_RSVPs" | "care_plans" | "enduser_tasks" | 'integrations' | 'products' | 'purchases' | 'purchase_credits' | 'appointment_locations' | 'enduser_medications' | 'enduser_orders' | 'enduser_problems' | 'diagnosis_codes' | 'allergy_codes' | 'forms' | 'enduser_eligibility_results' | 'configurations');
 export declare const defaultQueries: <N extends keyof import("@tellescope/types-models").ModelForName>(s: EnduserSession, n: keyof ClientModelForName_required) => APIQuery<N, {
     inbox_threads: import("@tellescope/types-models").InboxThread & {
         id: string;
@@ -29,10 +29,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -409,10 +405,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -783,10 +775,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -1163,10 +1151,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord_readonly & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult_readonly & {
         id: string;
         createdAt: Date;
@@ -1537,10 +1521,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist_updatesDisabled & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord_updatesDisabled & {
         id: string;
         createdAt: Date;
     };
@@ -1976,9 +1956,6 @@ type EnduserQueries = {
         details_for_appointment_booking_page: (args: extractFields<PublicActions['calendar_events']['details_for_appointment_booking_page']['parameters']>) => (Promise<extractFields<PublicActions['calendar_events']['details_for_appointment_booking_page']['returns']>>);
         download_ics_file: (args: extractFields<CustomActions['calendar_events']['download_ics_file']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['download_ics_file']['returns']>>);
     };
-    managed_content_records: {
-        search: (args: extractFields<CustomActions['managed_content_records']['search']['parameters']>) => (Promise<extractFields<CustomActions['managed_content_records']['search']['returns']>>);
-    };
     forms: {
         public_form_details: (args: extractFields<PublicActions['forms']['public_form_details']['parameters']>) => (Promise<extractFields<PublicActions['forms']['public_form_details']['returns']>>);
     };
@@ -2007,16 +1984,6 @@ export declare class EnduserSession extends Session {
     businessId: string;
     type: SessionType;
     constructor(o: EnduserSessionOptions);
-    bulk_load: (args: {
-        load: {
-            model: ModelName;
-            options?: BulkLoadOptions;
-        }[];
-    }) => Promise<{
-        results: (null | {
-            records: any[];
-        })[];
-    }>;
     _POST: <A, R = void>(endpoint: string, args?: A | undefined, authenticated?: boolean) => Promise<R>;
     _GET: <A, R = void>(endpoint: string, params?: A | undefined, authenticated?: boolean, options?: {
         responseType?: 'arraybuffer';

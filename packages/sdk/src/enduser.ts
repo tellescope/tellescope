@@ -1,11 +1,10 @@
-import { Session, SessionOptions } from "./session"
-import { APIQuery, BulkLoadOptions } from "./sdk"
+import { Session, SessionOptions, id_path_segment } from "./session"
+import { APIQuery } from "./sdk"
 import { url_safe_path } from "@tellescope/utilities"
 
 import { FileDetails, ReactNativeFile, S3PresignedPost, SessionType, UserIdentity } from "@tellescope/types-utilities"
 import {
   Attendee,
-  ModelName,
 } from "@tellescope/types-models"
 import {
   ClientModelForName,
@@ -51,8 +50,6 @@ type EnduserAccessibleModels = (
   | 'purchase_credits'
   | 'appointment_locations'
   | 'enduser_medications'
-  | 'ticket_threads'
-  | 'ticket_thread_comments'
   | 'enduser_orders'
   | 'enduser_problems'
   | 'diagnosis_codes'
@@ -72,12 +69,12 @@ export const defaultQueries = <N extends keyof ClientModelForName>(
   return {
     createOne: o => s._POST(`/v1/${singularName}`, o),
     createSome: os => s._POST(`/v1/${safeName}`, { create: os }),
-    getOne: (argument) => typeof argument === 'string' ? s._GET(`/v1/${singularName}/${argument}`)
-                                                       : s._GET(`/v1/${singularName}`, { filter: argument}),
+    getOne: async (argument) => typeof argument === 'string' ? s._GET(`/v1/${singularName}/${id_path_segment(argument)}`)
+                                                             : s._GET(`/v1/${singularName}`, { filter: argument}),
     getSome: o => s._GET(`/v1/${safeName}`, o),
     getByIds: (o) => s._POST(`/v1/${safeName}/bulk-read`, o),
-    updateOne: (id, updates, options) => s._PATCH(`/v1/${singularName}/${id}`, { updates, options }),
-    deleteOne: id => s._DELETE(`/v1/${singularName}/${id}`),
+    updateOne: async (id, updates, options) => s._PATCH(`/v1/${singularName}/${id_path_segment(id)}`, { updates, options }),
+    deleteOne: async id => s._DELETE(`/v1/${singularName}/${id_path_segment(id)}`),
   }
 }
 
@@ -207,11 +204,6 @@ type EnduserQueries = { [K in EnduserAccessibleModels]: APIQuery<K> } & {
       Promise<extractFields<CustomActions['calendar_events']['download_ics_file']['returns']>>
     ),
   },
-  managed_content_records: {
-    search: (args: extractFields<CustomActions['managed_content_records']['search']['parameters']>) => (
-      Promise<extractFields<CustomActions['managed_content_records']['search']['returns']>>
-    ),
-  },
   forms: {
     public_form_details: (args: extractFields<PublicActions['forms']['public_form_details']['parameters']>) => (
       Promise<extractFields<PublicActions['forms']['public_form_details']['returns']>>
@@ -279,8 +271,6 @@ const loadDefaultQueries = (s: EnduserSession): { [K in EnduserAccessibleModels]
   purchases: defaultQueries(s, 'purchases'),
   appointment_locations: defaultQueries(s, 'appointment_locations'),
   enduser_medications: defaultQueries(s, 'enduser_medications'),
-  ticket_threads: defaultQueries(s, 'ticket_threads'), 
-  ticket_thread_comments: defaultQueries(s, 'ticket_thread_comments'), 
   enduser_orders: defaultQueries(s, 'enduser_orders'), 
   enduser_problems: defaultQueries(s, 'enduser_problems'), 
   diagnosis_codes: defaultQueries(s, 'diagnosis_codes'), 
@@ -356,8 +346,6 @@ export class EnduserSession extends Session {
     this.api.post_likes.createOne = args => this._POST(`/v1${schema.post_likes.customActions.create.path}`, args)
     this.api.post_likes.unlike_post = args => this._POST(`/v1${schema.post_likes.customActions.unlike_post.path}`, args)
 
-    this.api.managed_content_records.search = args => this._POST(`/v1${schema.managed_content_records.customActions.search.path}`, args)
-
     this.api.forms.public_form_details = args => this._GET(`/v1${schema.forms.publicActions.public_form_details.path}`, args)
   
     this.api.sms_messages = {
@@ -374,11 +362,6 @@ export class EnduserSession extends Session {
 
     this.api.enduser_observations.load = args => this._GET(`/v1${schema.enduser_observations.customActions.load.path}`, args)
     // if (this.authToken) this.refresh_session()
-  }
-
-  bulk_load = async (args: { load: { model: ModelName, options?: BulkLoadOptions }[] }) => {
-    await this.refresh_session_if_expiring_soon()
-    return await this.POST<typeof args, { results: (null | { records: any[] })[] }>(`/v1/bulk-actions/read`, args, true)
   }
 
   _POST = async <A,R=void>(endpoint: string, args?: A, authenticated=true) => {

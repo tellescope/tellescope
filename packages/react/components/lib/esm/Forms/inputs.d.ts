@@ -89,6 +89,8 @@ export declare const FilesInput: ({ value, onChange, field, existingFileName, up
     onRemoveExistingFile?: ((secureName: string) => void) | undefined;
 }) => JSX.Element;
 export declare const MultipleChoiceInput: ({ field, form, value: _value, onChange, responses, enduser }: FormInputProps<'multiple_choice'>) => JSX.Element;
+/** A Stripe question's custom price message with every {{PRICE}} replaced by `amount` (in cents) as dollars */
+export declare const fill_stripe_custom_price_message: (message: string, amount: number) => string;
 export declare const StripeInput: ({ field, value, onChange, setCustomerId, enduserId, form, responses, enduser }: FormInputProps<"Stripe"> & {
     setCustomerId: React.Dispatch<React.SetStateAction<string | undefined>>;
 }) => JSX.Element;
@@ -113,7 +115,7 @@ export declare const MedicationsInput: ({ field, value, onChange, form, ...props
 export declare const BelugaPatientPreferenceInput: ({ field, value: _value, onChange, form }: FormInputProps<'Beluga Patient Preference'>) => JSX.Element;
 export declare const contact_is_valid: (e: Partial<Enduser>) => "Email is invalid" | "Phone is invalid" | "Date of birth should be MM-DD-YYYY" | undefined;
 export declare const RelatedContactsInput: ({ field, value: _value, onChange, error: parentError, form, ...props }: FormInputProps<'Related Contacts'>) => JSX.Element;
-export declare const AppointmentBookingInput: ({ formResponseId, field, value, onChange, form, responses, goToPreviousField, isPreviousDisabled, enduserId, ...props }: FormInputProps<'Appointment Booking'>) => JSX.Element;
+export declare const AppointmentBookingInput: ({ formResponseId, field, untemplatedTitle, value, onChange, form, responses, goToPreviousField, isPreviousDisabled, enduserId, setBookedAppointmentJoinLink, ...props }: FormInputProps<'Appointment Booking'>) => JSX.Element;
 export declare const HeightInput: ({ field, value, onChange, form, ...props }: FormInputProps<'Height'>) => JSX.Element;
 export declare const include_current_url_parameters_if_templated: (url: string) => string;
 export declare const RedirectInput: ({ enduserId, groupId, groupInsance, rootResponseId, formResponseId, field, submit, value, onChange, responses, enduser, ...props }: FormInputProps<'Redirect'>) => JSX.Element | null;

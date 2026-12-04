@@ -226,6 +226,8 @@ export type OrganizationSettings = {
         dontRecordCallsToPhone?: string[];
         transcribeCalls?: boolean;
         transcribeVoicemails?: boolean;
+        copyCallRecordingsToFiles?: boolean;
+        deleteTwilioRecordingsAfterCopy?: boolean;
         summarizeCallRecordings?: boolean;
         summarizeCallRecordingsPrompt?: string;
         summarizeCallRecordingsMaxTokens?: number;
@@ -284,6 +286,16 @@ export type OrganizationSettings = {
          *  from travelling by SMS. Staff login, staff MFA, registration, password reset and the
          *  endusers.login password endpoint are all unaffected. */
         disablePhoneLogin?: boolean;
+        /** Turns off patient sign-in from the portal login page, by password and by login code, and
+         *  stops password reset emails. Off by default for existing and new organizations. Read from
+         *  the ROOT business organization, so a root admin's toggle also covers every
+         *  sub-organization's portal.
+         *
+         *  Unaffected: a portal link that already carries `?token=` still authenticates, and the code
+         *  step when such a link is reopened still works, so patients keep entering through the links
+         *  they are sent. Sessions that already exist are not ended, staff login is untouched, and
+         *  registration stays under disablePublicRegistration. */
+        disablePortalLogin?: boolean;
         hideNotesFromComposeForm?: boolean;
         showSalesforceId?: boolean;
         loopQueueCallSound?: boolean;
@@ -550,6 +562,7 @@ export interface Organization extends Organization_readonly, Organization_requir
     hasConnectedZendesk?: boolean;
     hasConnectedZus?: boolean;
     hasConnectedCanvas?: boolean;
+    hasConnectedOpenLoop?: boolean;
     canvasURL?: string;
     healthiePortalURL?: string;
     hasConnectedCandid?: boolean;
@@ -645,6 +658,7 @@ export interface Organization extends Organization_readonly, Organization_requir
     healthieMatchAcrossIntegrations?: boolean;
     enforceMFA?: boolean;
     accountSwitchingEnabled?: boolean;
+    oktaSatisfiesMFA?: boolean;
     analyticsIframes?: {
         title: string;
         iframeURL: string;
@@ -737,6 +751,7 @@ export interface ClientRecord extends RecordInfo {
 export interface SessionScopeContext {
     calendarEventId?: string;
     fileSecureName?: string;
+    visitId?: string;
 }
 export interface WithSessionConfinement {
     sessionScopes?: SessionScope[];
@@ -806,6 +821,8 @@ export interface UserSession extends Session, OrganizationLimits {
     actorEmail?: string;
     actorBusinessId?: string;
     allowedMFAMethods?: MFAMethod[];
+    switchOnly?: boolean;
+    signedInVia?: 'Okta';
 }
 export type StateCredentialInfo = {
     state: string;
@@ -953,6 +970,7 @@ export interface User extends User_required, User_readonly, User_updatesDisabled
     lockedOutUntil?: number;
     invalidateSessionsBefore?: Date;
     failedLoginAttempts?: number;
+    failedMFAAttempts?: number;
     elationUserId?: number;
     iOSBadgeCount?: number;
     doseSpotUserId?: string;
@@ -1762,6 +1780,7 @@ export interface MessageTemplateSnippet_required {
 export interface MessageTemplateSnippet_updatesDisabled {
 }
 export interface MessageTemplateSnippet extends MessageTemplateSnippet_readonly, MessageTemplateSnippet_required, MessageTemplateSnippet_updatesDisabled {
+    brandId?: string;
 }
 export interface File_readonly extends ClientRecord {
     secureName: string;
@@ -1773,6 +1792,7 @@ export interface File_readonly extends ClientRecord {
     externalId?: string;
     timestamp?: Date;
     confirmedAt?: Date;
+    fromPublicSession?: boolean;
 }
 export interface File_required {
     name: string;
@@ -2094,6 +2114,7 @@ export type FormFieldOptions = FormFieldValidation & {
     choices?: string[];
     optionDetails?: FormFieldOptionDetails[];
     canvasCodings?: CanvasCoding[];
+    openLoopValueType?: 'integer' | 'decimal';
     from?: number;
     to?: number;
     radio?: boolean;
@@ -2341,6 +2362,7 @@ export interface Form extends Form_readonly, Form_required, Form_updatesDisabled
     canvasId?: string;
     canvasQuestionId?: string;
     syncToOLH?: boolean;
+    syncToOLHPartnersAPI?: boolean;
     syncWithResponsesFromFormIds?: string[];
     scoresSync?: {
         score: string;
@@ -2354,6 +2376,7 @@ export interface Form extends Form_readonly, Form_required, Form_updatesDisabled
     syncAnswersAsHtml?: boolean;
     syncAddressAsPlainText?: boolean;
     hideAfterUnsubmittedInMS?: number;
+    hideUnsubmittedCreatedAtRange?: DateRange;
     hideFromCompose?: boolean;
     hideFromBulkSubmission?: boolean;
     enduserFieldsToAppendForSync?: string[];
@@ -2692,6 +2715,8 @@ export type FormResponseValue = {
     isHighlightedOnTimeline?: boolean;
     computedValueKey?: 'Height' | 'Weight' | 'Date of Birth' | "Gender" | "State";
     intakeField?: string;
+    openLoopCodings?: CanvasCoding[];
+    openLoopValueType?: 'integer' | 'decimal';
 };
 export type AnswerForType = {
     'email': FormResponseAnswerEmail['value'];
@@ -2827,6 +2852,7 @@ export interface FormResponse extends FormResponse_readonly, FormResponse_requir
     discussionRoomId?: string;
     formsort?: string;
     hideAfterUnsubmittedInMS?: number;
+    hideUnsubmittedCreatedAtRange?: DateRange;
     addenda?: Addendum[];
     canvasEncounterId?: string;
     pushedToPortalAt?: Date;
@@ -3095,6 +3121,7 @@ export type StripeCheckoutItem = {
 };
 export interface Purchase_readonly extends ClientRecord {
     formResponseIds?: string[];
+    stripeKey?: string;
 }
 export interface Purchase_required {
     title: string;
@@ -3185,6 +3212,7 @@ export interface CalendarEventTemplate extends CalendarEventTemplate_readonly, C
     apiOnly?: boolean;
     bufferStartMinutes?: number;
     bufferEndMinutes?: number;
+    dontBlockAvailability?: boolean;
     canvasCoding?: CanvasCoding;
     canvasReasonCoding?: CanvasCoding;
     tags?: string[];
@@ -3232,6 +3260,7 @@ export interface AppointmentLocation extends AppointmentLocation_readonly, Appoi
     healthieUseZoom?: boolean;
     instructions?: string;
     tags?: string[];
+    archivedAt?: Date | '';
 }
 export interface BookingRestrictions {
     templateId: string;
@@ -4469,6 +4498,7 @@ export interface PhoneCall extends PhoneCall_readonly, PhoneCall_required, Phone
     recordingURI?: string;
     recordingId?: string;
     recordingDurationInSeconds?: number;
+    recordingFileId?: string;
     transcriptionId?: string;
     conferenceId?: string;
     externalConferenceId?: string;
@@ -6166,24 +6196,6 @@ export interface EnduserEligibilityResult extends EnduserEligibilityResult_reado
         copayDescription: string;
     }[];
 }
-export interface AgentRecord_readonly extends ClientRecord {
-}
-export interface AgentRecord_required {
-    type: string;
-    title: string;
-    description: string;
-}
-export interface AgentRecord_updatesDisabled {
-}
-export interface AgentRecord extends AgentRecord_readonly, AgentRecord_required, AgentRecord_updatesDisabled {
-    pages?: string[];
-    content?: string;
-    url?: string;
-    embedding?: number[];
-    source?: string;
-    externalId?: string;
-    indexed?: boolean;
-}
 export interface Waitlist_readonly extends ClientRecord {
 }
 export interface Waitlist_required {
@@ -6467,7 +6479,6 @@ export type ModelForName_required = {
     ai_document_versions: AIDocumentVersion_required;
     ai_conversations: AIConversation_required;
     waitlists: Waitlist_required;
-    agent_records: AgentRecord_required;
     enduser_eligibility_results: EnduserEligibilityResult_required;
     integration_logs: IntegrationLog_required;
     organization_payments: OrganizationPayment_required;
@@ -6564,7 +6575,6 @@ export interface ModelForName_readonly {
     ai_document_versions: AIDocumentVersion_readonly;
     ai_conversations: AIConversation_readonly;
     waitlists: Waitlist_readonly;
-    agent_records: AgentRecord_readonly;
     enduser_eligibility_results: EnduserEligibilityResult_readonly;
     integration_logs: IntegrationLog_readonly;
     organization_payments: OrganizationPayment_readonly;
@@ -6661,7 +6671,6 @@ export interface ModelForName_updatesDisabled {
     ai_document_versions: AIDocumentVersion_updatesDisabled;
     ai_conversations: AIConversation_updatesDisabled;
     waitlists: Waitlist_updatesDisabled;
-    agent_records: AgentRecord_updatesDisabled;
     enduser_eligibility_results: EnduserEligibilityResult_updatesDisabled;
     integration_logs: IntegrationLog_updatesDisabled;
     organization_payments: OrganizationPayment_updatesDisabled;
@@ -6758,7 +6767,6 @@ export interface ModelForName extends ModelForName_required, ModelForName_readon
     ai_document_versions: AIDocumentVersion;
     ai_conversations: AIConversation;
     waitlists: Waitlist;
-    agent_records: AgentRecord;
     enduser_eligibility_results: EnduserEligibilityResult;
     integration_logs: IntegrationLog;
     organization_payments: OrganizationPayment;

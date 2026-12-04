@@ -1,4 +1,4 @@
-import { AllergyResponse, AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, EnduserRelationship, File, Form, FormField, FormFieldType, FormResponse, FormResponseAnswerAddress, FormResponseAnswerNumber, FormResponseAnswerString, FormResponseValue, FormResponseValueAnswer, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, MedicationResponse, Organization, OutOfOfficeBlock, Product, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Ticket, Timezone, TIMEZONES, USA_STATE_TO_TIMEZONE, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models"
+import { AllergyResponse, AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, EnduserRelationship, File, Form, FormField, FormFieldType, FormResponse, FormResponseAnswerAddress, FormResponseAnswerNumber, FormResponseAnswerString, FormResponseValue, FormResponseValueAnswer, FormScoring, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, MedicationResponse, Organization, OutOfOfficeBlock, Product, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Ticket, Timezone, TIMEZONES, USA_STATE_TO_TIMEZONE, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models"
 import { ADMIN_ROLE, ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME, CANVAS_TITLE, INSURANCE_RELATIONSHIPS, INSURANCE_RELATIONSHIPS_CANVAS, ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME, get_inverse_relationship_type, HEALTHIE_TITLE, MM_DD_YYYY_REGEX, READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME } from "@tellescope/constants"
 import sanitizeHtml from 'sanitize-html';
 import { DateTime } from "luxon"
@@ -3099,14 +3099,45 @@ export const field_can_autoadvance = ({ type, options } : Pick<FormField, 'type'
   if (type === 'Dropdown' && options?.radio) return true
   if (type === 'Appointment Booking') return true
   if (type === 'Stripe') return true
+  if (type === 'Chargebee') return true
 
   return false
 }
 export const field_can_autosubmit = ({ type, options } : Pick<FormField, 'type' | 'options'>) => {
   if (type === 'Appointment Booking') return true
   if (type === 'Stripe') return true
+  if (type === 'Chargebee') return true
 
   return false
+}
+
+/**
+ * Whether a Chargebee answer is good enough to auto-advance or auto-submit a form on.
+ *
+ * Purchase mode has no server-side confirmation available (the only success signal is the hosted
+ * page's second iframe load), so any recorded answer counts.
+ *
+ * Collect-payment-method-only mode does have one: ChargeebeeInput records { url: 'verified' } only
+ * after the API has confirmed a payment source on the Chargebee customer. A collect-only answer of
+ * any other shape -- notably the { url: '<checkout url>' } that was recorded on iframe load before
+ * that confirmation existed, which stays a valid stored answer -- must not progress the form.
+ *
+ * Every other field type is unaffected and always returns true, so callers can gate on this
+ * unconditionally alongside field_can_autoadvance / field_can_autosubmit.
+ *
+ * NB the 'verified' marker is client-asserted: whoever can write the form response can write it
+ * directly. It is safe here because it only drives client-side progression through the form and
+ * grants nothing. Never promote it to a server-side trust signal -- re-run
+ * chargebee_details({ verify: true }) instead.
+ */
+export const chargebee_answer_is_confirmed = (
+  { type, options } : Pick<FormField, 'type' | 'options'>,
+  value: unknown,
+) => {
+  if (type !== 'Chargebee') return true
+  if (!options?.chargebeeCollectPaymentMethodOnly) return true
+
+  return (value as { url?: string } | undefined)?.url === 'verified'
 }
 
 export const satisfies_vital_comparison = (comparison: VitalComparison, value: number) => {
@@ -3238,6 +3269,57 @@ export const append_current_utm_params = (targetURL: string) => {
   return targetURL
 }
 
+// Restart link for a public form's "Submit Again" button (thanks screen). Saved by the public form page
+// when a patient starts, read by ThanksMessage (v1 and v2). It never carries intake details: every
+// intake parameter is removed, whether typed or carried by a pre-filled link, so Submit Again opens a
+// blank intake and no patient detail is left in browser storage.
+export const PUBLIC_FORM_RESTART_URL_KEY = 'ts_form_restart_url'
+// The previous key: its values may hold the intake details of an earlier patient. Never read, only deleted.
+export const LEGACY_PUBLIC_FORM_RESTART_URL_KEY = 'ts_form_url'
+// Matched by exact key: a text match on `state=` would also hit `utm_state=`.
+export const PUBLIC_FORM_INTAKE_URL_PARAMS: readonly string[] = ['fname', 'lname', 'dob', 'email', 'phone', 'state', 'gender']
+
+/** The given address minus every intake parameter; other parameters are kept as they are. */
+export const public_form_restart_url = (href: string) => {
+  try {
+    const url = new URL(href)
+    // untouched when there is nothing to remove: deleting re-serializes the whole query string
+    if (!PUBLIC_FORM_INTAKE_URL_PARAMS.some(key => url.searchParams.has(key))) { return href }
+
+    for (const key of PUBLIC_FORM_INTAKE_URL_PARAMS) {
+      url.searchParams.delete(key)
+    }
+    return url.toString()
+  } catch(err) {
+    return undefined // not a parseable address: save nothing rather than something that may hold details
+  }
+}
+
+export const remove_legacy_public_form_restart_url = () => {
+  try {
+    window.localStorage.removeItem(LEGACY_PUBLIC_FORM_RESTART_URL_KEY)
+  } catch(err) { }
+}
+
+export const save_public_form_restart_url = (href: string) => {
+  try {
+    const url = public_form_restart_url(href)
+    if (url) {
+      window.localStorage.setItem(PUBLIC_FORM_RESTART_URL_KEY, url)
+    } else {
+      window.localStorage.removeItem(PUBLIC_FORM_RESTART_URL_KEY)
+    }
+  } catch(err) { }
+}
+
+/** The saved restart link, if any. Also deletes the legacy key, which is never read. */
+export const read_public_form_restart_url = (): string | undefined => {
+  remove_legacy_public_form_restart_url()
+  try {
+    return window.localStorage.getItem(PUBLIC_FORM_RESTART_URL_KEY) || undefined
+  } catch(err) { }
+}
+
 // added after initial implementation to solve for [Object object] bugs without introducing a breaking change
 export type ReplacementOptions = {
   objectToString?: 'json' | 'jsonEscaped',
@@ -3323,19 +3405,197 @@ export const replace_purchase_template_values = (s: string, purchase?: Omit<Purc
   return replaced
 }
 
+/** The existing object→string rule of this path, as a function so the fields branch reuses it. */
+const stringify_object_replacement = (value: any, options: ReplacementOptions) => (
+  options.objectToString === 'jsonEscaped'
+    ? JSON.stringify(JSON.stringify(value)).slice(1, -1)
+    : JSON.stringify(value)
+)
+
+/**
+ * Breaks a '{{' inside a substituted value so it cannot introduce a placeholder that a later pass
+ * resolves: this replacer is chained with replace_sms_/replace_snippet_/replace_enduser_ ones, and
+ * objectToString does no such neutralisation of its own. A zero-width space is used so the value
+ * still reads exactly as it was typed. Mirrors neutralize_template_braces in the API's
+ * message_templating.ts, which does the same for {{calendar_event.fields.*}} in messages.
+ *
+ * The value is neutralised including its boundaries, which matters here because the replace_sms_ and
+ * replace_snippet_ passes run AFTER this one over the whole assembled string: '{{{sms.message}}' as a
+ * value, two adjacent placeholders, or a lone '{' before one would each otherwise leave a live token
+ * for them to substitute into. Kept identical to its twin in the API's message_templating.ts.
+ */
+const neutralize_template_braces = (value: string, precededByOpenTemplate: boolean) => {
+  // Every '{' followed by another one, NOT every non-overlapping '{{' pair: replacing the pairs
+  // alone turns '{{{x}}' into '{<zwsp>{' + '{x}}', whose last two braces are a fresh '{{'.
+  const inner = value.replace(/\{(?=\{)/g, '{\u200B')
+
+  // The two braces that pair up need not both be inside the value, so the boundaries matter too:
+  //  - a value ENDING in '{' pairs with whatever follows it, which may be a literal '{' or the
+  //    first character of the next placeholder's value (two adjacent placeholders). Nothing can be
+  //    known about what follows, so this one is unconditional — and a value ending in a brace is
+  //    rare, where a JSON-stringified object value (the common case) never does.
+  //  - a value is unsafe at its LEADING boundary whenever the text already assembled in front of it
+  //    ends inside an unterminated '{{' — not merely when that text ends in a brace. The passes
+  //    chained after this one anchor on a literal prefix ('{{sms.', '{{snippet:', '{{secrets.') and
+  //    then consume to the next '}}', so an author who left '{{sms.' open in the template needs
+  //    nothing from the value but 'message}}' — or, with the value empty, nothing at all, the '}}'
+  //    coming from the author's own text after the placeholder. One zero-width space at the junction
+  //    defeats every one of them, because each pass compares or looks up the token's inner text
+  //    exactly. The caller decides this with ends_inside_open_template (in packages/public/utilities,
+  //    beside the webhook-path caller) over the assembled OUTPUT, which is not the same as the text
+  //    in front of the placeholder in the template.
+  return (
+    (precededByOpenTemplate ? '\u200B' : '')
+    + inner
+    + (inner.endsWith('{') ? '\u200B' : '')
+  )
+}
+
+/**
+ * Whether `before` — the output assembled so far — ends inside something a chained pass could still
+ * read as the opening of a template, so that a value appended to it can finish the token:
+ *  - an unterminated '{{' anywhere in the tail: '{{sms.' completed by a value of 'message}}', or by
+ *    the author's own 'message}}' after an empty one. Only the LAST '{{' can be completed by the
+ *    value, which is why it is the one examined; an earlier one is already closed off by the text
+ *    between it and the value.
+ *  - a lone trailing '{', which the value's own first character can turn into a '{{'.
+ */
+const ends_inside_open_template = (before: string) => {
+  const open = before.lastIndexOf('{{')
+  if (open !== -1 && before.indexOf('}}', open + 2) === -1) return true
+
+  return before.endsWith('{')
+}
+
+/**
+ * 16 random bytes as hex, from the platform CSPRNG wherever there is one — which is everywhere this
+ * package runs (browsers, and Node >= 19; this package's engines floor is 22.12). The Math.random
+ * fallback exists only so an exotic runtime degrades instead of throwing, and it is not a hole: a
+ * forged sentinel would have to be carried by one of the OTHER values spliced into the same string
+ * (an enduser field, an sms body, a snippet), all of which belong to the same tenant and most of
+ * which the forger would already control. Unforgeability is a second line; the first is that the
+ * value is simply not in the string while the passes run.
+ */
+const random_sentinel_token = () => {
+  const { crypto } = globalThis as { crypto?: { getRandomValues?: (space: Uint8Array) => Uint8Array } }
+  const bytes = (
+    crypto != null && typeof crypto.getRandomValues === 'function'
+      ? crypto.getRandomValues(new Uint8Array(16))
+      : Uint8Array.from({ length: 16 }, () => Math.floor(Math.random() * 256))
+  )
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Holds a substituted value out of the string until every chained pass has run, leaving a sentinel
+ * in its place.
+ *
+ * The webhook path composes replace_enduser_ -> replace_purchase_ -> replace_calendar_event_ ->
+ * replace_sms_ -> replace_secret_ -> replace_snippet_ (see send_automation_webhook in
+ * packages/private/api/api/v1/api.ts), and the passes after this one do not only resolve tokens,
+ * they DELETE them. That is why no guard which inspects the text in front of a value can be correct:
+ * a predecessor judged closed and safe ('{{sms.missing}}') is removed by a later pass, bringing
+ * whatever sat in front of IT up against the value, and neutralising braces inside the value cannot
+ * see that either. A value that is not in the string while those passes run cannot be read by any of
+ * them, under any composition.
+ *
+ * The webhook twin of field_value_sentinels in the API's message_templating.ts, which holds the same
+ * values out of a message body for the same reason. That one additionally keeps the plaintext and
+ * html copies in step and entity-escapes on the way back in; a webhook payload has one copy and no
+ * html, so this one is hold + expand and nothing else.
+ */
+export const field_value_sentinels = () => {
+  const values: string[] = []
+  // Per holder, so a sentinel can only ever match one minted by THIS call: a NUL-wrapped number
+  // alone could collide with a literal one carried by some other value in the same string. The token
+  // is fixed-length hex deliberately — a bare Math.random().toString(36).slice(2) is '' when
+  // Math.random() returns 0, and a zero-length token degenerates the sentinel into exactly the
+  // ambiguous form this avoids. Not an ObjectId either: its bytes are inferable from any _id the API
+  // has ever returned.
+  const token = random_sentinel_token()
+  const sentinelExp = new RegExp(`\u0000${token}(\\d+)\u0000`, 'g')
+
+  return {
+    /** Records `value` and returns the sentinel that stands in for it until expand() runs. */
+    hold: (value: string) => {
+      // a NUL inside the value would make a sentinel ambiguous, and no held value needs one
+      values.push(value.replace(/\u0000/g, ''))
+      return `\u0000${token}${values.length - 1}\u0000`
+    },
+    /**
+     * Splices every held value back in. Call it once, after the LAST pass over the string and before
+     * anything parses or validates it: a literal NUL is invalid inside a JSON string (so a body
+     * expanded after JSON.parse would never parse at all), and an unexpanded url would be validated
+     * as a host nobody is ever going to be sent to.
+     */
+    expand: (s: string) => {
+      const expanded = s.replace(
+        sentinelExp,
+        // a replacer function, so a '$&' / '$`' / "$'" / '$$' inside a held value is never expanded
+        (match, index) => values[Number(index)] ?? match, // out of range: not one of ours
+      )
+
+      // Anything NUL-delimited left over is not this holder's, so it is dropped rather than emitted:
+      // a NUL reaching an http header makes Node throw ERR_INVALID_CHAR, failing the whole request
+      // with nothing to show for it.
+      return expanded.replace(/\u0000/g, '')
+    },
+  }
+}
+
+/**
+ * The patient-typed values on this path. Held out of the string when the caller passes a holder —
+ * the only defence that survives a later pass deleting a token, see field_value_sentinels — and
+ * otherwise neutralised in place against the text already assembled in front of them.
+ *
+ * A held value is neutralised as well, which message_templating.ts also does for the same reason: it
+ * costs nothing once the value is out of the string, and it keeps a payload rendering what it
+ * rendered before holding existed, down to the zero-width space inside a '{{' a patient typed. Not
+ * byte for byte in every case — the LEADING pad is deliberately dropped, since with the value out of
+ * the string there is no longer a boundary for it to defend, so a value that would have been padded
+ * now renders one invisible character shorter.
+ *
+ * (The zero-width space is also the reason a '{{' typed into a calendar field makes an outbound
+ * webhook HEADER throw ERR_INVALID_CHAR: U+200B is outside latin1 and Node rejects it. That predates
+ * holding, and dropping neutralisation on the held path would fix it — left alone deliberately,
+ * because it would also change what every existing payload renders, which is not this change's
+ * business.)
+ */
+const hold_or_neutralize = (
+  replacement: string,
+  options: { hold?: (value: string) => string },
+  replaced: string,
+) => (
+  options.hold
+    ? options.hold(neutralize_template_braces(replacement, false))
+    : neutralize_template_braces(replacement, ends_inside_open_template(replaced))
+)
+
 export const replace_calendar_event_template_values = (
   s: string,
   event?: (Pick<CalendarEvent, 'title' | 'startTimeInMS' | 'durationInMinutes'
     | 'type' | 'source' | 'externalId' | 'references' | 'videoURL' | 'externalVideoURL'
-    | 'instructions' | 'timezone'> & { _id?: any }) | null,
-  options: ReplacementOptions = {},
+    | 'instructions' | 'timezone' | 'fields'> & { _id?: any }) | null,
+  options: ReplacementOptions & {
+    /**
+     * Holds every {{calendar_event.fields.*}} value out of the returned string, leaving a sentinel in
+     * its place — see field_value_sentinels, and the sendWebhook action for the chain that needs it.
+     * The caller expands after its LAST pass. Without it a value is spliced in neutralised, which is
+     * safe on its own but not against a later pass that deletes a token in front of it.
+     *
+     * Deliberately on this signature rather than on ReplacementOptions, which is shared with
+     * replacers that would silently ignore it.
+     */
+    hold?: (value: string) => string,
+  } = {},
 ) => {
   if (!event) return s
   if (typeof s !== 'string') return s
 
   let i = 0
   let start = 0
-  let templates = [] as { match: string, replacement: string }[]
+  let cursor = 0 // how far into `s` has been copied into `replaced`
+  let replaced = ''
   while (i < 100) {
     i++
 
@@ -3347,6 +3607,12 @@ export const replace_calendar_event_template_values = (
 
     const match = s.substring(start, end + 2) // +2 accounts for '}}'
     const field = match.replace('{{calendar_event.', '').replace('}}', '')
+
+    // Appended before the branches below, not with the replacement after them, because the brace
+    // guard in the fields branch reads the last character of `replaced` and that character may be
+    // the author's own text sitting between the previous placeholder and this one.
+    replaced += s.substring(cursor, start)
+    cursor = start
 
     let replacement = ''
 
@@ -3360,30 +3626,98 @@ export const replace_calendar_event_template_values = (
       replacement = (event as any)?._id?.toString() || ''
     } else if (field === 'start') {
       try { replacement = new Date(event.startTimeInMS).toISOString() } catch { replacement = '' }
+    } else if (field.startsWith('fields.')) {
+      // Everything after 'fields.' is the key, so it may contain dots as well as spaces:
+      // {{calendar_event.fields.Reason.Detail}} reads event.fields['Reason.Detail']. Only
+      // event.fields is indexed, so no document-root field is reachable by name through it.
+      const key = field.slice('fields.'.length)
+      const fields = event.fields as Indexable | undefined
+      // own properties only — see the matching guard in the API's message_templating.ts
+      const rawValue = (
+        key && fields && Object.prototype.hasOwnProperty.call(fields, key)
+          ? fields[key]
+          : undefined
+      )
+      const value = (
+        Array.isArray(rawValue) && rawValue.length === 1
+          ? rawValue[0]
+          : rawValue
+      )
+
+      if (value === undefined || value === null) {
+        replacement = ''
+      } else if (value instanceof Date) {
+        try {
+          replacement = DateTime.fromJSDate(value).toLocaleString({
+            ...DateTime.DATETIME_SHORT,
+            timeZone: event.timezone || 'America/New_York',
+            timeZoneName: 'short',
+          })
+        } catch { replacement = '' }
+      } else if (typeof value === 'object') {
+        // The same shapes the API's message templating unwraps, so a value reads the same in a
+        // webhook payload as it does in the email the journey sent alongside it. Anything else
+        // stringifies through the caller's existing objectToString option.
+        const unwrapped = (
+          typeof (value as any).text === 'string' ? (value as any).text
+          : 'value' in (value as object) ? (value as any).value
+          : value
+        )
+        replacement = (
+          unwrapped === null || unwrapped === undefined ? ''
+          : typeof unwrapped === 'object' ? stringify_object_replacement(unwrapped, options)
+          : unwrapped.toString()
+        )
+      } else {
+        replacement = value.toString()
+      }
+
+      // No HTML escaping here, and strings stay raw as {{calendar_event.title}}'s does: a value
+      // containing a '"' can still break a rawJSONBody, which then degrades to {} through its
+      // safeJSONParse fallback. Accepted over diverging from every other token on this path.
+      //
+      // `replaced` already holds everything that will precede this value, so it is what decides
+      // whether the value can finish a token someone else started. Deliberately not s[start - 1],
+      // which was this check until a review found the hole: the text in front of the placeholder in
+      // the TEMPLATE is not the text in front of the value in the OUTPUT, because an earlier
+      // placeholder that resolved to '' takes its own '}}' away with it.
+      replacement = hold_or_neutralize(replacement, options, replaced)
     } else {
       const value = (event as any)[field]
       if (value == null) {
         replacement = ''
       } else if (typeof value === 'object') {
-        replacement = options.objectToString === 'jsonEscaped'
-          ? JSON.stringify(JSON.stringify(value)).slice(1, -1)
-          : JSON.stringify(value)
+        replacement = stringify_object_replacement(value, options)
       } else {
         replacement = value.toString()
       }
+
+      // The keyless {{calendar_event.fields}} lands here and JSON-dumps the whole bag, which is
+      // patient-typed just as {{calendar_event.fields.<key>}} is: a stored '{{sms.message}}' comes
+      // out of JSON.stringify as a live token for the replace_sms_ pass. Neutralised for that
+      // reason only, and it costs the dump almost nothing — well-formed JSON never puts a '{'
+      // directly after another one, so a bag with no braces in its values stringifies byte for byte
+      // as before, unless the assembled output ends with a '{' (which is exactly the pair that has
+      // to be broken, and takes the leading pad for the same reason any other value would).
+      if (field === 'fields') {
+        replacement = hold_or_neutralize(replacement, options, replaced)
+      }
     }
 
-    templates.push({ match, replacement })
-
-    start = end + 2
+    // One pass, appending as it goes, rather than collecting every {match, replacement} and running
+    // String.replace for each afterwards. Three reasons, all of them things that bit this function:
+    //  - the brace guard above needs the character that really precedes the value in the output,
+    //    which a second pass over the original string cannot give it;
+    //  - String.replace expands '$&', '$`', "$'" and '$$' in a replacement, so a value containing
+    //    one was spliced wrong (a title of 'Pay $& now' re-inserted the literal placeholder);
+    //  - it replaces the LEFTMOST occurrence, which may be inside a value already substituted
+    //    rather than the placeholder it was collected for.
+    replaced += replacement
+    start = cursor = end + 2
   }
 
-  let replaced = s.toString()
-  for (const { match, replacement } of templates) {
-    replaced = replaced.replace(match, replacement)
-  }
-
-  return replaced
+  // everything after the last placeholder, and the whole string when there was none
+  return replaced + s.substring(cursor)
 }
 
 export const replace_medication_template_values = (s: string, medication?: Omit<EnduserMedication, 'id'> | null) => {
@@ -3488,6 +3822,38 @@ const escape_html_text = (s: string) => s
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;')
 
+/**
+ * The prefix of a form-score token, e.g. `{{form_response.score.PHQ-9 Total}}`. Exported so the form
+ * editor offers exactly the string {@link replace_form_field_template_values} looks for.
+ */
+export const FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = '{{form_response.score.'
+
+export const form_response_score_template = (title: string) => (
+  `${FORM_RESPONSE_SCORE_TEMPLATE_PREFIX}${title}}}`
+)
+
+/**
+ * Undoes the HTML escaping a rich-text description applies to the *name* inside a score token.
+ *
+ * A field's htmlDescription is produced by draftjs-to-html (the WYSIWYG in the form editor), which
+ * escapes the text it is given: a score titled `Mood & Anxiety` is stored as
+ * `{{form_response.score.Mood &amp; Anxiety}}`, which would never match the configured title. Only the
+ * token's title is passed through here — never the surrounding HTML, which must stay escaped.
+ *
+ * `&amp;` is decoded last so an author who literally typed `&amp;lt;` gets `&lt;` rather than `<`.
+ *
+ * It runs on the plain-text title/description paths too, where nothing escapes anything, so a scoring
+ * row whose title literally contains an entity string (`A&amp;B`) cannot be matched from a plain-text
+ * token. Accepted: a score named for an HTML entity is far less likely than one containing `&`.
+ */
+const decode_html_entities_in_token_name = (s: string) => s
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+
 export const replace_form_field_template_values = (
   s: string,
   options: {
@@ -3504,12 +3870,19 @@ export const replace_form_field_template_values = (
      * escapes already), where escaping here would corrupt the output — e.g. a name containing `&`.
      */
     escapeHTMLValues?: boolean,
+    /**
+     * The form's configured scoring rules, which enable `{{form_response.score.<title>}}` in field
+     * text. Resolved against `responses`, so the token shows the running value of the response being
+     * filled — there is no cross-response lookup, and `form.realTimeScoring` is irrelevant here (it
+     * governs only the running-score banner).
+     */
+    scoring?: FormScoring[],
   }
 ) => {
   if (!s) return s
   if (typeof s !== 'string') return s
 
-  const { enduser, responses = [], escapeNewlinesAsHTMLBreaks, escapeHTMLValues } = options
+  const { enduser, responses = [], escapeNewlinesAsHTMLBreaks, escapeHTMLValues, scoring } = options
 
   let i = 0
   let start = 0
@@ -3618,6 +3991,66 @@ export const replace_form_field_template_values = (
     })
 
     start = end + 2
+  }
+
+  // {{form_response.score.<title>}} — the running value of a configured form score, resolved from the
+  // answers given so far. Deliberately independent of form.realTimeScoring, which governs only the
+  // running-score banner, and of the form version.
+  if (s.indexOf(FORM_RESPONSE_SCORE_TEMPLATE_PREFIX) !== -1) {
+    const calculated = (
+      scoring?.length
+        ? calculate_form_scoring({ response: { responses }, form: { scoring } })
+        : undefined
+    )
+
+    // Seeded from form.scoring rather than from the calculated list: calculate_form_scoring returns
+    // undefined until some rule matches, and a configured score nothing has contributed to must
+    // render 0. Keys are trimmed and lowercased because the token is hand-typed; where two scoring
+    // rows' titles differ only in case, the first row in form.scoring wins.
+    const valueForTitle: Record<string, number> = {}
+    for (const rule of scoring ?? []) {
+      const key = rule.title?.trim().toLowerCase()
+      if (!key) continue
+      if (valueForTitle[key] !== undefined) continue // first match wins
+
+      valueForTitle[key] = calculated?.find(c => c.title === rule.title)?.value ?? 0
+    }
+
+    let scoreIterations = 0
+    let scoreStart = 0
+    while (scoreIterations < 100) {
+      scoreIterations++
+
+      scoreStart = s.indexOf(FORM_RESPONSE_SCORE_TEMPLATE_PREFIX, scoreStart)
+      if (scoreStart === -1) break
+
+      const scoreEnd = s.indexOf('}}', scoreStart)
+      if (scoreEnd === -1) break
+
+      const match = s.substring(scoreStart, scoreEnd + 2) // +2 accounts for '}}'
+      const title = match.substring(FORM_RESPONSE_SCORE_TEMPLATE_PREFIX.length, match.length - 2)
+      const value = valueForTitle[decode_html_entities_in_token_name(title).trim().toLowerCase()]
+
+      // A title matching no scoring row renders as the empty string, as an unknown {{enduser.*}} does.
+      // String(value), with no rounding — every other token substitutes the value as it stands.
+      let replacement = value === undefined ? '' : String(value)
+
+      // Both are no-ops for a number, and are applied only so this path cannot drift from the
+      // {{enduser.*}} path above if the substituted value type ever widens.
+      if (escapeHTMLValues) {
+        replacement = escape_html_text(replacement)
+      }
+      if (escapeNewlinesAsHTMLBreaks) {
+        replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />')
+      }
+
+      templates.push({
+        match,
+        replacement
+      })
+
+      scoreStart = scoreEnd + 2
+    }
   }
 
   let replaced = s.toString()
@@ -3963,7 +4396,21 @@ export const enduser_insurance_string = (i?: EnduserInsurance) => !i ? '' : (
 )
 
 export const should_show_unsubmitted_form_response_for_interval = (fr: FormResponse & { createdAt: any }) => {
-  if (!fr.createdAt) return false 
+  if (!fr.createdAt) return false
+
+  // independent of (AND-ed with) the interval below; open-ended when only one side is set
+  // submitted responses stay visible, since they were created by the same buggy form but completed anyway
+  const range = fr.hideUnsubmittedCreatedAtRange
+  if (!fr.submittedAt && (range?.from || range?.to)) {
+    const createdAt = new Date(fr.createdAt).getTime()
+    if (
+      (!range.from || createdAt >= new Date(range.from).getTime())
+      && (!range.to || createdAt <= new Date(range.to).getTime())
+    ) {
+      return false
+    }
+  }
+
   if (typeof fr.hideAfterUnsubmittedInMS !== 'number') return true
   if (fr.hideAfterUnsubmittedInMS === -1) return true
   if (new Date(fr.createdAt).getTime() + fr.hideAfterUnsubmittedInMS > Date.now()) return true

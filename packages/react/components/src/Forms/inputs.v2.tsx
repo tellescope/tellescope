@@ -1301,7 +1301,7 @@ export const MultipleChoiceInput = ({ field, form, value: _value, onChange, resp
               const isSelected = !!value?.includes(c) && c !== otherString
 
               return (
-                <Box key={i} sx={{ width: '100%' }}>
+                <Box key={`${field.id}-${i}`} sx={{ width: '100%' }}>
                   <Box
                     sx={{
                       display: 'flex',
@@ -1315,8 +1315,12 @@ export const MultipleChoiceInput = ({ field, form, value: _value, onChange, resp
                       cursor: 'pointer',
                       backgroundColor: 'transparent',
                       boxSizing: 'border-box',
-                      '&:hover': {
-                        backgroundColor: (theme: any) => `${theme.palette.primary.main}14`,
+                      // Gated to devices with a real hover: touch browsers keep :hover on the last tapped element
+                      // ("sticky hover"), which made an unselected option look pre-selected after auto-advance
+                      '@media (hover: hover)': {
+                        '&:hover': {
+                          backgroundColor: (theme: any) => `${theme.palette.primary.main}14`,
+                        },
                       },
                     }}
                     onClick={() => handleChange(value?.includes(c) ? [] : [c], field.id)}
@@ -1341,7 +1345,7 @@ export const MultipleChoiceInput = ({ field, form, value: _value, onChange, resp
             const hasDescription = !!description
 
             return (
-              <Grid xs={12} key={i}>
+              <Grid xs={12} key={`${field.id}-${i}`}>
                 <Box sx={{ width: '100%' }}>
                   <Box
                     sx={{

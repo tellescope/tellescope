@@ -97,7 +97,6 @@ export type AllergyCode = ServerModelForName['allergy_codes']
 export type IntegrationLog = ServerModelForName['integration_logs']
 export type OrganizationPayment = ServerModelForName['organization_payments']
 export type EnduserEligibilityResult = ServerModelForName['enduser_eligibility_results']
-export type AgentRecord = ServerModelForName['agent_records']
 export type Waitlist = ServerModelForName['waitlists']
 export type AIConversation = ServerModelForName['ai_conversations']
 export type AIDocument = ServerModelForName['ai_documents']
@@ -279,6 +278,7 @@ export interface MFATOTPSecret extends InternalBusinessRecord {
   encryptedSecret: string, // AES-256-GCM "<iv>.<ciphertext>.<authTag>" (base64)
   verifiedAt?: Date, // unset = pending enrollment (not yet confirmed with a valid code)
   lastUsedTimestep?: number, // replay protection: reject codes from timesteps <= this value
+  beganWithCode?: boolean, // begun on an account that already had a method, after a current code was accepted
 }
 
 export interface CustomAggregation extends InternalBusinessRecord {

@@ -144,18 +144,25 @@ var defaultQueries = function (s, n) {
     return {
         createOne: function (o) { return s._POST("/v1/".concat(singularName), o); },
         createSome: function (os, o) { return s._POST("/v1/".concat(safeName), __assign({ create: os }, o)); },
-        getOne: function (argument, mdbFilter) { return ((typeof argument === 'string' && argument !== '')
-            ? s._GET("/v1/".concat(singularName, "/").concat(argument))
-            : s._GET("/v1/".concat(singularName), { filter: argument, mdbFilter: mdbFilter })); },
+        getOne: function (argument, mdbFilter) { return __awaiter(void 0, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, ((typeof argument === 'string' && argument !== '')
+                        ? s._GET("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(argument)))
+                        : s._GET("/v1/".concat(singularName), { filter: argument, mdbFilter: mdbFilter }))];
+            });
+        }); },
         getSome: function (o) { return s._GET("/v1/".concat(safeName), o); },
         getByIds: function (o) { return s._POST("/v1/".concat(safeName, "/bulk-read"), o); },
-        updateOne: function (id, updates, options, _overrideUnique) { return s._PATCH("/v1/".concat(singularName, "/").concat(id), { updates: updates, options: options, _overrideUnique: _overrideUnique }); },
-        deleteOne: function (id) { return s._DELETE("/v1/".concat(singularName, "/").concat(id)); },
+        updateOne: function (id, updates, options, _overrideUnique) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+            return [2 /*return*/, s._PATCH("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(id)), { updates: updates, options: options, _overrideUnique: _overrideUnique })];
+        }); }); },
+        deleteOne: function (id) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+            return [2 /*return*/, s._DELETE("/v1/".concat(singularName, "/").concat((0, session_1.id_path_segment)(id)))];
+        }); }); },
     };
 };
 exports.defaultQueries = defaultQueries;
 var loadDefaultQueries = function (s) { return ({
-    agent_records: (0, exports.defaultQueries)(s, 'agent_records'),
     form_groups: (0, exports.defaultQueries)(s, 'form_groups'),
     automation_triggers: (0, exports.defaultQueries)(s, 'automation_triggers'),
     availability_blocks: (0, exports.defaultQueries)(s, 'availability_blocks'),
@@ -433,18 +440,24 @@ var Session = /** @class */ (function (_super) {
         // queries.journeys.update_state = ({id, name, updates}) => this._PATCH(`/v1/journey/${id}/state/${name}`, { updates })
         queries.journeys.delete_states = function (_a) {
             var id = _a.id, states = _a.states;
-            return _this._DELETE("/v1/journey/".concat(id, "/states"), { states: states });
+            return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_b) {
+                return [2 /*return*/, this._DELETE("/v1/journey/".concat((0, session_1.id_path_segment)(id), "/states"), { states: states })];
+            }); });
         };
         queries.journeys.handle_incoming_communication = function (a) { return (_this._POST("/v1".concat(schema_1.schema.journeys.customActions.handle_incoming_communication.path), a)); };
         queries.journeys.get_journey_statistics = function (a) { return _this._GET("/v1".concat(schema_1.schema.journeys.customActions.get_journey_statistics.path), a); };
         queries.api_keys.get_organization_api_keys = function () { return _this._GET("/v1".concat(schema_1.schema.api_keys.customActions.get_organization_api_keys.path)); };
         queries.api_keys.update_organization_api_key = function (_a) {
             var id = _a.id, description = _a.description;
-            return _this._PATCH("/v1/organization-api-key/".concat(id), { description: description });
+            return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_b) {
+                return [2 /*return*/, this._PATCH("/v1/organization-api-key/".concat((0, session_1.id_path_segment)(id)), { description: description })];
+            }); });
         };
         queries.api_keys.delete_organization_api_key = function (_a) {
             var id = _a.id;
-            return _this._DELETE("/v1/organization-api-key/".concat(id));
+            return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_b) {
+                return [2 /*return*/, this._DELETE("/v1/organization-api-key/".concat((0, session_1.id_path_segment)(id)))];
+            }); });
         };
         queries.user_logs.restore_deleted = function (a) { return _this._POST("/v1".concat(schema_1.schema.user_logs.customActions.restore_deleted.path), a); };
         queries.enduser_orders.get_available_tests = function (a) { return _this._GET("/v1".concat(schema_1.schema.enduser_orders.customActions.get_available_tests.path), a); };
@@ -465,10 +478,8 @@ var Session = /** @class */ (function (_super) {
         queries.endusers.push = function (a) { return _this._POST("/v1".concat(schema_1.schema.endusers.customActions.push.path), a); };
         queries.endusers.bulk_update = function (a) { return _this._PATCH("/v1".concat(schema_1.schema.endusers.customActions.bulk_update.path), a); };
         queries.endusers.bulk_assignment = function (a) { return _this._PATCH("/v1".concat(schema_1.schema.endusers.customActions.bulk_assignment.path), a); };
-        queries.endusers.get_report = function (a) { return _this._GET("/v1/".concat(schema_1.schema.endusers.customActions.get_report.path), a); };
         queries.endusers.related_contacts_report = function (a) { return _this._GET("/v1/".concat(schema_1.schema.endusers.customActions.related_contacts_report.path), a); };
         queries.endusers.get_engagement_statistics = function (a) { return _this._GET("/v1/".concat(schema_1.schema.endusers.customActions.get_engagement_statistics.path), a); };
-        queries.endusers.get_engagement_statistics_by_userId = function (a) { return _this._GET("/v1/".concat(schema_1.schema.endusers.customActions.get_engagement_statistics_by_userId.path), a); };
         queries.endusers.sync_zendesk = function (a) { return _this._POST("/v1".concat(schema_1.schema.endusers.customActions.sync_zendesk.path), a); };
         queries.endusers.get_journeys_report = function (a) { return _this._POST("/v1".concat(schema_1.schema.endusers.customActions.get_journeys_report.path), a); };
         queries.endusers.check_eligibility = function (a) { return _this._POST("/v1".concat(schema_1.schema.endusers.customActions.check_eligibility.path), a); };
@@ -516,10 +527,6 @@ var Session = /** @class */ (function (_super) {
         queries.form_responses.chargebee_details = function (args) { return _this._GET("/v1".concat(schema_1.schema.form_responses.customActions.chargebee_details.path), args); };
         queries.form_responses.push_to_EHR = function (args) { return _this._POST("/v1".concat(schema_1.schema.form_responses.customActions.push_to_EHR.path), args); };
         queries.form_responses.create_canvas_note = function (args) { return _this._POST("/v1".concat(schema_1.schema.form_responses.customActions.create_canvas_note.path), args); };
-        queries.form_responses.get_report = function (a) { return _this._POST("/v1/".concat(schema_1.schema.form_responses.customActions.get_report.path), a); };
-        queries.form_responses.get_enduser_statistics = function (a) { return _this._POST("/v1/".concat(schema_1.schema.form_responses.customActions.get_enduser_statistics.path), a); };
-        queries.form_responses.get_enduser_statistics_by_submitter = function (a) { return _this._POST("/v1/".concat(schema_1.schema.form_responses.customActions.get_enduser_statistics_by_submitter.path), a); };
-        queries.form_responses.get_related_forms_report = function (a) { return _this._POST("/v1/".concat(schema_1.schema.form_responses.customActions.get_related_forms_report.path), a); };
         queries.form_responses.get_distribution_report = function (a) { return _this._POST("/v1/".concat(schema_1.schema.form_responses.customActions.get_distribution_report.path), a); };
         // need arraybuffer response type, see tests.ts
         // queries.form_responses.generate_pdf = (args) => (
@@ -531,7 +538,6 @@ var Session = /** @class */ (function (_super) {
         queries.files.file_download_URL = function (a) { return _this._GET('/v1/file-download-URL', a); };
         queries.files.run_ocr = function (a) { return _this._POST("/v1".concat(schema_1.schema.files.customActions.run_ocr.path), a); };
         queries.files.push = function (a) { return _this._POST("/v1".concat(schema_1.schema.files.customActions.push.path), a); };
-        queries.chat_rooms.join_room = function (a) { return _this._POST('/v1/join-chat-room', a); };
         queries.chat_rooms.display_info = function (a) { return _this._GET("/v1".concat(schema_1.schema.chat_rooms.customActions.display_info.path), a); };
         queries.chat_rooms.mark_read = function (a) { return _this._POST("/v1".concat(schema_1.schema.chat_rooms.customActions.mark_read.path), a); };
         queries.chat_rooms.send_healthie_chat = function (a) { return _this._POST("/v1".concat(schema_1.schema.chat_rooms.customActions.send_healthie_chat.path), a); };
@@ -548,12 +554,10 @@ var Session = /** @class */ (function (_super) {
         queries.webhooks.update = function (a) { return _this._PATCH('/v1/update-webhooks', a); };
         queries.webhooks.send_automation_webhook = function (a) { return _this._POST("/v1".concat(schema_1.schema.webhooks.customActions.send_automation_webhook.path), a); };
         queries.webhooks.get_configuration = function (a) { return _this._GET("/v1".concat(schema_1.schema.webhooks.customActions.get_configuration.path), a); };
-        queries.user_notifications.send_user_email_notification = function (a) { return _this._POST("/v1".concat(schema_1.schema.user_notifications.customActions.send_user_email_notification.path), a); },
-            queries.user_notifications.bulk_update = function (a) { return _this._POST("/v1".concat(schema_1.schema.user_notifications.customActions.bulk_update.path), a); },
+        queries.user_notifications.bulk_update = function (a) { return _this._POST("/v1".concat(schema_1.schema.user_notifications.customActions.bulk_update.path), a); },
             queries.post_likes.create = function (args) { return _this._POST("/v1".concat(schema_1.schema.post_likes.customActions.create.path), args); };
         queries.post_likes.unlike_post = function (args) { return _this._POST("/v1".concat(schema_1.schema.post_likes.customActions.unlike_post.path), args); };
         queries.organizations.get_theme = function (a) { return _this._GET("/v1/".concat(schema_1.schema.organizations.publicActions.get_theme.path), a); };
-        queries.organizations.create_suborganization = function (a) { return _this._POST("/v1/".concat(schema_1.schema.organizations.customActions.create_suborganization.path), a); };
         queries.organizations.create_and_join = function (a) { return _this._POST("/v1".concat(schema_1.schema.organizations.customActions.create_and_join.path), a); };
         queries.organizations.add_athena_subscription = function (a) { return _this._POST("/v1".concat(schema_1.schema.organizations.customActions.add_athena_subscription.path), a); };
         queries.organizations.sync_athena_subscription = function (a) { return _this._POST("/v1".concat(schema_1.schema.organizations.customActions.sync_athena_subscription.path), a); };
@@ -595,7 +599,6 @@ var Session = /** @class */ (function (_super) {
         queries.calendar_events.generate_zoom_meeting = function (a) { return _this._POST("/v1/".concat(schema_1.schema.calendar_events.customActions.generate_zoom_meeting.path), a); };
         queries.calendar_events.change_zoom_host = function (a) { return _this._POST("/v1/".concat(schema_1.schema.calendar_events.customActions.change_zoom_host.path), a); };
         queries.calendar_events.get_report = function (a) { return _this._POST("/v1".concat(schema_1.schema.calendar_events.customActions.get_report.path), a); };
-        queries.calendar_events.get_enduser_report = function (a) { return _this._POST("/v1".concat(schema_1.schema.calendar_events.customActions.get_enduser_report.path), a); };
         queries.calendar_events.get_status_report = function (a) { return _this._POST("/v1".concat(schema_1.schema.calendar_events.customActions.get_status_report.path), a); };
         queries.calendar_events.get_appointment_availability = function (a) { return _this._GET("/v1".concat(schema_1.schema.calendar_events.customActions.get_appointment_availability.path), a); };
         queries.calendar_events.push = function (a) { return _this._POST("/v1".concat(schema_1.schema.calendar_events.customActions.push.path), a); };
@@ -603,7 +606,6 @@ var Session = /** @class */ (function (_super) {
         // this returns an array buffer, avoid using for copy + paste
         queries.calendar_events.download_ics_file = function (a) { return _this._GET("/v1".concat(schema_1.schema.calendar_events.customActions.download_ics_file.path), a, true, { responseType: 'arraybuffer' }); };
         // 
-        queries.phone_calls.get_report = function (a) { return _this._GET("/v1/".concat(schema_1.schema.phone_calls.customActions.get_report.path), a); };
         queries.phone_calls.authenticate_calling = function (a) { return _this._POST("/v1".concat(schema_1.schema.phone_calls.customActions.authenticate_calling.path), a); };
         queries.phone_calls.upgrade_to_conference = function (a) { return _this._POST("/v1".concat(schema_1.schema.phone_calls.customActions.upgrade_to_conference.path), a); };
         queries.phone_calls.cold_transfer = function (a) { return _this._POST("/v1".concat(schema_1.schema.phone_calls.customActions.cold_transfer.path), a); };
@@ -615,11 +617,7 @@ var Session = /** @class */ (function (_super) {
         queries.phone_calls.delete_recordings = function (a) { return _this._POST("/v1".concat(schema_1.schema.phone_calls.customActions.delete_recordings.path), a); };
         queries.phone_calls.get_number_report = function (a) { return _this._GET("/v1".concat(schema_1.schema.phone_calls.customActions.get_number_report.path), a); };
         queries.templates.get_templated_message = function (a) { return _this._POST("/v1/".concat(schema_1.schema.templates.customActions.get_templated_message.path), a); };
-        queries.templates.get_suggested_reply = function (a) { return _this._POST("/v1/".concat(schema_1.schema.templates.customActions.get_suggested_reply.path), a); };
-        queries.templates.create_embedding = function (a) { return _this._POST("/v1/".concat(schema_1.schema.templates.customActions.create_embedding.path), a); };
-        queries.templates.embedding_search = function (a) { return _this._POST("/v1/".concat(schema_1.schema.templates.customActions.embedding_search.path), a); };
         queries.analytics_frames.get_result_for_query = function (a) { return _this._GET("/v1".concat(schema_1.schema.analytics_frames.customActions.get_result_for_query.path), a); };
-        queries.analytics_frames.get_custom_report = function (a) { return _this._GET("/v1".concat(schema_1.schema.analytics_frames.customActions.get_custom_report.path), a); };
         queries.analytics_frames.custom_aggregation = function (a) { return _this._POST("/v1".concat(schema_1.schema.analytics_frames.customActions.custom_aggregation.path), a); };
         queries.analytics_frames.update_indexes = function (a) { return _this._PATCH("/v1".concat(schema_1.schema.analytics_frames.customActions.update_indexes.path), a); };
         queries.inbox_threads.build_threads = function (a) { return _this._POST("/v1/".concat(schema_1.schema.inbox_threads.customActions.build_threads.path), a); };
@@ -628,8 +626,6 @@ var Session = /** @class */ (function (_super) {
         queries.availability_blocks.update_order = function (a) { return _this._POST("/v1/".concat(schema_1.schema.availability_blocks.customActions.update_order.path), a); };
         queries.availability_blocks.handle_autoreply = function (a) { return _this._POST("/v1/".concat(schema_1.schema.availability_blocks.customActions.handle_autoreply.path), a); };
         queries.managed_content_records.load_unauthenticated = function (a) { return _this._GET("/v1/".concat(schema_1.schema.managed_content_records.publicActions.load_unauthenticated.path), a); };
-        queries.managed_content_records.generate_embedding = function (a) { return _this._POST("/v1/".concat(schema_1.schema.managed_content_records.customActions.generate_embedding.path), a); };
-        queries.managed_content_records.search = function (a) { return _this._POST("/v1/".concat(schema_1.schema.managed_content_records.customActions.search.path), a); };
         queries.managed_content_records.update_indexes = function (a) { return _this._PATCH("/v1/".concat(schema_1.schema.managed_content_records.customActions.update_indexes.path), a); };
         queries.automation_triggers.trigger_events = function (a) { return _this._POST("/v1/".concat(schema_1.schema.automation_triggers.customActions.trigger_events.path), a); };
         queries.ticket_threads.send_message = function (a) { return _this._POST("/v1".concat(schema_1.schema.ticket_threads.customActions.send_message.path), a); };
@@ -660,7 +656,6 @@ var Session = /** @class */ (function (_super) {
         queries.enduser_observations.load = function (args) { return _this._GET("/v1".concat(schema_1.schema.enduser_observations.customActions.load.path), args); };
         queries.enduser_observations.acknowledge = function (args) { return _this._POST("/v1".concat(schema_1.schema.enduser_observations.customActions.acknowledge.path), args); };
         queries.enduser_eligibility_results.develop_health_run_benefit_verification = function (args) { return _this._POST("/v1".concat(schema_1.schema.enduser_eligibility_results.customActions.develop_health_run_benefit_verification.path), args); };
-        queries.agent_records.submit_support_ticket = function (args) { return _this._POST("/v1".concat(schema_1.schema.agent_records.customActions.submit_support_ticket.path), args); };
         queries.waitlists.grant_access_from_waitlist = function (args) { return _this._POST("/v1".concat(schema_1.schema.waitlists.customActions.grant_access_from_waitlist.path), args); };
         queries.background_errors.mark_read = function (args) { return _this._POST("/v1".concat(schema_1.schema.background_errors.customActions.mark_read.path), args); };
         queries.phone_trees.start_outbound_call = function (args) { return _this._POST("/v1".concat(schema_1.schema.phone_trees.customActions.start_outbound_call.path), args); };

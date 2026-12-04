@@ -54,6 +54,20 @@ export var wait = function (f, ms) {
         setTimeout(function () { return f ? f.then(resolve).catch(reject) : resolve(); }, ms);
     });
 };
+/**
+ * Writes a record id as exactly one request path segment. A 24-hex id comes back unchanged.
+ *
+ * Throws for "." and "..", which no URL can carry as a segment of its own (parsers resolve them, and
+ * their percent-encoded forms, as dot segments), and for a string encodeURIComponent cannot encode.
+ * Call it only inside an async function, so callers see a rejected promise, never a synchronous throw.
+ */
+export var id_path_segment = function (id) {
+    var value = String(id);
+    if (value === '.' || value === '..') {
+        throw new Error("Invalid id: ".concat(JSON.stringify(value)));
+    }
+    return encodeURIComponent(value);
+};
 var generateBearer = function (authToken) { return "Bearer ".concat(authToken); };
 var generateAPIKeyHeader = function (authToken) { return "API_KEY ".concat(authToken); };
 var parseError = function (err) {

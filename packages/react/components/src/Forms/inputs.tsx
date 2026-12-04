@@ -4,7 +4,7 @@ import { Autocomplete, Box, Button, Checkbox, Chip, CircularProgress, Collapse, 
 import { FormInputProps } from "./types"
 import { useDropzone } from "react-dropzone"
 import { CANVAS_TITLE, BRIDGE_TITLE, CANDID_TITLE, STEDI_TITLE, EMOTII_TITLE, PRIMARY_HEX, RELATIONSHIP_TYPES, TELLESCOPE_GENDERS } from "@tellescope/constants"
-import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, update_local_storage, user_display_name } from "@tellescope/utilities"
+import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, user_display_name } from "@tellescope/utilities"
 import { Address, DatabaseSelectResponse, Enduser, EnduserRelationship, FormResponseAnswerFileValue, FormResponseValue, InsuranceRelationship, MedicationResponse, MultipleChoiceOptions, FormFieldOptionDetails, Pharmacy, TellescopeGender, TIMEZONES_USA } from "@tellescope/types-models"
 import { VALID_STATES, emailValidator, phoneValidator } from "@tellescope/validation"
 import Slider from '@mui/material/Slider';
@@ -1153,6 +1153,7 @@ export const BridgeEligibilityInput = ({ field, value, onChange, responses, endu
       ]
     }
     // existing payer id is automatically resolved on the backend as default
+    // (not on a public form link: there the Insurance answer has to be on this form)
     return []
   }, [responses])
 
@@ -1177,6 +1178,7 @@ export const BridgeEligibilityInput = ({ field, value, onChange, responses, endu
       return
     }
     // payerId and state can be automatically resolved on the backend, if already saved on Enduser, so not required here
+    // (not on a public form link: payerId, and memberId for a service check, must come from this form)
 
     setLoading(true)
     setError(undefined)
@@ -2904,8 +2906,12 @@ const multipleChoiceItemSx: SxProps = {
   borderRadius: 2.5,
   mb: 0.5,
   cursor: 'pointer',
-  '&:hover': {
-    backgroundColor: '#f0f0f0',
+  // Gated to devices with a real hover: touch browsers keep :hover on the last tapped element ("sticky hover"),
+  // which made an unselected option look pre-selected after auto-advance (CU-1dfjxwv6pxa)
+  '@media (hover: hover)': {
+    '&:hover': {
+      backgroundColor: '#f0f0f0',
+    },
   },
 }
 
@@ -2960,7 +2966,7 @@ export const MultipleChoiceInput = ({ field, form, value: _value, onChange, resp
               const isExpanded = expandedDescriptions[i]
 
               return (
-                <Box key={i} sx={{ width: '100%' }}>
+                <Box key={`${field.id}-${i}`} sx={{ width: '100%' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
                     <FormControlLabel
                       sx={{ ...multipleChoiceItemSx, flex: 1, marginLeft: '0px' }}
@@ -3012,7 +3018,7 @@ export const MultipleChoiceInput = ({ field, form, value: _value, onChange, resp
             const isExpanded = expandedDescriptions[i]
 
             return (
-              <Grid xs={12} key={i}>
+              <Grid xs={12} key={`${field.id}-${i}`}>
                 <Box sx={{ width: '100%' }}>
                   <Box
                     sx={{
@@ -3136,6 +3142,11 @@ const emitStripePurchaseEvent = (field: FormField, purchase: { amount: number, c
   })
 }
 
+/** A Stripe question's custom price message with every {{PRICE}} replaced by `amount` (in cents) as dollars */
+export const fill_stripe_custom_price_message = (message: string, amount: number) => (
+  message.replaceAll('{{PRICE}}', `$${(amount / 100).toFixed(2)}`)
+)
+
 export const StripeInput = ({ field, value, onChange, setCustomerId, enduserId, form, responses, enduser }: FormInputProps<'Stripe'> & {
   setCustomerId: React.Dispatch<React.SetStateAction<string | undefined>>,
 }) => {
@@ -3254,6 +3265,18 @@ export const StripeInput = ({ field, value, onChange, setCustomerId, enduserId, 
           return total + (product?.cost?.amount || 0)
         }, 0)
       : 0 // Will be calculated by existing Stripe flow when not in selection mode
+  )
+
+  // blank (or whitespace-only) means no message at all
+  const customPriceMessage = field.options?.customPriceMessage?.trim() ? field.options.customPriceMessage : ''
+
+  // The card form is only reached once product selection is over, so `cost` is 0 there. When the field has a
+  // custom price message, fall back to the amount the server reported for the charge (Charge Immediately
+  // PaymentIntent path; the SetupIntent path reports none). Without a custom message the card form is unchanged.
+  const cardFormCost = (
+    cost > 0 ? cost
+    : (customPriceMessage && field.options?.chargeImmediately && typeof purchase?.amount === 'number') ? purchase.amount
+    : 0
   )
 
   // Emit the GTM purchase event from the payment success callbacks, so it fires exactly once per real charge
@@ -3409,6 +3432,14 @@ export const StripeInput = ({ field, value, onChange, setCustomerId, enduserId, 
           )
         })}
 
+        {customPriceMessage && selectedProducts.length > 0 &&
+          <Grid item>
+            <Typography sx={{ mt: 1 }}>
+              {fill_stripe_custom_price_message(customPriceMessage, cost)}
+            </Typography>
+          </Grid>
+        }
+
         <Grid item>
           <Button
             variant="contained"
@@ -3457,7 +3488,7 @@ export const StripeInput = ({ field, value, onChange, setCustomerId, enduserId, 
       clientSecret,
     }}>
       <StripeForm businessName={businessName} onSuccess={() => handlePaymentSuccess('Saved card details')}
-        cost={cost}
+        cost={cardFormCost}
         field={field}
         form={form}
       />
@@ -3522,7 +3553,7 @@ const StripeForm = ({ businessName, onSuccess, field, cost, form } : { businessN
         <Typography sx={{ mt: 0.5 }}>
         {
           field.options?.customPriceMessage
-            ? field.options.customPriceMessage.replaceAll('{{PRICE}}', `$${(cost / 100).toFixed(2)}`)
+            ? fill_stripe_custom_price_message(field.options.customPriceMessage, cost)
             : `You will be charged $${(cost / 100).toFixed(2)} ${field.options?.chargeImmediately ? '' : 'on form submission'}`
         }
         </Typography>
@@ -4933,7 +4964,7 @@ export const RelatedContactsInput = ({ field, value: _value, onChange, error: pa
   )
 }
 
-export const AppointmentBookingInput = ({ formResponseId, field, value, onChange, form, responses, goToPreviousField, isPreviousDisabled, enduserId, ...props }: FormInputProps<'Appointment Booking'>) => {
+export const AppointmentBookingInput = ({ formResponseId, field, untemplatedTitle, value, onChange, form, responses, goToPreviousField, isPreviousDisabled, enduserId, setBookedAppointmentJoinLink, ...props }: FormInputProps<'Appointment Booking'>) => {
   const session = useResolvedSession()
 
   const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof session['api']['form_fields']['booking_info']>>>()
@@ -5001,7 +5032,10 @@ export const AppointmentBookingInput = ({ formResponseId, field, value, onChange
         && (!m?.data?.entropy || m?.data?.entropy === loaded?.entropy)
       ) {
         onChange(m.data.bookedEventId, field.id)
-        emit_gtm_event({ event: 'form_progress', fieldId: field.id, formId: field.formId, title: field.title, status: "Appointment Booked" })
+        // the untemplated title, matching the form_progress event in hooks.tsx: `field` here is the
+        // hook's templated copy, so field.title would carry whatever {{enduser.*}} or
+        // {{form_response.score.*}} resolved to -- patient data this analytics sink must not receive.
+        emit_gtm_event({ event: 'form_progress', fieldId: field.id, formId: field.formId, title: untemplatedTitle ?? field.title, status: "Appointment Booked" })
       }
       if (m?.data?.type === 'CalendarPicker') {
         setHeight(750)
@@ -5012,8 +5046,8 @@ export const AppointmentBookingInput = ({ formResponseId, field, value, onChange
       if (m?.data?.type === 'Confirmation') {
         setConfirming(true)
       } 
-      if (m?.data?.type === 'Join Link' && m?.data?.link) {
-        update_local_storage('tellescope_last_booking_page_join_link', m.data.link)
+      if (m?.data?.type === 'Join Link' && typeof m?.data?.link === 'string' && m.data.link) {
+        setBookedAppointmentJoinLink?.(m.data.link)
       }
       else {
         setConfirming(false)
@@ -5022,7 +5056,7 @@ export const AppointmentBookingInput = ({ formResponseId, field, value, onChange
 
     window.addEventListener('message', handleMessage)
     return () => { window.removeEventListener('message', handleMessage) }
-  }, [field?.id, field?.formId, field?.title, onChange, acknowledgedWarning, value, loaded?.entropy])
+  }, [field?.id, field?.formId, field?.title, untemplatedTitle, onChange, acknowledgedWarning, value, loaded?.entropy, setBookedAppointmentJoinLink])
 
   if (value) {
     return (
@@ -5694,33 +5728,70 @@ export const ChargeebeeInput = ({ field, value, onChange, setCustomerId, respons
     })
   }, [session])
 
+  // A check is in flight, or one has already recorded the answer. Both of this component's two
+  // triggers -- the Done button and the second hosted-page load below -- can fire for one checkout:
+  // pressing Done before that load leaves a check running when the load starts another. Without
+  // this guard both complete and record the answer separately, and the second one re-arms an
+  // auto-advance that the form's auto-submit had already cancelled, flashing the next question up
+  // mid-submission. Released again on failure, so Done stays a usable retry.
+  //
+  // Deliberately NOT released after a success: the recorded answer is what ends this component's
+  // life, and a Done button that could re-run the check after it is the double-record this guard
+  // exists to stop. That relies on the answer coming back as `value` (collect-only renders its
+  // success on `value` alone) -- it always does, because useTellescopeForm seeds a response row for
+  // every field up front (initializeFields) and onFieldChange patches that row, so there is no case
+  // where the write lands nowhere and leaves the patient on an inert Done button.
+  const verifyingRef = useRef(false)
+
+  const handleVerify = useCallback(async () => {
+    if (verifyingRef.current) return
+    verifyingRef.current = true
+
+    setVerifying(true)
+    setError('')
+    try {
+      const { hasPaymentMethod } = await session.api.form_responses.chargebee_details({ fieldId: field.id, verify: true, enduserId })
+      if (hasPaymentMethod) {
+        onChange({ url: 'verified' }, field.id) // answer recorded: verifyingRef stays set for good
+      } else {
+        setError('No payment method found. Please add a card and try again.')
+        verifyingRef.current = false
+      }
+    } catch (err: any) {
+      setError(err?.message ?? 'Failed to verify payment method')
+      verifyingRef.current = false
+    } finally {
+      setVerifying(false)
+    }
+  }, [session, field.id, enduserId, onChange])
+
+  // The second iframe load is the hosted page's only completion signal.
+  //
+  // In purchase mode it is all there is, so it records the answer directly. In collect-payment-
+  // method-only mode it instead runs the same server check the Done button runs: the hosted page
+  // reaching its final screen does NOT prove a card was saved (navigating within it also loads
+  // twice), and recording an answer on it alone was a false success. Until the check comes back the
+  // iframe stays up with no success text; if it fails, the error and the still-usable iframe remain,
+  // and the patient can retry with Done.
   const loadAnswerRef = useRef(false)
   useEffect(() => {
     if (loadCount !== 2) return
     if (loadAnswerRef.current) return
     loadAnswerRef.current = true
 
-    onChange({ url }, field.id)
-  }, [loadCount, url])
-
-  const handleVerify = async () => {
-    setVerifying(true)
-    setError('')
-    try {
-      const { hasPaymentMethod } = await session.api.form_responses.chargebee_details({ fieldId: field.id, verify: true, enduserId })
-      if (hasPaymentMethod) {
-        onChange({ url: 'verified' }, field.id)
-      } else {
-        setError('No payment method found. Please add a card and try again.')
-      }
-    } catch (err: any) {
-      setError(err?.message ?? 'Failed to verify payment method')
-    } finally {
-      setVerifying(false)
+    if (collectOnly) {
+      handleVerify()
+      return
     }
-  }
 
-  if (value || loadCount === 2) {
+    onChange({ url }, field.id)
+  // loadAnswerRef holds this to the first load that reaches 2, so none of these re-run the body --
+  // which is why handleVerify changing identity with its own deps is harmless here.
+  }, [loadCount, url, collectOnly, handleVerify, onChange, field.id])
+
+  // Collect-only shows success on a recorded answer alone. An unconfirmed loadCount === 2 no longer
+  // counts for it, since that is the case the server check above exists to rule out.
+  if (collectOnly ? !!value : (value || loadCount === 2)) {
     return (
       <Grid container alignItems="center" wrap="nowrap">
         <CheckCircleOutline color="success" />
@@ -5741,7 +5812,10 @@ export const ChargeebeeInput = ({ field, value, onChange, setCustomerId, respons
       <iframe src={url} title="Checkout" style={{ border: 'none', width: '100%', height: 700 }}
         onLoad={() => setLoadCount(l => l + 1)}
       />
-      {collectOnly && !field.isOptional &&
+      {/* Always rendered for collect-only, optional fields included: the answer is now recorded only
+          on a confirmed payment source, so Done is the patient's only way to retry a check that the
+          automatic one above failed (or never ran, if the hosted page did not load twice). */}
+      {collectOnly &&
         <Grid container direction="column" alignItems="center" spacing={1} sx={{ mt: 1 }}>
           <Grid item>
             <LoadingButton variant="contained" onClick={handleVerify} submitting={verifying} submitText="Done" />

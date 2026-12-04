@@ -94,7 +94,6 @@ export type AllergyCode = ClientModelForName['allergy_codes'];
 export type IntegrationLog = ClientModelForName['integration_logs'];
 export type OrganizationPayment = ClientModelForName['organization_payments'];
 export type EnduserEligibilityResult = ClientModelForName['enduser_eligibility_results'];
-export type AgentRecord = ClientModelForName['agent_records'];
 export type Waitlist = ClientModelForName['waitlists'];
 export type AIConversation = ClientModelForName['ai_conversations'];
 export type AIDocument = ClientModelForName['ai_documents'];

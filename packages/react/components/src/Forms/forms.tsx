@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Button, CircularProgress, FileBlob, FileUploadHandler, Flex, LinearProgress, LoadingButton, Modal, Paper, Styled, Typography, form_display_text_for_language, useFileUpload, useFormResponses, useSession } from "../index"
-import { useListForFormFields, useOrganizationTheme, useTellescopeForm, WithOrganizationTheme, Response, FileResponse, NextFieldLogicOptions } from "./hooks"
+import { field_with_templated_text, useListForFormFields, useOrganizationTheme, useTellescopeForm, WithOrganizationTheme, Response, FileResponse, NextFieldLogicOptions } from "./hooks"
 import { ChangeHandler, FormInputs } from "./types"
 import { AddToDatabaseProps, AddressInput, AllergiesInput, AppointmentBookingInput, BelugaPatientPreferenceInput, BridgeEligibilityInput, CandidEligibilityInput, StediEligibilityInput, ChargeebeeInput, ConditionsInput, DatabaseSelectInput, DateInput, DateStringInput, DropdownInput, EmailInput, EmotiiInput, FileInput, FilesInput, HeightInput, HiddenValueInput, InsuranceInput, LanguageSelect, MedicationsInput, MultipleChoiceInput, NumberInput, PharmacySearchInput, PhoneInput, Progress, RankingInput, RatingInput, RedirectInput, RelatedContactsInput, RichTextInput, SignatureInput, StringInput, StringLongInput, StripeInput, TableInput, TimeInput, TimezoneInput, defaultButtonStyles } from "./inputs"
 import { PRIMARY_HEX, DEFAULT_HISTORICAL_DATA_SOURCE_LIMIT } from "@tellescope/constants"
 import { FormResponse, FormField, Form, Enduser } from "@tellescope/types-client"
 import { FormResponseAnswerFileValue, OrganizationTheme, HistoricalDataSource } from "@tellescope/types-models"
-import { calculate_form_scoring, field_can_autosubmit, form_response_value_to_string, insurance_relationships_for_field, formatted_date, object_is_empty, objects_equivalent, read_local_storage, sanitize_user_html, sanitize_user_html_with_iframes, responses_satisfy_conditions, truncate_string } from "@tellescope/utilities"
+import { calculate_form_scoring, chargebee_answer_is_confirmed, field_can_autosubmit, form_response_value_to_string, insurance_relationships_for_field, formatted_date, object_is_empty, objects_equivalent, read_local_storage, read_public_form_restart_url, sanitize_user_html, sanitize_user_html_with_iframes, responses_satisfy_conditions, truncate_string } from "@tellescope/utilities"
 import { Divider } from "@mui/material"
 
 export const TellescopeFormContainer = ({ businessId, organizationIds, ...props } : {
@@ -152,6 +152,7 @@ export const QuestionForField = ({
   groupFields,
   AddToDatabase,
   lastNavigationDirectionRef,
+  setBookedAppointmentJoinLink,
 } : {
   spacing?: number,
   form?: Form,
@@ -170,7 +171,7 @@ export const QuestionForField = ({
   setUploadingFiles: React.Dispatch<React.SetStateAction<{ fieldId: string }[]>>,
   groupFields?: FormField[],
   AddToDatabase?: React.JSXElementConstructor<AddToDatabaseProps>,
-} & Pick<TellescopeFormProps, "rootResponseId" | "goToNextField" | "groupId" | "groupInstance" | "submit" | "formResponseId" | 'enduserId' | 'isPreviousDisabled' | 'goToPreviousField' | 'enduser' | 'handleDatabaseSelect' | 'onAddFile' | 'onFieldChange' | 'fields' | 'customInputs' | 'responses' | 'selectedFiles' | 'validateField' | 'lastNavigationDirectionRef'>) => {
+} & Pick<TellescopeFormProps, "rootResponseId" | "goToNextField" | "groupId" | "groupInstance" | "submit" | "formResponseId" | 'enduserId' | 'isPreviousDisabled' | 'goToPreviousField' | 'enduser' | 'handleDatabaseSelect' | 'onAddFile' | 'onFieldChange' | 'fields' | 'customInputs' | 'responses' | 'selectedFiles' | 'validateField' | 'lastNavigationDirectionRef' | 'setBookedAppointmentJoinLink'>) => {
   const String = customInputs?.['string'] ?? StringInput
   const StringLong = customInputs?.['stringLong'] ?? StringLongInput
   const Email = customInputs?.['email'] ?? EmailInput
@@ -344,7 +345,7 @@ export const QuestionForField = ({
           <String field={field} disabled={value.disabled} value={value.answer.value as string} onChange={onFieldChange as ChangeHandler<'string'>} form={form} />
         )
         : field.type === 'Appointment Booking' ? (
-          <AppointmentBooking key={field.id} formResponseId={formResponseId} enduserId={enduserId} goToPreviousField={goToPreviousField} isPreviousDisabled={isPreviousDisabled} responses={responses} field={field} value={value.answer.value as string} onChange={onFieldChange as ChangeHandler<'Appointment Booking'>} form={form} />
+          <AppointmentBooking key={field.id} untemplatedTitle={fields.find(f => f.id === field.id)?.title} formResponseId={formResponseId} enduserId={enduserId} goToPreviousField={goToPreviousField} isPreviousDisabled={isPreviousDisabled} responses={responses} field={field} value={value.answer.value as string} onChange={onFieldChange as ChangeHandler<'Appointment Booking'>} form={form} setBookedAppointmentJoinLink={setBookedAppointmentJoinLink} />
         )
         : field.type === 'Stripe' ? (
           <Stripe enduserId={enduserId} field={field} value={value.answer.value as string} onChange={onFieldChange as ChangeHandler<any>} setCustomerId={setCustomerId} form={form} responses={responses} enduser={enduser} />
@@ -458,7 +459,7 @@ export const QuestionForField = ({
 
             return (
               <Flex key={id} flex={1}>
-                <QuestionForField isSinglePage={isSinglePage} groupId={groupId} groupInstance={groupInstance} customInputs={customInputs} field={match} fields={fields} handleDatabaseSelect={handleDatabaseSelect}
+                <QuestionForField isSinglePage={isSinglePage} groupId={groupId} groupInstance={groupInstance} customInputs={customInputs} field={field_with_templated_text(match, value)} fields={fields} handleDatabaseSelect={handleDatabaseSelect}
                   enduser={enduser} goToPreviousField={goToPreviousField} isPreviousDisabled={isPreviousDisabled} goToNextField={goToNextField}
                   form={form} formResponseId={formResponseId} rootResponseId={rootResponseId} submit={submit}
                   repeats={repeats} onRepeatsChange={onRepeatsChange} setCustomerId={setCustomerId}
@@ -477,6 +478,7 @@ export const QuestionForField = ({
                   handleFileUpload={handleFileUpload}
                   AddToDatabase={AddToDatabase}
                   lastNavigationDirectionRef={lastNavigationDirectionRef}
+                  setBookedAppointmentJoinLink={setBookedAppointmentJoinLink}
                 />
               </Flex>
             )
@@ -564,7 +566,9 @@ export const TellescopeSingleQuestionFlow: typeof TellescopeForm = ({
   groupInstance,
   logicOptions,
   uploadingFiles, setUploadingFiles, handleFileUpload,
+  cancelPendingAutoAdvance,
   lastNavigationDirectionRef,
+  setBookedAppointmentJoinLink,
 }) => {
   const beforeunloadHandler = React.useCallback((e: BeforeUnloadEvent) => {
     try {
@@ -605,19 +609,47 @@ export const TellescopeSingleQuestionFlow: typeof TellescopeForm = ({
   }, [isPreview, onSuccess, submit, beforeunloadHandler])
 
   const autoSubmitRef = useRef(false)
+  // Which question auto-submit fired for. A later answer on that same question -- a second payment
+  // confirmation completing, say -- re-arms auto-advance through onFieldChange, and the early
+  // return below would otherwise leave it armed: the submit is already in flight, so nothing else
+  // cancels it and the next question flashes up mid-submission. Scoped to the field rather than
+  // folded into autoSubmitRef so no OTHER question's legitimate auto-advance is cancelled.
+  //
+  // Neither ref is reset by a FAILED submission, so a further answer on that question no longer
+  // auto-advances where it used to. That is the intended reading of "auto-submit wins" and is not a
+  // dead end -- the error is shown and Next stays enabled for the patient to press themselves.
+  const autoSubmittedFieldIdRef = useRef<string | null>(null)
   useEffect(() => {
     if (!activeField.value.options?.autoSubmit) {
       return  
     }
-    if (autoSubmitRef.current) return
+    if (autoSubmitRef.current) {
+      if (autoSubmittedFieldIdRef.current === activeField.value.id) cancelPendingAutoAdvance()
+      return
+    }
 
-    if (responses.find(r => r.fieldId === activeField.value.id && field_can_autosubmit(activeField.value) && r.answer.value)) {
+    // chargebee_answer_is_confirmed: a collect-payment-method-only Chargebee answer only counts once
+    // the server has confirmed a payment source on the customer (value.url === 'verified').
+    if (responses.find(r => (
+         r.fieldId === activeField.value.id
+      && field_can_autosubmit(activeField.value)
+      && r.answer.value
+      && chargebee_answer_is_confirmed(activeField.value, r.answer.value)
+    ))) {
       autoSubmitRef.current = true
+      autoSubmittedFieldIdRef.current = activeField.value.id
+      // A field may have BOTH autoSubmit and autoAdvance set. Auto-submit wins: drop the pending
+      // 250ms advance (and the request behind it) so the next question never flashes up, and
+      // so the submitted response is the one the patient actually reached.
+      // Called unconditionally on purpose: the prop is required (TellescopeFormProps extends the
+      // hook's return), so a parent that stops spreading the hook result is a compile error here
+      // rather than a silent return of the flash.
+      cancelPendingAutoAdvance()
       setAutoSubmitting(true)
       handleSubmit()
       .finally(() => setAutoSubmitting(false))
     }
-  }, [handleSubmit, responses, activeField])
+  }, [handleSubmit, responses, activeField, cancelPendingAutoAdvance])
 
   const validationMessage = validateField(activeField.value)
 
@@ -689,6 +721,7 @@ export const TellescopeSingleQuestionFlow: typeof TellescopeForm = ({
                 uploadingFiles={uploadingFiles} setUploadingFiles={setUploadingFiles}
                 handleFileUpload={handleFileUpload}
                 lastNavigationDirectionRef={lastNavigationDirectionRef}
+                setBookedAppointmentJoinLink={setBookedAppointmentJoinLink}
               />
             </Flex>
         </Flex>
@@ -810,7 +843,11 @@ export const ThanksMessage = ({
   htmlThanksMessage?: string,
   showRestartAtEnd?: boolean,
   downloadComponent?: React.ReactNode,
-}) => (
+}) => {
+  // read (which also deletes the legacy key) on every thanks screen, before the showRestartAtEnd test
+  const restartURL = read_public_form_restart_url()
+
+  return (
   <Flex column>
     {htmlThanksMessage
       ? (
@@ -833,15 +870,16 @@ export const ThanksMessage = ({
         {downloadComponent}
       </Flex>
     }
-    {showRestartAtEnd && window.localStorage[`ts_form_url`] &&
+    {showRestartAtEnd && restartURL &&
       <Button variant="outlined" style={{ ...defaultButtonStyles, maxWidth: 200, marginTop: 25, alignSelf: 'center' }}
-        onClick={() => window.location.href = window.localStorage[`ts_form_url`]}
+        onClick={() => window.location.href = restartURL}
       >
         Submit Again
       </Button>
     }
   </Flex>
-)
+  )
+}
 
 const TellescopeFormWithContext: typeof TellescopeForm = (props) => {
   const theme = useOrganizationTheme()
@@ -1373,6 +1411,7 @@ export const TellescopeSinglePageForm: React.JSXElementConstructor<TellescopeFor
   uploadingFiles, setUploadingFiles, handleFileUpload,
   AddToDatabase,
   lastNavigationDirectionRef,
+  setBookedAppointmentJoinLink,
   ...props
 }) => {
   const list = useListForFormFields(fields, responses, { form: props.form, gender: enduser?.gender })
@@ -1583,6 +1622,7 @@ export const TellescopeSinglePageForm: React.JSXElementConstructor<TellescopeFor
                   handleFileUpload={handleFileUpload}
                   AddToDatabase={AddToDatabase}
                   lastNavigationDirectionRef={lastNavigationDirectionRef}
+                  setBookedAppointmentJoinLink={setBookedAppointmentJoinLink}
                 />
               </Flex>
             </Flex>

@@ -59,7 +59,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.useConditionalChoices = exports.useTellescopeForm = exports.isDateString = exports.useOrganizationTheme = exports.WithOrganizationTheme = exports.useFieldsForForm = exports.useLoadTreeForFormFields = exports.useListForFormFields = exports.getNextField = exports.useTreeForFormFields = exports.useGraphForFormFields = exports.COMPOUND_LOGIC_LABEL_SENTINEL = exports.default_label_for_compound_logic = exports.loopDetected = exports.useNodeInTree = exports.useFlattenedTree = exports.dateFromOffsetMs = exports.useFormDisplayLanguage = exports.language_code_for_legacy_form_language = void 0;
+exports.useConditionalChoices = exports.useTellescopeForm = exports.isDateString = exports.useOrganizationTheme = exports.WithOrganizationTheme = exports.useFieldsForForm = exports.useLoadTreeForFormFields = exports.useListForFormFields = exports.field_with_templated_text = exports.getNextField = exports.useTreeForFormFields = exports.useGraphForFormFields = exports.COMPOUND_LOGIC_LABEL_SENTINEL = exports.default_label_for_compound_logic = exports.loopDetected = exports.useNodeInTree = exports.useFlattenedTree = exports.dateFromOffsetMs = exports.useFormDisplayLanguage = exports.language_code_for_legacy_form_language = void 0;
 var jsx_runtime_1 = require("react/jsx-runtime");
 var react_1 = require("react");
 var validation_1 = require("@tellescope/validation");
@@ -307,8 +307,19 @@ var useGraphForFormFields = function (fields) {
     }
     return {
         nodes: ( // important that this is a copy, filter achieves this
-        fields.filter(function (f) { return !(f.isInGroup
-            && fields.find(function (p) { var _a, _b; return (_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(function (s) { return s.id === f.id; }); })); })),
+        fields.filter(function (f) {
+            var _a;
+            return !((f.isInGroup
+                && fields.find(function (p) { var _a, _b; return (_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(function (s) { return s.id === f.id; }); }))
+                // "Copy Field" inside a Question Group used to create the copy without isInGroup, leaving it
+                // both in the group and as a disconnected box. Hide such a copy only while it is unwired
+                // (no incoming or outgoing logic), so no live logic disappears from the flowchart.
+                // Only a Question Group parent counts: options.subFields survives a change of type.
+                || (!f.isInGroup
+                    && ((_a = f.previousFields) !== null && _a !== void 0 ? _a : []).length === 0
+                    && fields.find(function (p) { var _a, _b; return p.type === 'Question Group' && ((_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(function (s) { return s.id === f.id; })); })
+                    && !fields.find(function (c) { var _a; return ((_a = c.previousFields) !== null && _a !== void 0 ? _a : []).find(function (pf) { var _a; return ((_a = pf.info) === null || _a === void 0 ? void 0 : _a.fieldId) === f.id; }); })));
+        })),
         edges: edges
     };
 };
@@ -386,6 +397,48 @@ var getNextField = function (activeField, currentValue, responses, options) {
     })); }));
 };
 exports.getNextField = getNextField;
+/**
+ * The display copy of a field: the raw field, with only its three text strings taken from the
+ * templated response produced by useTellescopeForm's templatedResponses memo.
+ *
+ * Only the text is taken. `response.field` is a snapshot captured once in initializeFields and
+ * refreshed only when formId changes, so it can be stale for `options`, `type`, `previousFields`,
+ * `flowLogic` and the rest — which is exactly why templatedResponses re-resolves the text from the
+ * current `fields` array before templating it. The raw field stays authoritative for everything the
+ * renderer uses to navigate, validate or pick an input component.
+ *
+ * Needed wherever a renderer reaches into the raw `fields` array instead of rendering the hook's
+ * templated `activeField`: Question Group children and the single-page field list. Without it,
+ * {{form_response.score.*}} and {{enduser.*}} render literally in those two layouts, and dynamic
+ * translations do not apply to them.
+ */
+var field_with_templated_text = function (field, response) {
+    var templated = response === null || response === void 0 ? void 0 : response.field;
+    if (!templated)
+        return field;
+    // A Hidden Value field's title is not display copy -- HiddenValueInput renders nothing and submits
+    // the title AS the answer -- so templating or translating it would rewrite stored data rather than
+    // what the patient reads, and a translated form would persist the translated string. (The
+    // one-question-at-a-time flow does template it, via templatedActiveField; that is a separate
+    // pre-existing bug and not a reason to spread the behaviour to two more layouts.)
+    if (field.type === 'Hidden Value')
+        return field;
+    // templatedResponses templates `field.x || ''`, so an absent string comes back as ''. `undefined`
+    // and '' are not interchangeable to every consumer, so preserve whichever the raw field had.
+    // generic so `title`, which FormField types as required, stays `string`
+    var templated_text = function (value, raw) { return (raw === undefined ? undefined : (value !== null && value !== void 0 ? value : '')); };
+    var title = templated_text(templated.title, field.title);
+    var description = templated_text(templated.description, field.description);
+    var htmlDescription = templated_text(templated.htmlDescription, field.htmlDescription);
+    // This is a React prop, and the overwhelming majority of fields carry neither a token nor a
+    // translation, so hand back the same object rather than a fresh copy on every render.
+    if (title === field.title
+        && description === field.description
+        && htmlDescription === field.htmlDescription)
+        return field;
+    return __assign(__assign({}, field), { title: title, description: description, htmlDescription: htmlDescription });
+};
+exports.field_with_templated_text = field_with_templated_text;
 var useListForFormFields = function (fields, responses, options) {
     var list = [];
     var root = fields.find(function (f) { return f.previousFields.find(function (p) { return p.type === 'root'; }); });
@@ -418,7 +471,11 @@ var useListForFormFields = function (fields, responses, options) {
         if (state_2 === "break")
             break;
     }
-    return list;
+    // The list is built from the raw fields (navigation must not depend on templated text), but it is
+    // also what the single-page renderers render, so hand back the display copy of each field. Both
+    // forms.tsx and forms.v2.tsx single-page flows go through here.
+    var responseForFieldId = new Map(responses.map(function (r) { return [r.fieldId, r]; }));
+    return list.map(function (f) { return (0, exports.field_with_templated_text)(f, responseForFieldId.get(f.id)); });
 };
 exports.useListForFormFields = useListForFormFields;
 // load and build a tree of questions for a form
@@ -598,6 +655,7 @@ var shouldCallout = function (field, value) {
     catch (err) { }
     return false;
 };
+var LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY = 'tellescope_last_booking_page_join_link';
 var useTellescopeForm = function (_a) {
     var _b, _c, _d, _e, _g;
     var dontAutoadvance = _a.dontAutoadvance, isPublicForm = _a.isPublicForm, form = _a.form, urlLogicValue = _a.urlLogicValue, customization = _a.customization, carePlanId = _a.carePlanId, calendarEventId = _a.calendarEventId, context = _a.context, ga4measurementId = _a.ga4measurementId, rootResponseId = _a.rootResponseId, parentResponseId = _a.parentResponseId, accessCode = _a.accessCode, existingResponses = _a.existingResponses, automationStepId = _a.automationStepId, enduserId = _a.enduserId, formResponseId = _a.formResponseId, fields = _a.fields, isInternalNote = _a.isInternalNote, formTitle = _a.formTitle, submitRedirectURL = _a.submitRedirectURL, enduser = _a.enduser, groupId = _a.groupId, groupInstance = _a.groupInstance, groupPosition = _a.groupPosition, startingFieldId = _a.startingFieldId, getEnduserAISummary = _a.getEnduserAISummary, viewedInLanguage = _a.viewedInLanguage, dynamicTranslations = _a.dynamicTranslations;
@@ -620,6 +678,19 @@ var useTellescopeForm = function (_a) {
     var _t = (0, react_1.useState)([]), uploadingFiles = _t[0], setUploadingFiles = _t[1];
     var prevFieldStackRef = (0, react_1.useRef)([]);
     var lastNavigationDirectionRef = (0, react_1.useRef)(null);
+    // Join link of an appointment booked in this form since the page loaded (redirectToBookedAppointmentOnSubmit).
+    // Held in memory only: it is never written to or read from browser storage.
+    var bookedAppointmentJoinLinkRef = (0, react_1.useRef)(undefined);
+    var setBookedAppointmentJoinLink = (0, react_1.useCallback)(function (link) {
+        bookedAppointmentJoinLinkRef.current = link;
+    }, []);
+    // retire the value earlier versions kept in localStorage
+    (0, react_1.useEffect)(function () {
+        try {
+            window.localStorage.removeItem(LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY);
+        }
+        catch (err) { }
+    }, []);
     // Auto-advance state for form continuation
     var _u = (0, react_1.useState)(false), isAutoAdvancing = _u[0], setIsAutoAdvancing = _u[1];
     var autoAdvanceCompletedRef = (0, react_1.useRef)(false);
@@ -775,6 +846,8 @@ var useTellescopeForm = function (_a) {
         if (fieldInitRef.current === formId)
             return;
         fieldInitRef.current = formId;
+        // a join link belongs to the form it was received in
+        bookedAppointmentJoinLinkRef.current = undefined;
         setResponses(initializeFields());
     }, [formId, initializeFields]);
     // Create templated versions of responses for UI display
@@ -785,24 +858,27 @@ var useTellescopeForm = function (_a) {
         // source (with {{...}} placeholders intact — the translation prompt preserves them byte-for-byte),
         // so once values are spliced in the key no longer matches.
         var translateDisplay = function (text) { return (dynamicTranslations === null || dynamicTranslations === void 0 ? void 0 : dynamicTranslations[text]) || text; };
+        // Enables {{form_response.score.<title>}} in field text. Resolved against the answers given so
+        // far, exactly like the real-time scoring banner, and independently of form.realTimeScoring.
+        var scoring = form === null || form === void 0 ? void 0 : form.scoring;
         return responses.map(function (response) {
             var originalField = fields.find(function (f) { return f.id === response.fieldId; }) || response.field;
             return __assign(__assign({}, response), { 
                 // The top-level fieldTitle/fieldDescription/fieldHtmlDescription snapshots are persisted with
                 // the submission and must remain the (templated) ENGLISH source — never translated.
-                fieldTitle: (0, utilities_1.replace_form_field_template_values)(originalField.title || '', { enduser: enduser, responses: responses }), fieldDescription: (0, utilities_1.replace_form_field_template_values)(originalField.description || '', { enduser: enduser, responses: responses }), 
+                fieldTitle: (0, utilities_1.replace_form_field_template_values)(originalField.title || '', { enduser: enduser, responses: responses, scoring: scoring }), fieldDescription: (0, utilities_1.replace_form_field_template_values)(originalField.description || '', { enduser: enduser, responses: responses, scoring: scoring }), 
                 // No escapeHTMLValues here: this value is persisted with the submission and is only ever
                 // read back by sanitize_user_html (staff + portal submitted-response views), which strips
                 // iframes, so patient-supplied markup cannot become a frame.
-                fieldHtmlDescription: (0, utilities_1.replace_form_field_template_values)(originalField.htmlDescription || '', { enduser: enduser, responses: responses, escapeNewlinesAsHTMLBreaks: true }), 
+                fieldHtmlDescription: (0, utilities_1.replace_form_field_template_values)(originalField.htmlDescription || '', { enduser: enduser, responses: responses, scoring: scoring, escapeNewlinesAsHTMLBreaks: true }), 
                 // the nested field copy is what the live form renders — display-only, so translation is safe here
-                field: __assign(__assign({}, response.field), { title: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.title || ''), { enduser: enduser, responses: responses }), description: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.description || ''), { enduser: enduser, responses: responses }), 
+                field: __assign(__assign({}, response.field), { title: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.title || ''), { enduser: enduser, responses: responses, scoring: scoring }), description: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.description || ''), { enduser: enduser, responses: responses, scoring: scoring }), 
                     // escapeHTMLValues is required here: this is what the live form renders via
                     // sanitize_user_html_with_iframes, so an unescaped patient answer spliced in from
                     // {{enduser.*}} could otherwise inject an iframe into an admin-authored description.
-                    htmlDescription: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.htmlDescription || ''), { enduser: enduser, responses: responses, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }) }) });
+                    htmlDescription: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.htmlDescription || ''), { enduser: enduser, responses: responses, scoring: scoring, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }) }) });
         });
-    }, [responses, fields, enduser, dynamicTranslations]);
+    }, [responses, fields, enduser, dynamicTranslations, form === null || form === void 0 ? void 0 : form.scoring]);
     // placeholders for initial files, reset when fields prop changes, since questions are now different (e.g. different form selected) 
     var fileInitRef = (0, react_1.useRef)('');
     var initializeFiles = (0, react_1.useCallback)(function () { return (fields.map(function (f) { return ({
@@ -1590,7 +1666,7 @@ var useTellescopeForm = function (_a) {
                         ((_3 = window === null || window === void 0 ? void 0 : window.top) !== null && _3 !== void 0 ? _3 : window).location.href = (0, utilities_1.append_current_utm_params)(submitRedirectURL);
                     }
                     if (form === null || form === void 0 ? void 0 : form.redirectToBookedAppointmentOnSubmit) {
-                        url = (0, utilities_1.read_local_storage)('tellescope_last_booking_page_join_link');
+                        url = bookedAppointmentJoinLinkRef.current;
                         if (url) {
                             ((_4 = window === null || window === void 0 ? void 0 : window.top) !== null && _4 !== void 0 ? _4 : window).location.href = (0, utilities_1.append_current_utm_params)(url);
                         }
@@ -1620,12 +1696,25 @@ var useTellescopeForm = function (_a) {
         }
         return false;
     }, [activeField, validateField, uploadingFiles]);
-    var autoAdvanceRef = (0, react_1.useRef)(false);
+    // The id of the field whose answer requested an auto-advance, or null for none pending. A field
+    // id rather than a bare flag because the answer that requests the advance can land long after it
+    // was given -- a Stripe payment succeeding, an Appointment Booking postMessage, a Chargebee
+    // payment-source check coming back -- by which time the patient may have pressed Previous and be
+    // sitting on a different question. A flag carried no way to tell, so a late answer advanced
+    // whichever question happened to be active when it arrived, silently undoing that navigation.
+    var autoAdvanceRequestRef = (0, react_1.useRef)(null);
     // Holds the pending auto-advance timer. It lives outside the effect below (rather than in the
     // effect's closure, cleared by its cleanup) so that a re-render during the 250ms wait neither
     // cancels the advance nor schedules a second one.
     var autoAdvanceTimeoutRef = (0, react_1.useRef)(null);
+    // Drops BOTH halves of a pending auto-advance: the armed timer and the not-yet-consumed request
+    // set by onFieldChange. Clearing only the timer is not enough for a caller outside the hook:
+    // child effects flush before the parent's, so TellescopeSingleQuestionFlow's auto-submit effect
+    // runs before the effect below. With the request left set, the parent would schedule a fresh
+    // advance immediately after the child cancelled it, and a form with both autoSubmit and
+    // autoAdvance would flash the next question while submitting.
     var cancelPendingAutoAdvance = (0, react_1.useCallback)(function () {
+        autoAdvanceRequestRef.current = null;
         if (autoAdvanceTimeoutRef.current === null)
             return;
         clearTimeout(autoAdvanceTimeoutRef.current);
@@ -1694,24 +1783,38 @@ var useTellescopeForm = function (_a) {
         latestAutoAdvanceRef.current = { goToNextField: goToNextField, activeFieldId: (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id };
     }, [goToNextField, activeField]);
     (0, react_1.useEffect)(function () {
-        var _a;
+        var _a, _b, _c, _d, _e;
         if (dontAutoadvance) {
             // a form that can't auto-advance must not fire a timer scheduled before the flag flipped
+            // (cancelPendingAutoAdvance drops the pending request too)
             cancelPendingAutoAdvance();
-            autoAdvanceRef.current = false;
             return;
         }
-        if (!autoAdvanceRef.current)
+        var requestedFieldId = autoAdvanceRequestRef.current;
+        if (requestedFieldId === null)
             return;
-        // Consume the request before the guard below, never after it: leaving the flag set would schedule
-        // a fresh timer on the render that follows the pending one firing, skipping a question.
-        autoAdvanceRef.current = false;
+        // Consume the request before any guard below, never after one: leaving it set would schedule a
+        // fresh timer on the render that follows the pending one firing, skipping a question.
+        autoAdvanceRequestRef.current = null;
+        var scheduledForFieldId = (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id;
+        // Only an answer to the question the patient is actually on may advance the form. Anything else
+        // is a late async answer for a question already left behind (see autoAdvanceRequestRef), and
+        // advancing on it would move the form off a question the patient has not answered -- undoing a
+        // Previous they pressed while the answer was still in flight.
+        //
+        // Sub-fields of the active Question Group count as the active question. A group is never itself
+        // autoadvance-eligible (field_can_autoadvance returns false for 'Question Group'), so a group's
+        // request can ONLY ever arrive carrying a sub-field id, and an exact-match test would remove
+        // Question Group auto-advance altogether. goToNextField still validates the whole group first.
+        if (requestedFieldId !== scheduledForFieldId
+            && !(((_b = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _b === void 0 ? void 0 : _b.type) === 'Question Group'
+                && ((_e = (_d = (_c = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _c === void 0 ? void 0 : _c.options) === null || _d === void 0 ? void 0 : _d.subFields) === null || _e === void 0 ? void 0 : _e.some(function (s) { return s.id === requestedFieldId; }))))
+            return;
         // An advance is already pending (a second answer on the same question inside the window, e.g. a
         // changed radio choice or a double click). Keep the first timer and drop this request: two timers
         // would advance twice.
         if (autoAdvanceTimeoutRef.current !== null)
             return;
-        var scheduledForFieldId = (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id;
         // add slight delay so it's obvious which answer was selected before proceeding
         autoAdvanceTimeoutRef.current = setTimeout(function () {
             autoAdvanceTimeoutRef.current = null;
@@ -1727,7 +1830,7 @@ var useTellescopeForm = function (_a) {
         // Deliberately no cleanup that clears the timer. This effect re-runs on any change to responses,
         // goToNextField (which itself changes with currentValue, isNextDisabled, logicOptions and
         // formResponseId) or dontAutoadvance. Clearing the timer there and bailing out of the re-run
-        // (autoAdvanceRef having already been reset) silently dropped the advance whenever the form
+        // (the request having already been consumed) silently dropped the advance whenever the form
         // re-rendered inside the 250ms window -- which is exactly what a Stripe payment succeeding does.
         // The pending timer is cancelled only when the form actually leaves the question it was
         // scheduled for (goToNextField / goToPreviousField) and on unmount, by the effect below.
@@ -1758,8 +1861,10 @@ var useTellescopeForm = function (_a) {
         var _a;
         if (touched === void 0) { touched = true; }
         var field = fields.find(function (f) { return f.id === fieldId; });
-        if (((_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.autoAdvance) && (0, utilities_1.field_can_autoadvance)(field)) {
-            autoAdvanceRef.current = true;
+        // chargebee_answer_is_confirmed: a collect-payment-method-only Chargebee field records an answer
+        // on iframe load that the server has not confirmed yet. Only the verified one may advance.
+        if (((_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.autoAdvance) && (0, utilities_1.field_can_autoadvance)(field) && (0, utilities_1.chargebee_answer_is_confirmed)(field, value)) {
+            autoAdvanceRequestRef.current = fieldId;
         }
         setResponses(function (rs) {
             var updated = rs.map(function (r) {
@@ -1891,7 +1996,9 @@ var useTellescopeForm = function (_a) {
         setUploadingFiles: setUploadingFiles,
         handleFileUpload: handleFileUpload,
         isAutoAdvancing: isAutoAdvancing,
+        cancelPendingAutoAdvance: cancelPendingAutoAdvance,
         lastNavigationDirectionRef: lastNavigationDirectionRef,
+        setBookedAppointmentJoinLink: setBookedAppointmentJoinLink,
     };
 };
 exports.useTellescopeForm = useTellescopeForm;

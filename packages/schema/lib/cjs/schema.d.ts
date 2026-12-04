@@ -2,7 +2,7 @@ import { ServerModelForName, DatabaseModel, DatabaseRecord, ObjectId, ModelName,
 import { ErrorInfo, Indexable, Operation, JSONType, CRUD, HTTPMethod, UserIdentity, SessionType } from "@tellescope/types-utilities";
 import * as Utilities from "@tellescope/utilities";
 import type { Filter } from "mongodb";
-import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, ExternalChatGPTMessage, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, EndusersReportQueries, EndusersReport, Report, FormResponsesReportQueries, PhoneCallsReportQueries, ListOfStringsWithQualifier, GoGoMedsPet, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem } from "@tellescope/types-models";
+import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, Report, ListOfStringsWithQualifier, GoGoMedsPet, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem } from "@tellescope/types-models";
 import { AppointmentBookingPage as AppointmentBookingPageClient, UserDisplayInfo, Enduser, Journey, FormResponse, FormField, Form, Meeting, Email, File, CalendarEvent, Organization, User as UserClient, EnduserObservation as EnduserObservationClient, AppointmentLocation, CalendarEventTemplate, Product, ManagedContentRecord, DatabaseRecord as DatabaseRecordClient, Ticket, GroupMMSConversation, EnduserOrder, EnduserEncounter, Purchase, Integration, TicketQueue, SMSMessage, EnduserEligibilityResult, Waitlist, PhoneCall, TicketThreadComment, ChatRoom as ChatRoomClient, AIConversation, AIDocument, AIDocumentVersion } from "@tellescope/types-client";
 import { ValidatorDefinition, LoginFlowResult, IntegrationsTitleType } from "@tellescope/validation";
 import { MDIFileType } from "@tellescope/constants";
@@ -73,6 +73,7 @@ export type ModelFieldInfo<T, R> = {
     required?: boolean;
     updatesDisabled?: boolean;
     enduserUpdatesDisabled?: boolean;
+    enduserCreateDisabled?: boolean;
     examples?: JSONType[];
     initializer?: Initializer<Partial<T>, R>;
     dependencies?: Dependency<Partial<T>>[];
@@ -396,20 +397,6 @@ export type CustomActions = {
             subject: string;
             html: string;
         } & WithLinkOpenTrackingIds>;
-        get_suggested_reply: CustomAction<{
-            messages: ExternalChatGPTMessage[];
-        }, {
-            completion: string;
-        }>;
-        create_embedding: CustomAction<{
-            templateId: string;
-        }, {}>;
-        embedding_search: CustomAction<{
-            content: string;
-        }, {
-            templateIds: string[];
-            message?: string;
-        }>;
     };
     files: {
         prepare_file_upload: CustomAction<{
@@ -615,62 +602,6 @@ export type CustomActions = {
         create_canvas_note: CustomAction<CanvasCreateNoteAutomationAction['info'] & {
             enduserId: string;
         }, {}>;
-        get_report: CustomAction<{
-            queries: FormResponsesReportQueries;
-            formIds?: string[];
-            submittedAtRange?: DateRange;
-            range?: DateRange;
-            enduserFilter?: Record<string, any>;
-            submittedOnly?: boolean;
-            includeIds?: boolean;
-        }, {
-            report: Report;
-        }>;
-        get_enduser_statistics: CustomAction<{
-            enduserFields?: {
-                field: string;
-                value: string;
-            }[];
-            endusersFilter?: any;
-            formIds?: string[];
-            range?: DateRange;
-            customTypeId?: string;
-            groupBy?: string;
-            includeCalendarEventTemplateIds?: string[];
-        }, {
-            count: number;
-            grouped?: {
-                _id: string;
-                count: number;
-            }[];
-        }>;
-        get_enduser_statistics_by_submitter: CustomAction<{
-            enduserFields?: {
-                field: string;
-                value: string;
-            }[];
-            endusersFilter?: any;
-            formIds?: string[];
-            range?: DateRange;
-            customTypeId?: string;
-            includeCalendarEventTemplateIds?: string[];
-        }, {
-            count: number;
-            grouped: {
-                _id: string;
-                count: number;
-            }[];
-        }>;
-        get_related_forms_report: CustomAction<{
-            formIds?: string[];
-            submittedAtRange?: DateRange;
-            childSubmittedAtRange?: DateRange;
-            answers?: string[];
-            groupBy?: string;
-            enduserFilter?: any;
-        }, {
-            report: Report;
-        }>;
         get_distribution_report: CustomAction<{
             formIds: string[];
             submittedAtRange?: DateRange;
@@ -811,18 +742,6 @@ export type CustomActions = {
                 count: number;
             }[];
         }>;
-        get_report: CustomAction<{
-            queries: EndusersReportQueries;
-            customTypeId?: string;
-            activeSince?: Date;
-            fields?: {
-                field: string;
-                value: string;
-            }[];
-            range?: DateRange;
-        }, {
-            report: EndusersReport;
-        }>;
         get_engagement_statistics: CustomAction<{
             enduserFields?: {
                 field: string;
@@ -837,23 +756,6 @@ export type CustomActions = {
         }, {
             count: number;
             grouped?: {
-                _id: string;
-                count: number;
-            }[];
-        }>;
-        get_engagement_statistics_by_userId: CustomAction<{
-            enduserFields?: {
-                field: string;
-                value: string;
-            }[];
-            endusersFilter?: any;
-            formIds?: string[];
-            range?: DateRange;
-            customTypeId?: string;
-            includeLinkClicks?: boolean;
-        }, {
-            count: number;
-            grouped: {
                 _id: string;
                 count: number;
             }[];
@@ -953,12 +855,15 @@ export type CustomActions = {
         configure_MFA: CustomAction<{
             disable?: boolean;
             method?: MFAMethod;
+            code?: string;
         }, {
             recoveryCodes: string[];
             authToken: string;
             user: UserSession;
         }>;
-        begin_TOTP_configuration: CustomAction<{}, {
+        begin_TOTP_configuration: CustomAction<{
+            code?: string;
+        }, {
             otpauthURL: string;
             secret: string;
         }>;
@@ -1015,11 +920,6 @@ export type CustomActions = {
         }, {}>;
     };
     chat_rooms: {
-        join_room: CustomAction<{
-            id: string;
-        }, {
-            room: ChatRoom;
-        }>;
         display_info: CustomAction<{
             id: string;
         }, {
@@ -1134,11 +1034,6 @@ export type CustomActions = {
     user_notifications: {
         bulk_update: CustomAction<{
             action: string;
-        }, {}>;
-        send_user_email_notification: CustomAction<{
-            userId: string;
-            message: string;
-            subject?: string;
         }, {}>;
     };
     post_likes: {
@@ -1406,16 +1301,6 @@ export type CustomActions = {
         }, {
             report: Report;
         }>;
-        get_enduser_report: CustomAction<{
-            range?: DateRange;
-            groupBy?: string;
-            countDuplicates?: boolean;
-            templateIds?: string[];
-            enduserGroupBy?: string;
-            enduserFields: Record<string, any>;
-        }, {
-            report: Report;
-        }>;
         get_status_report: CustomAction<{
             range?: DateRange;
             groupBy?: string;
@@ -1442,12 +1327,6 @@ export type CustomActions = {
             authToken: string;
             user: User;
             organization: Organization;
-        }>;
-        create_suborganization: CustomAction<{
-            name: string;
-            subdomain: string;
-        }, {
-            created: Organization;
         }>;
         add_athena_subscription: CustomAction<{
             startAt?: Date;
@@ -1488,13 +1367,6 @@ export type CustomActions = {
         }, {
             accessToken: string;
             identity: string;
-        }>;
-        get_report: CustomAction<{
-            queries: PhoneCallsReportQueries;
-            range?: DateRange;
-            enduserFilter?: Record<string, any>;
-        }, {
-            report: Report;
         }>;
         get_number_report: CustomAction<{
             range?: DateRange;
@@ -1551,13 +1423,6 @@ export type CustomActions = {
             updatedRange?: DateRange;
             groupByCareTeam?: boolean;
         }, AnalyticsQueryResult>;
-        get_custom_report: CustomAction<{
-            key: string;
-            lastId?: string;
-            limit?: number;
-        }, {
-            report: any;
-        }>;
         custom_aggregation: CustomAction<AnalyticsAggregationRequest, any>;
         update_indexes: CustomAction<{
             updates: {
@@ -1567,19 +1432,6 @@ export type CustomActions = {
         }, {}>;
     };
     managed_content_records: {
-        generate_embedding: CustomAction<{
-            id: string;
-        }, {
-            updated: ManagedContentRecord;
-        }>;
-        search: CustomAction<{
-            query: string;
-            type?: "enduser" | "internal";
-        }, {
-            record: ManagedContentRecord;
-            matches: ManagedContentRecord[];
-            response: string;
-        }>;
         update_indexes: CustomAction<{
             updates: {
                 id: string;
@@ -1862,12 +1714,6 @@ export type CustomActions = {
             result: EnduserEligibilityResult;
         }>;
     };
-    agent_records: {
-        submit_support_ticket: CustomAction<{
-            priority: string;
-            message: string;
-        }, {}>;
-    };
     waitlists: {
         grant_access_from_waitlist: CustomAction<{
             id: string;
@@ -2055,6 +1901,7 @@ export type PublicActions = {
         unsubscribe: CustomAction<{
             enduserId: string;
             unsubscribeFrom: string[];
+            token?: string;
         }, {}>;
         get_otp_methods: CustomAction<{
             token: string;
@@ -2156,6 +2003,7 @@ export type PublicActions = {
             customTypeId?: string;
             skipMatch?: boolean;
             enduserId?: string;
+            resumeAccessCode?: string;
             groupId?: string;
             utm?: LabeledField[];
         }, {

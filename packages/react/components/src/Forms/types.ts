@@ -21,6 +21,11 @@ export interface FormInputProps<K extends keyof AnswerForType> {
   onDatabaseSelect?: (r: Pick<DatabaseRecord, "values" | "databaseId">[]) => void,
   responses?: Response[]
   title?: string,
+  /**
+   * The field's title as authored, with its {{...}} tokens unresolved. Supplied so analytics events
+   * can report a question without reporting the patient value spliced into its title.
+   */
+  untemplatedTitle?: string,
   enduserId?: string,
   enduser?: Partial<Enduser>
   error?: boolean,
@@ -40,6 +45,8 @@ export interface FormInputProps<K extends keyof AnswerForType> {
   groupFields?: FormField[],
   inputProps?: { sx: SxProps },
   lastNavigationDirectionRef?: React.MutableRefObject<'forward' | 'backward' | null>,
+  // receives the join link of an appointment booked in this form, for redirectToBookedAppointmentOnSubmit
+  setBookedAppointmentJoinLink?: (link: string) => void,
 }
 
 export type FormInputs = { 

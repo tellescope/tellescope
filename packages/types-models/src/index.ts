@@ -256,6 +256,8 @@ export type OrganizationSettings = {
     dontRecordCallsToPhone?: string[],
     transcribeCalls?: boolean,
     transcribeVoicemails?: boolean, // AWS Transcribe for voicemails, replacing Twilio's built-in transcription
+    copyCallRecordingsToFiles?: boolean, // copy each full-call recording (not voicemails) into a Tellescope file on the enduser
+    deleteTwilioRecordingsAfterCopy?: boolean, // once copyCallRecordingsToFiles has stored the file, delete the recording from Twilio
     summarizeCallRecordings?: boolean,
     summarizeCallRecordingsPrompt?: string,
     summarizeCallRecordingsMaxTokens?: number,
@@ -314,6 +316,16 @@ export type OrganizationSettings = {
      *  from travelling by SMS. Staff login, staff MFA, registration, password reset and the
      *  endusers.login password endpoint are all unaffected. */
     disablePhoneLogin?: boolean,
+    /** Turns off patient sign-in from the portal login page, by password and by login code, and
+     *  stops password reset emails. Off by default for existing and new organizations. Read from
+     *  the ROOT business organization, so a root admin's toggle also covers every
+     *  sub-organization's portal.
+     *
+     *  Unaffected: a portal link that already carries `?token=` still authenticates, and the code
+     *  step when such a link is reopened still works, so patients keep entering through the links
+     *  they are sent. Sessions that already exist are not ended, staff login is untouched, and
+     *  registration stays under disablePublicRegistration. */
+    disablePortalLogin?: boolean,
     hideNotesFromComposeForm?: boolean,
     showSalesforceId?: boolean,
     loopQueueCallSound?: boolean,
@@ -610,6 +622,11 @@ export interface Organization extends Organization_readonly, Organization_requir
   hasConnectedZendesk?: boolean,
   hasConnectedZus?: boolean,
   hasConnectedCanvas?: boolean,
+  // OpenLoop Partners API — set server-side on connect/disconnect in add_api_key_integration /
+  // remove_api_key_integration. Deliberately NOT in schema.ts (like hasConnectedAthena /
+  // hasConnectedZus): a schema entry would let any org admin set it through the generic
+  // organizations update endpoint and surface the per-form Partners checkbox with nothing connected.
+  hasConnectedOpenLoop?: boolean,
   canvasURL?: string,
   healthiePortalURL?: string,
   hasConnectedCandid?: boolean,
@@ -687,6 +704,9 @@ export interface Organization extends Organization_readonly, Organization_requir
   healthieMatchAcrossIntegrations?: boolean,
   enforceMFA?: boolean,
   accountSwitchingEnabled?: boolean, // opt-in: must be true for users in this org to participate in linked-account access (as either requester or target)
+  // opt-in, root organization only: the organization asserts its Okta enforces MFA, so a session that
+  // signed in through Okta (UserSession.signedInVia) is not asked to enter or set up Tellescope MFA
+  oktaSatisfiesMFA?: boolean,
   analyticsIframes?: {
     title: string,
     iframeURL: string,
@@ -781,6 +801,7 @@ export interface ClientRecord extends RecordInfo { id: string }
 export interface SessionScopeContext {
   calendarEventId?: string,
   fileSecureName?: string,
+  visitId?: string, // server-made, one per public form or booking visit; kept across its re-mints
 }
 
 export interface WithSessionConfinement {
@@ -857,6 +878,15 @@ export interface UserSession extends Session, OrganizationLimits { // User joine
   actorEmail?: string,
   actorBusinessId?: string,
   allowedMFAMethods?: MFAMethod[],
+  // Mirrors User.switchOnly, which rides into the JWT because it is not in login_user's
+  // deny-list spread. Declared here so login_user can read it back off the session shape under
+  // the type checker — deciding whether to stamp requiresMFAConfiguration — instead of through
+  // an `as any`, which would also accept a misspelled field name.
+  switchOnly?: boolean,
+  // Set only by the Okta OIDC callback, then carried by every account switch (switch-back included)
+  // and every re-mint that spreads the session. Never a User field: refresh and the MFA endpoints
+  // spread { ...session, ...userInDB }, so a stored value would override the claim.
+  signedInVia?: 'Okta',
 }
 
 export type StateCredentialInfo = {
@@ -1040,6 +1070,7 @@ export interface User extends User_required, User_readonly, User_updatesDisabled
   lockedOutUntil?: number, // -1 => not locked out, 0 => locked out indefinitely, > 0 => locked out until unix time in MS
   invalidateSessionsBefore?: Date, // user JWTs issued at or before this time are rejected by is_logged_in (mirrors Enduser.invalidateSessionsBefore)
   failedLoginAttempts?: number, // track failed login attempts for automatic lockout
+  failedMFAAttempts?: number, // wrong second-factor codes in a row; ten apply the failedLoginAttempts lock
   elationUserId?: number,
   iOSBadgeCount?: number,
   doseSpotUserId?: string,
@@ -1933,7 +1964,11 @@ export interface MessageTemplateSnippet_required {
   value: string
 }
 export interface MessageTemplateSnippet_updatesDisabled {}
-export interface MessageTemplateSnippet extends MessageTemplateSnippet_readonly, MessageTemplateSnippet_required, MessageTemplateSnippet_updatesDisabled {}
+export interface MessageTemplateSnippet extends MessageTemplateSnippet_readonly, MessageTemplateSnippet_required, MessageTemplateSnippet_updatesDisabled {
+  // when set, this snippet is the override used for recipients matching the given PortalBranding.
+  // falsy (absent or '') means the snippet applies to all brands
+  brandId?: string,
+}
 
 export interface File_readonly extends ClientRecord {
   secureName: string,
@@ -1945,6 +1980,7 @@ export interface File_readonly extends ClientRecord {
   externalId?: string,
   timestamp?: Date,
   confirmedAt?: Date,
+  fromPublicSession?: boolean, // uploaded by a public (not signed-in) patient session, e.g. a public form; set by the server
 }
 export interface File_required {
   name: string;
@@ -2236,6 +2272,8 @@ export type FormFieldOptions = FormFieldValidation & {
   choices?: string[];
   optionDetails?: FormFieldOptionDetails[];
   canvasCodings?: CanvasCoding[],
+  // OpenLoop Partners API only: how a Number answer is sent (value_integer / value_decimal). Unset = integer.
+  openLoopValueType?: 'integer' | 'decimal',
   from?: number,
   to?: number,
   radio?: boolean; // absent indicates not radio
@@ -2528,6 +2566,11 @@ export interface Form extends Form_readonly, Form_required, Form_updatesDisabled
   canvasId?: string,
   canvasQuestionId?: string,
   syncToOLH?: boolean,
+  // Opt-in, per form: send this form's submissions to OpenLoop's Partners API
+  // (POST /v0.1/questionnaire-responses) instead of the legacy unauthenticated create-form
+  // endpoint. Only read inside the syncToOLH branch of Healthie.push_chart_note; forms that
+  // leave it false keep the legacy push exactly as before.
+  syncToOLHPartnersAPI?: boolean,
   syncWithResponsesFromFormIds?: string[],
   scoresSync?: {
     score: string,
@@ -2540,6 +2583,7 @@ export interface Form extends Form_readonly, Form_required, Form_updatesDisabled
   syncAnswersAsHtml?: boolean,
   syncAddressAsPlainText?: boolean,
   hideAfterUnsubmittedInMS?: number,
+  hideUnsubmittedCreatedAtRange?: DateRange,
   hideFromCompose?: boolean,
   hideFromBulkSubmission?: boolean,
   enduserFieldsToAppendForSync?: string[],
@@ -2921,6 +2965,18 @@ export type FormResponseValue = {
   isHighlightedOnTimeline?: boolean,
   computedValueKey?: 'Height' | 'Weight' | 'Date of Birth' | "Gender" | "State",
   intakeField?: string,
+  // OpenLoop Partners API, answer-level mapping. Deliberately the same shapes as
+  // FormFieldOptions.canvasCodings / FormFieldOptions.openLoopValueType. They are here for answers
+  // INGESTED from an external form builder (the /webhooks/formsort and /webhooks/form-ingestion
+  // endpoints), whose form usually has no Tellescope form fields at all, so there is nothing else to
+  // carry the mapping: such answers arrive with fieldId: '' and only the OpenLoop link_id in externalId.
+  // HONOURED ONLY on an answer with no fieldId, on a response written by those endpoints
+  // (FormResponse.source), and only there do they take precedence over a form field matched by link_id -
+  // they are patient-writable anywhere else, and they choose what is sent to OpenLoop. See
+  // answer_level_mapping_applies in api/integrations/openloop.ts. A webapp/portal answer carries a real
+  // fieldId and takes its mapping from its own field, as before.
+  openLoopCodings?: CanvasCoding[],
+  openLoopValueType?: 'integer' | 'decimal',
 }
 
 export type AnswerForType = {
@@ -3067,6 +3123,7 @@ export interface FormResponse extends FormResponse_readonly, FormResponse_requir
   discussionRoomId?: string,
   formsort?: string,
   hideAfterUnsubmittedInMS?: number,
+  hideUnsubmittedCreatedAtRange?: DateRange,
   addenda?: Addendum[],
   canvasEncounterId?: string,
   pushedToPortalAt?: Date,
@@ -3329,6 +3386,9 @@ export type StripeCheckoutItem = {
 export interface Purchase_readonly extends ClientRecord {
   // intake responses the shop checkout behind this purchase was paid for (set by the Stripe Custom webhook)
   formResponseIds?: string[],
+  // publishable key of the Stripe Custom account that was charged (set by the Stripe Custom webhook) —
+  // the same key as Enduser.stripeCustomerIds[].stripeKey, so staff know which Stripe dashboard to use
+  stripeKey?: string,
 }
 export interface Purchase_required {
   title: string,
@@ -3417,6 +3477,9 @@ export interface CalendarEventTemplate extends CalendarEventTemplate_readonly, C
   apiOnly?: boolean,
   bufferStartMinutes?: number,
   bufferEndMinutes?: number,
+  // copied onto events created by portal / voice-agent booking and webapp template selection;
+  // changing it never alters existing events
+  dontBlockAvailability?: boolean,
 
   canvasCoding?: CanvasCoding,
   canvasReasonCoding?: CanvasCoding,
@@ -3468,6 +3531,10 @@ export interface AppointmentLocation extends AppointmentLocation_readonly, Appoi
   healthieUseZoom?: boolean,
   instructions?: string,
   tags?: string[],
+  // Archived locations are left out of calendar_events.details_for_appointment_booking_page, so booking
+  // pages stop offering them. Absent and '' both mean active (un-archiving writes ''), so filter on
+  // truthiness rather than { $exists: false }.
+  archivedAt?: Date | '',
 }
 
 // also includes per-template customizations, but naming is based on original purpose
@@ -4659,6 +4726,7 @@ export interface PhoneCall extends PhoneCall_readonly, PhoneCall_required, Phone
   recordingURI?: string,
   recordingId?: string,
   recordingDurationInSeconds?: number,
+  recordingFileId?: string, // the files record a full-call recording was copied into; set without recordingURI once Twilio's copy is deleted
   transcriptionId?: string,
   conferenceId?: string,
   externalConferenceId?: string,
@@ -6224,24 +6292,6 @@ export interface EnduserEligibilityResult extends EnduserEligibilityResult_reado
   }[]
 }
 
-export interface AgentRecord_readonly extends ClientRecord {}
-export interface AgentRecord_required {
-  type: string,
-  title: string,
-  description: string,
-}
-export interface AgentRecord_updatesDisabled {}
-export interface AgentRecord extends AgentRecord_readonly, AgentRecord_required, AgentRecord_updatesDisabled {
-  pages?: string[], // Tellescope pages to highlight on
-  content?: string,
-  url?: string, 
-  embedding?: number[],
-  source?: string,
-  externalId?: string,
-  indexed?: boolean,
-  // indexId?: string,
-}
-
 export interface Waitlist_readonly extends ClientRecord {}
 export interface Waitlist_required {
   title: string,
@@ -6546,7 +6596,6 @@ export type ModelForName_required = {
   ai_document_versions: AIDocumentVersion_required,
   ai_conversations: AIConversation_required,
   waitlists: Waitlist_required,
-  agent_records: AgentRecord_required,
   enduser_eligibility_results: EnduserEligibilityResult_required,
   integration_logs: IntegrationLog_required,
   organization_payments: OrganizationPayment_required,
@@ -6644,7 +6693,6 @@ export interface ModelForName_readonly {
   ai_document_versions: AIDocumentVersion_readonly,
   ai_conversations: AIConversation_readonly,
   waitlists: Waitlist_readonly,
-  agent_records: AgentRecord_readonly,
   enduser_eligibility_results: EnduserEligibilityResult_readonly,
   integration_logs: IntegrationLog_readonly,
   organization_payments: OrganizationPayment_readonly,
@@ -6742,7 +6790,6 @@ export interface ModelForName_updatesDisabled {
   ai_document_versions: AIDocumentVersion_updatesDisabled,
   ai_conversations: AIConversation_updatesDisabled,
   waitlists: Waitlist_updatesDisabled,
-  agent_records: AgentRecord_updatesDisabled,
   enduser_eligibility_results: EnduserEligibilityResult_updatesDisabled,
   integration_logs: IntegrationLog_updatesDisabled,
   organization_payments: OrganizationPayment_updatesDisabled,
@@ -6840,7 +6887,6 @@ export interface ModelForName extends ModelForName_required, ModelForName_readon
   ai_document_versions: AIDocumentVersion,
   ai_conversations: AIConversation,
   waitlists: Waitlist,
-  agent_records: AgentRecord,
   enduser_eligibility_results: EnduserEligibilityResult,
   integration_logs: IntegrationLog,
   organization_payments: OrganizationPayment,
@@ -6948,7 +6994,6 @@ export const modelNameChecker: { [K in ModelName] : true } = {
   ai_document_versions: true,
   ai_conversations: true,
   waitlists: true,
-  agent_records: true,
   enduser_eligibility_results: true,
   integration_logs: true,
   organization_payments: true,

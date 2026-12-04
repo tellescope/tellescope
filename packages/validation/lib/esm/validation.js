@@ -2122,6 +2122,16 @@ export var mmddyyyyRegex = /^\d{2}-\d{2}-\d{4}$/;
 export var photonDisabledForEnduser = function (enduser) { return !(enduser.fname && enduser.lname && enduser.gender && enduser.phone
     && enduser.dateOfBirth && mmddyyyyRegex.test(enduser.dateOfBirth)); };
 export var fullscriptDisabledForEnduser = function (enduser) { return !(enduser.fname && enduser.lname && enduser.email); };
+export var canvasCodingValidator = objectValidator({
+    code: stringValidator,
+    display: stringValidator,
+    system: stringValidator,
+}, {});
+export var canvasCodingValidatorOptional = objectValidator({
+    code: stringValidatorOptional,
+    display: stringValidatorOptional,
+    system: stringValidatorOptional,
+}, {});
 export var formResponseValidator = objectValidator({
     fieldId: stringValidatorOptionalEmptyOkay,
     fieldTitle: stringValidator5000EmptyOkay,
@@ -2136,6 +2146,12 @@ export var formResponseValidator = objectValidator({
     computedValueKey: stringValidatorOptional,
     disabled: booleanValidatorOptional,
     intakeField: stringValidatorOptionalEmptyOkay,
+    // OpenLoop Partners API, answer-level mapping - see FormResponseValue
+    // Optional, not canvasCodingValidator: an ingested coding may arrive with only a code, and the
+    // ingestion endpoint stores '' for the rest - which the all-required variant rejects, hard-failing any
+    // later validated write that carries the stored answers back.
+    openLoopCodings: listValidatorOptionalOrEmptyOk(canvasCodingValidatorOptional),
+    openLoopValueType: exactMatchValidatorOptional(['integer', 'decimal']),
 });
 export var formResponsesValidator = listValidator(formResponseValidator);
 export var intakePhoneValidator = exactMatchValidator(['optional', 'required', 'hidden']);
@@ -2672,16 +2688,6 @@ export var developHealthMockResultValidator = objectValidator({
     status: stringValidator,
     case: stringValidator,
 }, { emptyOk: true, isOptional: true });
-export var canvasCodingValidator = objectValidator({
-    code: stringValidator,
-    display: stringValidator,
-    system: stringValidator,
-}, {});
-export var canvasCodingValidatorOptional = objectValidator({
-    code: stringValidatorOptional,
-    display: stringValidatorOptional,
-    system: stringValidatorOptional,
-}, {});
 var sharedAutomationActionValidators = {
     continueOnError: booleanValidatorOptional,
     isBrandedWebhook: booleanValidatorOptional,
@@ -3929,6 +3935,7 @@ export var formFieldOptionsValidator = objectValidator({
     optionDetails: listValidatorOptionalOrEmptyOk(formFieldOptionDetailsValidator),
     radioChoices: listOfStringsValidatorOptionalOrEmptyOk,
     canvasCodings: listValidatorOptionalOrEmptyOk(canvasCodingValidator),
+    openLoopValueType: exactMatchValidatorOptional(['integer', 'decimal']),
     from: numberValidatorOptional,
     to: numberValidatorOptional,
     other: booleanValidatorOptional,
@@ -4707,6 +4714,8 @@ export var organizationSettingsValidator = objectValidator({
         recordCalls: booleanValidatorOptional,
         transcribeCalls: booleanValidatorOptional,
         transcribeVoicemails: booleanValidatorOptional,
+        copyCallRecordingsToFiles: booleanValidatorOptional,
+        deleteTwilioRecordingsAfterCopy: booleanValidatorOptional,
         summarizeCallRecordings: booleanValidatorOptional,
         summarizeCallRecordingsPrompt: stringValidatorOptionalEmptyOkay,
         summarizeCallRecordingsMaxTokens: numberValidatorOptional,
@@ -4742,6 +4751,7 @@ export var organizationSettingsValidator = objectValidator({
         disablePublicFormStarts: booleanValidatorOptional,
         disablePublicBookingStarts: booleanValidatorOptional,
         disablePhoneLogin: booleanValidatorOptional,
+        disablePortalLogin: booleanValidatorOptional,
         hideNotesFromComposeForm: booleanValidatorOptional,
         showSalesforceId: booleanValidatorOptional,
         loopQueueCallSound: booleanValidatorOptional,
@@ -5649,7 +5659,6 @@ export var accessPermissionsValidator = objectValidator({
     integration_logs: accessPermissionValidator,
     organization_payments: accessPermissionValidator,
     enduser_eligibility_results: accessPermissionValidator,
-    agent_records: accessPermissionValidator,
     waitlists: accessPermissionValidator,
     ai_conversations: accessPermissionValidator,
     inbox_threads: accessPermissionValidator,
@@ -5748,7 +5757,6 @@ export var organizationLimitsValidator = objectValidator({
     integration_logs: numberValidatorOptional,
     organization_payments: numberValidatorOptional,
     enduser_eligibility_results: numberValidatorOptional,
-    agent_records: numberValidatorOptional,
     waitlists: numberValidatorOptional,
     inbox_threads: numberValidatorOptional,
     ai_documents: numberValidatorOptional,

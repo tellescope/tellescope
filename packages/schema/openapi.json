@@ -278,494 +278,6 @@
         }
       }
     },
-    "/v1/agent-record": {
-      "post": {
-        "summary": "Create agent-record",
-        "description": "Creates a new agent-record. AgentRecords resource",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "createAgentRecords",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AgentRecordsCreate"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Created agent-record",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AgentRecords"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/agent-record/{id}": {
-      "get": {
-        "summary": "Get agent-record by ID",
-        "description": "Retrieves a single agent-record by its ID",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "getAgentRecordsById",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "AgentRecords record",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AgentRecords"
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      },
-      "patch": {
-        "summary": "Update agent-record",
-        "description": "Updates a agent-record by ID",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "updateAgentRecords",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record to update"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "updates": {
-                    "$ref": "#/components/schemas/AgentRecordsUpdate"
-                  },
-                  "options": {
-                    "type": "object",
-                    "properties": {
-                      "replaceObjectFields": {
-                        "type": "boolean",
-                        "description": "If true, replace object fields entirely instead of merging"
-                      }
-                    }
-                  }
-                },
-                "required": [
-                  "updates"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Updated agent-record",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AgentRecords"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete agent-record",
-        "description": "Deletes a agent-record by ID",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "deleteAgentRecords",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record to delete"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successfully deleted"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      }
-    },
-    "/v1/agent-records": {
-      "post": {
-        "summary": "Create multiple agent-records",
-        "description": "Creates multiple agent-records in a single request",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "createManyAgentRecords",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/AgentRecordsCreate"
-                    },
-                    "description": "Array of records to create"
-                  }
-                },
-                "required": [
-                  "create"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Created agent-records",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "created": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/AgentRecords"
-                      }
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "index": {
-                            "type": "integer"
-                          },
-                          "error": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      },
-      "get": {
-        "summary": "List agent-records",
-        "description": "Retrieves a list of agent-records with optional filtering and pagination",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "listAgentRecords",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000
-            },
-            "description": "Maximum number of records to return (default varies by model, max 1000)"
-          },
-          {
-            "name": "lastId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "Cursor for pagination - ID of the last record from previous page"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "oldFirst",
-                "newFirst"
-              ]
-            },
-            "description": "Sort order by creation date"
-          },
-          {
-            "name": "sortBy",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field to sort by"
-          },
-          {
-            "name": "mdbFilter",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "JSON-encoded MongoDB-style filter object"
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Text search query"
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter records created after this date"
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter records created before this date"
-          },
-          {
-            "name": "fromToField",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field to use for date range filtering (default: createdAt)"
-          },
-          {
-            "name": "ids",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Comma-separated list of IDs to filter by"
-          },
-          {
-            "name": "returnCount",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            },
-            "description": "If true, return only the count of matching records"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of agent-records",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/AgentRecords"
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "count": {
-                          "type": "integer",
-                          "description": "Total count when returnCount=true"
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/agent-records/submit-ticket": {
-      "post": {
-        "summary": "Submit Support Ticket",
-        "description": "Submits a support ticket to Tellescope",
-        "tags": [
-          "AgentRecords"
-        ],
-        "operationId": "agent_records_submit_support_ticket",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "priority": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "message": {
-                    "type": "string",
-                    "example": "example string"
-                  }
-                },
-                "required": [
-                  "priority",
-                  "message"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/ai-conversation": {
       "post": {
         "summary": "Create ai-conversation",
@@ -3357,80 +2869,6 @@
             }
           }
         }
-      }
-    },
-    "/v1/analytics/custom-report": {
-      "get": {
-        "summary": "Get custom report",
-        "description": "**Admin only.** For customized analytics reporting, pre-configured by the Tellescope team for a given organization",
-        "tags": [
-          "AnalyticsFrames"
-        ],
-        "operationId": "analytics_frames_get_custom_report",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "report": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "report"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "parameters": [
-          {
-            "name": "key",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "example string"
-            }
-          },
-          {
-            "name": "lastId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "example string"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number",
-              "example": -10000000000000
-            }
-          }
-        ]
       }
     },
     "/v1/api-key/create": {
@@ -12675,20 +12113,6 @@
                           }
                         }
                       },
-                      "agent_records": {
-                        "type": "object",
-                        "properties": {
-                          "create": {
-                            "type": "boolean"
-                          },
-                          "update": {
-                            "type": "boolean"
-                          },
-                          "delete": {
-                            "type": "boolean"
-                          }
-                        }
-                      },
                       "enduser_eligibility_results": {
                         "type": "object",
                         "properties": {
@@ -13916,11 +13340,6 @@
                         "delete": true
                       },
                       "waitlists": {
-                        "create": true,
-                        "update": true,
-                        "delete": true
-                      },
-                      "agent_records": {
                         "create": true,
                         "update": true,
                         "delete": true
@@ -24041,145 +23460,6 @@
         ]
       }
     },
-    "/v1/endusers/engagement-by-userid": {
-      "get": {
-        "summary": "Get Engagement Statistics",
-        "description": "Gets the number of active endusers over a period of time (only includes chats if enduserId is set). Uses default entity only by default. Groups by userId as submitter of form responses or recipient of messages.",
-        "tags": [
-          "Endusers"
-        ],
-        "operationId": "endusers_get_engagement_statistics_by_userId",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "count": {
-                      "type": "number",
-                      "example": -10000000000000
-                    },
-                    "grouped": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "count"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "parameters": [
-          {
-            "name": "formIds",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "example": [
-                "example string"
-              ]
-            }
-          },
-          {
-            "name": "range",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "from": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "to": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "example": {
-                "from": "2024-01-01T00:00:00.000Z",
-                "to": "2024-01-01T00:00:00.000Z"
-              }
-            }
-          },
-          {
-            "name": "customTypeId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "60398b0231a295e64f084fd9"
-            }
-          },
-          {
-            "name": "enduserFields",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "field": {
-                    "type": "string"
-                  },
-                  "value": {
-                    "type": "string"
-                  }
-                }
-              },
-              "example": [
-                {
-                  "field": "example string",
-                  "value": "example string"
-                }
-              ]
-            }
-          },
-          {
-            "name": "endusersFilter",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          },
-          {
-            "name": "includeLinkClicks",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "example": true
-            }
-          }
-        ]
-      }
-    },
     "/v1/endusers/journeys-report": {
       "post": {
         "summary": "Get journeys report",
@@ -24727,128 +24007,6 @@
             }
           }
         }
-      }
-    },
-    "/v1/endusers/report": {
-      "get": {
-        "summary": "Report",
-        "description": "Builds a report",
-        "tags": [
-          "Endusers"
-        ],
-        "operationId": "endusers_get_report",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "report": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "report"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "parameters": [
-          {
-            "name": "queries",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          },
-          {
-            "name": "activeSince",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time",
-              "example": "2024-01-01T00:00:00.000Z"
-            }
-          },
-          {
-            "name": "customTypeId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "example string"
-            }
-          },
-          {
-            "name": "range",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "from": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "to": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "example": {
-                "from": "2024-01-01T00:00:00.000Z",
-                "to": "2024-01-01T00:00:00.000Z"
-              }
-            }
-          },
-          {
-            "name": "fields",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "field": {
-                    "type": "string"
-                  },
-                  "value": {
-                    "type": "string"
-                  }
-                }
-              },
-              "example": [
-                {
-                  "field": "example string",
-                  "value": "example string"
-                }
-              ]
-            }
-          }
-        ]
       }
     },
     "/v1/endusers/sync-zendesk": {
@@ -28920,6 +28078,26 @@
                         },
                         "intakeField": {
                           "type": "string"
+                        },
+                        "openLoopCodings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "display": {
+                                "type": "string"
+                              },
+                              "system": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "openLoopValueType": {
+                          "type": "string"
                         }
                       }
                     },
@@ -28943,7 +28121,15 @@
                         "isHighlightedOnTimeline": true,
                         "computedValueKey": "example string",
                         "disabled": true,
-                        "intakeField": "example string"
+                        "intakeField": "example string",
+                        "openLoopCodings": [
+                          {
+                            "code": "example string",
+                            "display": "example string",
+                            "system": "example string"
+                          }
+                        ],
+                        "openLoopValueType": "integer"
                       }
                     ]
                   },
@@ -32145,7 +31331,7 @@
     "/v1/integration-log/{id}": {
       "get": {
         "summary": "Get integration-log by ID",
-        "description": "Retrieves a single integration-log by its ID",
+        "description": "**Admin only.** Retrieves a single integration-log by its ID",
         "tags": [
           "IntegrationLogs"
         ],
@@ -32193,7 +31379,7 @@
     "/v1/integration-logs": {
       "get": {
         "summary": "List integration-logs",
-        "description": "Retrieves a list of integration-logs with optional filtering and pagination",
+        "description": "**Admin only.** Retrieves a list of integration-logs with optional filtering and pagination",
         "tags": [
           "IntegrationLogs"
         ],
@@ -32730,7 +31916,7 @@
     "/v1/integrations/add-api-key": {
       "post": {
         "summary": "Add an API-Key based integration",
-        "description": "",
+        "description": "**Admin only.** ",
         "tags": [
           "Integrations"
         ],
@@ -33284,7 +32470,7 @@
     "/v1/integrations/proxy-read": {
       "get": {
         "summary": "Proxies a request for a given integration and returns the result",
-        "description": "",
+        "description": "Stripe billing for enduser sessions (integration: 'Stripe') covers every Stripe account the enduser is linked to. type 'stripe-accounts' returns { data: { accounts: [{ stripeKey }] } }: the publishable keys of those accounts, never customer ids. type 'subscriptions' returns { data: { subscriptions } } and type 'invoices' returns { data: { invoices } }, each item tagged with the stripeKey of its account and sorted newest first across accounts. Pass query: JSON.stringify({ stripeKey }) to limit either to one account. Without a key, an account that fails is skipped and the request fails only if every account does. type 'setup-intent' returns { data: { clientSecret, publishableKey } } for one account: the one named by query: JSON.stringify({ stripeKey }), or else the account of the enduser's stripeKey/stripeCustomerId pair (400 if that pair isn't set). Its payment method can only be used with subscriptions on that same account.",
         "tags": [
           "Integrations"
         ],
@@ -33385,7 +32571,7 @@
     "/v1/integrations/proxy-write": {
       "post": {
         "summary": "Proxies a write request to a given integration and returns the result",
-        "description": "",
+        "description": "Stripe subscription management for enduser sessions (integration: 'Stripe'). The type is one of 'subscription-cancel', 'subscription-undo-cancel', 'subscription-pause', 'subscription-resume' or 'subscription-update-payment-method', with id set to the subscription id. query.stripeKey (optional) names the account the subscription is on. Without it, every account the enduser is linked to is checked. The subscription must belong to the enduser's customer on that account. For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account.",
         "tags": [
           "Integrations"
         ],
@@ -33466,7 +32652,7 @@
     "/v1/integrations/remove-api-key": {
       "delete": {
         "summary": "Remove an API-Key based integration",
-        "description": "",
+        "description": "**Admin only.** ",
         "tags": [
           "Integrations"
         ],
@@ -33838,67 +33024,6 @@
                   "fname",
                   "lname",
                   "organizationId"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/join-chat-room": {
-      "post": {
-        "summary": "Join chat room",
-        "description": "Allows a user to join a chat room with no other users, for use in accepting support chats.",
-        "tags": [
-          "ChatRooms"
-        ],
-        "operationId": "chat_rooms_join_room",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "room": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  }
-                },
-                "required": [
-                  "id"
                 ]
               }
             }
@@ -35537,145 +34662,6 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/managed-content-records/generate-embedding": {
-      "post": {
-        "summary": "generate embedding",
-        "description": "",
-        "tags": [
-          "ManagedContentRecords"
-        ],
-        "operationId": "managed_content_records_generate_embedding",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "updated": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  }
-                },
-                "required": [
-                  "id"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/managed-content-records/search": {
-      "post": {
-        "summary": "Search content using AI integration",
-        "description": "",
-        "tags": [
-          "ManagedContentRecords"
-        ],
-        "operationId": "managed_content_records_search",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "record": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "matches": {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    "response": {
-                      "type": "string",
-                      "example": "example string"
-                    }
-                  },
-                  "required": [
-                    "record",
-                    "matches",
-                    "response"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "query": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "type": {
-                    "type": "string",
-                    "example": "enduser"
-                  }
-                },
-                "required": [
-                  "query"
-                ]
-              }
-            }
           }
         }
       }
@@ -38917,93 +37903,6 @@
             }
           }
         }
-      }
-    },
-    "/v1/phone-calls/report": {
-      "get": {
-        "summary": "Report",
-        "description": "Builds a report",
-        "tags": [
-          "PhoneCalls"
-        ],
-        "operationId": "phone_calls_get_report",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "report": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "report"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "parameters": [
-          {
-            "name": "queries",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          },
-          {
-            "name": "range",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "from": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "to": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "example": {
-                "from": "2024-01-01T00:00:00.000Z",
-                "to": "2024-01-01T00:00:00.000Z"
-              }
-            }
-          },
-          {
-            "name": "enduserFilter",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          }
-        ]
       }
     },
     "/v1/phone-calls/upgrade-to-conference": {
@@ -42548,7 +41447,7 @@
     "/v1/products/stripe-portal-session": {
       "get": {
         "summary": "Get Stripe Portal Session (Enduser Only)",
-        "description": "Prepares a Stripe checkout process",
+        "description": "Returns a Stripe billing portal URL for the enduser. With stripeKey, the portal is for the enduser's customer on that Stripe account, looked up on the server. stripeCustomerId is optional; if sent, it must be a customer the enduser is linked to on that account. Without stripeKey, the organization's legacy Stripe Custom configuration is used, and stripeCustomerId must match the enduser's.",
         "tags": [
           "Products"
         ],
@@ -47177,6 +46076,26 @@
                       },
                       "intakeField": {
                         "type": "string"
+                      },
+                      "openLoopCodings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "display": {
+                              "type": "string"
+                            },
+                            "system": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "openLoopValueType": {
+                        "type": "string"
                       }
                     },
                     "example": {
@@ -47198,7 +46117,15 @@
                       "isHighlightedOnTimeline": true,
                       "computedValueKey": "example string",
                       "disabled": true,
-                      "intakeField": "example string"
+                      "intakeField": "example string",
+                      "openLoopCodings": [
+                        {
+                          "code": "example string",
+                          "display": "example string",
+                          "system": "example string"
+                        }
+                      ],
+                      "openLoopValueType": "integer"
                     }
                   },
                   "responses": {
@@ -47267,6 +46194,26 @@
                         },
                         "intakeField": {
                           "type": "string"
+                        },
+                        "openLoopCodings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "display": {
+                                "type": "string"
+                              },
+                              "system": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "openLoopValueType": {
+                          "type": "string"
                         }
                       }
                     },
@@ -47290,7 +46237,15 @@
                         "isHighlightedOnTimeline": true,
                         "computedValueKey": "example string",
                         "disabled": true,
-                        "intakeField": "example string"
+                        "intakeField": "example string",
+                        "openLoopCodings": [
+                          {
+                            "code": "example string",
+                            "display": "example string",
+                            "system": "example string"
+                          }
+                        ],
+                        "openLoopValueType": "integer"
                       }
                     ]
                   },
@@ -47632,63 +46587,6 @@
                 "required": [
                   "meetingId",
                   "enduserId"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/send-user-email-notification": {
-      "post": {
-        "summary": "Send Team Email Notification",
-        "description": "Sends an email notification to a team member (user)",
-        "tags": [
-          "UserNotifications"
-        ],
-        "operationId": "user_notifications_send_user_email_notification",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "userId": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  },
-                  "message": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "subject": {
-                    "type": "string",
-                    "example": "example string"
-                  }
-                },
-                "required": [
-                  "userId",
-                  "message"
                 ]
               }
             }
@@ -48771,75 +47669,6 @@
         }
       }
     },
-    "/v1/sub-organization": {
-      "post": {
-        "summary": "Create Sub Organization",
-        "description": "**Admin only.** Creates a sub organization",
-        "tags": [
-          "Organizations"
-        ],
-        "operationId": "organizations_create_suborganization",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "created": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "created"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "subdomain": {
-                    "type": "string",
-                    "example": "this-is-a-slug"
-                  }
-                },
-                "required": [
-                  "name",
-                  "subdomain"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/submit-form-response": {
       "patch": {
         "summary": "Submit Form Response",
@@ -48961,6 +47790,26 @@
                         },
                         "intakeField": {
                           "type": "string"
+                        },
+                        "openLoopCodings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "display": {
+                                "type": "string"
+                              },
+                              "system": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "openLoopValueType": {
+                          "type": "string"
                         }
                       }
                     },
@@ -48984,7 +47833,15 @@
                         "isHighlightedOnTimeline": true,
                         "computedValueKey": "example string",
                         "disabled": true,
-                        "intakeField": "example string"
+                        "intakeField": "example string",
+                        "openLoopCodings": [
+                          {
+                            "code": "example string",
+                            "display": "example string",
+                            "system": "example string"
+                          }
+                        ],
+                        "openLoopValueType": "integer"
                       }
                     ]
                   },
@@ -51511,207 +50368,6 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/templates/create-embedding": {
-      "post": {
-        "summary": "Generate Embedding",
-        "description": "Generates an embedding for AI search",
-        "tags": [
-          "Templates"
-        ],
-        "operationId": "templates_create_embedding",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "templateId": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  }
-                },
-                "required": [
-                  "templateId"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/templates/embedding-search": {
-      "post": {
-        "summary": "Embedding Search",
-        "description": "Performs an AI search",
-        "tags": [
-          "Templates"
-        ],
-        "operationId": "templates_embedding_search",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "templateIds": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "example": [
-                        "60398b0231a295e64f084fd9"
-                      ]
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "example string"
-                    }
-                  },
-                  "required": [
-                    "templateIds"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "content": {
-                    "type": "string",
-                    "example": "example string"
-                  }
-                },
-                "required": [
-                  "content"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/templates/suggested-reply": {
-      "post": {
-        "summary": "Get suggested reply",
-        "description": "Returns an AI-generated suggested reply to a conversation.",
-        "tags": [
-          "Templates"
-        ],
-        "operationId": "templates_get_suggested_reply",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "completion": {
-                      "type": "string",
-                      "example": "example string"
-                    }
-                  },
-                  "required": [
-                    "completion"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "messages": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "role": {
-                          "type": "string"
-                        },
-                        "content": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "example": [
-                      {
-                        "role": "assistant",
-                        "content": "example string"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "messages"
-                ]
-              }
-            }
           }
         }
       }
@@ -55160,20 +53816,6 @@
                           }
                         }
                       },
-                      "agent_records": {
-                        "type": "object",
-                        "properties": {
-                          "create": {
-                            "type": "boolean"
-                          },
-                          "update": {
-                            "type": "boolean"
-                          },
-                          "delete": {
-                            "type": "boolean"
-                          }
-                        }
-                      },
                       "enduser_eligibility_results": {
                         "type": "object",
                         "properties": {
@@ -56401,11 +55043,6 @@
                         "delete": true
                       },
                       "waitlists": {
-                        "create": true,
-                        "update": true,
-                        "delete": true
-                      },
-                      "agent_records": {
                         "create": true,
                         "update": true,
                         "delete": true
@@ -58062,7 +56699,7 @@
     "/v1/users/begin-totp-configuration": {
       "post": {
         "summary": "Begin TOTP Configuration",
-        "description": "Begins authenticator-app (TOTP) MFA enrollment, returning the otpauth URL and secret to display",
+        "description": "Begins authenticator-app (TOTP) MFA enrollment, returning the otpauth URL and secret to display. When the account already has an MFA method, requires `code`: a current authenticator code, emailed code or recovery code, which is used up.",
         "tags": [
           "Users"
         ],
@@ -58105,6 +56742,22 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "example": "example string"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -58191,7 +56844,7 @@
     "/v1/users/configure-mfa": {
       "post": {
         "summary": "Configure MFA",
-        "description": "Configures MFA (or removes it, when allowed by an organization)",
+        "description": "Configures MFA (or removes it, when allowed by an organization). When the account already has an MFA method, removing one requires `code`: a current authenticator code, emailed code or recovery code, which is used up.",
         "tags": [
           "Users"
         ],
@@ -58260,6 +56913,10 @@
                   "method": {
                     "type": "string",
                     "example": "email"
+                  },
+                  "code": {
+                    "type": "string",
+                    "example": "example string"
                   }
                 }
               }
@@ -59945,7 +58602,7 @@
     "/v1/webhook": {
       "post": {
         "summary": "Create webhook",
-        "description": "Creates a new webhook. Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, agent_records, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      ",
+        "description": "Creates a new webhook. Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      ",
         "tags": [
           "Webhooks"
         ],
@@ -60072,20 +58729,6 @@
                           }
                         },
                         "waitlists": {
-                          "type": "object",
-                          "properties": {
-                            "create": {
-                              "type": "boolean"
-                            },
-                            "update": {
-                              "type": "boolean"
-                            },
-                            "delete": {
-                              "type": "boolean"
-                            }
-                          }
-                        },
-                        "agent_records": {
                           "type": "object",
                           "properties": {
                             "create": {
@@ -61326,11 +59969,6 @@
                           "delete": true
                         },
                         "waitlists": {
-                          "create": true,
-                          "update": true,
-                          "delete": true
-                        },
-                        "agent_records": {
                           "create": true,
                           "update": true,
                           "delete": true
@@ -70548,11 +69186,13 @@
                 "field": "example string",
                 "value": "example string"
               }
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "defaultLocationId": {
             "type": "string",
-            "example": "60398b0231a295e64f084fd9"
+            "example": "60398b0231a295e64f084fd9",
+            "description": "Not visible to endusers"
           },
           "email": {
             "type": "string",
@@ -70580,7 +69220,8 @@
           },
           "externalId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "fname": {
             "type": "string",
@@ -70610,19 +69251,23 @@
           },
           "organization": {
             "type": "string",
-            "example": "60398b0231a295e64f084fd9"
+            "example": "60398b0231a295e64f084fd9",
+            "description": "Not visible to endusers"
           },
           "orgEmail": {
             "type": "string",
-            "example": "example@tellescope.com"
+            "example": "example@tellescope.com",
+            "description": "Not visible to endusers"
           },
           "pauboxEmail": {
             "type": "string",
-            "example": "example@tellescope.com"
+            "example": "example@tellescope.com",
+            "description": "Not visible to endusers"
           },
           "accountType": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "roles": {
             "type": "array",
@@ -70636,11 +69281,13 @@
           "acknowledgedIntegrations": {
             "type": "string",
             "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
+            "example": "2024-01-01T00:00:00.000Z",
+            "description": "Not visible to endusers"
           },
           "disableIncomingPhoneCalls": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "skills": {
             "type": "array",
@@ -70649,15 +69296,18 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "careTeamRole": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "verifiedEmail": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "notificationPreferences": {
             "type": "object",
@@ -70675,7 +69325,8 @@
           },
           "notificationEmailsDisabled": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "creditCount": {
             "type": "number",
@@ -70717,7 +69368,8 @@
           },
           "timezone": {
             "type": "string",
-            "example": "Africa/Abidjan"
+            "example": "Africa/Abidjan",
+            "description": "Not visible to endusers"
           },
           "weeklyAvailabilities": {
             "type": "array",
@@ -70812,7 +69464,8 @@
                   ]
                 }
               }
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "calendarEventLimits": {
             "type": "array",
@@ -70847,11 +69500,13 @@
                 "period": 0,
                 "limit": 0
               }
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "autoReplyEnabled": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "pushNotificationIosTokens": {
             "type": "array",
@@ -70860,7 +69515,8 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "pushNotificationFirebaseTokens": {
             "type": "array",
@@ -70869,11 +69525,13 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "callRouting": {
             "type": "string",
-            "example": ""
+            "example": "",
+            "description": "Not visible to endusers"
           },
           "tags": {
             "type": "array",
@@ -70886,15 +69544,18 @@
           },
           "emailSignature": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "disableTicketAutoAssignment": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "ticketAssignmentPriority": {
             "type": "number",
-            "example": 0
+            "example": 0,
+            "description": "Not visible to endusers"
           },
           "specialties": {
             "type": "array",
@@ -70903,7 +69564,8 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "bio": {
             "type": "string",
@@ -70911,15 +69573,18 @@
           },
           "TIN": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "NPI": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "DEA": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "voicemailPlayback": {
             "type": "array",
@@ -70968,28 +69633,39 @@
                   "type": "string"
                 }
               }
-            }
+            },
+            "description": "Not visible to endusers"
           },
           "lockedOutUntil": {
             "type": "number",
-            "example": -10000000000000
+            "example": -10000000000000,
+            "description": "Not visible to endusers"
           },
           "invalidateSessionsBefore": {
             "type": "string",
             "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
+            "example": "2024-01-01T00:00:00.000Z",
+            "description": "Not visible to endusers"
           },
           "failedLoginAttempts": {
             "type": "number",
-            "example": 0
+            "example": 0,
+            "description": "Not visible to endusers"
+          },
+          "failedMFAAttempts": {
+            "type": "number",
+            "example": 0,
+            "description": "Not visible to endusers"
           },
           "elationUserId": {
             "type": "number",
-            "example": -10000000000000
+            "example": -10000000000000,
+            "description": "Not visible to endusers"
           },
           "iOSBadgeCount": {
             "type": "number",
-            "example": 0
+            "example": 0,
+            "description": "Not visible to endusers"
           },
           "availableFromNumbers": {
             "type": "array",
@@ -70998,7 +69674,8 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "availableFromEmails": {
             "type": "array",
@@ -71007,19 +69684,23 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "doseSpotUserId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "scriptSurePrescriberId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "isScriptsureProvider": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "url": {
             "type": "string",
@@ -71043,19 +69724,23 @@
                 "field": "example string",
                 "value": "example string"
               }
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "canvasId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "medplumId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "athenaId": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "dashboardView": {
             "type": "object",
@@ -71082,11 +69767,13 @@
                   "info": "{ \"key\": \"value\" }"
                 }
               ]
-            }
+            },
+            "description": "Not visible to endusers"
           },
           "hideFromCalendarView": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "requireSSO": {
             "type": "array",
@@ -71095,11 +69782,13 @@
             },
             "example": [
               "example string"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "switchOnly": {
             "type": "boolean",
-            "example": true
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "allowedMFAMethods": {
             "type": "array",
@@ -71108,7 +69797,8 @@
             },
             "example": [
               "email"
-            ]
+            ],
+            "description": "Not visible to endusers"
           },
           "linkedAccountAccess": {
             "type": "array",
@@ -71152,7 +69842,8 @@
                 "createdAt": "2024-01-01T00:00:00.000Z",
                 "requestExpiresAt": "2024-01-01T00:00:00.000Z"
               }
-            ]
+            ],
+            "description": "Not visible to endusers"
           }
         },
         "required": [
@@ -73020,6 +71711,10 @@
             "example": "example string"
           },
           "publicRead": {
+            "type": "boolean",
+            "example": true
+          },
+          "fromPublicSession": {
             "type": "boolean",
             "example": true
           }
@@ -75636,6 +74331,10 @@
             "type": "boolean",
             "example": true
           },
+          "syncToOLHPartnersAPI": {
+            "type": "boolean",
+            "example": true
+          },
           "syncWithResponsesFromFormIds": {
             "type": "array",
             "items": {
@@ -75700,6 +74399,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "hideFromCompose": {
             "type": "boolean",
@@ -76443,6 +75159,10 @@
             "type": "boolean",
             "example": true
           },
+          "syncToOLHPartnersAPI": {
+            "type": "boolean",
+            "example": true
+          },
           "syncWithResponsesFromFormIds": {
             "type": "array",
             "items": {
@@ -76507,6 +75227,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "hideFromCompose": {
             "type": "boolean",
@@ -77250,6 +75987,10 @@
             "type": "boolean",
             "example": true
           },
+          "syncToOLHPartnersAPI": {
+            "type": "boolean",
+            "example": true
+          },
           "syncWithResponsesFromFormIds": {
             "type": "array",
             "items": {
@@ -77314,6 +76055,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "hideFromCompose": {
             "type": "boolean",
@@ -77715,6 +76473,9 @@
                     }
                   }
                 }
+              },
+              "openLoopValueType": {
+                "type": "string"
               },
               "from": {
                 "type": "number"
@@ -78122,6 +76883,7 @@
                   "system": "example string"
                 }
               ],
+              "openLoopValueType": "integer",
               "from": -10000000000000,
               "to": -10000000000000,
               "other": true,
@@ -78574,6 +77336,9 @@
                   }
                 }
               },
+              "openLoopValueType": {
+                "type": "string"
+              },
               "from": {
                 "type": "number"
               },
@@ -78980,6 +77745,7 @@
                   "system": "example string"
                 }
               ],
+              "openLoopValueType": "integer",
               "from": -10000000000000,
               "to": -10000000000000,
               "other": true,
@@ -79432,6 +78198,9 @@
                   }
                 }
               },
+              "openLoopValueType": {
+                "type": "string"
+              },
               "from": {
                 "type": "number"
               },
@@ -79838,6 +78607,7 @@
                   "system": "example string"
                 }
               ],
+              "openLoopValueType": "integer",
               "from": -10000000000000,
               "to": -10000000000000,
               "other": true,
@@ -80314,6 +79084,26 @@
                 },
                 "intakeField": {
                   "type": "string"
+                },
+                "openLoopCodings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "display": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "openLoopValueType": {
+                  "type": "string"
                 }
               }
             },
@@ -80337,7 +79127,15 @@
                 "isHighlightedOnTimeline": true,
                 "computedValueKey": "example string",
                 "disabled": true,
-                "intakeField": "example string"
+                "intakeField": "example string",
+                "openLoopCodings": [
+                  {
+                    "code": "example string",
+                    "display": "example string",
+                    "system": "example string"
+                  }
+                ],
+                "openLoopValueType": "integer"
               }
             ]
           },
@@ -80464,6 +79262,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "addenda": {
             "type": "array",
@@ -80832,6 +79647,26 @@
                 },
                 "intakeField": {
                   "type": "string"
+                },
+                "openLoopCodings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "display": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "openLoopValueType": {
+                  "type": "string"
                 }
               }
             },
@@ -80855,7 +79690,15 @@
                 "isHighlightedOnTimeline": true,
                 "computedValueKey": "example string",
                 "disabled": true,
-                "intakeField": "example string"
+                "intakeField": "example string",
+                "openLoopCodings": [
+                  {
+                    "code": "example string",
+                    "display": "example string",
+                    "system": "example string"
+                  }
+                ],
+                "openLoopValueType": "integer"
               }
             ]
           },
@@ -80949,6 +79792,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "addenda": {
             "type": "array",
@@ -81285,6 +80145,26 @@
                 },
                 "intakeField": {
                   "type": "string"
+                },
+                "openLoopCodings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "display": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "openLoopValueType": {
+                  "type": "string"
                 }
               }
             },
@@ -81308,7 +80188,15 @@
                 "isHighlightedOnTimeline": true,
                 "computedValueKey": "example string",
                 "disabled": true,
-                "intakeField": "example string"
+                "intakeField": "example string",
+                "openLoopCodings": [
+                  {
+                    "code": "example string",
+                    "display": "example string",
+                    "system": "example string"
+                  }
+                ],
+                "openLoopValueType": "integer"
               }
             ]
           },
@@ -81402,6 +80290,23 @@
           "hideAfterUnsubmittedInMS": {
             "type": "number",
             "example": -10000000000000
+          },
+          "hideUnsubmittedCreatedAtRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "example": {
+              "from": "2024-01-01T00:00:00.000Z",
+              "to": "2024-01-01T00:00:00.000Z"
+            }
           },
           "addenda": {
             "type": "array",
@@ -81685,20 +80590,6 @@
                 }
               },
               "waitlists": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
-              "agent_records": {
                 "type": "object",
                 "properties": {
                   "create": {
@@ -82939,11 +81830,6 @@
                 "delete": true
               },
               "waitlists": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
-              "agent_records": {
                 "create": true,
                 "update": true,
                 "delete": true
@@ -83499,20 +82385,6 @@
                   }
                 }
               },
-              "agent_records": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "enduser_eligibility_results": {
                 "type": "object",
                 "properties": {
@@ -84740,11 +83612,6 @@
                 "delete": true
               },
               "waitlists": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
-              "agent_records": {
                 "create": true,
                 "update": true,
                 "delete": true
@@ -85296,20 +84163,6 @@
                   }
                 }
               },
-              "agent_records": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "enduser_eligibility_results": {
                 "type": "object",
                 "properties": {
@@ -86537,11 +85390,6 @@
                 "delete": true
               },
               "waitlists": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
-              "agent_records": {
                 "create": true,
                 "update": true,
                 "delete": true
@@ -87469,7 +86317,8 @@
           },
           "internalNotes": {
             "type": "string",
-            "example": "example string"
+            "example": "example string",
+            "description": "Not visible to endusers"
           },
           "hiddenFromPortal": {
             "type": "boolean",
@@ -89442,6 +88291,10 @@
             "type": "number",
             "example": -10000000000000
           },
+          "dontBlockAvailability": {
+            "type": "boolean",
+            "example": true
+          },
           "canvasCoding": {
             "type": "object",
             "properties": {
@@ -89823,6 +88676,10 @@
             "type": "number",
             "example": -10000000000000
           },
+          "dontBlockAvailability": {
+            "type": "boolean",
+            "example": true
+          },
           "canvasCoding": {
             "type": "object",
             "properties": {
@@ -90203,6 +89060,10 @@
           "bufferStartMinutes": {
             "type": "number",
             "example": -10000000000000
+          },
+          "dontBlockAvailability": {
+            "type": "boolean",
+            "example": true
           },
           "canvasCoding": {
             "type": "object",
@@ -113999,9 +112860,6 @@
               "enduser_eligibility_results": {
                 "type": "number"
               },
-              "agent_records": {
-                "type": "number"
-              },
               "waitlists": {
                 "type": "number"
               },
@@ -114147,7 +113005,6 @@
               "integration_logs": -10000000000000,
               "organization_payments": -10000000000000,
               "enduser_eligibility_results": -10000000000000,
-              "agent_records": -10000000000000,
               "waitlists": -10000000000000,
               "inbox_threads": -10000000000000,
               "ai_documents": -10000000000000,
@@ -114406,6 +113263,12 @@
                   "transcribeVoicemails": {
                     "type": "boolean"
                   },
+                  "copyCallRecordingsToFiles": {
+                    "type": "boolean"
+                  },
+                  "deleteTwilioRecordingsAfterCopy": {
+                    "type": "boolean"
+                  },
                   "summarizeCallRecordings": {
                     "type": "boolean"
                   },
@@ -114582,6 +113445,9 @@
                     "type": "boolean"
                   },
                   "disablePhoneLogin": {
+                    "type": "boolean"
+                  },
+                  "disablePortalLogin": {
                     "type": "boolean"
                   },
                   "hideNotesFromComposeForm": {
@@ -114850,6 +113716,8 @@
                 "recordCalls": true,
                 "transcribeCalls": true,
                 "transcribeVoicemails": true,
+                "copyCallRecordingsToFiles": true,
+                "deleteTwilioRecordingsAfterCopy": true,
                 "summarizeCallRecordings": true,
                 "summarizeCallRecordingsPrompt": "example string",
                 "summarizeCallRecordingsMaxTokens": -10000000000000,
@@ -114914,6 +113782,7 @@
                 "disablePublicFormStarts": true,
                 "disablePublicBookingStarts": true,
                 "disablePhoneLogin": true,
+                "disablePortalLogin": true,
                 "hideNotesFromComposeForm": true,
                 "showSalesforceId": true,
                 "loopQueueCallSound": true,
@@ -115406,6 +114275,11 @@
           "accountSwitchingEnabled": {
             "type": "boolean",
             "example": true
+          },
+          "oktaSatisfiesMFA": {
+            "type": "boolean",
+            "example": true,
+            "description": "Not visible to endusers"
           },
           "replyToEnduserTransactionalEmails": {
             "type": "string",
@@ -116198,6 +115072,12 @@
                   "transcribeVoicemails": {
                     "type": "boolean"
                   },
+                  "copyCallRecordingsToFiles": {
+                    "type": "boolean"
+                  },
+                  "deleteTwilioRecordingsAfterCopy": {
+                    "type": "boolean"
+                  },
                   "summarizeCallRecordings": {
                     "type": "boolean"
                   },
@@ -116374,6 +115254,9 @@
                     "type": "boolean"
                   },
                   "disablePhoneLogin": {
+                    "type": "boolean"
+                  },
+                  "disablePortalLogin": {
                     "type": "boolean"
                   },
                   "hideNotesFromComposeForm": {
@@ -116642,6 +115525,8 @@
                 "recordCalls": true,
                 "transcribeCalls": true,
                 "transcribeVoicemails": true,
+                "copyCallRecordingsToFiles": true,
+                "deleteTwilioRecordingsAfterCopy": true,
                 "summarizeCallRecordings": true,
                 "summarizeCallRecordingsPrompt": "example string",
                 "summarizeCallRecordingsMaxTokens": -10000000000000,
@@ -116706,6 +115591,7 @@
                 "disablePublicFormStarts": true,
                 "disablePublicBookingStarts": true,
                 "disablePhoneLogin": true,
+                "disablePortalLogin": true,
                 "hideNotesFromComposeForm": true,
                 "showSalesforceId": true,
                 "loopQueueCallSound": true,
@@ -117196,6 +116082,10 @@
             "example": true
           },
           "accountSwitchingEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "oktaSatisfiesMFA": {
             "type": "boolean",
             "example": true
           },
@@ -117989,6 +116879,12 @@
                   "transcribeVoicemails": {
                     "type": "boolean"
                   },
+                  "copyCallRecordingsToFiles": {
+                    "type": "boolean"
+                  },
+                  "deleteTwilioRecordingsAfterCopy": {
+                    "type": "boolean"
+                  },
                   "summarizeCallRecordings": {
                     "type": "boolean"
                   },
@@ -118165,6 +117061,9 @@
                     "type": "boolean"
                   },
                   "disablePhoneLogin": {
+                    "type": "boolean"
+                  },
+                  "disablePortalLogin": {
                     "type": "boolean"
                   },
                   "hideNotesFromComposeForm": {
@@ -118433,6 +117332,8 @@
                 "recordCalls": true,
                 "transcribeCalls": true,
                 "transcribeVoicemails": true,
+                "copyCallRecordingsToFiles": true,
+                "deleteTwilioRecordingsAfterCopy": true,
                 "summarizeCallRecordings": true,
                 "summarizeCallRecordingsPrompt": "example string",
                 "summarizeCallRecordingsMaxTokens": -10000000000000,
@@ -118497,6 +117398,7 @@
                 "disablePublicFormStarts": true,
                 "disablePublicBookingStarts": true,
                 "disablePhoneLogin": true,
+                "disablePortalLogin": true,
                 "hideNotesFromComposeForm": true,
                 "showSalesforceId": true,
                 "loopQueueCallSound": true,
@@ -118987,6 +117889,10 @@
             "example": true
           },
           "accountSwitchingEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "oktaSatisfiesMFA": {
             "type": "boolean",
             "example": true
           },
@@ -122597,26 +121503,6 @@
                   }
                 }
               },
-              "agent_records": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "waitlists": {
                 "type": "object",
                 "properties": {
@@ -123349,13 +122235,6 @@
                 "showInSidebar": true
               },
               "enduser_eligibility_results": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "agent_records": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -125374,26 +124253,6 @@
                   }
                 }
               },
-              "agent_records": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "waitlists": {
                 "type": "object",
                 "properties": {
@@ -126126,13 +124985,6 @@
                 "showInSidebar": true
               },
               "enduser_eligibility_results": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "agent_records": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -128151,26 +127003,6 @@
                   }
                 }
               },
-              "agent_records": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "waitlists": {
                 "type": "object",
                 "properties": {
@@ -128903,13 +127735,6 @@
                 "showInSidebar": true
               },
               "enduser_eligibility_results": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "agent_records": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -130217,6 +129042,11 @@
             "example": [
               "example string"
             ]
+          },
+          "archivedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-01T00:00:00.000Z"
           }
         },
         "required": [
@@ -130315,6 +129145,11 @@
             "example": [
               "example string"
             ]
+          },
+          "archivedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-01T00:00:00.000Z"
           }
         },
         "required": [
@@ -130413,6 +129248,11 @@
             "example": [
               "example string"
             ]
+          },
+          "archivedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-01T00:00:00.000Z"
           }
         },
         "description": "Fields to update (all optional)"
@@ -130973,6 +129813,11 @@
             "example": [
               "60398b0231a295e64f084fd9"
             ]
+          },
+          "stripeKey": {
+            "type": "string",
+            "example": "example string",
+            "description": "Not visible to endusers"
           }
         },
         "required": [
@@ -131595,6 +130440,10 @@
           "recordingId": {
             "type": "string",
             "example": "example string"
+          },
+          "recordingFileId": {
+            "type": "string",
+            "example": "60398b0231a295e64f084fd9"
           },
           "transcriptionId": {
             "type": "string",
@@ -154919,6 +153768,10 @@
           "value": {
             "type": "string",
             "example": "example string"
+          },
+          "brandId": {
+            "type": "string",
+            "example": "60398b0231a295e64f084fd9"
           }
         },
         "required": [
@@ -154965,6 +153818,10 @@
           "value": {
             "type": "string",
             "example": "example string"
+          },
+          "brandId": {
+            "type": "string",
+            "example": "60398b0231a295e64f084fd9"
           }
         },
         "required": [
@@ -155011,6 +153868,10 @@
           "value": {
             "type": "string",
             "example": "example string"
+          },
+          "brandId": {
+            "type": "string",
+            "example": "60398b0231a295e64f084fd9"
           }
         },
         "description": "Fields to update (all optional)"
@@ -156469,275 +155330,6 @@
           "status": {
             "type": "string",
             "example": "example string"
-          }
-        },
-        "description": "Fields to update (all optional)"
-      },
-      "AgentRecords": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier",
-            "pattern": "^[0-9a-fA-F]{24}$"
-          },
-          "businessId": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "creator": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "type": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
-          },
-          "url": {
-            "type": "string",
-            "example": "example string"
-          },
-          "content": {
-            "type": "string",
-            "example": "example string"
-          },
-          "source": {
-            "type": "string",
-            "example": "example string"
-          },
-          "externalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "pages": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
-            ]
-          },
-          "embedding": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "example": [
-              -10000000000000
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "title",
-          "description"
-        ]
-      },
-      "AgentRecordsCreate": {
-        "type": "object",
-        "properties": {
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "type": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
-          },
-          "url": {
-            "type": "string",
-            "example": "example string"
-          },
-          "content": {
-            "type": "string",
-            "example": "example string"
-          },
-          "source": {
-            "type": "string",
-            "example": "example string"
-          },
-          "externalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "pages": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
-            ]
-          },
-          "embedding": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "example": [
-              -10000000000000
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "title",
-          "description"
-        ]
-      },
-      "AgentRecordsUpdate": {
-        "type": "object",
-        "properties": {
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "type": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
-          },
-          "url": {
-            "type": "string",
-            "example": "example string"
-          },
-          "content": {
-            "type": "string",
-            "example": "example string"
-          },
-          "source": {
-            "type": "string",
-            "example": "example string"
-          },
-          "externalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "pages": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
-            ]
-          },
-          "embedding": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "example": [
-              -10000000000000
-            ]
           }
         },
         "description": "Fields to update (all optional)"
@@ -158758,10 +157350,6 @@
   },
   "tags": [
     {
-      "name": "AgentRecords",
-      "description": "AgentRecords resource operations"
-    },
-    {
       "name": "AiConversations",
       "description": "AiConversations resource operations"
     },
@@ -159131,7 +157719,7 @@
     },
     {
       "name": "Webhooks",
-      "description": "Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, agent_records, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      "
+      "description": "Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      "
     }
   ],
   "security": [

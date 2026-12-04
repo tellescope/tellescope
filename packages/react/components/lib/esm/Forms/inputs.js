@@ -76,7 +76,7 @@ import axios from "axios";
 import { Autocomplete, Box, Button, Checkbox, Chip, CircularProgress, Collapse, Divider, FormControl, FormControlLabel, FormLabel, Grid, IconButton as MuiIconButton, InputLabel, MenuItem, Paper, Radio, RadioGroup, Select, TextField, Typography } from "@mui/material";
 import { useDropzone } from "react-dropzone";
 import { CANVAS_TITLE, BRIDGE_TITLE, CANDID_TITLE, STEDI_TITLE, EMOTII_TITLE, PRIMARY_HEX, RELATIONSHIP_TYPES, TELLESCOPE_GENDERS } from "@tellescope/constants";
-import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, update_local_storage, user_display_name } from "@tellescope/utilities";
+import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, user_display_name } from "@tellescope/utilities";
 import { TIMEZONES_USA } from "@tellescope/types-models";
 import { VALID_STATES, emailValidator, phoneValidator } from "@tellescope/validation";
 import Slider from '@mui/material/Slider';
@@ -584,6 +584,7 @@ export var BridgeEligibilityInput = function (_a) {
             ];
         }
         // existing payer id is automatically resolved on the backend as default
+        // (not on a public form link: there the Insurance answer has to be on this form)
         return [];
     }, [responses]), payerId = _o[0], memberId = _o[1], payerName = _o[2];
     // Extract state from Address question or enduser
@@ -609,6 +610,7 @@ export var BridgeEligibilityInput = function (_a) {
                         return [2 /*return*/];
                     }
                     // payerId and state can be automatically resolved on the backend, if already saved on Enduser, so not required here
+                    // (not on a public form link: payerId, and memberId for a service check, must come from this form)
                     setLoading(true);
                     setError(undefined);
                     _d.label = 1;
@@ -1561,8 +1563,12 @@ var multipleChoiceItemSx = {
     borderRadius: 2.5,
     mb: 0.5,
     cursor: 'pointer',
-    '&:hover': {
-        backgroundColor: '#f0f0f0',
+    // Gated to devices with a real hover: touch browsers keep :hover on the last tapped element ("sticky hover"),
+    // which made an unselected option look pre-selected after auto-advance (CU-1dfjxwv6pxa)
+    '@media (hover: hover)': {
+        '&:hover': {
+            backgroundColor: '#f0f0f0',
+        },
     },
 };
 export var MultipleChoiceInput = function (_a) {
@@ -1607,7 +1613,7 @@ export var MultipleChoiceInput = function (_a) {
                                                                 transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
                                                                 transition: 'transform 0.2s',
                                                                 ml: 1
-                                                            } }, { children: _jsx(ExpandMore, { fontSize: "small" }) })))] })) }) })), hasDescription && (_jsx(Collapse, __assign({ in: isExpanded }, { children: _jsx(Box, __assign({ sx: { pl: '42px', pr: 2, pb: 1 } }, { children: _jsx(Typography, __assign({ variant: "body2", color: "text.secondary" }, { children: description })) })) })))] }), i));
+                                                            } }, { children: _jsx(ExpandMore, { fontSize: "small" }) })))] })) }) })), hasDescription && (_jsx(Collapse, __assign({ in: isExpanded }, { children: _jsx(Box, __assign({ sx: { pl: '42px', pr: 2, pb: 1 } }, { children: _jsx(Typography, __assign({ variant: "body2", color: "text.secondary" }, { children: description })) })) })))] }), "".concat(field.id, "-").concat(i)));
                             }) }))] }))) : (visibleChoices.map(function (c, i) {
                 var description = getDescriptionForChoice(c);
                 var hasDescription = !!description;
@@ -1632,7 +1638,7 @@ export var MultipleChoiceInput = function (_a) {
                                             transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
                                             transition: 'transform 0.2s',
                                             ml: 1
-                                        } }, { children: _jsx(ExpandMore, { fontSize: "small" }) })))] })), hasDescription && (_jsx(Collapse, __assign({ in: isExpanded }, { children: _jsx(Box, __assign({ sx: { pl: '42px', pr: 2, pb: 1 } }, { children: _jsx(Typography, __assign({ variant: "body2", color: "text.secondary" }, { children: description })) })) })))] })) }), i));
+                                        } }, { children: _jsx(ExpandMore, { fontSize: "small" }) })))] })), hasDescription && (_jsx(Collapse, __assign({ in: isExpanded }, { children: _jsx(Box, __assign({ sx: { pl: '42px', pr: 2, pb: 1 } }, { children: _jsx(Typography, __assign({ variant: "body2", color: "text.secondary" }, { children: description })) })) })))] })) }), "".concat(field.id, "-").concat(i)));
             })), other &&
                 _jsx(Grid, __assign({ item: true, xs: 12 }, { children: _jsx(TextField // className={classes.textField}
                     , { InputProps: { sx: { borderRadius: 2.5 } }, sx: { width: radio ? "calc(100% - 15px)" : '100%' }, size: "small", "aria-label": form_display_text_for_language(form, "Other"), value: otherString, placeholder: form_display_text_for_language(form, "Other"), variant: "outlined", 
@@ -1662,25 +1668,27 @@ var emitStripePurchaseEvent = function (field, purchase) {
         purchaseCost: dollars,
     });
 };
+/** A Stripe question's custom price message with every {{PRICE}} replaced by `amount` (in cents) as dollars */
+export var fill_stripe_custom_price_message = function (message, amount) { return (message.replaceAll('{{PRICE}}', "$".concat((amount / 100).toFixed(2)))); };
 export var StripeInput = function (_a) {
-    var _b, _d, _e;
+    var _b, _d, _e, _f, _g, _h;
     var field = _a.field, value = _a.value, onChange = _a.onChange, setCustomerId = _a.setCustomerId, enduserId = _a.enduserId, form = _a.form, responses = _a.responses, enduser = _a.enduser;
     var session = useResolvedSession();
-    var _f = useState(''), clientSecret = _f[0], setClientSecret = _f[1];
-    var _g = useState(''), businessName = _g[0], setBusinessName = _g[1];
-    var _h = useState(false), isCheckout = _h[0], setIsCheckout = _h[1];
-    var _j = useState(), stripePromise = _j[0], setStripePromise = _j[1];
-    var _k = useState(''), answertext = _k[0], setAnswertext = _k[1];
+    var _j = useState(''), clientSecret = _j[0], setClientSecret = _j[1];
+    var _k = useState(''), businessName = _k[0], setBusinessName = _k[1];
+    var _l = useState(false), isCheckout = _l[0], setIsCheckout = _l[1];
+    var _m = useState(), stripePromise = _m[0], setStripePromise = _m[1];
+    var _o = useState(''), answertext = _o[0], setAnswertext = _o[1];
     // separate from answertext: only populated when the form opts in (Form.sendProductNamesToGTM), so
     // product/medication titles reach the GTM purchase event only when explicitly enabled
-    var _l = useState(''), gtmPurchaseName = _l[0], setGtmPurchaseName = _l[1];
+    var _p = useState(''), gtmPurchaseName = _p[0], setGtmPurchaseName = _p[1];
     // set only when the server reports an amount for a real charge, which is what gates the GTM purchase event
-    var _m = useState(), purchase = _m[0], setPurchase = _m[1];
-    var _o = useState(''), error = _o[0], setError = _o[1];
-    var _p = useState([]), selectedProducts = _p[0], setSelectedProducts = _p[1];
-    var _q = useState(false), showProductSelection = _q[0], setShowProductSelection = _q[1];
-    var _r = useState([]), availableProducts = _r[0], setAvailableProducts = _r[1];
-    var _s = useState(false), loadingProducts = _s[0], setLoadingProducts = _s[1];
+    var _q = useState(), purchase = _q[0], setPurchase = _q[1];
+    var _r = useState(''), error = _r[0], setError = _r[1];
+    var _s = useState([]), selectedProducts = _s[0], setSelectedProducts = _s[1];
+    var _t = useState(false), showProductSelection = _t[0], setShowProductSelection = _t[1];
+    var _u = useState([]), availableProducts = _u[0], setAvailableProducts = _u[1];
+    var _w = useState(false), loadingProducts = _w[0], setLoadingProducts = _w[1];
     // Compute visible products based on conditional logic
     var visibleProducts = useMemo(function () {
         if (!showProductSelection || availableProducts.length === 0) {
@@ -1776,6 +1784,14 @@ export var StripeInput = function (_a) {
         }, 0)
         : 0 // Will be calculated by existing Stripe flow when not in selection mode
     );
+    // blank (or whitespace-only) means no message at all
+    var customPriceMessage = ((_e = (_d = field.options) === null || _d === void 0 ? void 0 : _d.customPriceMessage) === null || _e === void 0 ? void 0 : _e.trim()) ? field.options.customPriceMessage : '';
+    // The card form is only reached once product selection is over, so `cost` is 0 there. When the field has a
+    // custom price message, fall back to the amount the server reported for the charge (Charge Immediately
+    // PaymentIntent path; the SetupIntent path reports none). Without a custom message the card form is unchanged.
+    var cardFormCost = (cost > 0 ? cost
+        : (customPriceMessage && ((_f = field.options) === null || _f === void 0 ? void 0 : _f.chargeImmediately) && typeof (purchase === null || purchase === void 0 ? void 0 : purchase.amount) === 'number') ? purchase.amount
+            : 0);
     // Emit the GTM purchase event from the payment success callbacks, so it fires exactly once per real charge
     var purchaseEmittedRef = useRef(false);
     var handlePaymentSuccess = function (fallbackText) {
@@ -1800,7 +1816,7 @@ export var StripeInput = function (_a) {
         if (visibleProducts.length === 0) {
             return (_jsx(Grid, __assign({ container: true, direction: "column", spacing: 2, alignItems: "center" }, { children: _jsx(Grid, __assign({ item: true }, { children: _jsx(Typography, __assign({ color: "textSecondary" }, { children: "No products are available based on your previous answers." })) })) })));
         }
-        var isSingleSelection_1 = ((_d = field.options) === null || _d === void 0 ? void 0 : _d.radio) === true;
+        var isSingleSelection_1 = ((_g = field.options) === null || _g === void 0 ? void 0 : _g.radio) === true;
         var handleProductSelection_1 = function (productId) {
             if (isSingleSelection_1) {
                 setSelectedProducts([productId]);
@@ -1846,13 +1862,14 @@ export var StripeInput = function (_a) {
                     var priceAmount = (price === null || price === void 0 ? void 0 : price.amount) || 0;
                     var priceCurrency = (price === null || price === void 0 ? void 0 : price.currency) || 'USD';
                     return (_jsx(Grid, __assign({ item: true }, { children: _jsx(FormControlLabel, { control: isSingleSelection_1 ? (_jsx(Radio, { checked: selectedProducts.includes(product._id), onChange: function () { return handleProductSelection_1(product._id); } })) : (_jsx(Checkbox, { checked: selectedProducts.includes(product._id), onChange: function () { return handleProductSelection_1(product._id); } })), label: _jsxs(Box, { children: [_jsx(Typography, __assign({ variant: "body1", fontWeight: "bold" }, { children: product.title })), product.description && (_jsx(Typography, __assign({ variant: "body2", color: "textSecondary" }, { children: product.description }))), _jsxs(Typography, __assign({ variant: "body2", color: "primary" }, { children: ["$", (priceAmount / 100).toFixed(2), " ", priceCurrency.toUpperCase(), ((_a = product.currentPrice) === null || _a === void 0 ? void 0 : _a.isSubscription) && (_jsx(Typography, __assign({ component: "span", variant: "caption", sx: { ml: 0.5 } }, { children: format_stripe_subscription_interval((_b = product.currentPrice) === null || _b === void 0 ? void 0 : _b.interval, (_d = product.currentPrice) === null || _d === void 0 ? void 0 : _d.interval_count) })))] }))] }) }) }), product._id));
-                }), _jsx(Grid, __assign({ item: true }, { children: _jsx(Button, __assign({ variant: "contained", onClick: handleContinueToPayment, disabled: selectedProducts.length === 0, sx: { mt: 2 } }, { children: "Continue to Payment" })) }))] })));
+                }), customPriceMessage && selectedProducts.length > 0 &&
+                    _jsx(Grid, __assign({ item: true }, { children: _jsx(Typography, __assign({ sx: { mt: 1 } }, { children: fill_stripe_custom_price_message(customPriceMessage, cost) })) })), _jsx(Grid, __assign({ item: true }, { children: _jsx(Button, __assign({ variant: "contained", onClick: handleContinueToPayment, disabled: selectedProducts.length === 0, sx: { mt: 2 } }, { children: "Continue to Payment" })) }))] })));
     }
     if (error) {
         return (_jsx(Typography, __assign({ color: "error" }, { children: error })));
     }
     if (value) {
-        return (_jsxs(Grid, __assign({ container: true, alignItems: "center", wrap: "nowrap" }, { children: [_jsx(CheckCircleOutline, { color: "success" }), _jsx(Typography, __assign({ sx: { ml: 1, fontSize: 20 } }, { children: ((_e = field.options) === null || _e === void 0 ? void 0 : _e.chargeImmediately) ? 'Your purchase was successful' : "Your payment details have been saved!" }))] })));
+        return (_jsxs(Grid, __assign({ container: true, alignItems: "center", wrap: "nowrap" }, { children: [_jsx(CheckCircleOutline, { color: "success" }), _jsx(Typography, __assign({ sx: { ml: 1, fontSize: 20 } }, { children: ((_h = field.options) === null || _h === void 0 ? void 0 : _h.chargeImmediately) ? 'Your purchase was successful' : "Your payment details have been saved!" }))] })));
     }
     if (!(clientSecret && stripePromise))
         return _jsx(LinearProgress, {});
@@ -1863,7 +1880,7 @@ export var StripeInput = function (_a) {
             } }, { children: _jsx(EmbeddedCheckout, {}) })));
     return (_jsx(Elements, __assign({ stripe: stripePromise, options: {
             clientSecret: clientSecret,
-        } }, { children: _jsx(StripeForm, { businessName: businessName, onSuccess: function () { return handlePaymentSuccess('Saved card details'); }, cost: cost, field: field, form: form }) })));
+        } }, { children: _jsx(StripeForm, { businessName: businessName, onSuccess: function () { return handlePaymentSuccess('Saved card details'); }, cost: cardFormCost, field: field, form: form }) })));
 };
 var StripeForm = function (_a) {
     var _b, _d, _e;
@@ -1916,7 +1933,7 @@ var StripeForm = function (_a) {
                     business: { name: businessName },
                 } }), _jsx(Button, __assign({ variant: "contained", color: "primary", type: "submit", sx: { mt: 1 }, disabled: !(stripe && ready) }, { children: ((_b = field.options) === null || _b === void 0 ? void 0 : _b.chargeImmediately) ? form_display_text_for_language(form, 'Make Payment') : form_display_text_for_language(form, 'Save Payment Details') })), cost > 0 &&
                 _jsx(Typography, __assign({ sx: { mt: 0.5 } }, { children: ((_d = field.options) === null || _d === void 0 ? void 0 : _d.customPriceMessage)
-                        ? field.options.customPriceMessage.replaceAll('{{PRICE}}', "$".concat((cost / 100).toFixed(2)))
+                        ? fill_stripe_custom_price_message(field.options.customPriceMessage, cost)
                         : "You will be charged $".concat((cost / 100).toFixed(2), " ").concat(((_e = field.options) === null || _e === void 0 ? void 0 : _e.chargeImmediately) ? '' : 'on form submission') })), errorMessage &&
                 _jsx(Typography, __assign({ color: "error", sx: { mt: 0.5 } }, { children: errorMessage }))] })));
 };
@@ -2687,7 +2704,7 @@ export var RelatedContactsInput = function (_a) {
 };
 export var AppointmentBookingInput = function (_a) {
     var _b, _d, _e, _f, _g, _h, _j, _k, _l, _m;
-    var formResponseId = _a.formResponseId, field = _a.field, value = _a.value, onChange = _a.onChange, form = _a.form, responses = _a.responses, goToPreviousField = _a.goToPreviousField, isPreviousDisabled = _a.isPreviousDisabled, enduserId = _a.enduserId, props = __rest(_a, ["formResponseId", "field", "value", "onChange", "form", "responses", "goToPreviousField", "isPreviousDisabled", "enduserId"]);
+    var formResponseId = _a.formResponseId, field = _a.field, untemplatedTitle = _a.untemplatedTitle, value = _a.value, onChange = _a.onChange, form = _a.form, responses = _a.responses, goToPreviousField = _a.goToPreviousField, isPreviousDisabled = _a.isPreviousDisabled, enduserId = _a.enduserId, setBookedAppointmentJoinLink = _a.setBookedAppointmentJoinLink, props = __rest(_a, ["formResponseId", "field", "untemplatedTitle", "value", "onChange", "form", "responses", "goToPreviousField", "isPreviousDisabled", "enduserId", "setBookedAppointmentJoinLink"]);
     var session = useResolvedSession();
     var _o = useState(), loaded = _o[0], setLoaded = _o[1];
     var _p = useState(''), error = _p[0], setError = _p[1];
@@ -2761,7 +2778,10 @@ export var AppointmentBookingInput = function (_a) {
                 && typeof ((_b = m === null || m === void 0 ? void 0 : m.data) === null || _b === void 0 ? void 0 : _b.bookedEventId) === 'string'
                 && (!((_d = m === null || m === void 0 ? void 0 : m.data) === null || _d === void 0 ? void 0 : _d.entropy) || ((_e = m === null || m === void 0 ? void 0 : m.data) === null || _e === void 0 ? void 0 : _e.entropy) === (loaded === null || loaded === void 0 ? void 0 : loaded.entropy))) {
                 onChange(m.data.bookedEventId, field.id);
-                emit_gtm_event({ event: 'form_progress', fieldId: field.id, formId: field.formId, title: field.title, status: "Appointment Booked" });
+                // the untemplated title, matching the form_progress event in hooks.tsx: `field` here is the
+                // hook's templated copy, so field.title would carry whatever {{enduser.*}} or
+                // {{form_response.score.*}} resolved to -- patient data this analytics sink must not receive.
+                emit_gtm_event({ event: 'form_progress', fieldId: field.id, formId: field.formId, title: untemplatedTitle !== null && untemplatedTitle !== void 0 ? untemplatedTitle : field.title, status: "Appointment Booked" });
             }
             if (((_f = m === null || m === void 0 ? void 0 : m.data) === null || _f === void 0 ? void 0 : _f.type) === 'CalendarPicker') {
                 setHeight(750);
@@ -2772,8 +2792,8 @@ export var AppointmentBookingInput = function (_a) {
             if (((_h = m === null || m === void 0 ? void 0 : m.data) === null || _h === void 0 ? void 0 : _h.type) === 'Confirmation') {
                 setConfirming(true);
             }
-            if (((_j = m === null || m === void 0 ? void 0 : m.data) === null || _j === void 0 ? void 0 : _j.type) === 'Join Link' && ((_k = m === null || m === void 0 ? void 0 : m.data) === null || _k === void 0 ? void 0 : _k.link)) {
-                update_local_storage('tellescope_last_booking_page_join_link', m.data.link);
+            if (((_j = m === null || m === void 0 ? void 0 : m.data) === null || _j === void 0 ? void 0 : _j.type) === 'Join Link' && typeof ((_k = m === null || m === void 0 ? void 0 : m.data) === null || _k === void 0 ? void 0 : _k.link) === 'string' && m.data.link) {
+                setBookedAppointmentJoinLink === null || setBookedAppointmentJoinLink === void 0 ? void 0 : setBookedAppointmentJoinLink(m.data.link);
             }
             else {
                 setConfirming(false);
@@ -2781,7 +2801,7 @@ export var AppointmentBookingInput = function (_a) {
         };
         window.addEventListener('message', handleMessage);
         return function () { window.removeEventListener('message', handleMessage); };
-    }, [field === null || field === void 0 ? void 0 : field.id, field === null || field === void 0 ? void 0 : field.formId, field === null || field === void 0 ? void 0 : field.title, onChange, acknowledgedWarning, value, loaded === null || loaded === void 0 ? void 0 : loaded.entropy]);
+    }, [field === null || field === void 0 ? void 0 : field.id, field === null || field === void 0 ? void 0 : field.formId, field === null || field === void 0 ? void 0 : field.title, untemplatedTitle, onChange, acknowledgedWarning, value, loaded === null || loaded === void 0 ? void 0 : loaded.entropy, setBookedAppointmentJoinLink]);
     if (value) {
         return (_jsxs(Grid, __assign({ container: true, direction: "column", spacing: 1 }, { children: [_jsx(Grid, __assign({ item: true }, { children: _jsxs(Grid, __assign({ container: true, alignItems: "center", wrap: "nowrap" }, { children: [_jsx(CheckCircleOutline, { color: "success" }), _jsx(Typography, __assign({ sx: { ml: 1, fontSize: 20 } }, { children: form_display_text_for_language(form, "Your appointment has been booked") }))] })) })), _jsx(Grid, __assign({ item: true, sx: { maxWidth: 250 } }, { children: _jsx(LoadingButton, { variant: "contained", style: { maxWidth: 250 }, submitText: form_display_text_for_language(form, "Add to Calendar"), submittingText: form_display_text_for_language(form, "Downloading..."), onClick: function () { return downloadICS({ id: value }); } }) }))] })));
     }
@@ -3267,21 +3287,29 @@ export var ChargeebeeInput = function (_a) {
             }
         });
     }, [session]);
-    var loadAnswerRef = useRef(false);
-    useEffect(function () {
-        if (loadCount !== 2)
-            return;
-        if (loadAnswerRef.current)
-            return;
-        loadAnswerRef.current = true;
-        onChange({ url: url }, field.id);
-    }, [loadCount, url]);
-    var handleVerify = function () { return __awaiter(void 0, void 0, void 0, function () {
+    // A check is in flight, or one has already recorded the answer. Both of this component's two
+    // triggers -- the Done button and the second hosted-page load below -- can fire for one checkout:
+    // pressing Done before that load leaves a check running when the load starts another. Without
+    // this guard both complete and record the answer separately, and the second one re-arms an
+    // auto-advance that the form's auto-submit had already cancelled, flashing the next question up
+    // mid-submission. Released again on failure, so Done stays a usable retry.
+    //
+    // Deliberately NOT released after a success: the recorded answer is what ends this component's
+    // life, and a Done button that could re-run the check after it is the double-record this guard
+    // exists to stop. That relies on the answer coming back as `value` (collect-only renders its
+    // success on `value` alone) -- it always does, because useTellescopeForm seeds a response row for
+    // every field up front (initializeFields) and onFieldChange patches that row, so there is no case
+    // where the write lands nowhere and leaves the patient on an inert Done button.
+    var verifyingRef = useRef(false);
+    var handleVerify = useCallback(function () { return __awaiter(void 0, void 0, void 0, function () {
         var hasPaymentMethod, err_10;
         var _a;
         return __generator(this, function (_b) {
             switch (_b.label) {
                 case 0:
+                    if (verifyingRef.current)
+                        return [2 /*return*/];
+                    verifyingRef.current = true;
                     setVerifying(true);
                     setError('');
                     _b.label = 1;
@@ -3291,15 +3319,17 @@ export var ChargeebeeInput = function (_a) {
                 case 2:
                     hasPaymentMethod = (_b.sent()).hasPaymentMethod;
                     if (hasPaymentMethod) {
-                        onChange({ url: 'verified' }, field.id);
+                        onChange({ url: 'verified' }, field.id); // answer recorded: verifyingRef stays set for good
                     }
                     else {
                         setError('No payment method found. Please add a card and try again.');
+                        verifyingRef.current = false;
                     }
                     return [3 /*break*/, 5];
                 case 3:
                     err_10 = _b.sent();
                     setError((_a = err_10 === null || err_10 === void 0 ? void 0 : err_10.message) !== null && _a !== void 0 ? _a : 'Failed to verify payment method');
+                    verifyingRef.current = false;
                     return [3 /*break*/, 5];
                 case 4:
                     setVerifying(false);
@@ -3307,8 +3337,33 @@ export var ChargeebeeInput = function (_a) {
                 case 5: return [2 /*return*/];
             }
         });
-    }); };
-    if (value || loadCount === 2) {
+    }); }, [session, field.id, enduserId, onChange]);
+    // The second iframe load is the hosted page's only completion signal.
+    //
+    // In purchase mode it is all there is, so it records the answer directly. In collect-payment-
+    // method-only mode it instead runs the same server check the Done button runs: the hosted page
+    // reaching its final screen does NOT prove a card was saved (navigating within it also loads
+    // twice), and recording an answer on it alone was a false success. Until the check comes back the
+    // iframe stays up with no success text; if it fails, the error and the still-usable iframe remain,
+    // and the patient can retry with Done.
+    var loadAnswerRef = useRef(false);
+    useEffect(function () {
+        if (loadCount !== 2)
+            return;
+        if (loadAnswerRef.current)
+            return;
+        loadAnswerRef.current = true;
+        if (collectOnly) {
+            handleVerify();
+            return;
+        }
+        onChange({ url: url }, field.id);
+        // loadAnswerRef holds this to the first load that reaches 2, so none of these re-run the body --
+        // which is why handleVerify changing identity with its own deps is harmless here.
+    }, [loadCount, url, collectOnly, handleVerify, onChange, field.id]);
+    // Collect-only shows success on a recorded answer alone. An unconfirmed loadCount === 2 no longer
+    // counts for it, since that is the case the server check above exists to rule out.
+    if (collectOnly ? !!value : (value || loadCount === 2)) {
         return (_jsxs(Grid, __assign({ container: true, alignItems: "center", wrap: "nowrap" }, { children: [_jsx(CheckCircleOutline, { color: "success" }), _jsx(Typography, __assign({ sx: { ml: 1, fontSize: 20 } }, { children: collectOnly
                         ? 'Your payment method was saved successfully'
                         : 'Your purchase was successful' }))] })));
@@ -3317,7 +3372,7 @@ export var ChargeebeeInput = function (_a) {
         return _jsx(Typography, __assign({ color: "error" }, { children: error }));
     if (!url)
         return _jsx(LinearProgress, {});
-    return (_jsxs(_Fragment, { children: [_jsx("iframe", { src: url, title: "Checkout", style: { border: 'none', width: '100%', height: 700 }, onLoad: function () { return setLoadCount(function (l) { return l + 1; }); } }), collectOnly && !field.isOptional &&
+    return (_jsxs(_Fragment, { children: [_jsx("iframe", { src: url, title: "Checkout", style: { border: 'none', width: '100%', height: 700 }, onLoad: function () { return setLoadCount(function (l) { return l + 1; }); } }), collectOnly &&
                 _jsxs(Grid, __assign({ container: true, direction: "column", alignItems: "center", spacing: 1, sx: { mt: 1 } }, { children: [_jsx(Grid, __assign({ item: true }, { children: _jsx(LoadingButton, { variant: "contained", onClick: handleVerify, submitting: verifying, submitText: "Done" }) })), error && typeof error === 'string' &&
                             _jsx(Grid, __assign({ item: true }, { children: _jsx(Typography, __assign({ color: "error" }, { children: error })) }))] })), !collectOnly && error && typeof error === 'string' &&
                 _jsx(Typography, __assign({ color: "error" }, { children: error }))] }));

@@ -16,6 +16,7 @@ var session_1 = require("./session");
 var PublicEndpoints = function (o) {
     var POST = new session_1.Session(__assign(__assign({}, o), { type: 'public' })).POST; // no need to authenticate 
     return {
+        // businessId is required by the API: a public endpoint refuses a request that does not name the organization
         login_enduser: function (a) { return (POST('/v1/login-enduser', a)); },
     };
 };

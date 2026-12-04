@@ -340,13 +340,11 @@ export declare const AI_DOCUMENT_VERSIONS_PAGE_LIMIT = 20;
  * Models whose readMany page size is capped BELOW the platform's defaults, because one record is
  * large enough that an ordinary page is a memory problem rather than a slow query.
  *
- * Shared deliberately, by all three places that decide a page size: api/v1/api.ts passes it to
- * createDefaultEndpoints as the readManyLimit an explicit `limit` is validated against,
- * database.ts's default_page_limit applies it to a caller that sends no limit at all, and the
- * React list hook clamps every request it builds to it — the mount fetch, `loadMore`, and the id batches behind
- * `findById({ batch: true })`. A client that asks for more is refused with a 400, not truncated, so
- * the two sides cannot be allowed to drift: a hook sending the platform default of 500 against a
- * model capped at 20 does not return 20 records, it returns nothing at all.
+ * api/v1/api.ts passes it to createDefaultEndpoints as the readManyLimit an explicit `limit` is
+ * validated against, and database.ts's default_page_limit applies it to a caller that sends no
+ * limit at all. Exported so clients can size their pages to it: a request for more is refused with
+ * a 400, not truncated, so a client sending a default of 500 against a model capped at 20 gets
+ * nothing back, not 20 records.
  */
 export declare const MODEL_READ_MANY_LIMITS: Partial<Record<ModelName, number>>;
 /** The one `kind` the server itself branches on. Every other slug is opaque to the backend. */

@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /// <reference types="node" />
-import { AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, Form, FormField, FormFieldType, FormResponse, FormResponseValue, FormResponseValueAnswer, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, Organization, OutOfOfficeBlock, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models";
+import { AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, Form, FormField, FormFieldType, FormResponse, FormResponseValue, FormResponseValueAnswer, FormScoring, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, Organization, OutOfOfficeBlock, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models";
 import { DateTime } from "luxon";
 import { ObjectId } from "./ObjectId/objectid";
 export { ObjectId };
@@ -464,6 +464,26 @@ export declare const decodeJWT: <T extends {
 }>(jwt: string) => T | null;
 export declare const field_can_autoadvance: ({ type, options }: Pick<FormField, 'type' | 'options'>) => boolean;
 export declare const field_can_autosubmit: ({ type, options }: Pick<FormField, 'type' | 'options'>) => boolean;
+/**
+ * Whether a Chargebee answer is good enough to auto-advance or auto-submit a form on.
+ *
+ * Purchase mode has no server-side confirmation available (the only success signal is the hosted
+ * page's second iframe load), so any recorded answer counts.
+ *
+ * Collect-payment-method-only mode does have one: ChargeebeeInput records { url: 'verified' } only
+ * after the API has confirmed a payment source on the Chargebee customer. A collect-only answer of
+ * any other shape -- notably the { url: '<checkout url>' } that was recorded on iframe load before
+ * that confirmation existed, which stays a valid stored answer -- must not progress the form.
+ *
+ * Every other field type is unaffected and always returns true, so callers can gate on this
+ * unconditionally alongside field_can_autoadvance / field_can_autosubmit.
+ *
+ * NB the 'verified' marker is client-asserted: whoever can write the form response can write it
+ * directly. It is safe here because it only drives client-side progression through the form and
+ * grants nothing. Never promote it to a server-side trust signal -- re-run
+ * chargebee_details({ verify: true }) instead.
+ */
+export declare const chargebee_answer_is_confirmed: ({ type, options }: Pick<FormField, 'type' | 'options'>, value: unknown) => boolean;
 export declare const satisfies_vital_comparison: (comparison: VitalComparison, value: number) => boolean;
 export declare const SMS_UNSUBSCRIBE_KEYWORDS: string[];
 export declare const classification_for_vital: (v: Pick<EnduserObservation, 'measurement' | 'classifications'>, configurations: VitalConfiguration[]) => string;
@@ -472,16 +492,71 @@ export declare const is_out_of_office: (blocks: Pick<AvailabilityBlock, 'dayOfWe
 export declare const TRACKED_URL_PARAMS: readonly string[];
 export declare const get_utm_params: () => LabeledField[];
 export declare const append_current_utm_params: (targetURL: string) => string;
+export declare const PUBLIC_FORM_RESTART_URL_KEY = "ts_form_restart_url";
+export declare const LEGACY_PUBLIC_FORM_RESTART_URL_KEY = "ts_form_url";
+export declare const PUBLIC_FORM_INTAKE_URL_PARAMS: readonly string[];
+/** The given address minus every intake parameter; other parameters are kept as they are. */
+export declare const public_form_restart_url: (href: string) => string | undefined;
+export declare const remove_legacy_public_form_restart_url: () => void;
+export declare const save_public_form_restart_url: (href: string) => void;
+/** The saved restart link, if any. Also deletes the legacy key, which is never read. */
+export declare const read_public_form_restart_url: () => string | undefined;
 export type ReplacementOptions = {
     objectToString?: 'json' | 'jsonEscaped';
 };
 export declare const replace_tag_template_values_for_enduser: (tags: string[], enduser: Omit<Enduser, 'id'>, options?: ReplacementOptions) => any[];
 export declare const replace_purchase_template_values: (s: string, purchase?: Omit<Purchase, 'id'> | null) => string;
-export declare const replace_calendar_event_template_values: (s: string, event?: (Pick<CalendarEvent, 'title' | 'startTimeInMS' | 'durationInMinutes' | 'type' | 'source' | 'externalId' | 'references' | 'videoURL' | 'externalVideoURL' | 'instructions' | 'timezone'> & {
+/**
+ * Holds a substituted value out of the string until every chained pass has run, leaving a sentinel
+ * in its place.
+ *
+ * The webhook path composes replace_enduser_ -> replace_purchase_ -> replace_calendar_event_ ->
+ * replace_sms_ -> replace_secret_ -> replace_snippet_ (see send_automation_webhook in
+ * packages/private/api/api/v1/api.ts), and the passes after this one do not only resolve tokens,
+ * they DELETE them. That is why no guard which inspects the text in front of a value can be correct:
+ * a predecessor judged closed and safe ('{{sms.missing}}') is removed by a later pass, bringing
+ * whatever sat in front of IT up against the value, and neutralising braces inside the value cannot
+ * see that either. A value that is not in the string while those passes run cannot be read by any of
+ * them, under any composition.
+ *
+ * The webhook twin of field_value_sentinels in the API's message_templating.ts, which holds the same
+ * values out of a message body for the same reason. That one additionally keeps the plaintext and
+ * html copies in step and entity-escapes on the way back in; a webhook payload has one copy and no
+ * html, so this one is hold + expand and nothing else.
+ */
+export declare const field_value_sentinels: () => {
+    /** Records `value` and returns the sentinel that stands in for it until expand() runs. */
+    hold: (value: string) => string;
+    /**
+     * Splices every held value back in. Call it once, after the LAST pass over the string and before
+     * anything parses or validates it: a literal NUL is invalid inside a JSON string (so a body
+     * expanded after JSON.parse would never parse at all), and an unexpanded url would be validated
+     * as a host nobody is ever going to be sent to.
+     */
+    expand: (s: string) => string;
+};
+export declare const replace_calendar_event_template_values: (s: string, event?: (Pick<CalendarEvent, 'title' | 'startTimeInMS' | 'durationInMinutes' | 'type' | 'source' | 'externalId' | 'references' | 'videoURL' | 'externalVideoURL' | 'instructions' | 'timezone' | 'fields'> & {
     _id?: any;
-}) | null, options?: ReplacementOptions) => string;
+}) | null, options?: ReplacementOptions & {
+    /**
+     * Holds every {{calendar_event.fields.*}} value out of the returned string, leaving a sentinel in
+     * its place — see field_value_sentinels, and the sendWebhook action for the chain that needs it.
+     * The caller expands after its LAST pass. Without it a value is spliced in neutralised, which is
+     * safe on its own but not against a later pass that deletes a token in front of it.
+     *
+     * Deliberately on this signature rather than on ReplacementOptions, which is shared with
+     * replacers that would silently ignore it.
+     */
+    hold?: ((value: string) => string) | undefined;
+}) => string;
 export declare const replace_medication_template_values: (s: string, medication?: Omit<EnduserMedication, 'id'> | null) => string;
 export declare const replace_order_template_values: (s: string, order?: Omit<EnduserOrder, 'id'> | null) => string;
+/**
+ * The prefix of a form-score token, e.g. `{{form_response.score.PHQ-9 Total}}`. Exported so the form
+ * editor offers exactly the string {@link replace_form_field_template_values} looks for.
+ */
+export declare const FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = "{{form_response.score.";
+export declare const form_response_score_template: (title: string) => string;
 export declare const replace_form_field_template_values: (s: string, options: {
     enduser?: Partial<Enduser> | undefined;
     responses?: FormResponseValue[] | undefined;
@@ -496,6 +571,13 @@ export declare const replace_form_field_template_values: (s: string, options: {
      * escapes already), where escaping here would corrupt the output — e.g. a name containing `&`.
      */
     escapeHTMLValues?: boolean | undefined;
+    /**
+     * The form's configured scoring rules, which enable `{{form_response.score.<title>}}` in field
+     * text. Resolved against `responses`, so the token shows the running value of the response being
+     * filled — there is no cross-response lookup, and `form.realTimeScoring` is irrelevant here (it
+     * governs only the running-score banner).
+     */
+    scoring?: FormScoring[] | undefined;
 }) => string;
 export declare const replace_sms_template_values: (s: string, sms?: Omit<SMSMessage, 'id'> | null) => string;
 export declare const get_secret_names: (s: string) => string[];

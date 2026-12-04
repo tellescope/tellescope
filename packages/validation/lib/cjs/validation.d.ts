@@ -498,6 +498,8 @@ export declare const formResponseAnswerValidator: ValidatorDefinition<(FormRespo
 export declare const mmddyyyyRegex: RegExp;
 export declare const photonDisabledForEnduser: (enduser: Pick<Enduser, 'phone' | 'fname' | 'lname' | 'gender' | 'dateOfBirth'>) => boolean;
 export declare const fullscriptDisabledForEnduser: (enduser: Pick<Enduser, 'email' | 'fname' | 'lname'>) => boolean;
+export declare const canvasCodingValidator: ValidatorDefinition<CanvasCoding>;
+export declare const canvasCodingValidatorOptional: ValidatorDefinition<CanvasCoding>;
 export declare const formResponseValidator: ValidatorDefinition<FormResponseValue>;
 export declare const formResponsesValidator: ValidatorDefinition<FormResponseValue[]>;
 export declare const intakePhoneValidator: ValidatorDefinition<"required" | "optional" | "hidden">;
@@ -525,7 +527,6 @@ export declare const WebhookSubscriptionValidator: ValidatorDefinition<{
     ai_document_versions: CUDSubscription;
     ai_conversations: CUDSubscription;
     waitlists: CUDSubscription;
-    agent_records: CUDSubscription;
     enduser_eligibility_results: CUDSubscription;
     integration_logs: CUDSubscription;
     organization_payments: CUDSubscription;
@@ -941,8 +942,6 @@ export declare const developHealthMockResultValidator: ValidatorDefinition<{
     status: string;
     case: string;
 }>;
-export declare const canvasCodingValidator: ValidatorDefinition<CanvasCoding>;
-export declare const canvasCodingValidatorOptional: ValidatorDefinition<CanvasCoding>;
 export declare const AI_SUMMARY_DATA_SOURCES: AISummaryDataSource[];
 export declare const aiSummaryDataSourceTypeValidator: ValidatorDefinition<AISummaryDataSource>;
 export declare const aiSummaryDataSourceConfigValidator: ValidatorDefinition<AISummaryDataSourceConfig>;
@@ -2186,17 +2185,7 @@ export declare const analyticsQueryValidator: ValidatorDefinition<{
             qualifier: ListQueryQualifier;
             userIds: string[];
         } | undefined;
-        born?: DateRange | undefined; /**
-         * The blocking error for a list-item mutation action, or '' when it is saveable.
-         *
-         * Shared by the API (as an automation_triggers constraint) and by the trigger editor, so the two
-         * reject the same actions with the same wording. It exists as a separate check because the field and
-         * its sub-fields validate TOGETHER: `objectValidator` sees one key at a time and cannot tell whether
-         * `status` is a sub-field `field` actually has.
-         *
-         * Keeping unrecognized keys out here is also what keeps `$`-prefixed and dotted keys out of the Mongo
-         * paths that handle_actions_for_triggers_inner builds from them.
-         */
+        born?: DateRange | undefined;
         tags?: ListOfStringsWithQualifier | undefined;
         entityTypes?: string[] | undefined;
     } | undefined;
@@ -2470,17 +2459,7 @@ export declare const analyticsQueriesValidatorOptional: ValidatorDefinition<({
             qualifier: ListQueryQualifier;
             userIds: string[];
         } | undefined;
-        born?: DateRange | undefined; /**
-         * The blocking error for a list-item mutation action, or '' when it is saveable.
-         *
-         * Shared by the API (as an automation_triggers constraint) and by the trigger editor, so the two
-         * reject the same actions with the same wording. It exists as a separate check because the field and
-         * its sub-fields validate TOGETHER: `objectValidator` sees one key at a time and cannot tell whether
-         * `status` is a sub-field `field` actually has.
-         *
-         * Keeping unrecognized keys out here is also what keeps `$`-prefixed and dotted keys out of the Mongo
-         * paths that handle_actions_for_triggers_inner builds from them.
-         */
+        born?: DateRange | undefined;
         tags?: ListOfStringsWithQualifier | undefined;
         entityTypes?: string[] | undefined;
     } | undefined;

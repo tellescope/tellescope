@@ -90,7 +90,6 @@ export type AllergyCode = ServerModelForName['allergy_codes'];
 export type IntegrationLog = ServerModelForName['integration_logs'];
 export type OrganizationPayment = ServerModelForName['organization_payments'];
 export type EnduserEligibilityResult = ServerModelForName['enduser_eligibility_results'];
-export type AgentRecord = ServerModelForName['agent_records'];
 export type Waitlist = ServerModelForName['waitlists'];
 export type AIConversation = ServerModelForName['ai_conversations'];
 export type AIDocument = ServerModelForName['ai_documents'];
@@ -245,6 +244,7 @@ export interface MFATOTPSecret extends InternalBusinessRecord {
     encryptedSecret: string;
     verifiedAt?: Date;
     lastUsedTimestep?: number;
+    beganWithCode?: boolean;
 }
 export interface CustomAggregation extends InternalBusinessRecord {
     key: string;

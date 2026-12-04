@@ -90,9 +90,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UserAndEnduserSelector = exports.DatabaseRecordSearch = exports.DatabaseSearch = exports.AppointmentBookingPagesSearch = exports.AppointmentLocationSearch = exports.CalendarEventTemplatesSearch = exports.ContentSearch = exports.MessageTemplateSnippetSearch = exports.EnduserOrUserSearch = exports.OrganizationSearch = exports.UserSearch = exports.ForumSearch = exports.TemplateSearch = exports.JourneySearch = exports.AutomationTriggerSearch = exports.FormGroupSearch = exports.FormSearch = exports.NotificationSearch = exports.TicketQueueSearch = exports.CallHoldQueueSearch = exports.DiagnosisCodeSearch = exports.AllergyCodeSearch = exports.AgentRecordSearch = exports.WaitlistSearch = exports.SuggestedContactSearch = exports.FileSearch = exports.FaxSearch = exports.PrescriptionRoutesSearch = exports.EnduserOrdersSearch = exports.ENDUSER_ORDERS_SEARCH_FILTER_KEY = exports.TicketSearch = exports.TICKET_SEARCH_FILTER_KEY = exports.ChatRoomSearch = exports.CHAT_ROOM_SEARCH = exports.EnduserSearch = exports.ModelSearchInput = exports.performBulkAction = exports.filter_for_query = exports.record_matches_for_query = exports.record_field_matches_query = exports.useFilters = exports.apply_filters = exports.filter_setter_for_key = exports.useFiltersV2 = exports.remove_inactive_filters = exports.apply_mongodb_style_filter = exports.mongo_db_filter_to_list_of_strings_with_qualifier = exports.list_of_strings_with_qualifier_to_mongodb_filter = exports.mongo_db_filter_to_enduser_condition = exports.enduser_condition_to_mongodb_filter = void 0;
+exports.UserAndEnduserSelector = exports.DatabaseRecordSearch = exports.DatabaseSearch = exports.AppointmentBookingPagesSearch = exports.AppointmentLocationSearch = exports.CalendarEventTemplatesSearch = exports.ContentSearch = exports.MessageTemplateSnippetSearch = exports.EnduserOrUserSearch = exports.OrganizationSearch = exports.UserSearch = exports.ForumSearch = exports.TemplateSearch = exports.JourneySearch = exports.AutomationTriggerSearch = exports.FormGroupSearch = exports.FormSearch = exports.NotificationSearch = exports.TicketQueueSearch = exports.CallHoldQueueSearch = exports.DiagnosisCodeSearch = exports.AllergyCodeSearch = exports.WaitlistSearch = exports.SuggestedContactSearch = exports.FileSearch = exports.FaxSearch = exports.PrescriptionRoutesSearch = exports.EnduserOrdersSearch = exports.ENDUSER_ORDERS_SEARCH_FILTER_KEY = exports.TicketSearch = exports.TICKET_SEARCH_FILTER_KEY = exports.ChatRoomSearch = exports.CHAT_ROOM_SEARCH = exports.EnduserSearch = exports.ModelSearchInput = exports.performBulkAction = exports.filter_for_query = exports.record_matches_for_query = exports.record_field_matches_query = exports.useFilters = exports.apply_filters = exports.filter_setter_for_key = exports.useFiltersV2 = exports.remove_inactive_filters = exports.apply_mongodb_style_filter = exports.mongo_db_filter_to_list_of_strings_with_qualifier = exports.list_of_strings_with_qualifier_to_mongodb_filter = exports.mongo_db_filter_to_enduser_condition = exports.enduser_condition_to_mongodb_filter = void 0;
 var jsx_runtime_1 = require("react/jsx-runtime");
 var react_1 = __importStar(require("react"));
+var types_utilities_1 = require("@tellescope/types-utilities");
 var utilities_1 = require("@tellescope/utilities");
 var constants_1 = require("@tellescope/constants");
 var hooks_1 = require("./hooks");
@@ -1098,12 +1099,6 @@ var WaitlistSearch = function (props) {
     return ((0, jsx_runtime_1.jsx)(exports.ModelSearchInput, __assign({ filterKey: "waitlist" }, props, { searchAPI: session.api.waitlists.getSome, onLoad: addLocalElements })));
 };
 exports.WaitlistSearch = WaitlistSearch;
-var AgentRecordSearch = function (props) {
-    var session = (0, _1.useSession)();
-    var _a = (0, _1.useAgentRecords)({ dontFetch: true }), addLocalElements = _a[1].addLocalElements;
-    return ((0, jsx_runtime_1.jsx)(exports.ModelSearchInput, __assign({ filterKey: "agent-record" }, props, { searchAPI: session.api.agent_records.getSome, onLoad: addLocalElements })));
-};
-exports.AgentRecordSearch = AgentRecordSearch;
 var AllergyCodeSearch = function (props) {
     var session = (0, _1.useSession)();
     var _a = (0, _1.useAllergyCodes)({ dontFetch: true }), addLocalElements = _a[1].addLocalElements;
@@ -1305,7 +1300,12 @@ var UserAndEnduserSelector = function (_a) {
         : (0, _1.value_is_loaded)(usersLoading)
             ? usersLoading.value
             : []);
-    return ((0, jsx_runtime_1.jsx)(_1.LoadingData, { data: { endusers: endusersLoading }, render: function (_a) {
+    // A patient session never loads the patient list (see useEndusers in state.tsx), so there is
+    // nothing to wait for. Without this the selector would show a progress bar that never ends.
+    var endusersToShow = (session.type === 'enduser' && !(0, _1.value_is_loaded)(endusersLoading)
+        ? { status: types_utilities_1.LoadingStatus.Loaded, value: [] }
+        : endusersLoading);
+    return ((0, jsx_runtime_1.jsx)(_1.LoadingData, { data: { endusers: endusersToShow }, render: function (_a) {
             var endusers = _a.endusers;
             var itemsUnfiltered = __spreadArray(__spreadArray([], excludeUsers ? [] : users.filter(function (u) { return selected.includes(u.id) || !(0, utilities_1.user_is_locked_out)(u); }), true), excludeEndusers ? [] : endusers, true).filter(function (i) { return !(hiddenIds === null || hiddenIds === void 0 ? void 0 : hiddenIds.includes(i.id)); });
             var items = applyFilters(filter

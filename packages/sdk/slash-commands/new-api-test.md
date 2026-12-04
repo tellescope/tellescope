@@ -67,40 +67,10 @@ Tests require standard Tellescope test environment:
 
 ## Integration with Main Test Suite
 
-**IMPORTANT**: Always integrate new tests into the main test suite for comprehensive coverage.
+**IMPORTANT**: Do not edit `tests.ts`. A suite joins `npm test` by exporting `ISOLATED_SUITE` from its own file, and provisions its own tenant with `setup_isolated_tenant` (there is no shared fixture; `setup.ts` is deleted). See "Enrolling an isolated suite in the parallel pool" in `packages/public/sdk/CLAUDE.md`.
 
-### Step 1: Add Import
-In `packages/public/sdk/src/tests/tests.ts`, add import at the top:
 ```typescript
-import { endpoint_name_tests } from "./api_tests/endpoint_name.test"
+export const ISOLATED_SUITE: IsolatedSuite = { name: 'Endpoint name', run: endpoint_name_checks }
 ```
 
-### Step 2: Add to Execution Flow
-Find the main test execution section (after `setup_tests()`) and add your test:
-```typescript
-await setup_tests()
-await endpoint_name_tests()  // Add your test here
-await inbox_threads_building_tests()
-```
-
-### Step 3: Verify Integration
-```bash
-# Build and run full test suite
-npm run test
-
-# Or run just API tests
-npm run test-api
-```
-
-### Example: enduser_observations Integration
-```typescript
-// Import added at top of file
-import { enduser_observations_acknowledge_tests } from "./api_tests/enduser_observations_acknowledge.test"
-
-// Added to execution flow
-await setup_tests()
-await enduser_observations_acknowledge_tests()
-await inbox_threads_building_tests()
-```
-
-This ensures new tests run as part of the complete validation suite as **ad-hoc tests**, maintaining comprehensive API coverage and preventing regressions. The tests object should remain unchanged with `NO_TEST` entries.
+Verify: `npm run test:modular -- endpoint_name` at the repo root runs it alone; `npm test` in `packages/public/sdk` runs it with every other suite. Example: `api_tests/load_inbox_data.test.ts`.

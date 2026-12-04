@@ -50,8 +50,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = exports.calculate_days_between_dates = exports.parse_date_string = exports.yyyy_mm_dd_padded = exports.mm_dd_yyyy = exports.yyyy_mm_dd_numeric = exports.yyyy_mm_dd = exports.formatted_date_hh_mm = exports.get_add_to_gcal_link = exports.formatted_date = exports.get_time_values = exports.MONTHS = exports.MONTHS_FULL = exports.sorted_records = exports.wait = exports.findFirstUnansweredField = exports.throwFunction = exports.ensure_https_url = exports.to_absolute_url = exports.build_portal_link_string = exports.build_content_link_string = exports.build_shared_file_link_string = exports.build_file_link_string = exports.build_form_group_link_string = exports.build_form_link_string = exports.build_link_string = exports.getTemplatedData = exports.parse_link_template = exports.map_object = exports.format_stripe_subscription_interval = exports.truncate_string = exports.defined_fields = exports.user_is_active = exports.user_display_name = exports.objects_equivalent = exports.to_object_id = exports.url_safe_path = exports.is_whitespace = exports.matching_fields = exports.is_object = exports.filter_object = exports.is_defined = exports.is_truthy = exports.object_is_empty = exports.first_letter_lowercase = exports.first_letter_capitalized = exports.user_is_locked_out = exports.user_is_admin = exports.ObjectId = void 0;
 exports.evaluate_conditional_logic_for_enduser_fields = exports.UPCOMING_EVENT_COUNT_KEY = exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = void 0;
-exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.append_current_utm_params = exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = void 0;
-exports.constructT2BaseURL = exports.formatDuration = exports.calculateTimeTrackDuration = exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = void 0;
+exports.PUBLIC_FORM_RESTART_URL_KEY = exports.append_current_utm_params = exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = void 0;
+exports.constructT2BaseURL = exports.formatDuration = exports.calculateTimeTrackDuration = exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = void 0;
 var types_models_1 = require("@tellescope/types-models");
 var constants_1 = require("@tellescope/constants");
 var sanitize_html_1 = __importDefault(require("sanitize-html"));
@@ -3074,6 +3074,8 @@ var field_can_autoadvance = function (_a) {
         return true;
     if (type === 'Stripe')
         return true;
+    if (type === 'Chargebee')
+        return true;
     return false;
 };
 exports.field_can_autoadvance = field_can_autoadvance;
@@ -3083,9 +3085,39 @@ var field_can_autosubmit = function (_a) {
         return true;
     if (type === 'Stripe')
         return true;
+    if (type === 'Chargebee')
+        return true;
     return false;
 };
 exports.field_can_autosubmit = field_can_autosubmit;
+/**
+ * Whether a Chargebee answer is good enough to auto-advance or auto-submit a form on.
+ *
+ * Purchase mode has no server-side confirmation available (the only success signal is the hosted
+ * page's second iframe load), so any recorded answer counts.
+ *
+ * Collect-payment-method-only mode does have one: ChargeebeeInput records { url: 'verified' } only
+ * after the API has confirmed a payment source on the Chargebee customer. A collect-only answer of
+ * any other shape -- notably the { url: '<checkout url>' } that was recorded on iframe load before
+ * that confirmation existed, which stays a valid stored answer -- must not progress the form.
+ *
+ * Every other field type is unaffected and always returns true, so callers can gate on this
+ * unconditionally alongside field_can_autoadvance / field_can_autosubmit.
+ *
+ * NB the 'verified' marker is client-asserted: whoever can write the form response can write it
+ * directly. It is safe here because it only drives client-side progression through the form and
+ * grants nothing. Never promote it to a server-side trust signal -- re-run
+ * chargebee_details({ verify: true }) instead.
+ */
+var chargebee_answer_is_confirmed = function (_a, value) {
+    var type = _a.type, options = _a.options;
+    if (type !== 'Chargebee')
+        return true;
+    if (!(options === null || options === void 0 ? void 0 : options.chargebeeCollectPaymentMethodOnly))
+        return true;
+    return (value === null || value === void 0 ? void 0 : value.url) === 'verified';
+};
+exports.chargebee_answer_is_confirmed = chargebee_answer_is_confirmed;
 var satisfies_vital_comparison = function (comparison, value) {
     if (comparison.type === 'Less Than') {
         return value < comparison.value;
@@ -3199,6 +3231,63 @@ var append_current_utm_params = function (targetURL) {
     return targetURL;
 };
 exports.append_current_utm_params = append_current_utm_params;
+// Restart link for a public form's "Submit Again" button (thanks screen). Saved by the public form page
+// when a patient starts, read by ThanksMessage (v1 and v2). It never carries intake details: every
+// intake parameter is removed, whether typed or carried by a pre-filled link, so Submit Again opens a
+// blank intake and no patient detail is left in browser storage.
+exports.PUBLIC_FORM_RESTART_URL_KEY = 'ts_form_restart_url';
+// The previous key: its values may hold the intake details of an earlier patient. Never read, only deleted.
+exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = 'ts_form_url';
+// Matched by exact key: a text match on `state=` would also hit `utm_state=`.
+exports.PUBLIC_FORM_INTAKE_URL_PARAMS = ['fname', 'lname', 'dob', 'email', 'phone', 'state', 'gender'];
+/** The given address minus every intake parameter; other parameters are kept as they are. */
+var public_form_restart_url = function (href) {
+    try {
+        var url_1 = new URL(href);
+        // untouched when there is nothing to remove: deleting re-serializes the whole query string
+        if (!exports.PUBLIC_FORM_INTAKE_URL_PARAMS.some(function (key) { return url_1.searchParams.has(key); })) {
+            return href;
+        }
+        for (var _i = 0, PUBLIC_FORM_INTAKE_URL_PARAMS_1 = exports.PUBLIC_FORM_INTAKE_URL_PARAMS; _i < PUBLIC_FORM_INTAKE_URL_PARAMS_1.length; _i++) {
+            var key = PUBLIC_FORM_INTAKE_URL_PARAMS_1[_i];
+            url_1.searchParams.delete(key);
+        }
+        return url_1.toString();
+    }
+    catch (err) {
+        return undefined; // not a parseable address: save nothing rather than something that may hold details
+    }
+};
+exports.public_form_restart_url = public_form_restart_url;
+var remove_legacy_public_form_restart_url = function () {
+    try {
+        window.localStorage.removeItem(exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY);
+    }
+    catch (err) { }
+};
+exports.remove_legacy_public_form_restart_url = remove_legacy_public_form_restart_url;
+var save_public_form_restart_url = function (href) {
+    try {
+        var url = (0, exports.public_form_restart_url)(href);
+        if (url) {
+            window.localStorage.setItem(exports.PUBLIC_FORM_RESTART_URL_KEY, url);
+        }
+        else {
+            window.localStorage.removeItem(exports.PUBLIC_FORM_RESTART_URL_KEY);
+        }
+    }
+    catch (err) { }
+};
+exports.save_public_form_restart_url = save_public_form_restart_url;
+/** The saved restart link, if any. Also deletes the legacy key, which is never read. */
+var read_public_form_restart_url = function () {
+    (0, exports.remove_legacy_public_form_restart_url)();
+    try {
+        return window.localStorage.getItem(exports.PUBLIC_FORM_RESTART_URL_KEY) || undefined;
+    }
+    catch (err) { }
+};
+exports.read_public_form_restart_url = read_public_form_restart_url;
 var replace_tag_template_values_for_enduser = function (tags, enduser, options) {
     if (options === void 0) { options = {}; }
     return (tags.map(function (t) {
@@ -3276,6 +3365,150 @@ var replace_purchase_template_values = function (s, purchase) {
     return replaced;
 };
 exports.replace_purchase_template_values = replace_purchase_template_values;
+/** The existing object→string rule of this path, as a function so the fields branch reuses it. */
+var stringify_object_replacement = function (value, options) { return (options.objectToString === 'jsonEscaped'
+    ? JSON.stringify(JSON.stringify(value)).slice(1, -1)
+    : JSON.stringify(value)); };
+/**
+ * Breaks a '{{' inside a substituted value so it cannot introduce a placeholder that a later pass
+ * resolves: this replacer is chained with replace_sms_/replace_snippet_/replace_enduser_ ones, and
+ * objectToString does no such neutralisation of its own. A zero-width space is used so the value
+ * still reads exactly as it was typed. Mirrors neutralize_template_braces in the API's
+ * message_templating.ts, which does the same for {{calendar_event.fields.*}} in messages.
+ *
+ * The value is neutralised including its boundaries, which matters here because the replace_sms_ and
+ * replace_snippet_ passes run AFTER this one over the whole assembled string: '{{{sms.message}}' as a
+ * value, two adjacent placeholders, or a lone '{' before one would each otherwise leave a live token
+ * for them to substitute into. Kept identical to its twin in the API's message_templating.ts.
+ */
+var neutralize_template_braces = function (value, precededByOpenTemplate) {
+    // Every '{' followed by another one, NOT every non-overlapping '{{' pair: replacing the pairs
+    // alone turns '{{{x}}' into '{<zwsp>{' + '{x}}', whose last two braces are a fresh '{{'.
+    var inner = value.replace(/\{(?=\{)/g, '{\u200B');
+    // The two braces that pair up need not both be inside the value, so the boundaries matter too:
+    //  - a value ENDING in '{' pairs with whatever follows it, which may be a literal '{' or the
+    //    first character of the next placeholder's value (two adjacent placeholders). Nothing can be
+    //    known about what follows, so this one is unconditional — and a value ending in a brace is
+    //    rare, where a JSON-stringified object value (the common case) never does.
+    //  - a value is unsafe at its LEADING boundary whenever the text already assembled in front of it
+    //    ends inside an unterminated '{{' — not merely when that text ends in a brace. The passes
+    //    chained after this one anchor on a literal prefix ('{{sms.', '{{snippet:', '{{secrets.') and
+    //    then consume to the next '}}', so an author who left '{{sms.' open in the template needs
+    //    nothing from the value but 'message}}' — or, with the value empty, nothing at all, the '}}'
+    //    coming from the author's own text after the placeholder. One zero-width space at the junction
+    //    defeats every one of them, because each pass compares or looks up the token's inner text
+    //    exactly. The caller decides this with ends_inside_open_template (in packages/public/utilities,
+    //    beside the webhook-path caller) over the assembled OUTPUT, which is not the same as the text
+    //    in front of the placeholder in the template.
+    return ((precededByOpenTemplate ? '\u200B' : '')
+        + inner
+        + (inner.endsWith('{') ? '\u200B' : ''));
+};
+/**
+ * Whether `before` — the output assembled so far — ends inside something a chained pass could still
+ * read as the opening of a template, so that a value appended to it can finish the token:
+ *  - an unterminated '{{' anywhere in the tail: '{{sms.' completed by a value of 'message}}', or by
+ *    the author's own 'message}}' after an empty one. Only the LAST '{{' can be completed by the
+ *    value, which is why it is the one examined; an earlier one is already closed off by the text
+ *    between it and the value.
+ *  - a lone trailing '{', which the value's own first character can turn into a '{{'.
+ */
+var ends_inside_open_template = function (before) {
+    var open = before.lastIndexOf('{{');
+    if (open !== -1 && before.indexOf('}}', open + 2) === -1)
+        return true;
+    return before.endsWith('{');
+};
+/**
+ * 16 random bytes as hex, from the platform CSPRNG wherever there is one — which is everywhere this
+ * package runs (browsers, and Node >= 19; this package's engines floor is 22.12). The Math.random
+ * fallback exists only so an exotic runtime degrades instead of throwing, and it is not a hole: a
+ * forged sentinel would have to be carried by one of the OTHER values spliced into the same string
+ * (an enduser field, an sms body, a snippet), all of which belong to the same tenant and most of
+ * which the forger would already control. Unforgeability is a second line; the first is that the
+ * value is simply not in the string while the passes run.
+ */
+var random_sentinel_token = function () {
+    var crypto = globalThis.crypto;
+    var bytes = (crypto != null && typeof crypto.getRandomValues === 'function'
+        ? crypto.getRandomValues(new Uint8Array(16))
+        : Uint8Array.from({ length: 16 }, function () { return Math.floor(Math.random() * 256); }));
+    return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+};
+/**
+ * Holds a substituted value out of the string until every chained pass has run, leaving a sentinel
+ * in its place.
+ *
+ * The webhook path composes replace_enduser_ -> replace_purchase_ -> replace_calendar_event_ ->
+ * replace_sms_ -> replace_secret_ -> replace_snippet_ (see send_automation_webhook in
+ * packages/private/api/api/v1/api.ts), and the passes after this one do not only resolve tokens,
+ * they DELETE them. That is why no guard which inspects the text in front of a value can be correct:
+ * a predecessor judged closed and safe ('{{sms.missing}}') is removed by a later pass, bringing
+ * whatever sat in front of IT up against the value, and neutralising braces inside the value cannot
+ * see that either. A value that is not in the string while those passes run cannot be read by any of
+ * them, under any composition.
+ *
+ * The webhook twin of field_value_sentinels in the API's message_templating.ts, which holds the same
+ * values out of a message body for the same reason. That one additionally keeps the plaintext and
+ * html copies in step and entity-escapes on the way back in; a webhook payload has one copy and no
+ * html, so this one is hold + expand and nothing else.
+ */
+var field_value_sentinels = function () {
+    var values = [];
+    // Per holder, so a sentinel can only ever match one minted by THIS call: a NUL-wrapped number
+    // alone could collide with a literal one carried by some other value in the same string. The token
+    // is fixed-length hex deliberately — a bare Math.random().toString(36).slice(2) is '' when
+    // Math.random() returns 0, and a zero-length token degenerates the sentinel into exactly the
+    // ambiguous form this avoids. Not an ObjectId either: its bytes are inferable from any _id the API
+    // has ever returned.
+    var token = random_sentinel_token();
+    var sentinelExp = new RegExp("\0".concat(token, "(\\d+)\0"), 'g');
+    return {
+        /** Records `value` and returns the sentinel that stands in for it until expand() runs. */
+        hold: function (value) {
+            // a NUL inside the value would make a sentinel ambiguous, and no held value needs one
+            values.push(value.replace(/\u0000/g, ''));
+            return "\0".concat(token).concat(values.length - 1, "\0");
+        },
+        /**
+         * Splices every held value back in. Call it once, after the LAST pass over the string and before
+         * anything parses or validates it: a literal NUL is invalid inside a JSON string (so a body
+         * expanded after JSON.parse would never parse at all), and an unexpanded url would be validated
+         * as a host nobody is ever going to be sent to.
+         */
+        expand: function (s) {
+            var expanded = s.replace(sentinelExp, 
+            // a replacer function, so a '$&' / '$`' / "$'" / '$$' inside a held value is never expanded
+            function (match, index) { var _a; return (_a = values[Number(index)]) !== null && _a !== void 0 ? _a : match; });
+            // Anything NUL-delimited left over is not this holder's, so it is dropped rather than emitted:
+            // a NUL reaching an http header makes Node throw ERR_INVALID_CHAR, failing the whole request
+            // with nothing to show for it.
+            return expanded.replace(/\u0000/g, '');
+        },
+    };
+};
+exports.field_value_sentinels = field_value_sentinels;
+/**
+ * The patient-typed values on this path. Held out of the string when the caller passes a holder —
+ * the only defence that survives a later pass deleting a token, see field_value_sentinels — and
+ * otherwise neutralised in place against the text already assembled in front of them.
+ *
+ * A held value is neutralised as well, which message_templating.ts also does for the same reason: it
+ * costs nothing once the value is out of the string, and it keeps a payload rendering what it
+ * rendered before holding existed, down to the zero-width space inside a '{{' a patient typed. Not
+ * byte for byte in every case — the LEADING pad is deliberately dropped, since with the value out of
+ * the string there is no longer a boundary for it to defend, so a value that would have been padded
+ * now renders one invisible character shorter.
+ *
+ * (The zero-width space is also the reason a '{{' typed into a calendar field makes an outbound
+ * webhook HEADER throw ERR_INVALID_CHAR: U+200B is outside latin1 and Node rejects it. That predates
+ * holding, and dropping neutralisation on the held path would fix it — left alone deliberately,
+ * because it would also change what every existing payload renders, which is not this change's
+ * business.)
+ */
+var hold_or_neutralize = function (replacement, options, replaced) { return (options.hold
+    ? options.hold(neutralize_template_braces(replacement, false))
+    : neutralize_template_braces(replacement, ends_inside_open_template(replaced))); };
 var replace_calendar_event_template_values = function (s, event, options) {
     var _a, _b, _d;
     if (options === void 0) { options = {}; }
@@ -3285,7 +3518,8 @@ var replace_calendar_event_template_values = function (s, event, options) {
         return s;
     var i = 0;
     var start = 0;
-    var templates = [];
+    var cursor = 0; // how far into `s` has been copied into `replaced`
+    var replaced = '';
     while (i < 100) {
         i++;
         start = s.indexOf('{{calendar_event.', start);
@@ -3296,6 +3530,11 @@ var replace_calendar_event_template_values = function (s, event, options) {
             break;
         var match = s.substring(start, end + 2); // +2 accounts for '}}'
         var field = match.replace('{{calendar_event.', '').replace('}}', '');
+        // Appended before the branches below, not with the replacement after them, because the brace
+        // guard in the fields branch reads the last character of `replaced` and that character may be
+        // the author's own text sitting between the previous placeholder and this one.
+        replaced += s.substring(cursor, start);
+        cursor = start;
         var replacement = '';
         if (field === 'Healthie ID') {
             replacement = (event.source === constants_1.HEALTHIE_TITLE && event.externalId
@@ -3313,29 +3552,90 @@ var replace_calendar_event_template_values = function (s, event, options) {
                 replacement = '';
             }
         }
+        else if (field.startsWith('fields.')) {
+            // Everything after 'fields.' is the key, so it may contain dots as well as spaces:
+            // {{calendar_event.fields.Reason.Detail}} reads event.fields['Reason.Detail']. Only
+            // event.fields is indexed, so no document-root field is reachable by name through it.
+            var key = field.slice('fields.'.length);
+            var fields = event.fields;
+            // own properties only — see the matching guard in the API's message_templating.ts
+            var rawValue = (key && fields && Object.prototype.hasOwnProperty.call(fields, key)
+                ? fields[key]
+                : undefined);
+            var value = (Array.isArray(rawValue) && rawValue.length === 1
+                ? rawValue[0]
+                : rawValue);
+            if (value === undefined || value === null) {
+                replacement = '';
+            }
+            else if (value instanceof Date) {
+                try {
+                    replacement = luxon_1.DateTime.fromJSDate(value).toLocaleString(__assign(__assign({}, luxon_1.DateTime.DATETIME_SHORT), { timeZone: event.timezone || 'America/New_York', timeZoneName: 'short' }));
+                }
+                catch (_f) {
+                    replacement = '';
+                }
+            }
+            else if (typeof value === 'object') {
+                // The same shapes the API's message templating unwraps, so a value reads the same in a
+                // webhook payload as it does in the email the journey sent alongside it. Anything else
+                // stringifies through the caller's existing objectToString option.
+                var unwrapped = (typeof value.text === 'string' ? value.text
+                    : 'value' in value ? value.value
+                        : value);
+                replacement = (unwrapped === null || unwrapped === undefined ? ''
+                    : typeof unwrapped === 'object' ? stringify_object_replacement(unwrapped, options)
+                        : unwrapped.toString());
+            }
+            else {
+                replacement = value.toString();
+            }
+            // No HTML escaping here, and strings stay raw as {{calendar_event.title}}'s does: a value
+            // containing a '"' can still break a rawJSONBody, which then degrades to {} through its
+            // safeJSONParse fallback. Accepted over diverging from every other token on this path.
+            //
+            // `replaced` already holds everything that will precede this value, so it is what decides
+            // whether the value can finish a token someone else started. Deliberately not s[start - 1],
+            // which was this check until a review found the hole: the text in front of the placeholder in
+            // the TEMPLATE is not the text in front of the value in the OUTPUT, because an earlier
+            // placeholder that resolved to '' takes its own '}}' away with it.
+            replacement = hold_or_neutralize(replacement, options, replaced);
+        }
         else {
             var value = event[field];
             if (value == null) {
                 replacement = '';
             }
             else if (typeof value === 'object') {
-                replacement = options.objectToString === 'jsonEscaped'
-                    ? JSON.stringify(JSON.stringify(value)).slice(1, -1)
-                    : JSON.stringify(value);
+                replacement = stringify_object_replacement(value, options);
             }
             else {
                 replacement = value.toString();
             }
+            // The keyless {{calendar_event.fields}} lands here and JSON-dumps the whole bag, which is
+            // patient-typed just as {{calendar_event.fields.<key>}} is: a stored '{{sms.message}}' comes
+            // out of JSON.stringify as a live token for the replace_sms_ pass. Neutralised for that
+            // reason only, and it costs the dump almost nothing — well-formed JSON never puts a '{'
+            // directly after another one, so a bag with no braces in its values stringifies byte for byte
+            // as before, unless the assembled output ends with a '{' (which is exactly the pair that has
+            // to be broken, and takes the leading pad for the same reason any other value would).
+            if (field === 'fields') {
+                replacement = hold_or_neutralize(replacement, options, replaced);
+            }
         }
-        templates.push({ match: match, replacement: replacement });
-        start = end + 2;
+        // One pass, appending as it goes, rather than collecting every {match, replacement} and running
+        // String.replace for each afterwards. Three reasons, all of them things that bit this function:
+        //  - the brace guard above needs the character that really precedes the value in the output,
+        //    which a second pass over the original string cannot give it;
+        //  - String.replace expands '$&', '$`', "$'" and '$$' in a replacement, so a value containing
+        //    one was spliced wrong (a title of 'Pay $& now' re-inserted the literal placeholder);
+        //  - it replaces the LEFTMOST occurrence, which may be inside a value already substituted
+        //    rather than the placeholder it was collected for.
+        replaced += replacement;
+        start = cursor = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_2 = templates; _i < templates_2.length; _i++) {
-        var _f = templates_2[_i], match = _f.match, replacement = _f.replacement;
-        replaced = replaced.replace(match, replacement);
-    }
-    return replaced;
+    // everything after the last placeholder, and the whole string when there was none
+    return replaced + s.substring(cursor);
 };
 exports.replace_calendar_event_template_values = replace_calendar_event_template_values;
 var replace_medication_template_values = function (s, medication) {
@@ -3365,8 +3665,8 @@ var replace_medication_template_values = function (s, medication) {
         start = end + 2;
     }
     var replaced = s.toString();
-    for (var _i = 0, templates_3 = templates; _i < templates_3.length; _i++) {
-        var _a = templates_3[_i], match = _a.match, replacement = _a.replacement;
+    for (var _i = 0, templates_2 = templates; _i < templates_2.length; _i++) {
+        var _a = templates_2[_i], match = _a.match, replacement = _a.replacement;
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
@@ -3418,8 +3718,8 @@ var replace_order_template_values = function (s, order) {
         start = end + 2;
     }
     var replaced = s.toString();
-    for (var _i = 0, templates_4 = templates; _i < templates_4.length; _i++) {
-        var _b = templates_4[_i], match = _b.match, replacement = _b.replacement;
+    for (var _i = 0, templates_3 = templates; _i < templates_3.length; _i++) {
+        var _b = templates_3[_i], match = _b.match, replacement = _b.replacement;
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
@@ -3432,13 +3732,41 @@ var escape_html_text = function (s) { return s
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;'); };
+/**
+ * The prefix of a form-score token, e.g. `{{form_response.score.PHQ-9 Total}}`. Exported so the form
+ * editor offers exactly the string {@link replace_form_field_template_values} looks for.
+ */
+exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = '{{form_response.score.';
+var form_response_score_template = function (title) { return ("".concat(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX).concat(title, "}}")); };
+exports.form_response_score_template = form_response_score_template;
+/**
+ * Undoes the HTML escaping a rich-text description applies to the *name* inside a score token.
+ *
+ * A field's htmlDescription is produced by draftjs-to-html (the WYSIWYG in the form editor), which
+ * escapes the text it is given: a score titled `Mood & Anxiety` is stored as
+ * `{{form_response.score.Mood &amp; Anxiety}}`, which would never match the configured title. Only the
+ * token's title is passed through here — never the surrounding HTML, which must stay escaped.
+ *
+ * `&amp;` is decoded last so an author who literally typed `&amp;lt;` gets `&lt;` rather than `<`.
+ *
+ * It runs on the plain-text title/description paths too, where nothing escapes anything, so a scoring
+ * row whose title literally contains an entity string (`A&amp;B`) cannot be matched from a plain-text
+ * token. Accepted: a score named for an HTML entity is far less likely than one containing `&`.
+ */
+var decode_html_entities_in_token_name = function (s) { return s
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&'); };
 var replace_form_field_template_values = function (s, options) {
-    var _a, _b, _d, _e, _f, _g, _h, _j;
+    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l, _m;
     if (!s)
         return s;
     if (typeof s !== 'string')
         return s;
-    var enduser = options.enduser, _k = options.responses, responses = _k === void 0 ? [] : _k, escapeNewlinesAsHTMLBreaks = options.escapeNewlinesAsHTMLBreaks, escapeHTMLValues = options.escapeHTMLValues;
+    var enduser = options.enduser, _o = options.responses, responses = _o === void 0 ? [] : _o, escapeNewlinesAsHTMLBreaks = options.escapeNewlinesAsHTMLBreaks, escapeHTMLValues = options.escapeHTMLValues, scoring = options.scoring;
     var i = 0;
     var start = 0;
     var templates = [];
@@ -3540,9 +3868,64 @@ var replace_form_field_template_values = function (s, options) {
         if (state_2 === "break")
             break;
     }
+    // {{form_response.score.<title>}} — the running value of a configured form score, resolved from the
+    // answers given so far. Deliberately independent of form.realTimeScoring, which governs only the
+    // running-score banner, and of the form version.
+    if (s.indexOf(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX) !== -1) {
+        var calculated = ((scoring === null || scoring === void 0 ? void 0 : scoring.length)
+            ? (0, exports.calculate_form_scoring)({ response: { responses: responses }, form: { scoring: scoring } })
+            : undefined);
+        // Seeded from form.scoring rather than from the calculated list: calculate_form_scoring returns
+        // undefined until some rule matches, and a configured score nothing has contributed to must
+        // render 0. Keys are trimmed and lowercased because the token is hand-typed; where two scoring
+        // rows' titles differ only in case, the first row in form.scoring wins.
+        var valueForTitle = {};
+        var _loop_5 = function (rule) {
+            var key = (_k = rule.title) === null || _k === void 0 ? void 0 : _k.trim().toLowerCase();
+            if (!key)
+                return "continue";
+            if (valueForTitle[key] !== undefined)
+                return "continue"; // first match wins
+            valueForTitle[key] = (_m = (_l = calculated === null || calculated === void 0 ? void 0 : calculated.find(function (c) { return c.title === rule.title; })) === null || _l === void 0 ? void 0 : _l.value) !== null && _m !== void 0 ? _m : 0;
+        };
+        for (var _i = 0, _p = scoring !== null && scoring !== void 0 ? scoring : []; _i < _p.length; _i++) {
+            var rule = _p[_i];
+            _loop_5(rule);
+        }
+        var scoreIterations = 0;
+        var scoreStart = 0;
+        while (scoreIterations < 100) {
+            scoreIterations++;
+            scoreStart = s.indexOf(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX, scoreStart);
+            if (scoreStart === -1)
+                break;
+            var scoreEnd = s.indexOf('}}', scoreStart);
+            if (scoreEnd === -1)
+                break;
+            var match = s.substring(scoreStart, scoreEnd + 2); // +2 accounts for '}}'
+            var title = match.substring(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX.length, match.length - 2);
+            var value = valueForTitle[decode_html_entities_in_token_name(title).trim().toLowerCase()];
+            // A title matching no scoring row renders as the empty string, as an unknown {{enduser.*}} does.
+            // String(value), with no rounding — every other token substitutes the value as it stands.
+            var replacement = value === undefined ? '' : String(value);
+            // Both are no-ops for a number, and are applied only so this path cannot drift from the
+            // {{enduser.*}} path above if the substituted value type ever widens.
+            if (escapeHTMLValues) {
+                replacement = escape_html_text(replacement);
+            }
+            if (escapeNewlinesAsHTMLBreaks) {
+                replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />');
+            }
+            templates.push({
+                match: match,
+                replacement: replacement
+            });
+            scoreStart = scoreEnd + 2;
+        }
+    }
     var replaced = s.toString();
-    for (var _i = 0, templates_5 = templates; _i < templates_5.length; _i++) {
-        var _l = templates_5[_i], match = _l.match, replacement = _l.replacement;
+    for (var _q = 0, templates_4 = templates; _q < templates_4.length; _q++) {
+        var _r = templates_4[_q], match = _r.match, replacement = _r.replacement;
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
@@ -3568,8 +3951,8 @@ var replacer = function (prefix, s, handleMatch) {
         start = end + 2;
     }
     var replaced = s.toString();
-    for (var _i = 0, templates_6 = templates; _i < templates_6.length; _i++) {
-        var _a = templates_6[_i], match = _a.match, replacement = _a.replacement;
+    for (var _i = 0, templates_5 = templates; _i < templates_5.length; _i++) {
+        var _a = templates_5[_i], match = _a.match, replacement = _a.replacement;
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
@@ -3636,8 +4019,8 @@ var replace_enduser_template_values = function (s, enduser, options) {
         start = end + 2;
     }
     var replaced = s.toString();
-    for (var _i = 0, templates_7 = templates; _i < templates_7.length; _i++) {
-        var _a = templates_7[_i], match = _a.match, replacement = _a.replacement;
+    for (var _i = 0, templates_6 = templates; _i < templates_6.length; _i++) {
+        var _a = templates_6[_i], match = _a.match, replacement = _a.replacement;
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
@@ -3857,6 +4240,16 @@ exports.enduser_insurance_string = enduser_insurance_string;
 var should_show_unsubmitted_form_response_for_interval = function (fr) {
     if (!fr.createdAt)
         return false;
+    // independent of (AND-ed with) the interval below; open-ended when only one side is set
+    // submitted responses stay visible, since they were created by the same buggy form but completed anyway
+    var range = fr.hideUnsubmittedCreatedAtRange;
+    if (!fr.submittedAt && ((range === null || range === void 0 ? void 0 : range.from) || (range === null || range === void 0 ? void 0 : range.to))) {
+        var createdAt = new Date(fr.createdAt).getTime();
+        if ((!range.from || createdAt >= new Date(range.from).getTime())
+            && (!range.to || createdAt <= new Date(range.to).getTime())) {
+            return false;
+        }
+    }
     if (typeof fr.hideAfterUnsubmittedInMS !== 'number')
         return true;
     if (fr.hideAfterUnsubmittedInMS === -1)
@@ -4132,7 +4525,7 @@ var slot_violates_calendar_event_limits = function (_a) {
     if (relevantLimits.length === 0) {
         return false;
     }
-    var _loop_5 = function (limit) {
+    var _loop_6 = function (limit) {
         // Collect all template IDs for this limit (OR logic)
         var allTemplateIds = __spreadArray([limit.templateId], (limit.otherTemplateIds || []), true);
         // Filter events to those matching ANY of this limit's template IDs for this user
@@ -4194,7 +4587,7 @@ var slot_violates_calendar_event_limits = function (_a) {
     // Check each limit
     for (var _i = 0, relevantLimits_1 = relevantLimits; _i < relevantLimits_1.length; _i++) {
         var limit = relevantLimits_1[_i];
-        var state_3 = _loop_5(limit);
+        var state_3 = _loop_6(limit);
         if (typeof state_3 === "object")
             return state_3.value;
     }

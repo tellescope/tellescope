@@ -9,7 +9,7 @@ import { WithTheme, contact_is_valid, useAddGTMTag, useFileUpload, useFormFields
 import ReactGA from "react-ga4";
 
 import isEmail from "validator/lib/isEmail"
-import { MM_DD_YYYY_to_YYYY_MM_DD, TRANSLATION_LANGUAGES, append_current_utm_params, insurance_relationships_for_field, emit_gtm_event, field_can_autoadvance, getLocalTimezone, get_time_values, get_utm_params, is_object, languageLabelForCode, mm_dd_yyyy, object_is_empty, read_local_storage, replace_form_field_template_values, responses_satisfy_conditions, translationLanguageCodeForLanguage, update_local_storage } from "@tellescope/utilities"
+import { MM_DD_YYYY_to_YYYY_MM_DD, TRANSLATION_LANGUAGES, append_current_utm_params, insurance_relationships_for_field, emit_gtm_event, chargebee_answer_is_confirmed, field_can_autoadvance, getLocalTimezone, get_time_values, get_utm_params, is_object, languageLabelForCode, mm_dd_yyyy, object_is_empty, replace_form_field_template_values, responses_satisfy_conditions, translationLanguageCodeForLanguage, update_local_storage } from "@tellescope/utilities"
 
 // Bridges legacy form-language display names ('English', 'Spanish', 'Español') and raw codes to a
 // TranslationLanguageCode, defaulting to English
@@ -256,11 +256,23 @@ export const useGraphForFormFields = (fields: FormField[]) => {
     }
   }
 
-  return { 
+  return {
     nodes: ( // important that this is a copy, filter achieves this
       fields.filter(f => !(
-        f.isInGroup
-        && fields.find(p => p.options?.subFields?.find(s => s.id === f.id))
+        (
+          f.isInGroup
+          && fields.find(p => p.options?.subFields?.find(s => s.id === f.id))
+        )
+        // "Copy Field" inside a Question Group used to create the copy without isInGroup, leaving it
+        // both in the group and as a disconnected box. Hide such a copy only while it is unwired
+        // (no incoming or outgoing logic), so no live logic disappears from the flowchart.
+        // Only a Question Group parent counts: options.subFields survives a change of type.
+        || (
+          !f.isInGroup
+          && (f.previousFields ?? []).length === 0
+          && fields.find(p => p.type === 'Question Group' && p.options?.subFields?.find(s => s.id === f.id))
+          && !fields.find(c => (c.previousFields ?? []).find(pf => (pf.info as any)?.fieldId === f.id))
+        )
       ))
     ),
     edges 
@@ -371,6 +383,54 @@ export const getNextField = (activeField: FormFieldNode, currentValue: Response,
   )
 }
 
+/**
+ * The display copy of a field: the raw field, with only its three text strings taken from the
+ * templated response produced by useTellescopeForm's templatedResponses memo.
+ *
+ * Only the text is taken. `response.field` is a snapshot captured once in initializeFields and
+ * refreshed only when formId changes, so it can be stale for `options`, `type`, `previousFields`,
+ * `flowLogic` and the rest — which is exactly why templatedResponses re-resolves the text from the
+ * current `fields` array before templating it. The raw field stays authoritative for everything the
+ * renderer uses to navigate, validate or pick an input component.
+ *
+ * Needed wherever a renderer reaches into the raw `fields` array instead of rendering the hook's
+ * templated `activeField`: Question Group children and the single-page field list. Without it,
+ * {{form_response.score.*}} and {{enduser.*}} render literally in those two layouts, and dynamic
+ * translations do not apply to them.
+ */
+export const field_with_templated_text = (field: FormField, response?: Response): FormField => {
+  const templated = response?.field
+  if (!templated) return field
+
+  // A Hidden Value field's title is not display copy -- HiddenValueInput renders nothing and submits
+  // the title AS the answer -- so templating or translating it would rewrite stored data rather than
+  // what the patient reads, and a translated form would persist the translated string. (The
+  // one-question-at-a-time flow does template it, via templatedActiveField; that is a separate
+  // pre-existing bug and not a reason to spread the behaviour to two more layouts.)
+  if (field.type === 'Hidden Value') return field
+
+  // templatedResponses templates `field.x || ''`, so an absent string comes back as ''. `undefined`
+  // and '' are not interchangeable to every consumer, so preserve whichever the raw field had.
+  // generic so `title`, which FormField types as required, stays `string`
+  const templated_text = <T extends string | undefined>(value: string | undefined, raw: T): T => (
+    (raw === undefined ? undefined : (value ?? '')) as T
+  )
+
+  const title = templated_text(templated.title, field.title)
+  const description = templated_text(templated.description, field.description)
+  const htmlDescription = templated_text(templated.htmlDescription, field.htmlDescription)
+
+  // This is a React prop, and the overwhelming majority of fields carry neither a token nor a
+  // translation, so hand back the same object rather than a fresh copy on every render.
+  if (
+    title === field.title
+    && description === field.description
+    && htmlDescription === field.htmlDescription
+  ) return field
+
+  return { ...field, title, description, htmlDescription }
+}
+
 export const useListForFormFields = (fields: FormField[], responses: Response[], options?: {
   dateOfBirth?: string,
   urlLogicValue?: string,
@@ -416,7 +476,11 @@ export const useListForFormFields = (fields: FormField[], responses: Response[],
     list.push(nextField.value)
   }
 
-  return list
+  // The list is built from the raw fields (navigation must not depend on templated text), but it is
+  // also what the single-page renderers render, so hand back the display copy of each field. Both
+  // forms.tsx and forms.v2.tsx single-page flows go through here.
+  const responseForFieldId = new Map(responses.map(r => [r.fieldId, r]))
+  return list.map(f => field_with_templated_text(f, responseForFieldId.get(f.id)))
 }
 
 // load and build a tree of questions for a form
@@ -660,6 +724,8 @@ const shouldCallout = (field: FormField | undefined, value: FormResponseValueAns
 
 export type Response = FormResponseValue & { touched: boolean, includeInSubmit: boolean, field: FormField }
 export type FileResponse = { fieldId: string, fieldTitle: string, blobs?: FileBlob[] }
+const LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY = 'tellescope_last_booking_page_join_link'
+
 export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogicValue, customization, carePlanId, calendarEventId, context, ga4measurementId, rootResponseId, parentResponseId, accessCode, existingResponses, automationStepId, enduserId, formResponseId, fields, isInternalNote, formTitle, submitRedirectURL, enduser, groupId, groupInstance, groupPosition, startingFieldId, getEnduserAISummary, viewedInLanguage, dynamicTranslations }: UseTellescopeFormOptions) => {
   const { amPm, hoursAmPm, minutes } = get_time_values(new Date())
 
@@ -684,6 +750,17 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
   const [uploadingFiles, setUploadingFiles] = useState<{ fieldId: string }[]>([])
   const prevFieldStackRef = useRef<typeof root[]>([])
   const lastNavigationDirectionRef = useRef<'forward' | 'backward' | null>(null)
+
+  // Join link of an appointment booked in this form since the page loaded (redirectToBookedAppointmentOnSubmit).
+  // Held in memory only: it is never written to or read from browser storage.
+  const bookedAppointmentJoinLinkRef = useRef<string | undefined>(undefined)
+  const setBookedAppointmentJoinLink = useCallback((link: string) => {
+    bookedAppointmentJoinLinkRef.current = link
+  }, [])
+  // retire the value earlier versions kept in localStorage
+  useEffect(() => {
+    try { window.localStorage.removeItem(LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY) } catch(err) {}
+  }, [])
 
   // Auto-advance state for form continuation
   const [isAutoAdvancing, setIsAutoAdvancing] = useState(false)
@@ -866,6 +943,8 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     if (fieldInitRef.current === formId) return
     fieldInitRef.current = formId
 
+    // a join link belongs to the form it was received in
+    bookedAppointmentJoinLinkRef.current = undefined
     setResponses(initializeFields())
   }, [formId, initializeFields])
 
@@ -878,6 +957,10 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     // so once values are spliced in the key no longer matches.
     const translateDisplay = (text: string) => dynamicTranslations?.[text] || text
 
+    // Enables {{form_response.score.<title>}} in field text. Resolved against the answers given so
+    // far, exactly like the real-time scoring banner, and independently of form.realTimeScoring.
+    const scoring = form?.scoring
+
     return responses.map(response => {
       const originalField = fields.find(f => f.id === response.fieldId) || response.field
 
@@ -885,25 +968,25 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
         ...response,
         // The top-level fieldTitle/fieldDescription/fieldHtmlDescription snapshots are persisted with
         // the submission and must remain the (templated) ENGLISH source — never translated.
-        fieldTitle: replace_form_field_template_values(originalField.title || '', { enduser, responses }),
-        fieldDescription: replace_form_field_template_values(originalField.description || '', { enduser, responses }),
+        fieldTitle: replace_form_field_template_values(originalField.title || '', { enduser, responses, scoring }),
+        fieldDescription: replace_form_field_template_values(originalField.description || '', { enduser, responses, scoring }),
         // No escapeHTMLValues here: this value is persisted with the submission and is only ever
         // read back by sanitize_user_html (staff + portal submitted-response views), which strips
         // iframes, so patient-supplied markup cannot become a frame.
-        fieldHtmlDescription: replace_form_field_template_values(originalField.htmlDescription || '', { enduser, responses, escapeNewlinesAsHTMLBreaks: true }),
+        fieldHtmlDescription: replace_form_field_template_values(originalField.htmlDescription || '', { enduser, responses, scoring, escapeNewlinesAsHTMLBreaks: true }),
         // the nested field copy is what the live form renders — display-only, so translation is safe here
         field: {
           ...response.field,
-          title: replace_form_field_template_values(translateDisplay(originalField.title || ''), { enduser, responses }),
-          description: replace_form_field_template_values(translateDisplay(originalField.description || ''), { enduser, responses }),
+          title: replace_form_field_template_values(translateDisplay(originalField.title || ''), { enduser, responses, scoring }),
+          description: replace_form_field_template_values(translateDisplay(originalField.description || ''), { enduser, responses, scoring }),
           // escapeHTMLValues is required here: this is what the live form renders via
           // sanitize_user_html_with_iframes, so an unescaped patient answer spliced in from
           // {{enduser.*}} could otherwise inject an iframe into an admin-authored description.
-          htmlDescription: replace_form_field_template_values(translateDisplay(originalField.htmlDescription || ''), { enduser, responses, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }),
+          htmlDescription: replace_form_field_template_values(translateDisplay(originalField.htmlDescription || ''), { enduser, responses, scoring, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }),
         }
       }
     })
-  }, [responses, fields, enduser, dynamicTranslations])
+  }, [responses, fields, enduser, dynamicTranslations, form?.scoring])
 
   // placeholders for initial files, reset when fields prop changes, since questions are now different (e.g. different form selected) 
   const fileInitRef = useRef('')
@@ -1703,7 +1786,7 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
         (window?.top ?? window).location.href = append_current_utm_params(submitRedirectURL);
       }
       if (form?.redirectToBookedAppointmentOnSubmit) {
-        const url = read_local_storage('tellescope_last_booking_page_join_link')
+        const url = bookedAppointmentJoinLinkRef.current
         if (url) {
           (window?.top ?? window).location.href = append_current_utm_params(url);
         }
@@ -1730,12 +1813,26 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     return false
   }, [activeField, validateField, uploadingFiles])
 
-  const autoAdvanceRef = useRef(false)
+  // The id of the field whose answer requested an auto-advance, or null for none pending. A field
+  // id rather than a bare flag because the answer that requests the advance can land long after it
+  // was given -- a Stripe payment succeeding, an Appointment Booking postMessage, a Chargebee
+  // payment-source check coming back -- by which time the patient may have pressed Previous and be
+  // sitting on a different question. A flag carried no way to tell, so a late answer advanced
+  // whichever question happened to be active when it arrived, silently undoing that navigation.
+  const autoAdvanceRequestRef = useRef<string | null>(null)
   // Holds the pending auto-advance timer. It lives outside the effect below (rather than in the
   // effect's closure, cleared by its cleanup) so that a re-render during the 250ms wait neither
   // cancels the advance nor schedules a second one.
   const autoAdvanceTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Drops BOTH halves of a pending auto-advance: the armed timer and the not-yet-consumed request
+  // set by onFieldChange. Clearing only the timer is not enough for a caller outside the hook:
+  // child effects flush before the parent's, so TellescopeSingleQuestionFlow's auto-submit effect
+  // runs before the effect below. With the request left set, the parent would schedule a fresh
+  // advance immediately after the child cancelled it, and a form with both autoSubmit and
+  // autoAdvance would flash the next question while submitting.
   const cancelPendingAutoAdvance = useCallback(() => {
+    autoAdvanceRequestRef.current = null
+
     if (autoAdvanceTimeoutRef.current === null) return
     clearTimeout(autoAdvanceTimeoutRef.current)
     autoAdvanceTimeoutRef.current = null
@@ -1807,21 +1904,39 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
   useEffect(() => {
     if (dontAutoadvance) {
       // a form that can't auto-advance must not fire a timer scheduled before the flag flipped
+      // (cancelPendingAutoAdvance drops the pending request too)
       cancelPendingAutoAdvance()
-      autoAdvanceRef.current = false
       return
     }
-    if (!autoAdvanceRef.current) return
-    // Consume the request before the guard below, never after it: leaving the flag set would schedule
-    // a fresh timer on the render that follows the pending one firing, skipping a question.
-    autoAdvanceRef.current = false
+    const requestedFieldId = autoAdvanceRequestRef.current
+    if (requestedFieldId === null) return
+    // Consume the request before any guard below, never after one: leaving it set would schedule a
+    // fresh timer on the render that follows the pending one firing, skipping a question.
+    autoAdvanceRequestRef.current = null
+
+    const scheduledForFieldId = activeField?.value?.id
+
+    // Only an answer to the question the patient is actually on may advance the form. Anything else
+    // is a late async answer for a question already left behind (see autoAdvanceRequestRef), and
+    // advancing on it would move the form off a question the patient has not answered -- undoing a
+    // Previous they pressed while the answer was still in flight.
+    //
+    // Sub-fields of the active Question Group count as the active question. A group is never itself
+    // autoadvance-eligible (field_can_autoadvance returns false for 'Question Group'), so a group's
+    // request can ONLY ever arrive carrying a sub-field id, and an exact-match test would remove
+    // Question Group auto-advance altogether. goToNextField still validates the whole group first.
+    if (
+         requestedFieldId !== scheduledForFieldId
+      && !(
+           activeField?.value?.type === 'Question Group'
+        && activeField?.value?.options?.subFields?.some(s => s.id === requestedFieldId)
+      )
+    ) return
 
     // An advance is already pending (a second answer on the same question inside the window, e.g. a
     // changed radio choice or a double click). Keep the first timer and drop this request: two timers
     // would advance twice.
     if (autoAdvanceTimeoutRef.current !== null) return
-
-    const scheduledForFieldId = activeField?.value?.id
 
     // add slight delay so it's obvious which answer was selected before proceeding
     autoAdvanceTimeoutRef.current = setTimeout(() => {
@@ -1840,7 +1955,7 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     // Deliberately no cleanup that clears the timer. This effect re-runs on any change to responses,
     // goToNextField (which itself changes with currentValue, isNextDisabled, logicOptions and
     // formResponseId) or dontAutoadvance. Clearing the timer there and bailing out of the re-run
-    // (autoAdvanceRef having already been reset) silently dropped the advance whenever the form
+    // (the request having already been consumed) silently dropped the advance whenever the form
     // re-rendered inside the 250ms window -- which is exactly what a Stripe payment succeeding does.
     // The pending timer is cancelled only when the form actually leaves the question it was
     // scheduled for (goToNextField / goToPreviousField) and on unmount, by the effect below.
@@ -1872,8 +1987,10 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
   const onFieldChange: ChangeHandler<any> = useCallback((value: FormResponseValueAnswer['value'], fieldId: string, touched=true) => {
     const field = fields.find(f => f.id === fieldId)
 
-    if (field?.options?.autoAdvance && field_can_autoadvance(field)) {
-      autoAdvanceRef.current = true
+    // chargebee_answer_is_confirmed: a collect-payment-method-only Chargebee field records an answer
+    // on iframe load that the server has not confirmed yet. Only the verified one may advance.
+    if (field?.options?.autoAdvance && field_can_autoadvance(field) && chargebee_answer_is_confirmed(field, value)) {
+      autoAdvanceRequestRef.current = fieldId
     }
 
     setResponses(rs => {
@@ -2030,7 +2147,9 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     uploadingFiles, setUploadingFiles,
     handleFileUpload,
     isAutoAdvancing,
+    cancelPendingAutoAdvance,
     lastNavigationDirectionRef,
+    setBookedAppointmentJoinLink,
   }
 }
 

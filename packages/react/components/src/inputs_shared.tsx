@@ -1,12 +1,12 @@
 import React, { useEffect, useCallback, useMemo, useState, useRef } from "react"
-import { Indexable, ScoreFilter } from "@tellescope/types-utilities"
+import { Indexable, LoadingStatus, ScoreFilter } from "@tellescope/types-utilities"
 import { is_full_iso_string_heuristic, object_is_empty, objects_equivalent, read_local_storage, replace_keys_and_values_in_object, safeJSONParse, to_human_readable_phone_number, update_local_storage, user_display_name, user_is_locked_out, value_for_dotted_key } from "@tellescope/utilities"
 import { LoadFunction, LoadFunctionArguments, Session } from "@tellescope/sdk"
 import { ALL_ACCESS, HEALTHIE_TITLE, UNSEARCHABLE_FIELDS } from "@tellescope/constants"
 import { SearchAPIProps, useSearchAPI } from "./hooks"
 import { TextFieldProps } from "./mui"
-import { AgentRecord, AllergyCode, AppointmentBookingPage, AppointmentLocation, AutomationTrigger, CalendarEventTemplate, CallHoldQueue, ChatRoom, Database, DatabaseRecord, DiagnosisCode, Enduser, EnduserOrder, FaxLog, File, Form, FormGroup, Forum, Journey, ManagedContentRecord, MessageTemplateSnippet, Organization, PrescriptionRoute, SuggestedContact, Template, Ticket, TicketQueue, User, UserNotification, Waitlist } from "@tellescope/types-client"
-import { Button, Checkbox, Flex, HoverPaper, LoadingButton, LoadingData, ScrollingList, SearchTextInput, Typography, useAgentRecords, useAllergyCodes, useAppointmentBookingPages, useAppointmentLocations, useAutomationTriggers, useCalendarEventTemplates, useCallHoldQueues, useChatRooms, useDatabaseRecords, useDatabases, useDiagnosisCodes, useEnduserCustomTypes, useEnduserOrders, useEndusers, useFaxLogs, useFiles, useFormGroups, useForms, useForums, useJourneys, useManagedContentRecords, useMessageTemplateSnippets, useNotifications, useOrganization, useOrganizations, usePrescriptionRoutes, useResolvedSession, useSession, useSuggestedContacts, useTemplates, useTicketQueues, useTickets, useUsers, useWaitlists, value_is_loaded } from "."
+import { AllergyCode, AppointmentBookingPage, AppointmentLocation, AutomationTrigger, CalendarEventTemplate, CallHoldQueue, ChatRoom, Database, DatabaseRecord, DiagnosisCode, Enduser, EnduserOrder, FaxLog, File, Form, FormGroup, Forum, Journey, ManagedContentRecord, MessageTemplateSnippet, Organization, PrescriptionRoute, SuggestedContact, Template, Ticket, TicketQueue, User, UserNotification, Waitlist } from "@tellescope/types-client"
+import { Button, Checkbox, Flex, HoverPaper, LoadingButton, LoadingData, ScrollingList, SearchTextInput, Typography, useAllergyCodes, useAppointmentBookingPages, useAppointmentLocations, useAutomationTriggers, useCalendarEventTemplates, useCallHoldQueues, useChatRooms, useDatabaseRecords, useDatabases, useDiagnosisCodes, useEnduserCustomTypes, useEnduserOrders, useEndusers, useFaxLogs, useFiles, useFormGroups, useForms, useForums, useJourneys, useManagedContentRecords, useMessageTemplateSnippets, useNotifications, useOrganization, useOrganizations, usePrescriptionRoutes, useResolvedSession, useSession, useSuggestedContacts, useTemplates, useTicketQueues, useTickets, useUsers, useWaitlists, value_is_loaded } from "."
 import { SxProps } from "@mui/material"
 import { AccessPermissions, ListOfStringsWithQualifier } from "@tellescope/types-models"
 import { phoneValidator } from "@tellescope/validation"
@@ -1185,17 +1185,6 @@ export const WaitlistSearch = (props: Omit<GenericSearchProps<Waitlist>, 'filter
   )
 }
 
-export const AgentRecordSearch = (props: Omit<GenericSearchProps<AgentRecord>, 'filterKey'> & { filterKey?: string }) => {
-  const session = useSession()
-  const [, { addLocalElements }] = useAgentRecords({ dontFetch: true })
-  return (
-    <ModelSearchInput filterKey="agent-record" {...props} 
-      searchAPI={session.api.agent_records.getSome}
-      onLoad={addLocalElements}
-    />
-  )
-}
-
 export const AllergyCodeSearch = (props: Omit<GenericSearchProps<AllergyCode>, 'filterKey'> & { filterKey?: string }) => {
   const session = useSession()
   const [, { addLocalElements }] = useAllergyCodes({ dontFetch: true })
@@ -1546,8 +1535,16 @@ export const UserAndEnduserSelector: React.JSXElementConstructor<UserAndEnduserS
         : []
   )
   
+  // A patient session never loads the patient list (see useEndusers in state.tsx), so there is
+  // nothing to wait for. Without this the selector would show a progress bar that never ends.
+  const endusersToShow: typeof endusersLoading = (
+    session.type === 'enduser' && !value_is_loaded(endusersLoading)
+      ? { status: LoadingStatus.Loaded, value: [] }
+      : endusersLoading
+  )
+
   return (
-    <LoadingData data={{ endusers: endusersLoading }} render={({ endusers }) => {
+    <LoadingData data={{ endusers: endusersToShow }} render={({ endusers }) => {
       const itemsUnfiltered = [
         ...excludeUsers ? [] : users.filter(u => selected.includes(u.id) || !user_is_locked_out(u as User)),
         ...excludeEndusers ? [] : endusers,

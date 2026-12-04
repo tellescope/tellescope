@@ -2,7 +2,7 @@
 /// <reference types="node" />
 import { CustomActions, extractFields, PublicActions, MDBFilter } from "@tellescope/schema";
 import { UserSession, ReadFilter, WebhookSubscriptionsType, Attendee, SearchOptions, AccessPermissions, OrganizationLimits, SortBy, AnalyticsQuery, UserUIRestrictions, UserFieldRedactions, ModelName, CustomDashboardView, DataSyncRecord } from "@tellescope/types-models";
-import { ClientModelForName, ClientModelForName_readonly, ClientModelForName_required, ClientModelForName_updatesDisabled, ChatRoom, Enduser, Meeting, CreateFields, User } from "@tellescope/types-client";
+import { ClientModelForName, ClientModelForName_readonly, ClientModelForName_required, ClientModelForName_updatesDisabled, Enduser, Meeting, CreateFields, User } from "@tellescope/types-client";
 import { CustomUpdateOptions, SortOption, UserIdentity, FileDetails, ReactNativeFile, SessionType } from "@tellescope/types-utilities";
 import { Session as SessionManager, SessionOptions } from "./session";
 export * from "./public";
@@ -77,10 +77,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -457,10 +453,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -831,10 +823,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -1211,10 +1199,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -1588,10 +1572,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -1962,10 +1942,6 @@ export declare const reload_record: <N extends keyof import("@tellescope/types-m
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -2343,10 +2319,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -2717,10 +2689,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
         id: string;
         createdAt: Date;
     };
@@ -3097,10 +3065,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult & {
         id: string;
         createdAt: Date;
@@ -3474,10 +3438,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         id: string;
         createdAt: Date;
     };
-    agent_records: import("@tellescope/types-models").AgentRecord_readonly & {
-        id: string;
-        createdAt: Date;
-    };
     enduser_eligibility_results: import("@tellescope/types-models").EnduserEligibilityResult_readonly & {
         id: string;
         createdAt: Date;
@@ -3848,10 +3808,6 @@ export declare const defaultQueries: <N extends keyof import("@tellescope/types-
         createdAt: Date;
     };
     waitlists: import("@tellescope/types-models").Waitlist_updatesDisabled & {
-        id: string;
-        createdAt: Date;
-    };
-    agent_records: import("@tellescope/types-models").AgentRecord_updatesDisabled & {
         id: string;
         createdAt: Date;
     };
@@ -4294,9 +4250,7 @@ type Queries = {
         bulk_update: (args: extractFields<CustomActions['endusers']['bulk_update']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['bulk_update']['returns']>>);
         bulk_assignment: (args: extractFields<CustomActions['endusers']['bulk_assignment']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['bulk_assignment']['returns']>>);
         related_contacts_report: (args: extractFields<CustomActions['endusers']['related_contacts_report']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['related_contacts_report']['returns']>>);
-        get_report: (args: extractFields<CustomActions['endusers']['get_report']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['get_report']['returns']>>);
         get_engagement_statistics: (args: extractFields<CustomActions['endusers']['get_engagement_statistics']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['get_engagement_statistics']['returns']>>);
-        get_engagement_statistics_by_userId: (args: extractFields<CustomActions['endusers']['get_engagement_statistics_by_userId']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['get_engagement_statistics_by_userId']['returns']>>);
         sync_zendesk: (args: extractFields<CustomActions['endusers']['sync_zendesk']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['sync_zendesk']['returns']>>);
         get_journeys_report: (args: extractFields<CustomActions['endusers']['get_journeys_report']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['get_journeys_report']['returns']>>);
         load_inbox_data: (args: extractFields<CustomActions['endusers']['load_inbox_data']['parameters']>) => (Promise<extractFields<CustomActions['endusers']['load_inbox_data']['returns']>>);
@@ -4355,11 +4309,6 @@ type Queries = {
         generate_pdf: (args: extractFields<CustomActions['form_responses']['generate_pdf']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['generate_pdf']['returns']>>);
         push_to_EHR: (args: extractFields<CustomActions['form_responses']['push_to_EHR']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['push_to_EHR']['returns']>>);
         create_canvas_note: (args: extractFields<CustomActions['form_responses']['create_canvas_note']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['create_canvas_note']['returns']>>);
-        get_report: (args: extractFields<CustomActions['form_responses']['get_report']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_report']['returns']>>);
-        get_related_forms_report: (args: extractFields<CustomActions['form_responses']['get_related_forms_report']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_related_forms_report']['returns']>>);
-        get_report_as_post: (args: extractFields<CustomActions['form_responses']['get_report']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_report']['returns']>>);
-        get_enduser_statistics: (args: extractFields<CustomActions['form_responses']['get_enduser_statistics']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_enduser_statistics']['returns']>>);
-        get_enduser_statistics_by_submitter: (args: extractFields<CustomActions['form_responses']['get_enduser_statistics_by_submitter']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_enduser_statistics_by_submitter']['returns']>>);
         get_distribution_report: (args: extractFields<CustomActions['form_responses']['get_distribution_report']['parameters']>) => (Promise<extractFields<CustomActions['form_responses']['get_distribution_report']['returns']>>);
     };
     meetings: {
@@ -4384,11 +4333,6 @@ type Queries = {
         join_meeting_for_event: (args?: extractFields<CustomActions['meetings']['join_meeting_for_event']['parameters']>) => (Promise<extractFields<CustomActions['meetings']['join_meeting_for_event']['returns']>>);
     };
     chat_rooms: {
-        join_room: (args: {
-            id: string;
-        }) => Promise<{
-            room: ChatRoom;
-        }>;
         mark_read: (args: extractFields<CustomActions['chat_rooms']['mark_read']['parameters']>) => (Promise<extractFields<CustomActions['chat_rooms']['mark_read']['returns']>>);
         send_healthie_chat: (args: extractFields<CustomActions['chat_rooms']['send_healthie_chat']['parameters']>) => (Promise<extractFields<CustomActions['chat_rooms']['send_healthie_chat']['returns']>>);
         display_info: (args: extractFields<CustomActions['chat_rooms']['display_info']['parameters']>) => Promise<extractFields<CustomActions['chat_rooms']['display_info']['returns']>>;
@@ -4409,7 +4353,6 @@ type Queries = {
         get_configuration: (args: extractFields<CustomActions['webhooks']['get_configuration']['parameters']>) => Promise<extractFields<CustomActions['webhooks']['get_configuration']['returns']>>;
     };
     user_notifications: {
-        send_user_email_notification: (args: extractFields<CustomActions['user_notifications']['send_user_email_notification']['parameters']>) => Promise<extractFields<CustomActions['user_notifications']['send_user_email_notification']['returns']>>;
         bulk_update: ((args: extractFields<CustomActions['user_notifications']['bulk_update']['parameters']>) => Promise<extractFields<CustomActions['user_notifications']['bulk_update']['returns']>>);
     };
     post_likes: {
@@ -4423,7 +4366,6 @@ type Queries = {
         add_athena_subscription: (args: extractFields<CustomActions['organizations']['add_athena_subscription']['parameters']>) => (Promise<extractFields<CustomActions['organizations']['add_athena_subscription']['returns']>>);
         sync_athena_subscription: (args: extractFields<CustomActions['organizations']['sync_athena_subscription']['parameters']>) => (Promise<extractFields<CustomActions['organizations']['sync_athena_subscription']['returns']>>);
         get_theme: (args: extractFields<PublicActions['organizations']['get_theme']['parameters']>) => (Promise<extractFields<PublicActions['organizations']['get_theme']['returns']>>);
-        create_suborganization: (args: extractFields<CustomActions['organizations']['create_suborganization']['parameters']>) => (Promise<extractFields<CustomActions['organizations']['create_suborganization']['returns']>>);
         create_and_join: (args: extractFields<CustomActions['organizations']['create_and_join']['parameters']>) => (Promise<extractFields<CustomActions['organizations']['create_and_join']['returns']>>);
         /** @deprecated */ invite_user: (args: extractFields<CustomActions['users']['invite_user']['parameters']>) => (Promise<extractFields<CustomActions['users']['invite_user']['returns']>>);
     };
@@ -4453,7 +4395,6 @@ type Queries = {
     };
     phone_calls: {
         authenticate_calling: (args: extractFields<CustomActions['phone_calls']['authenticate_calling']['parameters']>) => (Promise<extractFields<CustomActions['phone_calls']['authenticate_calling']['returns']>>);
-        get_report: (args: extractFields<CustomActions['phone_calls']['get_report']['parameters']>) => (Promise<extractFields<CustomActions['phone_calls']['get_report']['returns']>>);
         upgrade_to_conference: (args: extractFields<CustomActions['phone_calls']['upgrade_to_conference']['parameters']>) => (Promise<extractFields<CustomActions['phone_calls']['upgrade_to_conference']['returns']>>);
         cold_transfer: (args: extractFields<CustomActions['phone_calls']['cold_transfer']['parameters']>) => (Promise<extractFields<CustomActions['phone_calls']['cold_transfer']['returns']>>);
         add_conference_attendees: (args: extractFields<CustomActions['phone_calls']['add_conference_attendees']['parameters']>) => (Promise<extractFields<CustomActions['phone_calls']['add_conference_attendees']['returns']>>);
@@ -4473,13 +4414,9 @@ type Queries = {
     };
     templates: {
         get_templated_message: (args: extractFields<CustomActions['templates']['get_templated_message']['parameters']>) => (Promise<extractFields<CustomActions['templates']['get_templated_message']['returns']>>);
-        get_suggested_reply: (args: extractFields<CustomActions['templates']['get_suggested_reply']['parameters']>) => (Promise<extractFields<CustomActions['templates']['get_suggested_reply']['returns']>>);
-        create_embedding: (args: extractFields<CustomActions['templates']['create_embedding']['parameters']>) => (Promise<extractFields<CustomActions['templates']['create_embedding']['returns']>>);
-        embedding_search: (args: extractFields<CustomActions['templates']['embedding_search']['parameters']>) => (Promise<extractFields<CustomActions['templates']['embedding_search']['returns']>>);
     };
     analytics_frames: {
         get_result_for_query: (args: extractFields<CustomActions['analytics_frames']['get_result_for_query']['parameters']>) => (Promise<extractFields<CustomActions['analytics_frames']['get_result_for_query']['returns']>>);
-        get_custom_report: (args: extractFields<CustomActions['analytics_frames']['get_custom_report']['parameters']>) => (Promise<extractFields<CustomActions['analytics_frames']['get_custom_report']['returns']>>);
         custom_aggregation: (args: extractFields<CustomActions['analytics_frames']['custom_aggregation']['parameters']>) => (Promise<extractFields<CustomActions['analytics_frames']['custom_aggregation']['returns']>>);
         update_indexes: (args: extractFields<CustomActions['analytics_frames']['update_indexes']['parameters']>) => (Promise<extractFields<CustomActions['analytics_frames']['update_indexes']['returns']>>);
     };
@@ -4501,15 +4438,12 @@ type Queries = {
         change_zoom_host: (args: extractFields<CustomActions['calendar_events']['change_zoom_host']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['change_zoom_host']['returns']>>);
         generate_meeting_link: (args: extractFields<CustomActions['calendar_events']['generate_meeting_link']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['generate_meeting_link']['returns']>>);
         get_report: (args: extractFields<CustomActions['calendar_events']['get_report']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['get_report']['returns']>>);
-        get_enduser_report: (args: extractFields<CustomActions['calendar_events']['get_enduser_report']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['get_enduser_report']['returns']>>);
         get_status_report: (args: extractFields<CustomActions['calendar_events']['get_status_report']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['get_status_report']['returns']>>);
         get_appointment_availability: (args: extractFields<CustomActions['calendar_events']['get_appointment_availability']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['get_appointment_availability']['returns']>>);
         bulk_update: (args: extractFields<CustomActions['calendar_events']['bulk_update']['parameters']>) => (Promise<extractFields<CustomActions['calendar_events']['bulk_update']['returns']>>);
     };
     managed_content_records: {
         load_unauthenticated: (args: extractFields<PublicActions['managed_content_records']['load_unauthenticated']['parameters']>) => (Promise<extractFields<PublicActions['managed_content_records']['load_unauthenticated']['returns']>>);
-        generate_embedding: (args: extractFields<CustomActions['managed_content_records']['generate_embedding']['parameters']>) => (Promise<extractFields<CustomActions['managed_content_records']['generate_embedding']['returns']>>);
-        search: (args: extractFields<CustomActions['managed_content_records']['search']['parameters']>) => (Promise<extractFields<CustomActions['managed_content_records']['search']['returns']>>);
         update_indexes: (args: extractFields<CustomActions['managed_content_records']['update_indexes']['parameters']>) => (Promise<extractFields<CustomActions['managed_content_records']['update_indexes']['returns']>>);
     };
     automation_triggers: {
@@ -4543,9 +4477,6 @@ type Queries = {
     };
     enduser_eligibility_results: {
         develop_health_run_benefit_verification: (args: extractFields<CustomActions['enduser_eligibility_results']['develop_health_run_benefit_verification']['parameters']>) => (Promise<extractFields<CustomActions['enduser_eligibility_results']['develop_health_run_benefit_verification']['returns']>>);
-    };
-    agent_records: {
-        submit_support_ticket: (args: extractFields<CustomActions['agent_records']['submit_support_ticket']['parameters']>) => (Promise<extractFields<CustomActions['agent_records']['submit_support_ticket']['returns']>>);
     };
     waitlists: {
         grant_access_from_waitlist: (args: extractFields<CustomActions['waitlists']['grant_access_from_waitlist']['parameters']>) => (Promise<extractFields<CustomActions['waitlists']['grant_access_from_waitlist']['returns']>>);
@@ -4659,6 +4590,8 @@ export declare class Session extends SessionManager {
         actorEmail?: string | undefined;
         actorBusinessId?: string | undefined;
         allowedMFAMethods?: import("@tellescope/types-models").MFAMethod[] | undefined;
+        switchOnly?: boolean | undefined;
+        signedInVia?: "Okta" | undefined;
         iat: number;
         exp: number;
         requiresMFA?: boolean | undefined;
@@ -4671,7 +4604,6 @@ export declare class Session extends SessionManager {
         ai_document_versions?: number | undefined;
         ai_conversations?: number | undefined;
         waitlists?: number | undefined;
-        agent_records?: number | undefined;
         enduser_eligibility_results?: number | undefined;
         integration_logs?: number | undefined;
         organization_payments?: number | undefined;
@@ -4827,6 +4759,8 @@ export declare class Session extends SessionManager {
         actorEmail?: string | undefined;
         actorBusinessId?: string | undefined;
         allowedMFAMethods?: import("@tellescope/types-models").MFAMethod[] | undefined;
+        switchOnly?: boolean | undefined;
+        signedInVia?: "Okta" | undefined;
         iat: number;
         exp: number;
         requiresMFA?: boolean | undefined;
@@ -4839,7 +4773,6 @@ export declare class Session extends SessionManager {
         ai_document_versions?: number | undefined;
         ai_conversations?: number | undefined;
         waitlists?: number | undefined;
-        agent_records?: number | undefined;
         enduser_eligibility_results?: number | undefined;
         integration_logs?: number | undefined;
         organization_payments?: number | undefined;

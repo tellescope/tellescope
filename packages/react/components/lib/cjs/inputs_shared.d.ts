@@ -3,7 +3,7 @@ import { Indexable, ScoreFilter } from "@tellescope/types-utilities";
 import { LoadFunction, LoadFunctionArguments } from "@tellescope/sdk";
 import { SearchAPIProps } from "./hooks";
 import { TextFieldProps } from "./mui";
-import { AgentRecord, AllergyCode, AppointmentBookingPage, AppointmentLocation, AutomationTrigger, CalendarEventTemplate, CallHoldQueue, ChatRoom, Database, DatabaseRecord, DiagnosisCode, Enduser, EnduserOrder, FaxLog, File, Form, FormGroup, Forum, Journey, ManagedContentRecord, MessageTemplateSnippet, Organization, PrescriptionRoute, SuggestedContact, Template, Ticket, TicketQueue, User, UserNotification, Waitlist } from "@tellescope/types-client";
+import { AllergyCode, AppointmentBookingPage, AppointmentLocation, AutomationTrigger, CalendarEventTemplate, CallHoldQueue, ChatRoom, Database, DatabaseRecord, DiagnosisCode, Enduser, EnduserOrder, FaxLog, File, Form, FormGroup, Forum, Journey, ManagedContentRecord, MessageTemplateSnippet, Organization, PrescriptionRoute, SuggestedContact, Template, Ticket, TicketQueue, User, UserNotification, Waitlist } from "@tellescope/types-client";
 import { SxProps } from "@mui/material";
 import { ListOfStringsWithQualifier } from "@tellescope/types-models";
 export type FilterV2 = Record<string, any>;
@@ -158,9 +158,6 @@ export declare const SuggestedContactSearch: (props: Omit<GenericSearchProps<Sug
     filterKey?: string;
 }) => JSX.Element;
 export declare const WaitlistSearch: (props: Omit<GenericSearchProps<Waitlist>, 'filterKey'> & {
-    filterKey?: string;
-}) => JSX.Element;
-export declare const AgentRecordSearch: (props: Omit<GenericSearchProps<AgentRecord>, 'filterKey'> & {
     filterKey?: string;
 }) => JSX.Element;
 export declare const AllergyCodeSearch: (props: Omit<GenericSearchProps<AllergyCode>, 'filterKey'> & {
