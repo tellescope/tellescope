@@ -1967,6 +1967,14 @@ exports.schema = (0, exports.build_schema)({
                         validator: validation_1.booleanValidatorOptional,
                         description: "When true, also returns rooms the authenticated user has muted. Muted rooms are excluded by default.",
                     },
+                    mdbFilter: {
+                        validator: validation_1.objectAnyFieldsAnyValuesValidator,
+                        description: "A MongoDB filter over chat rooms, applied in addition to the rooms the authenticated user can access and to the other parameters: it can narrow the result, never widen it. Fields redacted for the caller and the $where, $expr, $function and $accumulator operators are rejected with a 400.",
+                    },
+                    search: {
+                        validator: validation_1.stringValidator100,
+                        description: "Case-insensitive text search of at most 100 characters; a longer value is rejected with a 400. Matches the room's title, description and most recent message, the names of the users in userIds, and the name of the aboutEnduserId patient when the caller can read that patient's record. A query of 2 to 6 words also matches a person when every word is in their first or last name; a longer query matches a person only as a whole phrase. Regex special characters are removed, and a query of fewer than 3 remaining characters is ignored. Each name lookup resolves at most 25,000 records, beyond which matches are truncated. A search is an unindexed pattern match, so clients should debounce input. Results keep the same ordering and paging as an unfiltered load.",
+                    },
                 },
                 returns: {
                     chat_rooms: { validator: 'chat_rooms' },
@@ -4053,13 +4061,42 @@ exports.schema = (0, exports.build_schema)({
                         }
                     }
                 }, {
+                    // An enduser may change only its own entry in joinedVideoCall, enduserTasks and
+                    // enduserFormResponses; every other entry (staff entries included) must be unchanged, as for
+                    // attendeeStatuses above. Appending its own joinedVideoCall entry is unaffected. Staff
+                    // sessions are unrestricted.
+                    explanation: 'enduser may only update their own video call, task and form entries',
+                    evaluate: function (r, t, s, method, options) {
+                        var _a, _b, _c;
+                        if (s.type === 'user')
+                            return;
+                        var enduserId = s.id;
+                        var othersKey = function (entries, keyOf, serialize) { return ((entries || [])
+                            .filter(function (e) { return keyOf(e) !== enduserId; })
+                            .map(serialize)
+                            .sort()); };
+                        var unchanged = function (before, after) { return (before.length === after.length && before.every(function (k, i) { return k === after[i]; })); };
+                        var joined = function (entries) { return othersKey(entries, function (e) { return e === null || e === void 0 ? void 0 : e.id; }, function (e) { var _a; return "".concat((_a = e === null || e === void 0 ? void 0 : e.id) !== null && _a !== void 0 ? _a : '', "|").concat((e === null || e === void 0 ? void 0 : e.at) ? new Date(e.at).getTime() : ''); }); };
+                        if (!unchanged(joined((_a = options === null || options === void 0 ? void 0 : options.original) === null || _a === void 0 ? void 0 : _a.joinedVideoCall), joined(r.joinedVideoCall))) {
+                            return "Endusers may only update their own video call entry";
+                        }
+                        var tasks = function (entries) { return othersKey(entries, function (e) { return e === null || e === void 0 ? void 0 : e.enduserId; }, function (e) { var _a, _b; return "".concat((_a = e === null || e === void 0 ? void 0 : e.enduserId) !== null && _a !== void 0 ? _a : '', "|").concat((_b = e === null || e === void 0 ? void 0 : e.id) !== null && _b !== void 0 ? _b : ''); }); };
+                        if (!unchanged(tasks((_b = options === null || options === void 0 ? void 0 : options.original) === null || _b === void 0 ? void 0 : _b.enduserTasks), tasks(r.enduserTasks))) {
+                            return "Endusers may only update their own task entry";
+                        }
+                        var forms = function (entries) { return othersKey(entries, function (e) { return e === null || e === void 0 ? void 0 : e.enduserId; }, function (e) { var _a, _b, _c; return "".concat((_a = e === null || e === void 0 ? void 0 : e.enduserId) !== null && _a !== void 0 ? _a : '', "|").concat((_b = e === null || e === void 0 ? void 0 : e.formId) !== null && _b !== void 0 ? _b : '', "|").concat((_c = e === null || e === void 0 ? void 0 : e.accessCode) !== null && _c !== void 0 ? _c : ''); }); };
+                        if (!unchanged(forms((_c = options === null || options === void 0 ? void 0 : options.original) === null || _c === void 0 ? void 0 : _c.enduserFormResponses), forms(r.enduserFormResponses))) {
+                            return "Endusers may only update their own form entry";
+                        }
+                    }
+                }, {
                     // `attendees` decides who the event's video links sign in as, and an enduser attendee can
                     // PATCH the whole event. Endusers may only add or remove their OWN entry, which is all the
                     // portal's group-event self-cancel does: every other entry must be unchanged, in the same
                     // order (the first `user` entry is the host). Staff sessions are unrestricted.
                     explanation: 'enduser may only add or remove their own attendee entry',
                     evaluate: function (r, t, s, method, options) {
-                        var _a;
+                        var _a, _b;
                         if (s.type === 'user')
                             return;
                         var enduserId = s.id;
@@ -4069,6 +4106,11 @@ exports.schema = (0, exports.build_schema)({
                         var before = others((_a = options === null || options === void 0 ? void 0 : options.original) === null || _a === void 0 ? void 0 : _a.attendees);
                         var after = others(r.attendees);
                         if (before.length !== after.length || before.some(function (k, i) { return k !== after[i]; })) {
+                            return "Endusers may only add or remove themselves as an attendee";
+                        }
+                        // an enduser's own entry is always an enduser entry
+                        if (((_b = options === null || options === void 0 ? void 0 : options.updates) === null || _b === void 0 ? void 0 : _b.attendees) !== undefined
+                            && (r.attendees || []).some(function (e) { return e.id === enduserId && e.type !== 'enduser'; })) {
                             return "Endusers may only add or remove themselves as an attendee";
                         }
                     }
@@ -4432,6 +4474,7 @@ exports.schema = (0, exports.build_schema)({
             }, reminders: {
                 validator: validation_1.listOfCalendarEventRemindersValidator,
                 initializer: function () { return []; },
+                enduserUpdatesDisabled: true, // patients read only their own skipEnduserIds; reminders are staff-managed
             }, templateId: {
                 validator: validation_1.mongoIdStringRequired,
                 dependencies: [{

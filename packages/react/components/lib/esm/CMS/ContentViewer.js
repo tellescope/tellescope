@@ -24,7 +24,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 };
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { sanitize_user_html, sanitize_html_for_cms } from "@tellescope/utilities";
+import { is_https_embed_url, sanitize_user_html, sanitize_html_for_cms } from "@tellescope/utilities";
 import { Button, Grid, Typography } from "@mui/material";
 import { PDFBlockUI } from "./components";
 import { css } from "@emotion/css";
@@ -105,6 +105,20 @@ export var usePageWidth = function () {
 export var correct_youtube_link_for_embed = function (link) {
     return link.replace('/watch?v=', '/embed/').split('&')[0];
 };
+/** The frame address for a YouTube block, or undefined unless it is an absolute https:// URL */
+export var youtube_embed_src = function (link) {
+    var src = correct_youtube_link_for_embed(link !== null && link !== void 0 ? link : '');
+    return is_https_embed_url(src) ? src : undefined;
+};
+/** The frame address for an iframe block, or undefined unless it is an absolute https:// URL */
+export var iframe_embed_src = function (link) { return is_https_embed_url(link) ? link : undefined; };
+// Entity-escapes a value interpolated into the HTML string built by html_for_article
+var escape_html = function (value) { return String(value !== null && value !== void 0 ? value : '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;'); };
 var blockStyleToCSS = function (style) {
     if (!style)
         return {};
@@ -168,8 +182,8 @@ export var ArticleViewer = function (_a) {
                                     __html: sanitize_html_for_cms(block.info.html)
                                 } }))
                                 : block.type === 'image' ? (_jsx("img", { src: block.info.link, alt: block.info.alt || '', style: __assign({ maxWidth: block.info.maxWidth || '100%', maxHeight: block.info.maxHeight || undefined, height: block.info.height || undefined, width: block.info.width || undefined }, blockStyleToCSS(block.style)) }))
-                                    : block.type === 'youtube' ? (_jsx("iframe", { width: rootWidth, height: rootWidth * 315 / 560, title: "YouTube video player ".concat(i), allowFullScreen: true, referrerPolicy: "strict-origin-when-cross-origin", src: correct_youtube_link_for_embed(block.info.link) }))
-                                        : block.type === 'iframe' ? (_jsx("iframe", { width: rootWidth, height: rootWidth * (block.info.height || 315) / (block.info.width || 560), title: (_a = block.info.name) !== null && _a !== void 0 ? _a : "embedded link ".concat(i), allowFullScreen: true, src: block.info.link }))
+                                    : block.type === 'youtube' ? (youtube_embed_src(block.info.link) ? (_jsx("iframe", { width: rootWidth, height: rootWidth * 315 / 560, title: "YouTube video player ".concat(i), allowFullScreen: true, referrerPolicy: "strict-origin-when-cross-origin", src: youtube_embed_src(block.info.link) })) : null)
+                                        : block.type === 'iframe' ? (iframe_embed_src(block.info.link) ? (_jsx("iframe", { width: rootWidth, height: rootWidth * (block.info.height || 315) / (block.info.width || 560), title: (_a = block.info.name) !== null && _a !== void 0 ? _a : "embedded link ".concat(i), allowFullScreen: true, src: iframe_embed_src(block.info.link) })) : null)
                                             : block.type === 'pdf' ? (_jsx(PDFBlockUI, { info: block.info }))
                                                 : (block.type === 'content-link' && block.info.recordId && findById(block.info.recordId, { batch: true })) ? (_jsx(Typography, __assign({ sx: { cursor: 'pointer', textDecoration: 'underline' }, onClick: function () {
                                                         var r = findById(block.info.recordId);
@@ -191,16 +205,19 @@ export var html_for_article = function (article, options) {
     var content = (((_a = article.blocks) !== null && _a !== void 0 ? _a : [])
         .map(function (block, i) {
         var _a, _b;
-        return block.type === 'h1' ? ("<h1>".concat(block.info.text, "</h1>"))
-            : block.type === 'h2' ? ("<h2>".concat(block.info.text, "</h2>"))
+        return block.type === 'h1' ? ("<h1>".concat(escape_html(block.info.text), "</h1>"))
+            : block.type === 'h2' ? ("<h2>".concat(escape_html(block.info.text), "</h2>"))
                 : block.type === 'html' ? ("<div>".concat(sanitize_user_html(sanitize_user_html(block.info.html)), "</div>"))
                     : block.type === 'raw-html' ? ("<div>".concat(sanitize_html_for_cms(block.info.html), "</div>"))
                         : block.type === 'image' ? (
                         // wrap with div to supporting centering later
-                        "<div style=\"\">\n            <img src=\"".concat(block.info.link, "\" alt=\"").concat(block.info.alt || '', "\" style=\"max-width: ").concat(block.info.maxWidth || '100%', "; max-height: ").concat(block.info.maxHeight || undefined, "; height: ").concat(block.info.height || undefined, "; width: ").concat(block.info.width || undefined, ";\" />\n          </div>"))
-                            : block.type === 'youtube' ? ("<iframe width=\"".concat(rootWidth, "\"\n            height=\"").concat(rootWidth * 315 / 560, "\"\n            title=\"").concat("YouTube video player ".concat(i), "\"\n            allowFullScreen\n            referrerpolicy=\"strict-origin-when-cross-origin\"\n            src=\"").concat(correct_youtube_link_for_embed(block.info.link), "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe>"))
-                                : block.type === 'iframe' ? ("<iframe width=\"".concat(rootWidth, "\" allowFullScreen\n            height=\"").concat(rootWidth * (block.info.height || 315) / (block.info.width || 560), "\"\n            title=\"").concat((_a = block.info.name) !== null && _a !== void 0 ? _a : "embedded link ".concat(i), "\"\n            src=\"").concat(block.info.link, "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe> "))
-                                    : block.type === 'pdf' ? ("<iframe width=\"".concat(rootWidth, "\" allowFullScreen\n            height=\"500\"\n            title=\"").concat((_b = block.info.name) !== null && _b !== void 0 ? _b : "embedded pdf ".concat(i), "\"\n            src=\"").concat(block.info.link, "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe>"))
+                        "<div style=\"\">\n            <img src=\"".concat(escape_html(block.info.link), "\" alt=\"").concat(escape_html(block.info.alt || ''), "\" style=\"max-width: ").concat(escape_html(block.info.maxWidth || '100%'), "; max-height: ").concat(escape_html(block.info.maxHeight || undefined), "; height: ").concat(escape_html(block.info.height || undefined), "; width: ").concat(escape_html(block.info.width || undefined), ";\" />\n          </div>"))
+                            : block.type === 'youtube' ? (youtube_embed_src(block.info.link) ? ("<iframe width=\"".concat(rootWidth, "\"\n            height=\"").concat(rootWidth * 315 / 560, "\"\n            title=\"").concat("YouTube video player ".concat(i), "\"\n            allowFullScreen\n            referrerpolicy=\"strict-origin-when-cross-origin\"\n            src=\"").concat(escape_html(youtube_embed_src(block.info.link)), "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe>")) : '')
+                                : block.type === 'iframe' ? (iframe_embed_src(block.info.link) ? ("<iframe width=\"".concat(rootWidth, "\" allowFullScreen\n            height=\"").concat(escape_html(rootWidth * (block.info.height || 315) / (block.info.width || 560)), "\"\n            title=\"").concat(escape_html((_a = block.info.name) !== null && _a !== void 0 ? _a : "embedded link ".concat(i)), "\"\n            src=\"").concat(escape_html(iframe_embed_src(block.info.link)), "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe> ")) : '')
+                                    : block.type === 'pdf' ? (
+                                    // a legacy secureName or relative link cannot be resolved here (this export is synchronous), so
+                                    // only an absolute https:// source is emitted
+                                    iframe_embed_src(block.info.link) ? ("<iframe width=\"".concat(rootWidth, "\" allowFullScreen\n            height=\"500\"\n            title=\"").concat(escape_html((_b = block.info.name) !== null && _b !== void 0 ? _b : "embedded pdf ".concat(i)), "\"\n            src=\"").concat(escape_html(iframe_embed_src(block.info.link)), "\"\n            style=\"margin-top: 12; margin-bottom: 12\"\n          >\n          </iframe>")) : '')
                                         : '';
     })
         .join('<br />'));

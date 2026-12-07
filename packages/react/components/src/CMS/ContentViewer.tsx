@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ManagedContentRecord } from "@tellescope/types-client"
-import { sanitize_user_html, sanitize_html_for_cms } from "@tellescope/utilities"
+import { is_https_embed_url, sanitize_user_html, sanitize_html_for_cms } from "@tellescope/utilities"
 import { Button, Grid, Typography } from "@mui/material"
 import { PDFBlockUI } from "./components"
 import { css } from "@emotion/css"
@@ -116,6 +116,23 @@ export const usePageWidth = () => {
 export const correct_youtube_link_for_embed = (link: string) => {
   return link.replace('/watch?v=', '/embed/').split('&')[0]
 }
+
+/** The frame address for a YouTube block, or undefined unless it is an absolute https:// URL */
+export const youtube_embed_src = (link: string) => {
+  const src = correct_youtube_link_for_embed(link ?? '')
+  return is_https_embed_url(src) ? src : undefined
+}
+
+/** The frame address for an iframe block, or undefined unless it is an absolute https:// URL */
+export const iframe_embed_src = (link: string) => is_https_embed_url(link) ? link : undefined
+
+// Entity-escapes a value interpolated into the HTML string built by html_for_article
+const escape_html = (value: unknown) => String(value ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;')
 
 const blockStyleToCSS = (style?: any): React.CSSProperties => {
   if (!style) return {}
@@ -251,20 +268,24 @@ export const ArticleViewer = ({
               }} />
             )
           : block.type === 'youtube' ? (
-              <iframe width={rootWidth} height={rootWidth * 315 / 560}
-                title={`YouTube video player ${i}`} allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                src={correct_youtube_link_for_embed(block.info.link)}
-              >
-              </iframe>
+              youtube_embed_src(block.info.link) ? (
+                <iframe width={rootWidth} height={rootWidth * 315 / 560}
+                  title={`YouTube video player ${i}`} allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  src={youtube_embed_src(block.info.link)}
+                >
+                </iframe>
+              ) : null
             )
           : block.type === 'iframe' ? (
-              <iframe width={rootWidth} 
-                height={rootWidth * (block.info.height || 315) / (block.info.width || 560)}
-                title={block.info.name ?? `embedded link ${i}`} allowFullScreen
-                src={block.info.link}
-              >
-              </iframe> 
+              iframe_embed_src(block.info.link) ? (
+                <iframe width={rootWidth}
+                  height={rootWidth * (block.info.height || 315) / (block.info.width || 560)}
+                  title={block.info.name ?? `embedded link ${i}`} allowFullScreen
+                  src={iframe_embed_src(block.info.link)}
+                >
+                </iframe>
+              ) : null
             )
           : block.type === 'pdf' ? (
               <PDFBlockUI info={block.info} />
@@ -301,10 +322,10 @@ export const html_for_article = (article: ManagedContentRecord, options?: { root
     (article.blocks ?? [])
     .map((block, i) =>
         block.type === 'h1' ? (
-          `<h1>${block.info.text}</h1>`
+          `<h1>${escape_html(block.info.text)}</h1>`
         )
       : block.type === 'h2' ? (
-          `<h2>${block.info.text}</h2>`
+          `<h2>${escape_html(block.info.text)}</h2>`
         )
       : block.type === 'html' ? (
         `<div>${sanitize_user_html(sanitize_user_html(block.info.html))}</div>`
@@ -315,37 +336,45 @@ export const html_for_article = (article: ManagedContentRecord, options?: { root
       : block.type === 'image' ? (
           // wrap with div to supporting centering later
           `<div style="">
-            <img src="${block.info.link}" alt="${block.info.alt || ''}" style="max-width: ${block.info.maxWidth || '100%'}; max-height: ${block.info.maxHeight || undefined}; height: ${block.info.height || undefined}; width: ${block.info.width || undefined};" />
+            <img src="${escape_html(block.info.link)}" alt="${escape_html(block.info.alt || '')}" style="max-width: ${escape_html(block.info.maxWidth || '100%')}; max-height: ${escape_html(block.info.maxHeight || undefined)}; height: ${escape_html(block.info.height || undefined)}; width: ${escape_html(block.info.width || undefined)};" />
           </div>`
         )
       : block.type === 'youtube' ? (
+          youtube_embed_src(block.info.link) ? (
           `<iframe width="${rootWidth}"
             height="${rootWidth * 315 / 560}"
             title="${`YouTube video player ${i}`}"
             allowFullScreen
             referrerpolicy="strict-origin-when-cross-origin"
-            src="${correct_youtube_link_for_embed(block.info.link)}"
+            src="${escape_html(youtube_embed_src(block.info.link))}"
             style="margin-top: 12; margin-bottom: 12"
           >
           </iframe>`
+          ) : ''
         )
       : block.type === 'iframe' ? (
+          iframe_embed_src(block.info.link) ? (
           `<iframe width="${rootWidth}" allowFullScreen
-            height="${rootWidth * (block.info.height || 315) / (block.info.width || 560)}"
-            title="${block.info.name ?? `embedded link ${i}`}"
-            src="${block.info.link}"
+            height="${escape_html(rootWidth * (block.info.height || 315) / (block.info.width || 560))}"
+            title="${escape_html(block.info.name ?? `embedded link ${i}`)}"
+            src="${escape_html(iframe_embed_src(block.info.link))}"
             style="margin-top: 12; margin-bottom: 12"
           >
           </iframe> `
+          ) : ''
         )
       : block.type === 'pdf' ? (
+          // a legacy secureName or relative link cannot be resolved here (this export is synchronous), so
+          // only an absolute https:// source is emitted
+          iframe_embed_src(block.info.link) ? (
           `<iframe width="${rootWidth}" allowFullScreen
             height="500"
-            title="${block.info.name ?? `embedded pdf ${i}`}"
-            src="${block.info.link}"
+            title="${escape_html(block.info.name ?? `embedded pdf ${i}`)}"
+            src="${escape_html(iframe_embed_src(block.info.link))}"
             style="margin-top: 12; margin-bottom: 12"
           >
           </iframe>`
+          ) : ''
         )
       : '' as never 
     )

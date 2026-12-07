@@ -5,7 +5,7 @@ import { DatabaseRecord, Enduser, Form, FormField, FormResponse } from "@tellesc
 import { phoneValidator, is_valid_mm_dd_yyyy } from "@tellescope/validation"
 import { FileBlob, Indexable } from "@tellescope/types-utilities"
 import { CompoundFilter, EnduserRelationship, FormCustomization, FormFieldOptionDetails, FormResponseAnswerAddress, FormResponseAnswerFileValue, FormResponseValue, FormResponseValueAnswer, OrganizationTheme, PreviousFormCompoundLogic, PreviousFormFieldType, Timezone, TIMEZONES } from "@tellescope/types-models"
-import { WithTheme, contact_is_valid, useAddGTMTag, useFileUpload, useFormFields, useFormResponses, useResolvedSession, value_is_loaded } from "../index"
+import { WithTheme, contact_is_valid, initialize_sanitized_ga4, useAddGTMTag, useFileUpload, useFormFields, useFormResponses, useResolvedSession, value_is_loaded } from "../index"
 import ReactGA from "react-ga4";
 
 import isEmail from "validator/lib/isEmail"
@@ -809,7 +809,7 @@ export const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogi
     if (!ga4measurementId) return 
 
     if (!gaEventRef.current['initialize']) {
-      ReactGA.initialize(ga4measurementId)
+      initialize_sanitized_ga4(ga4measurementId)
       gaEventRef.current['initialize'] = true
     }
 

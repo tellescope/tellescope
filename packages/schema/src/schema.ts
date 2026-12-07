@@ -1077,7 +1077,10 @@ export type CustomActions = {
     display_info: CustomAction<{ id: string }, { id: string, display_info: { [index: string]: UserDisplayInfo } }>,
     mark_read: CustomAction<{ id: string }, { updated: ChatRoom }>,
     send_healthie_chat: CustomAction<HealthieSendChatAutomationAction['info'] & { enduserId: string, journeyId?: string }, { room: ChatRoom }>,
-    load_team_chat: CustomAction<{ lastUpdatedAt?: Date, limit?: number, showClosed?: boolean, showMuted?: boolean }, { chat_rooms: ChatRoom[], endusers: Enduser[] }>,
+    load_team_chat: CustomAction<
+      { lastUpdatedAt?: Date, limit?: number, showClosed?: boolean, showMuted?: boolean, mdbFilter?: MDBFilter<ChatRoom>, search?: string },
+      { chat_rooms: ChatRoom[], endusers: Enduser[] }
+    >,
   },
   meetings: {
     start_meeting: CustomAction<{ attendees?: UserIdentity[], publicRead?: boolean }, { id: string, meeting: { Meeting: MeetingInfo }, host: Attendee }>, 
@@ -3693,6 +3696,14 @@ export const schema: SchemaV1 = build_schema({
             validator: booleanValidatorOptional,
             description: "When true, also returns rooms the authenticated user has muted. Muted rooms are excluded by default.",
           },
+          mdbFilter: {
+            validator: objectAnyFieldsAnyValuesValidator,
+            description: "A MongoDB filter over chat rooms, applied in addition to the rooms the authenticated user can access and to the other parameters: it can narrow the result, never widen it. Fields redacted for the caller and the $where, $expr, $function and $accumulator operators are rejected with a 400.",
+          },
+          search: {
+            validator: stringValidator100,
+            description: "Case-insensitive text search of at most 100 characters; a longer value is rejected with a 400. Matches the room's title, description and most recent message, the names of the users in userIds, and the name of the aboutEnduserId patient when the caller can read that patient's record. A query of 2 to 6 words also matches a person when every word is in their first or last name; a longer query matches a person only as a whole phrase. Regex special characters are removed, and a query of fewer than 3 remaining characters is ignored. Each name lookup resolves at most 25,000 records, beyond which matches are truncated. A search is an unindexed pattern match, so clients should debounce input. Results keep the same ordering and paging as an unfiltered load.",
+          },
         },
         returns: {
           chat_rooms: { validator: 'chat_rooms' as any },
@@ -6144,6 +6155,47 @@ export const schema: SchemaV1 = build_schema({
           }
         }
       }, {
+        // An enduser may change only its own entry in joinedVideoCall, enduserTasks and
+        // enduserFormResponses; every other entry (staff entries included) must be unchanged, as for
+        // attendeeStatuses above. Appending its own joinedVideoCall entry is unaffected. Staff
+        // sessions are unrestricted.
+        explanation: 'enduser may only update their own video call, task and form entries',
+        evaluate: (r, t, s, method, options) => {
+          if (s.type === 'user') return
+          const enduserId = s.id
+
+          const othersKey = <E>(entries: E[] | undefined, keyOf: (e: E) => string | undefined, serialize: (e: E) => string) => (
+            (entries || [])
+              .filter(e => keyOf(e) !== enduserId)
+              .map(serialize)
+              .sort()
+          )
+          const unchanged = (before: string[], after: string[]) => (
+            before.length === after.length && before.every((k, i) => k === after[i])
+          )
+
+          const joined = (entries: { id?: string, at?: Date }[] | undefined) => othersKey(
+            entries, e => e?.id, e => `${e?.id ?? ''}|${e?.at ? new Date(e.at).getTime() : ''}`,
+          )
+          if (!unchanged(joined(options?.original?.joinedVideoCall), joined(r.joinedVideoCall))) {
+            return "Endusers may only update their own video call entry"
+          }
+
+          const tasks = (entries: { id?: string, enduserId?: string }[] | undefined) => othersKey(
+            entries, e => e?.enduserId, e => `${e?.enduserId ?? ''}|${e?.id ?? ''}`,
+          )
+          if (!unchanged(tasks(options?.original?.enduserTasks), tasks(r.enduserTasks))) {
+            return "Endusers may only update their own task entry"
+          }
+
+          const forms = (entries: { formId?: string, enduserId?: string, accessCode?: string }[] | undefined) => othersKey(
+            entries, e => e?.enduserId, e => `${e?.enduserId ?? ''}|${e?.formId ?? ''}|${e?.accessCode ?? ''}`,
+          )
+          if (!unchanged(forms(options?.original?.enduserFormResponses), forms(r.enduserFormResponses))) {
+            return "Endusers may only update their own form entry"
+          }
+        }
+      }, {
         // `attendees` decides who the event's video links sign in as, and an enduser attendee can
         // PATCH the whole event. Endusers may only add or remove their OWN entry, which is all the
         // portal's group-event self-cancel does: every other entry must be unchanged, in the same
@@ -6162,6 +6214,13 @@ export const schema: SchemaV1 = build_schema({
           const after = others(r.attendees)
 
           if (before.length !== after.length || before.some((k, i) => k !== after[i])) {
+            return "Endusers may only add or remove themselves as an attendee"
+          }
+          // an enduser's own entry is always an enduser entry
+          if (
+            options?.updates?.attendees !== undefined
+            && (r.attendees || []).some(e => e.id === enduserId && e.type !== 'enduser')
+          ) {
             return "Endusers may only add or remove themselves as an attendee"
           }
         }
@@ -6561,6 +6620,7 @@ export const schema: SchemaV1 = build_schema({
       reminders: {
         validator: listOfCalendarEventRemindersValidator,
         initializer: () => [],
+        enduserUpdatesDisabled: true, // patients read only their own skipEnduserIds; reminders are staff-managed
       },
       templateId: { 
         validator: mongoIdStringValidator,

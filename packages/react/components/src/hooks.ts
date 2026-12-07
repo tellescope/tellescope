@@ -7,7 +7,10 @@ import {
 } from "@tellescope/types-utilities"
 import {
   objects_equivalent,
+  sanitized_page_location,
+  scrub_url_credentials,
 } from "@tellescope/utilities"
+import ReactGA from "react-ga4"
 
 export const useLoadedState = <T, D={}>(fetch?: (d: Partial<D>) => Promise<T | void>, dependencies?: D) => {
   const fetchedRef = useRef(undefined as typeof dependencies | null)
@@ -63,6 +66,25 @@ export const useSearchAPI = <T,>({ query, onLoad, searchAPI, debounceMS = 300 } 
   }, [query, searchAPI, onLoad, searchedRef, debounceMS])
 }
 
+/**
+ * Starts a GA4 measurement ID with the page address and the referring address each limited to origin, path and
+ * utm_* parameters. Both are set in the config, so every hit (page_view, Form Progress, booking events) carries
+ * them rather than the address bar or document.referrer (which gtag.js otherwise reports as page_referrer, and
+ * which holds the full previous address after a same-origin page load), then one page_view is sent. An empty
+ * page_referrer still replaces gtag's default. Later calls in the same page load do nothing.
+ */
+export const initialize_sanitized_ga4 = (ga4measurementId: string) => {
+  if (!ga4measurementId) return
+  if (ReactGA.isInitialized) return
+
+  const page_location = sanitized_page_location()
+  const page_referrer = sanitized_page_location(document.referrer)
+  ReactGA.initialize(ga4measurementId, {
+    gtagOptions: { send_page_view: false, page_location, page_referrer },
+  })
+  ReactGA.gtag('event', 'page_view', { page_location, page_referrer })
+}
+
 export const useAddGTMTag = (gtmTag?: string) => {
   useEffect(() => {
     if (!gtmTag) return
@@ -72,6 +94,17 @@ export const useAddGTMTag = (gtmTag?: string) => {
         `script[src*="https://www.googletagmanager.com/gtm.js?id=${gtmTag}"]`
       )
       if (existingScript) return
+
+      // credentials leave the address bar before the container loads, and its tags get a sanitized address
+      // to read as the page_location and page_referrer Data Layer Variables. main.tsx has already scrubbed at startup, so this
+      // normally removes nothing; when it does, the router's location keeps the old query until it next navigates.
+      scrub_url_credentials()
+      const w = window as any
+      w.dataLayer = w.dataLayer || []
+      w.dataLayer.push({
+        page_location: sanitized_page_location(),
+        page_referrer: sanitized_page_location(document.referrer),
+      })
 
       const script = document.createElement('script');
       script.type = 'text/javascript';

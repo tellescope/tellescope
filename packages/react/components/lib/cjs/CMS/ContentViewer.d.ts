@@ -21,6 +21,10 @@ export declare const usePageContentHeight: (options?: UseContentHeightOptions) =
 export declare const usePageHeight: () => number;
 export declare const usePageWidth: () => number;
 export declare const correct_youtube_link_for_embed: (link: string) => string;
+/** The frame address for a YouTube block, or undefined unless it is an absolute https:// URL */
+export declare const youtube_embed_src: (link: string) => string | undefined;
+/** The frame address for an iframe block, or undefined unless it is an absolute https:// URL */
+export declare const iframe_embed_src: (link: string) => string | undefined;
 export declare const ArticleViewer: ({ article, width, maxWidth, spacing, style, iframeWidthAdjustment, onLinkClick, }: {
     article: ManagedContentRecord;
     spacing?: number | undefined;

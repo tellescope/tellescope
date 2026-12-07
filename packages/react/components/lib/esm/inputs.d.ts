@@ -20,8 +20,12 @@ export interface FileSelector extends Styled {
     label?: string;
     dropzoneStyle?: React.CSSProperties;
     DropzoneComponent?: React.JSXElementConstructor<DropzoneContentProps>;
+    maxSize?: number;
+    onReject?: () => void;
 }
-export declare const FileDropzone: ({ accept, file, label, style, dropzoneStyle, onChange, DropzoneComponent }: FileSelector) => JSX.Element;
+export declare const MAX_AVATAR_FILE_SIZE: number;
+export declare const AVATAR_FILE_TOO_LARGE_MESSAGE = "Image must be 5MB or smaller";
+export declare const FileDropzone: ({ accept, file, label, style, dropzoneStyle, onChange, maxSize, onReject, DropzoneComponent }: FileSelector) => JSX.Element;
 export declare const useFileDropzone: ({ DropzoneComponent, style }: {
     DropzoneComponent?: (({ isDragActive, label, file, style }: DropzoneContentProps & Styled) => JSX.Element) | undefined;
     style?: React.CSSProperties | undefined;

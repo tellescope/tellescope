@@ -727,7 +727,7 @@ var useTellescopeForm = function (_a) {
         if (!ga4measurementId)
             return;
         if (!gaEventRef.current['initialize']) {
-            react_ga4_1.default.initialize(ga4measurementId);
+            (0, index_1.initialize_sanitized_ga4)(ga4measurementId);
             gaEventRef.current['initialize'] = true;
         }
         if (gaEventRef.current[activeField.value.id])

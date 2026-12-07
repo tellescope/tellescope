@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useState } from "react"
-import { useDropzone } from 'react-dropzone'
+import { ErrorCode, FileRejection, useDropzone } from 'react-dropzone'
 
 import {
   FileBlob,
@@ -67,14 +67,26 @@ export interface FileSelector extends Styled {
   label?: string,
   dropzoneStyle?: React.CSSProperties;
   DropzoneComponent?: React.JSXElementConstructor<DropzoneContentProps>
+  // largest accepted file, in bytes; a larger file is not selected (onChange(undefined)) and onReject is called
+  maxSize?: number,
+  onReject?: () => void,
 }
-export const FileDropzone = ({ accept, file, label, style, dropzoneStyle, onChange, DropzoneComponent=DefaultDropzoneContent } : FileSelector) => {
-  const onDrop = useCallback(acceptedFiles => { 
-    const newFile = acceptedFiles.pop()
-    onChange(newFile)
-  }, [onChange])
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({onDrop})
+// 5MB: avatars are downloaded in full wherever they are displayed
+export const MAX_AVATAR_FILE_SIZE = 5 * 1024 * 1024
+export const AVATAR_FILE_TOO_LARGE_MESSAGE = 'Image must be 5MB or smaller'
+
+export const FileDropzone = ({ accept, file, label, style, dropzoneStyle, onChange, maxSize, onReject, DropzoneComponent=DefaultDropzoneContent } : FileSelector) => {
+  const onDrop = useCallback((acceptedFiles: File[], fileRejections: FileRejection[]) => { 
+    const newFile = acceptedFiles.pop()
+    onChange(newFile) // also clears an earlier selection when the new file is rejected
+
+    if (!newFile && fileRejections.some(r => r.errors.some(e => e.code === ErrorCode.FileTooLarge))) {
+      onReject?.()
+    }
+  }, [onChange, onReject])
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, maxSize })
 
   return (
     <div {...getRootProps()} style={style}>

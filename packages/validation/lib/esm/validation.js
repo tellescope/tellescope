@@ -29,7 +29,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     }
     return to.concat(ar || Array.prototype.slice.call(from));
 };
-import { remove_script_tags, sanitize_html, sanitize_user_html } from "@tellescope/utilities";
+import { is_https_embed_url, remove_script_tags, sanitize_html, sanitize_user_html } from "@tellescope/utilities";
 import { WEBHOOK_MODELS, TIMEZONE_MAP, VALID_STATES, } from "@tellescope/types-models";
 import v from 'validator';
 export var isDate = v.isDate, isEmail = v.isEmail, isMobilePhone = v.isMobilePhone, isSlug = v.isSlug, isMongoId = v.isMongoId, isMimeType = v.isMimeType, isURL = v.isURL;
@@ -1294,6 +1294,33 @@ export var urlValidator = {
         }, __assign(__assign({}, options), { listOf: false }));
     },
     getExample: function () { return '"https://www.tellescope.com"'; },
+    getType: getTypeString,
+};
+export var HTTPS_LINK_ERROR_MESSAGE = 'Link must be an https:// URL';
+// The address of an embedded frame or document link: trimmed and stored trimmed, then it must be an
+// absolute https:// URL (is_https_embed_url). An empty value is allowed.
+var validate_https_embed_link = function (s) {
+    if (typeof s !== 'string')
+        throw new Error(HTTPS_LINK_ERROR_MESSAGE);
+    var trimmed = s.trim();
+    if (!is_https_embed_url(trimmed))
+        throw new Error(HTTPS_LINK_ERROR_MESSAGE);
+    return trimmed;
+};
+export var httpsEmbedLinkValidatorEmptyOkay = {
+    validate: function (options) {
+        if (options === void 0) { options = {}; }
+        return build_validator(validate_https_embed_link, __assign(__assign({}, options), { maxLength: 5000, listOf: false, emptyStringOk: true }));
+    },
+    getExample: function () { return 'https://www.tellescope.com'; },
+    getType: getTypeString,
+};
+export var httpsEmbedLinkValidatorOptional = {
+    validate: function (options) {
+        if (options === void 0) { options = {}; }
+        return build_validator(validate_https_embed_link, __assign(__assign({}, options), { maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }));
+    },
+    getExample: function () { return 'https://www.tellescope.com'; },
     getType: getTypeString,
 };
 // requires a SIP URI like sip:agent@pbx.example.com (or sips:), with a user@host portion
@@ -3950,7 +3977,7 @@ export var formFieldOptionsValidator = objectValidator({
     productIds: listOfStringsValidatorOptionalOrEmptyOk,
     chargeImmediately: booleanValidatorOptional,
     saveCardOnFile: booleanValidatorOptional,
-    signatureUrl: stringValidator5000Optional,
+    signatureUrl: httpsEmbedLinkValidatorOptional,
     maxLength: numberValidatorOptional,
     minLength: numberValidatorOptional,
     repeat: booleanValidatorOptional,
@@ -4057,7 +4084,7 @@ export var blockStyleValidator = objectValidator({
     borderWidth: numberValidatorOptional,
     textColor: stringValidatorOptional,
 }, { isOptional: true, emptyOk: true });
-export var blockValidator = orValidator({
+var blockUnionValidator = orValidator({
     h1: objectValidator({
         type: exactMatchValidator(['h1']),
         info: objectValidator({
@@ -4089,7 +4116,7 @@ export var blockValidator = orValidator({
     image: objectValidator({
         type: exactMatchValidator(['image']),
         info: objectValidator({
-            link: stringValidator5000EmptyOkay,
+            link: httpsEmbedLinkValidatorEmptyOkay,
             name: stringValidatorOptional,
             alt: stringValidatorOptional,
             height: numberValidatorOptional,
@@ -4102,7 +4129,7 @@ export var blockValidator = orValidator({
     pdf: objectValidator({
         type: exactMatchValidator(['pdf']),
         info: objectValidator({
-            link: stringValidator5000EmptyOkay,
+            link: httpsEmbedLinkValidatorEmptyOkay,
             name: stringValidatorOptional,
             alt: stringValidatorOptional,
             height: numberValidatorOptional,
@@ -4115,7 +4142,7 @@ export var blockValidator = orValidator({
     youtube: objectValidator({
         type: exactMatchValidator(['youtube']),
         info: objectValidator({
-            link: stringValidator5000EmptyOkay,
+            link: httpsEmbedLinkValidatorEmptyOkay,
             name: stringValidatorOptional,
             alt: stringValidatorOptional,
             height: numberValidatorOptional,
@@ -4128,7 +4155,7 @@ export var blockValidator = orValidator({
     iframe: objectValidator({
         type: exactMatchValidator(['iframe']),
         info: objectValidator({
-            link: stringValidator5000EmptyOkay,
+            link: httpsEmbedLinkValidatorEmptyOkay,
             name: stringValidatorOptional,
             alt: stringValidatorOptional,
             height: numberValidatorOptional,
@@ -4146,6 +4173,21 @@ export var blockValidator = orValidator({
         style: blockStyleValidator,
     }),
 });
+// Block types whose `info.link` is the address of an embedded frame or document
+var HTTPS_LINK_BLOCK_TYPES = ['image', 'pdf', 'youtube', 'iframe'];
+// blockUnionValidator tries each block shape and reports only a generic mismatch, so the link rule is
+// checked first here, where its own message can reach the caller.
+export var blockValidator = __assign(__assign({}, blockUnionValidator), { validate: (function (o) {
+        var validate_block = blockUnionValidator.validate(o);
+        return function (value) {
+            var block = value;
+            if (is_object(block) && HTTPS_LINK_BLOCK_TYPES.includes(block.type)
+                && is_object(block.info) && typeof block.info.link === 'string') {
+                httpsEmbedLinkValidatorEmptyOkay.validate()(block.info.link);
+            }
+            return validate_block(value);
+        };
+    }) });
 var _BLOCK_TYPES = {
     h1: '',
     h2: '',

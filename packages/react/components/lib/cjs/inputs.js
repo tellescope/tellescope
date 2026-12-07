@@ -61,7 +61,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ImageOrDropzone = exports.SearchTextInput = exports.DeleteWithConfimrationIcon = exports.ConfirmationScreen = exports.FileUploader = exports.useUserDisplayPictureUpload = exports.useDisplayPictureUploadForSelf = exports.UploadButton = exports.useFileUpload = exports.useFileDropzone = exports.FileDropzone = exports.DefaultDropzoneContent = void 0;
+exports.ImageOrDropzone = exports.SearchTextInput = exports.DeleteWithConfimrationIcon = exports.ConfirmationScreen = exports.FileUploader = exports.useUserDisplayPictureUpload = exports.useDisplayPictureUploadForSelf = exports.UploadButton = exports.useFileUpload = exports.useFileDropzone = exports.FileDropzone = exports.AVATAR_FILE_TOO_LARGE_MESSAGE = exports.MAX_AVATAR_FILE_SIZE = exports.DefaultDropzoneContent = void 0;
 var jsx_runtime_1 = require("react/jsx-runtime");
 var react_1 = require("react");
 var react_dropzone_1 = require("react-dropzone");
@@ -81,13 +81,19 @@ var DefaultDropzoneContent = function (_a) {
                     : label !== null && label !== void 0 ? label : "Select a File" })) })));
 };
 exports.DefaultDropzoneContent = DefaultDropzoneContent;
+// 5MB: avatars are downloaded in full wherever they are displayed
+exports.MAX_AVATAR_FILE_SIZE = 5 * 1024 * 1024;
+exports.AVATAR_FILE_TOO_LARGE_MESSAGE = 'Image must be 5MB or smaller';
 var FileDropzone = function (_a) {
-    var accept = _a.accept, file = _a.file, label = _a.label, style = _a.style, dropzoneStyle = _a.dropzoneStyle, onChange = _a.onChange, _b = _a.DropzoneComponent, DropzoneComponent = _b === void 0 ? exports.DefaultDropzoneContent : _b;
-    var onDrop = (0, react_1.useCallback)(function (acceptedFiles) {
+    var accept = _a.accept, file = _a.file, label = _a.label, style = _a.style, dropzoneStyle = _a.dropzoneStyle, onChange = _a.onChange, maxSize = _a.maxSize, onReject = _a.onReject, _b = _a.DropzoneComponent, DropzoneComponent = _b === void 0 ? exports.DefaultDropzoneContent : _b;
+    var onDrop = (0, react_1.useCallback)(function (acceptedFiles, fileRejections) {
         var newFile = acceptedFiles.pop();
-        onChange(newFile);
-    }, [onChange]);
-    var _c = (0, react_dropzone_1.useDropzone)({ onDrop: onDrop }), getRootProps = _c.getRootProps, getInputProps = _c.getInputProps, isDragActive = _c.isDragActive;
+        onChange(newFile); // also clears an earlier selection when the new file is rejected
+        if (!newFile && fileRejections.some(function (r) { return r.errors.some(function (e) { return e.code === react_dropzone_1.ErrorCode.FileTooLarge; }); })) {
+            onReject === null || onReject === void 0 ? void 0 : onReject();
+        }
+    }, [onChange, onReject]);
+    var _c = (0, react_dropzone_1.useDropzone)({ onDrop: onDrop, maxSize: maxSize }), getRootProps = _c.getRootProps, getInputProps = _c.getInputProps, isDragActive = _c.isDragActive;
     return ((0, jsx_runtime_1.jsxs)("div", __assign({}, getRootProps(), { style: style }, { children: [(0, jsx_runtime_1.jsx)("input", __assign({}, getInputProps({ multiple: false, accept: accept }))), (0, jsx_runtime_1.jsx)(DropzoneComponent, { label: label, isDragActive: isDragActive, file: file, style: dropzoneStyle })] })));
 };
 exports.FileDropzone = FileDropzone;

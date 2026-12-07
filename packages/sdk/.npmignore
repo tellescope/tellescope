@@ -5,12 +5,16 @@
 # additionally assert on behaviour fixed here before it ships, and `npm publish` runs BEFORE the
 # production deploy — shipping them opens a window where the shape of a fix is public but not yet
 # live. Exclude the whole directory; do NOT narrow this to specific subdirectories.
-# gitignore semantics: this matches a `tests` directory at any depth, so it covers src/tests,
-# lib/cjs/tests and lib/esm/tests. Nothing outside src/tests imports from it, and local test runs
-# use the repo rather than an installed package, so excluding it is behaviour-neutral.
+# Keep the leading `**/`. `publish.sh` packs through Lerna 4, which uses npm-packlist 2.x, and
+# there a bare `tests/` matches only a top-level `tests` directory: src/tests and lib/*/tests
+# shipped in every release through 2.0.0-beta.8 while this file said `tests/`. `**/tests/` is
+# honoured at any depth by both that packer and current npm. publish.sh checks the result with
+# scripts/dev/check-publish-contents.mjs before it publishes, using Lerna's own packer.
+# Nothing outside src/tests imports from it, and local test runs use the repo rather than an
+# installed package, so excluding it is behaviour-neutral.
 # NOTE: this does NOT cover deployment/publish_public_repository.sh, which is a raw `cp -R` —
 # that channel is handled separately in that script.
-tests/
+**/tests/
 
 # Test env file. The main repo gitignores it (`**.env`), but that protection does not survive the
 # publish paths — npm packs it, and publish_public_repository.sh copies it with `cp -R`. Contents are

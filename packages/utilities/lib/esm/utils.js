@@ -324,6 +324,17 @@ export var build_shared_file_link_string = function (d) { return "{{files.".conc
 export var build_content_link_string = function (d) { return "{{content.".concat(d.id, ".link:").concat(d.displayName, "}}"); };
 export var build_portal_link_string = function (d) { return "{{portal.link.".concat(d.page, ":").concat(d.displayName, "}}"); };
 export var to_absolute_url = function (link) { return link.startsWith('http') ? link : '//' + link; }; // ensure absolute url
+/**
+ * An absolute `https://` URL with a non-empty host. Shared by {@link is_https_embed_url} and the
+ * iframe `src` check in {@link sanitize_user_html_with_iframes}.
+ */
+export var HTTPS_EMBED_URL_PATTERN = /^https:\/\/[^\s/?#\\]+/i;
+/**
+ * Whether `url` may be used as the address of an embedded frame or document link: an absolute
+ * `https://` URL with a non-empty host. Tests the exact string — nothing is trimmed or stripped —
+ * so a caller must render the same string it tested.
+ */
+export var is_https_embed_url = function (url) { return (typeof url === 'string' && HTTPS_EMBED_URL_PATTERN.test(url)); };
 export var ensure_https_url = function (url) {
     if (!url)
         return url;
@@ -910,7 +921,7 @@ export var sanitize_user_html_with_iframes = function (html) {
                 var src = (attribs.src || '').replace(/[\x00-\x20]+/g, '');
                 // Absolute https with a non-empty host, only. Dropping `src` hands the element to
                 // exclusiveFilter below, which removes it along with its fallback content.
-                if (!/^https:\/\/[^\s/?#\\]+/i.test(src))
+                if (!HTTPS_EMBED_URL_PATTERN.test(src))
                     return { tagName: tagName, attribs: {} };
                 return {
                     tagName: tagName,
@@ -3071,6 +3082,155 @@ export var append_current_utm_params = function (targetURL) {
     }
     ;
     return targetURL;
+};
+// a portal magic link signs the patient in; the video join link bundle keeps its own token, as it holds no
+// session to fall back on after a reload
+export var PORTAL_URL_CREDENTIAL_RULES = [
+    { params: ['token'], unlessHrefIncludes: ['/video/joinlink'] },
+];
+export var WEBAPP_URL_CREDENTIAL_RULES = [
+    { params: ['inviteCode', 'email', 'code'], paths: ['/register', '/verify-email'] },
+    { params: ['resetToken'], paths: ['/reset-password'] },
+    { params: ['token'], paths: ['/complete-sso'] },
+];
+var url_credential_config = undefined;
+// the values removed, the address (path + query) the page was left on once they were removed, and the id stamped
+// on that history entry
+var captured_url_credentials = undefined;
+// Stamped into history.state of the entry the credentials were removed from. React Router's history keeps the
+// existing state when it initializes that entry, and every in-app navigation (push or replace) writes a fresh
+// state, so the stamp marks that one entry: Back returns to it, a link to the same address does not.
+var CAPTURED_URL_CREDENTIALS_STATE_KEY = 'tellescopeCapturedUrlCredentials';
+var captured_url_credentials_count = 0;
+var normalize_app_path = function (pathname, basePath) {
+    if (basePath === void 0) { basePath = ''; }
+    var base = basePath.replace(/\/+$/, '').toLowerCase();
+    var path = pathname.toLowerCase();
+    if (base && (path === base || path.startsWith(base + '/'))) {
+        path = path.substring(base.length);
+    }
+    path = path.replace(/\/+$/, '');
+    return path || '/';
+};
+var credential_params_for = function (href, _a) {
+    var _b;
+    var rules = _a.rules, basePath = _a.basePath;
+    var url = new URL(href);
+    var path = normalize_app_path(url.pathname, basePath);
+    var params = new Set();
+    for (var _i = 0, rules_1 = rules; _i < rules_1.length; _i++) {
+        var rule = rules_1[_i];
+        if ((_b = rule.unlessHrefIncludes) === null || _b === void 0 ? void 0 : _b.find(function (s) { return href.includes(s); }))
+            continue;
+        if (rule.paths && !rule.paths.find(function (p) { return normalize_app_path(p) === path; }))
+            continue;
+        rule.params.forEach(function (p) { return params.add(p); });
+    }
+    return params;
+};
+var decode_query_component = function (s) {
+    try {
+        return decodeURIComponent(s.replace(/\+/g, ' '));
+    }
+    catch (err) {
+        return s;
+    }
+};
+/**
+ * Removes the given parameters from a query string ('?a=1&b=2'), leaving every other parameter byte-for-byte as
+ * it was (URLSearchParams would re-encode them). Keys are compared decoded, as URLSearchParams compares them.
+ */
+export var remove_query_params = function (search, keys) {
+    var pairs = search.replace(/^\?/, '').split('&');
+    var kept = pairs.filter(function (pair) { return pair && !keys.has(decode_query_component(pair.split('=')[0])); });
+    return kept.length ? "?".concat(kept.join('&')) : '';
+};
+var current_landing = function () { return window.location.pathname + window.location.search; };
+/**
+ * Removes the credential parameters the rules name for the current address with history.replaceState (the
+ * path and hash are untouched) and keeps their values for get_captured_url_param. The first call registers the
+ * rules; later calls without arguments re-apply them, and are a no-op when nothing is left to remove.
+ */
+export var scrub_url_credentials = function (config) {
+    var _a;
+    if (config) {
+        url_credential_config = config;
+    }
+    if (!url_credential_config)
+        return;
+    if (typeof window === 'undefined')
+        return;
+    try {
+        var href = window.location.href;
+        var keys = credential_params_for(href, url_credential_config);
+        if (keys.size === 0)
+            return;
+        var searchParams_1 = new URLSearchParams(window.location.search);
+        var values_1 = {};
+        keys.forEach(function (key) {
+            var value = searchParams_1.get(key);
+            if (value !== null) {
+                values_1[key] = value;
+            }
+        });
+        if (object_is_empty(values_1))
+            return;
+        var search = remove_query_params(window.location.search, keys);
+        var entry = "".concat(Date.now(), "-").concat(++captured_url_credentials_count);
+        var state = window.history.state;
+        // keep the router's history state (its idx/key) and add the entry stamp; only the address changes
+        window.history.replaceState(__assign(__assign({}, (state && typeof state === 'object' ? state : {})), (_a = {}, _a[CAPTURED_URL_CREDENTIALS_STATE_KEY] = entry, _a)), '', 
+        // absolute, so a path starting with // is not read as a protocol-relative address (which would throw)
+        window.location.origin + window.location.pathname + search + window.location.hash);
+        captured_url_credentials = { landing: current_landing(), entry: entry, values: values_1 };
+    }
+    catch (err) {
+        console.error(err);
+    }
+};
+/**
+ * The value a query parameter had when the page loaded, as if it had never been removed from the address bar.
+ * A removed value is returned only while the page is on the history entry it landed on (including after Back);
+ * after any in-app navigation, even to the same address, this reads the live address, as a URL that still
+ * carried the parameter would have behaved.
+ */
+export var get_captured_url_param = function (key) {
+    var _a;
+    if (typeof window === 'undefined')
+        return null;
+    if (captured_url_credentials
+        && Object.prototype.hasOwnProperty.call(captured_url_credentials.values, key)
+        && captured_url_credentials.landing === current_landing()
+        && ((_a = window.history.state) === null || _a === void 0 ? void 0 : _a[CAPTURED_URL_CREDENTIALS_STATE_KEY]) === captured_url_credentials.entry) {
+        return captured_url_credentials.values[key];
+    }
+    return new URLSearchParams(window.location.search).get(key);
+};
+/** Test support: forgets the registered rules and the captured values. */
+export var reset_captured_url_credentials = function () {
+    url_credential_config = undefined;
+    captured_url_credentials = undefined;
+};
+/**
+ * The page address reported to analytics: origin and path, plus the utm_* parameters (prefix matched
+ * case-insensitively, as get_utm_params matches it). Every other parameter and the hash are left out.
+ */
+export var sanitized_page_location = function (href) {
+    if (href === void 0) { href = typeof window === 'undefined' ? '' : window.location.href; }
+    try {
+        var url = new URL(href);
+        var utm_1 = new URLSearchParams();
+        url.searchParams.forEach(function (value, key) {
+            if (key.toLowerCase().startsWith('utm_')) {
+                utm_1.append(key, value);
+            }
+        });
+        var search = utm_1.toString();
+        return url.origin + url.pathname + (search ? "?".concat(search) : '');
+    }
+    catch (err) {
+        return '';
+    }
 };
 // Restart link for a public form's "Submit Again" button (thanks screen). Saved by the public form page
 // when a patient starts, read by ThanksMessage (v1 and v2). It never carries intake details: every

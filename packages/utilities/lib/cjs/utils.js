@@ -48,10 +48,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = exports.calculate_days_between_dates = exports.parse_date_string = exports.yyyy_mm_dd_padded = exports.mm_dd_yyyy = exports.yyyy_mm_dd_numeric = exports.yyyy_mm_dd = exports.formatted_date_hh_mm = exports.get_add_to_gcal_link = exports.formatted_date = exports.get_time_values = exports.MONTHS = exports.MONTHS_FULL = exports.sorted_records = exports.wait = exports.findFirstUnansweredField = exports.throwFunction = exports.ensure_https_url = exports.to_absolute_url = exports.build_portal_link_string = exports.build_content_link_string = exports.build_shared_file_link_string = exports.build_file_link_string = exports.build_form_group_link_string = exports.build_form_link_string = exports.build_link_string = exports.getTemplatedData = exports.parse_link_template = exports.map_object = exports.format_stripe_subscription_interval = exports.truncate_string = exports.defined_fields = exports.user_is_active = exports.user_display_name = exports.objects_equivalent = exports.to_object_id = exports.url_safe_path = exports.is_whitespace = exports.matching_fields = exports.is_object = exports.filter_object = exports.is_defined = exports.is_truthy = exports.object_is_empty = exports.first_letter_lowercase = exports.first_letter_capitalized = exports.user_is_locked_out = exports.user_is_admin = exports.ObjectId = void 0;
-exports.evaluate_conditional_logic_for_enduser_fields = exports.UPCOMING_EVENT_COUNT_KEY = exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = void 0;
-exports.PUBLIC_FORM_RESTART_URL_KEY = exports.append_current_utm_params = exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = void 0;
-exports.constructT2BaseURL = exports.formatDuration = exports.calculateTimeTrackDuration = exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = void 0;
+exports.calculate_days_between_dates = exports.parse_date_string = exports.yyyy_mm_dd_padded = exports.mm_dd_yyyy = exports.yyyy_mm_dd_numeric = exports.yyyy_mm_dd = exports.formatted_date_hh_mm = exports.get_add_to_gcal_link = exports.formatted_date = exports.get_time_values = exports.MONTHS = exports.MONTHS_FULL = exports.sorted_records = exports.wait = exports.findFirstUnansweredField = exports.throwFunction = exports.ensure_https_url = exports.is_https_embed_url = exports.HTTPS_EMBED_URL_PATTERN = exports.to_absolute_url = exports.build_portal_link_string = exports.build_content_link_string = exports.build_shared_file_link_string = exports.build_file_link_string = exports.build_form_group_link_string = exports.build_form_link_string = exports.build_link_string = exports.getTemplatedData = exports.parse_link_template = exports.map_object = exports.format_stripe_subscription_interval = exports.truncate_string = exports.defined_fields = exports.user_is_active = exports.user_display_name = exports.objects_equivalent = exports.to_object_id = exports.url_safe_path = exports.is_whitespace = exports.matching_fields = exports.is_object = exports.filter_object = exports.is_defined = exports.is_truthy = exports.object_is_empty = exports.first_letter_lowercase = exports.first_letter_capitalized = exports.user_is_locked_out = exports.user_is_admin = exports.ObjectId = void 0;
+exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = void 0;
+exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = exports.evaluate_conditional_logic_for_enduser_fields = exports.UPCOMING_EVENT_COUNT_KEY = void 0;
+exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = exports.PUBLIC_FORM_RESTART_URL_KEY = exports.sanitized_page_location = exports.reset_captured_url_credentials = exports.get_captured_url_param = exports.scrub_url_credentials = exports.remove_query_params = exports.WEBAPP_URL_CREDENTIAL_RULES = exports.PORTAL_URL_CREDENTIAL_RULES = exports.append_current_utm_params = void 0;
+exports.constructT2BaseURL = exports.formatDuration = exports.calculateTimeTrackDuration = exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = void 0;
 var types_models_1 = require("@tellescope/types-models");
 var constants_1 = require("@tellescope/constants");
 var sanitize_html_1 = __importDefault(require("sanitize-html"));
@@ -377,6 +378,18 @@ var build_portal_link_string = function (d) { return "{{portal.link.".concat(d.p
 exports.build_portal_link_string = build_portal_link_string;
 var to_absolute_url = function (link) { return link.startsWith('http') ? link : '//' + link; }; // ensure absolute url
 exports.to_absolute_url = to_absolute_url;
+/**
+ * An absolute `https://` URL with a non-empty host. Shared by {@link is_https_embed_url} and the
+ * iframe `src` check in {@link sanitize_user_html_with_iframes}.
+ */
+exports.HTTPS_EMBED_URL_PATTERN = /^https:\/\/[^\s/?#\\]+/i;
+/**
+ * Whether `url` may be used as the address of an embedded frame or document link: an absolute
+ * `https://` URL with a non-empty host. Tests the exact string — nothing is trimmed or stripped —
+ * so a caller must render the same string it tested.
+ */
+var is_https_embed_url = function (url) { return (typeof url === 'string' && exports.HTTPS_EMBED_URL_PATTERN.test(url)); };
+exports.is_https_embed_url = is_https_embed_url;
 var ensure_https_url = function (url) {
     if (!url)
         return url;
@@ -989,7 +1002,7 @@ var sanitize_user_html_with_iframes = function (html) {
                 var src = (attribs.src || '').replace(/[\x00-\x20]+/g, '');
                 // Absolute https with a non-empty host, only. Dropping `src` hands the element to
                 // exclusiveFilter below, which removes it along with its fallback content.
-                if (!/^https:\/\/[^\s/?#\\]+/i.test(src))
+                if (!exports.HTTPS_EMBED_URL_PATTERN.test(src))
                     return { tagName: tagName, attribs: {} };
                 return {
                     tagName: tagName,
@@ -3231,6 +3244,160 @@ var append_current_utm_params = function (targetURL) {
     return targetURL;
 };
 exports.append_current_utm_params = append_current_utm_params;
+// a portal magic link signs the patient in; the video join link bundle keeps its own token, as it holds no
+// session to fall back on after a reload
+exports.PORTAL_URL_CREDENTIAL_RULES = [
+    { params: ['token'], unlessHrefIncludes: ['/video/joinlink'] },
+];
+exports.WEBAPP_URL_CREDENTIAL_RULES = [
+    { params: ['inviteCode', 'email', 'code'], paths: ['/register', '/verify-email'] },
+    { params: ['resetToken'], paths: ['/reset-password'] },
+    { params: ['token'], paths: ['/complete-sso'] },
+];
+var url_credential_config = undefined;
+// the values removed, the address (path + query) the page was left on once they were removed, and the id stamped
+// on that history entry
+var captured_url_credentials = undefined;
+// Stamped into history.state of the entry the credentials were removed from. React Router's history keeps the
+// existing state when it initializes that entry, and every in-app navigation (push or replace) writes a fresh
+// state, so the stamp marks that one entry: Back returns to it, a link to the same address does not.
+var CAPTURED_URL_CREDENTIALS_STATE_KEY = 'tellescopeCapturedUrlCredentials';
+var captured_url_credentials_count = 0;
+var normalize_app_path = function (pathname, basePath) {
+    if (basePath === void 0) { basePath = ''; }
+    var base = basePath.replace(/\/+$/, '').toLowerCase();
+    var path = pathname.toLowerCase();
+    if (base && (path === base || path.startsWith(base + '/'))) {
+        path = path.substring(base.length);
+    }
+    path = path.replace(/\/+$/, '');
+    return path || '/';
+};
+var credential_params_for = function (href, _a) {
+    var _b;
+    var rules = _a.rules, basePath = _a.basePath;
+    var url = new URL(href);
+    var path = normalize_app_path(url.pathname, basePath);
+    var params = new Set();
+    for (var _i = 0, rules_1 = rules; _i < rules_1.length; _i++) {
+        var rule = rules_1[_i];
+        if ((_b = rule.unlessHrefIncludes) === null || _b === void 0 ? void 0 : _b.find(function (s) { return href.includes(s); }))
+            continue;
+        if (rule.paths && !rule.paths.find(function (p) { return normalize_app_path(p) === path; }))
+            continue;
+        rule.params.forEach(function (p) { return params.add(p); });
+    }
+    return params;
+};
+var decode_query_component = function (s) {
+    try {
+        return decodeURIComponent(s.replace(/\+/g, ' '));
+    }
+    catch (err) {
+        return s;
+    }
+};
+/**
+ * Removes the given parameters from a query string ('?a=1&b=2'), leaving every other parameter byte-for-byte as
+ * it was (URLSearchParams would re-encode them). Keys are compared decoded, as URLSearchParams compares them.
+ */
+var remove_query_params = function (search, keys) {
+    var pairs = search.replace(/^\?/, '').split('&');
+    var kept = pairs.filter(function (pair) { return pair && !keys.has(decode_query_component(pair.split('=')[0])); });
+    return kept.length ? "?".concat(kept.join('&')) : '';
+};
+exports.remove_query_params = remove_query_params;
+var current_landing = function () { return window.location.pathname + window.location.search; };
+/**
+ * Removes the credential parameters the rules name for the current address with history.replaceState (the
+ * path and hash are untouched) and keeps their values for get_captured_url_param. The first call registers the
+ * rules; later calls without arguments re-apply them, and are a no-op when nothing is left to remove.
+ */
+var scrub_url_credentials = function (config) {
+    var _a;
+    if (config) {
+        url_credential_config = config;
+    }
+    if (!url_credential_config)
+        return;
+    if (typeof window === 'undefined')
+        return;
+    try {
+        var href = window.location.href;
+        var keys = credential_params_for(href, url_credential_config);
+        if (keys.size === 0)
+            return;
+        var searchParams_1 = new URLSearchParams(window.location.search);
+        var values_1 = {};
+        keys.forEach(function (key) {
+            var value = searchParams_1.get(key);
+            if (value !== null) {
+                values_1[key] = value;
+            }
+        });
+        if ((0, exports.object_is_empty)(values_1))
+            return;
+        var search = (0, exports.remove_query_params)(window.location.search, keys);
+        var entry = "".concat(Date.now(), "-").concat(++captured_url_credentials_count);
+        var state = window.history.state;
+        // keep the router's history state (its idx/key) and add the entry stamp; only the address changes
+        window.history.replaceState(__assign(__assign({}, (state && typeof state === 'object' ? state : {})), (_a = {}, _a[CAPTURED_URL_CREDENTIALS_STATE_KEY] = entry, _a)), '', 
+        // absolute, so a path starting with // is not read as a protocol-relative address (which would throw)
+        window.location.origin + window.location.pathname + search + window.location.hash);
+        captured_url_credentials = { landing: current_landing(), entry: entry, values: values_1 };
+    }
+    catch (err) {
+        console.error(err);
+    }
+};
+exports.scrub_url_credentials = scrub_url_credentials;
+/**
+ * The value a query parameter had when the page loaded, as if it had never been removed from the address bar.
+ * A removed value is returned only while the page is on the history entry it landed on (including after Back);
+ * after any in-app navigation, even to the same address, this reads the live address, as a URL that still
+ * carried the parameter would have behaved.
+ */
+var get_captured_url_param = function (key) {
+    var _a;
+    if (typeof window === 'undefined')
+        return null;
+    if (captured_url_credentials
+        && Object.prototype.hasOwnProperty.call(captured_url_credentials.values, key)
+        && captured_url_credentials.landing === current_landing()
+        && ((_a = window.history.state) === null || _a === void 0 ? void 0 : _a[CAPTURED_URL_CREDENTIALS_STATE_KEY]) === captured_url_credentials.entry) {
+        return captured_url_credentials.values[key];
+    }
+    return new URLSearchParams(window.location.search).get(key);
+};
+exports.get_captured_url_param = get_captured_url_param;
+/** Test support: forgets the registered rules and the captured values. */
+var reset_captured_url_credentials = function () {
+    url_credential_config = undefined;
+    captured_url_credentials = undefined;
+};
+exports.reset_captured_url_credentials = reset_captured_url_credentials;
+/**
+ * The page address reported to analytics: origin and path, plus the utm_* parameters (prefix matched
+ * case-insensitively, as get_utm_params matches it). Every other parameter and the hash are left out.
+ */
+var sanitized_page_location = function (href) {
+    if (href === void 0) { href = typeof window === 'undefined' ? '' : window.location.href; }
+    try {
+        var url = new URL(href);
+        var utm_1 = new URLSearchParams();
+        url.searchParams.forEach(function (value, key) {
+            if (key.toLowerCase().startsWith('utm_')) {
+                utm_1.append(key, value);
+            }
+        });
+        var search = utm_1.toString();
+        return url.origin + url.pathname + (search ? "?".concat(search) : '');
+    }
+    catch (err) {
+        return '';
+    }
+};
+exports.sanitized_page_location = sanitized_page_location;
 // Restart link for a public form's "Submit Again" button (thanks screen). Saved by the public form page
 // when a patient starts, read by ThanksMessage (v1 and v2). It never carries intake details: every
 // intake parameter is removed, whether typed or carried by a pre-filled link, so Submit Again opens a

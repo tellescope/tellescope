@@ -944,6 +944,8 @@ export type CustomActions = {
             limit?: number;
             showClosed?: boolean;
             showMuted?: boolean;
+            mdbFilter?: MDBFilter<ChatRoom>;
+            search?: string;
         }, {
             chat_rooms: ChatRoom[];
             endusers: Enduser[];

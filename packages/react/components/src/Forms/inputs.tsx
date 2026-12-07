@@ -4,7 +4,7 @@ import { Autocomplete, Box, Button, Checkbox, Chip, CircularProgress, Collapse, 
 import { FormInputProps } from "./types"
 import { useDropzone } from "react-dropzone"
 import { CANVAS_TITLE, BRIDGE_TITLE, CANDID_TITLE, STEDI_TITLE, EMOTII_TITLE, PRIMARY_HEX, RELATIONSHIP_TYPES, TELLESCOPE_GENDERS } from "@tellescope/constants"
-import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, user_display_name } from "@tellescope/utilities"
+import { MM_DD_YYYY_to_YYYY_MM_DD, capture_is_supported, insurance_relationships_for_field, downloadFile, emit_gtm_event, first_letter_capitalized, form_response_value_to_string, format_stripe_subscription_interval, getLocalTimezone, getPublicFileURL, is_https_embed_url, mm_dd_yyyy, object_is_empty, replace_enduser_template_values, responses_satisfy_conditions, truncate_string, user_display_name } from "@tellescope/utilities"
 import { Address, DatabaseSelectResponse, Enduser, EnduserRelationship, FormResponseAnswerFileValue, FormResponseValue, InsuranceRelationship, MedicationResponse, MultipleChoiceOptions, FormFieldOptionDetails, Pharmacy, TellescopeGender, TIMEZONES_USA } from "@tellescope/types-models"
 import { VALID_STATES, emailValidator, phoneValidator } from "@tellescope/validation"
 import Slider from '@mui/material/Slider';
@@ -2458,14 +2458,18 @@ export const SignatureInput = ({ value, field, autoFocus, isSinglePage, enduser,
     }, field.id)
   }
 
+  // the document frame and link render only for an absolute https:// address, and render exactly it
+  const signatureUrl = field.options?.signatureUrl
+  const documentUrl = !field.options?.pdfAttachment && is_https_embed_url(signatureUrl) ? signatureUrl : undefined
+
   return (
     <Grid container alignItems="center">
       {field.options?.pdfAttachment &&
         <PdfViewer url={getPublicFileURL({ businessId: field.businessId, name: field.options.pdfAttachment })} />
       }
-      {!field.options?.pdfAttachment && field.options?.signatureUrl &&
+      {documentUrl &&
         <Grid container direction="column" sx={{ mb:  2 }}>
-          <iframe src={field.options.signatureUrl}
+          <iframe src={documentUrl}
             style={{
               border: 'none',
               height: 400,
@@ -2473,7 +2477,7 @@ export const SignatureInput = ({ value, field, autoFocus, isSinglePage, enduser,
               marginBottom: '5px'
             }}
           />
-          <a href={field.options.signatureUrl} target="_blank" rel="noopener noreferrer">
+          <a href={documentUrl} target="_blank" rel="noopener noreferrer">
             {form_display_text_for_language(form, "View document in new tab")}
           </a>
         </Grid>

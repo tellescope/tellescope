@@ -10887,6 +10887,26 @@
               "example": true
             },
             "description": "When true, also returns rooms the authenticated user has muted. Muted rooms are excluded by default."
+          },
+          {
+            "name": "mdbFilter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "A MongoDB filter over chat rooms, applied in addition to the rooms the authenticated user can access and to the other parameters: it can narrow the result, never widen it. Fields redacted for the caller and the $where, $expr, $function and $accumulator operators are rejected with a 400."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example string"
+            },
+            "description": "Case-insensitive text search of at most 100 characters; a longer value is rejected with a 400. Matches the room's title, description and most recent message, the names of the users in userIds, and the name of the aboutEnduserId patient when the caller can read that patient's record. A query of 2 to 6 words also matches a person when every word is in their first or last name; a longer query matches a person only as a whole phrase. Regex special characters are removed, and a query of fewer than 3 remaining characters is ignored. Each name lookup resolves at most 25,000 records, beyond which matches are truncated. A search is an unindexed pattern match, so clients should debounce input. Results keep the same ordering and paging as an unfiltered load."
           }
         ]
       }
@@ -76904,7 +76924,7 @@
               ],
               "chargeImmediately": true,
               "saveCardOnFile": true,
-              "signatureUrl": "example string",
+              "signatureUrl": "https://www.tellescope.com",
               "maxLength": -10000000000000,
               "minLength": -10000000000000,
               "repeat": true,
@@ -77766,7 +77786,7 @@
               ],
               "chargeImmediately": true,
               "saveCardOnFile": true,
-              "signatureUrl": "example string",
+              "signatureUrl": "https://www.tellescope.com",
               "maxLength": -10000000000000,
               "minLength": -10000000000000,
               "repeat": true,
@@ -78628,7 +78648,7 @@
               ],
               "chargeImmediately": true,
               "saveCardOnFile": true,
-              "signatureUrl": "example string",
+              "signatureUrl": "https://www.tellescope.com",
               "maxLength": -10000000000000,
               "minLength": -10000000000000,
               "repeat": true,

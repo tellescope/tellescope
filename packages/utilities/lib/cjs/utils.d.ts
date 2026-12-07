@@ -99,6 +99,17 @@ export declare const build_portal_link_string: ToTemplateString<{
     displayName: string;
 }>;
 export declare const to_absolute_url: (link: string) => string;
+/**
+ * An absolute `https://` URL with a non-empty host. Shared by {@link is_https_embed_url} and the
+ * iframe `src` check in {@link sanitize_user_html_with_iframes}.
+ */
+export declare const HTTPS_EMBED_URL_PATTERN: RegExp;
+/**
+ * Whether `url` may be used as the address of an embedded frame or document link: an absolute
+ * `https://` URL with a non-empty host. Tests the exact string — nothing is trimmed or stripped —
+ * so a caller must render the same string it tested.
+ */
+export declare const is_https_embed_url: (url: unknown) => url is string;
 export declare const ensure_https_url: (url?: string) => string | undefined;
 export declare const throwFunction: (s: string) => never;
 export declare const findFirstUnansweredField: (fields: any[], existingResponses: any[]) => string | undefined;
@@ -492,6 +503,48 @@ export declare const is_out_of_office: (blocks: Pick<AvailabilityBlock, 'dayOfWe
 export declare const TRACKED_URL_PARAMS: readonly string[];
 export declare const get_utm_params: () => LabeledField[];
 export declare const append_current_utm_params: (targetURL: string) => string;
+/**
+ * Removes sign-in credentials (magic-link, invite, reset and SSO codes) from the address bar at startup, so
+ * they are not left in browser history or read off the page URL by analytics and tag-manager scripts. Each
+ * app's main.tsx calls scrub_url_credentials before the first render; components then read a removed value
+ * with get_captured_url_param instead of the live URL.
+ */
+export type URLCredentialRule = {
+    params: readonly string[];
+    paths?: readonly string[];
+    unlessHrefIncludes?: readonly string[];
+};
+export declare const PORTAL_URL_CREDENTIAL_RULES: readonly URLCredentialRule[];
+export declare const WEBAPP_URL_CREDENTIAL_RULES: readonly URLCredentialRule[];
+type URLCredentialConfig = {
+    rules: readonly URLCredentialRule[];
+    basePath?: string;
+};
+/**
+ * Removes the given parameters from a query string ('?a=1&b=2'), leaving every other parameter byte-for-byte as
+ * it was (URLSearchParams would re-encode them). Keys are compared decoded, as URLSearchParams compares them.
+ */
+export declare const remove_query_params: (search: string, keys: ReadonlySet<string>) => string;
+/**
+ * Removes the credential parameters the rules name for the current address with history.replaceState (the
+ * path and hash are untouched) and keeps their values for get_captured_url_param. The first call registers the
+ * rules; later calls without arguments re-apply them, and are a no-op when nothing is left to remove.
+ */
+export declare const scrub_url_credentials: (config?: URLCredentialConfig) => void;
+/**
+ * The value a query parameter had when the page loaded, as if it had never been removed from the address bar.
+ * A removed value is returned only while the page is on the history entry it landed on (including after Back);
+ * after any in-app navigation, even to the same address, this reads the live address, as a URL that still
+ * carried the parameter would have behaved.
+ */
+export declare const get_captured_url_param: (key: string) => string | null;
+/** Test support: forgets the registered rules and the captured values. */
+export declare const reset_captured_url_credentials: () => void;
+/**
+ * The page address reported to analytics: origin and path, plus the utm_* parameters (prefix matched
+ * case-insensitively, as get_utm_params matches it). Every other parameter and the hash are left out.
+ */
+export declare const sanitized_page_location: (href?: string) => string;
 export declare const PUBLIC_FORM_RESTART_URL_KEY = "ts_form_restart_url";
 export declare const LEGACY_PUBLIC_FORM_RESTART_URL_KEY = "ts_form_url";
 export declare const PUBLIC_FORM_INTAKE_URL_PARAMS: readonly string[];

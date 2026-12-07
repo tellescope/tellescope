@@ -300,6 +300,21 @@ export const build_portal_link_string: ToTemplateString<{ page: string, displayN
 
 export const to_absolute_url = (link : string) => link.startsWith('http') ? link : '//' + link // ensure absolute url
 
+/**
+ * An absolute `https://` URL with a non-empty host. Shared by {@link is_https_embed_url} and the
+ * iframe `src` check in {@link sanitize_user_html_with_iframes}.
+ */
+export const HTTPS_EMBED_URL_PATTERN = /^https:\/\/[^\s/?#\\]+/i
+
+/**
+ * Whether `url` may be used as the address of an embedded frame or document link: an absolute
+ * `https://` URL with a non-empty host. Tests the exact string — nothing is trimmed or stripped —
+ * so a caller must render the same string it tested.
+ */
+export const is_https_embed_url = (url: unknown): url is string => (
+  typeof url === 'string' && HTTPS_EMBED_URL_PATTERN.test(url)
+)
+
 export const ensure_https_url = (url?: string) => {
   if (!url) return url
   if (url.startsWith('http://') || url.startsWith('https://')) return url
@@ -944,7 +959,7 @@ export const sanitize_user_html_with_iframes = (html: string) => {
         const src = (attribs.src || '').replace(/[\x00-\x20]+/g, '')
         // Absolute https with a non-empty host, only. Dropping `src` hands the element to
         // exclusiveFilter below, which removes it along with its fallback content.
-        if (!/^https:\/\/[^\s/?#\\]+/i.test(src)) return { tagName, attribs: {} }
+        if (!HTTPS_EMBED_URL_PATTERN.test(src)) return { tagName, attribs: {} }
 
         return {
           tagName,
@@ -3267,6 +3282,177 @@ export const append_current_utm_params = (targetURL: string) => {
   };
 
   return targetURL
+}
+
+/**
+ * Removes sign-in credentials (magic-link, invite, reset and SSO codes) from the address bar at startup, so
+ * they are not left in browser history or read off the page URL by analytics and tag-manager scripts. Each
+ * app's main.tsx calls scrub_url_credentials before the first render; components then read a removed value
+ * with get_captured_url_param instead of the live URL.
+ */
+export type URLCredentialRule = {
+  // query parameters removed from the address bar, matched by exact key
+  params: readonly string[],
+  // app-relative paths the rule applies to (base path removed; case and a trailing slash are ignored, as React
+  // Router ignores them). Omitted: every path
+  paths?: readonly string[],
+  // the rule is skipped when the full address contains one of these (the same check AppSplitter makes)
+  unlessHrefIncludes?: readonly string[],
+}
+
+// a portal magic link signs the patient in; the video join link bundle keeps its own token, as it holds no
+// session to fall back on after a reload
+export const PORTAL_URL_CREDENTIAL_RULES: readonly URLCredentialRule[] = [
+  { params: ['token'], unlessHrefIncludes: ['/video/joinlink'] },
+]
+
+export const WEBAPP_URL_CREDENTIAL_RULES: readonly URLCredentialRule[] = [
+  { params: ['inviteCode', 'email', 'code'], paths: ['/register', '/verify-email'] },
+  { params: ['resetToken'], paths: ['/reset-password'] },
+  { params: ['token'], paths: ['/complete-sso'] },
+]
+
+type URLCredentialConfig = { rules: readonly URLCredentialRule[], basePath?: string }
+
+let url_credential_config: URLCredentialConfig | undefined = undefined
+// the values removed, the address (path + query) the page was left on once they were removed, and the id stamped
+// on that history entry
+let captured_url_credentials: { landing: string, entry: string, values: Record<string, string> } | undefined = undefined
+
+// Stamped into history.state of the entry the credentials were removed from. React Router's history keeps the
+// existing state when it initializes that entry, and every in-app navigation (push or replace) writes a fresh
+// state, so the stamp marks that one entry: Back returns to it, a link to the same address does not.
+const CAPTURED_URL_CREDENTIALS_STATE_KEY = 'tellescopeCapturedUrlCredentials'
+let captured_url_credentials_count = 0
+
+const normalize_app_path = (pathname: string, basePath='') => {
+  const base = basePath.replace(/\/+$/, '').toLowerCase()
+  let path = pathname.toLowerCase()
+  if (base && (path === base || path.startsWith(base + '/'))) {
+    path = path.substring(base.length)
+  }
+  path = path.replace(/\/+$/, '')
+  return path || '/'
+}
+
+const credential_params_for = (href: string, { rules, basePath }: URLCredentialConfig) => {
+  const url = new URL(href)
+  const path = normalize_app_path(url.pathname, basePath)
+
+  const params = new Set<string>()
+  for (const rule of rules) {
+    if (rule.unlessHrefIncludes?.find(s => href.includes(s))) continue
+    if (rule.paths && !rule.paths.find(p => normalize_app_path(p) === path)) continue
+
+    rule.params.forEach(p => params.add(p))
+  }
+  return params
+}
+
+const decode_query_component = (s: string) => {
+  try {
+    return decodeURIComponent(s.replace(/\+/g, ' '))
+  } catch(err) {
+    return s
+  }
+}
+
+/**
+ * Removes the given parameters from a query string ('?a=1&b=2'), leaving every other parameter byte-for-byte as
+ * it was (URLSearchParams would re-encode them). Keys are compared decoded, as URLSearchParams compares them.
+ */
+export const remove_query_params = (search: string, keys: ReadonlySet<string>) => {
+  const pairs = search.replace(/^\?/, '').split('&')
+  const kept = pairs.filter(pair => pair && !keys.has(decode_query_component(pair.split('=')[0])))
+  return kept.length ? `?${kept.join('&')}` : ''
+}
+
+const current_landing = () => window.location.pathname + window.location.search
+
+/**
+ * Removes the credential parameters the rules name for the current address with history.replaceState (the
+ * path and hash are untouched) and keeps their values for get_captured_url_param. The first call registers the
+ * rules; later calls without arguments re-apply them, and are a no-op when nothing is left to remove.
+ */
+export const scrub_url_credentials = (config?: URLCredentialConfig) => {
+  if (config) { url_credential_config = config }
+  if (!url_credential_config) return
+  if (typeof window === 'undefined') return
+
+  try {
+    const href = window.location.href
+    const keys = credential_params_for(href, url_credential_config)
+    if (keys.size === 0) return
+
+    const searchParams = new URLSearchParams(window.location.search)
+    const values: Record<string, string> = {}
+    keys.forEach(key => {
+      const value = searchParams.get(key)
+      if (value !== null) { values[key] = value }
+    })
+    if (object_is_empty(values)) return
+
+    const search = remove_query_params(window.location.search, keys)
+    const entry = `${Date.now()}-${++captured_url_credentials_count}`
+    const state = window.history.state
+    // keep the router's history state (its idx/key) and add the entry stamp; only the address changes
+    window.history.replaceState(
+      { ...(state && typeof state === 'object' ? state : {}), [CAPTURED_URL_CREDENTIALS_STATE_KEY]: entry },
+      '',
+      // absolute, so a path starting with // is not read as a protocol-relative address (which would throw)
+      window.location.origin + window.location.pathname + search + window.location.hash,
+    )
+
+    captured_url_credentials = { landing: current_landing(), entry, values }
+  } catch(err) {
+    console.error(err)
+  }
+}
+
+/**
+ * The value a query parameter had when the page loaded, as if it had never been removed from the address bar.
+ * A removed value is returned only while the page is on the history entry it landed on (including after Back);
+ * after any in-app navigation, even to the same address, this reads the live address, as a URL that still
+ * carried the parameter would have behaved.
+ */
+export const get_captured_url_param = (key: string): string | null => {
+  if (typeof window === 'undefined') return null
+
+  if (
+    captured_url_credentials
+    && Object.prototype.hasOwnProperty.call(captured_url_credentials.values, key)
+    && captured_url_credentials.landing === current_landing()
+    && window.history.state?.[CAPTURED_URL_CREDENTIALS_STATE_KEY] === captured_url_credentials.entry
+  ) {
+    return captured_url_credentials.values[key]
+  }
+  return new URLSearchParams(window.location.search).get(key)
+}
+
+/** Test support: forgets the registered rules and the captured values. */
+export const reset_captured_url_credentials = () => {
+  url_credential_config = undefined
+  captured_url_credentials = undefined
+}
+
+/**
+ * The page address reported to analytics: origin and path, plus the utm_* parameters (prefix matched
+ * case-insensitively, as get_utm_params matches it). Every other parameter and the hash are left out.
+ */
+export const sanitized_page_location = (href=typeof window === 'undefined' ? '' : window.location.href) => {
+  try {
+    const url = new URL(href)
+    const utm = new URLSearchParams()
+    url.searchParams.forEach((value, key) => {
+      if (key.toLowerCase().startsWith('utm_')) {
+        utm.append(key, value)
+      }
+    })
+    const search = utm.toString()
+    return url.origin + url.pathname + (search ? `?${search}` : '')
+  } catch(err) {
+    return ''
+  }
 }
 
 // Restart link for a public form's "Submit Again" button (thanks screen). Saved by the public form page

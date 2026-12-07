@@ -1,4 +1,4 @@
-import { ObjectId, remove_script_tags, sanitize_html, sanitize_user_html } from "@tellescope/utilities"
+import { ObjectId, is_https_embed_url, remove_script_tags, sanitize_html, sanitize_user_html } from "@tellescope/utilities"
 
 import {
   CUD as CUDType,
@@ -1775,6 +1775,35 @@ export const urlValidator: ValidatorDefinition<string> = {
     { ...options, listOf: false }
   ),
   getExample: () => '"https://www.tellescope.com"',
+  getType: getTypeString,
+}
+
+export const HTTPS_LINK_ERROR_MESSAGE = 'Link must be an https:// URL'
+
+// The address of an embedded frame or document link: trimmed and stored trimmed, then it must be an
+// absolute https:// URL (is_https_embed_url). An empty value is allowed.
+const validate_https_embed_link = (s: any) => {
+  if (typeof s !== 'string') throw new Error(HTTPS_LINK_ERROR_MESSAGE)
+
+  const trimmed = s.trim()
+  if (!is_https_embed_url(trimmed)) throw new Error(HTTPS_LINK_ERROR_MESSAGE)
+
+  return trimmed
+}
+export const httpsEmbedLinkValidatorEmptyOkay: ValidatorDefinition<string> = {
+  validate: (options={}) => build_validator(
+    validate_https_embed_link,
+    { ...options, maxLength: 5000, listOf: false, emptyStringOk: true }
+  ),
+  getExample: () => 'https://www.tellescope.com',
+  getType: getTypeString,
+}
+export const httpsEmbedLinkValidatorOptional: ValidatorDefinition<string> = {
+  validate: (options={}) => build_validator(
+    validate_https_embed_link,
+    { ...options, maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }
+  ),
+  getExample: () => 'https://www.tellescope.com',
   getType: getTypeString,
 }
 
@@ -5044,7 +5073,7 @@ export const formFieldOptionsValidator = objectValidator<FormFieldOptions>({
   productIds: listOfStringsValidatorOptionalOrEmptyOk,
   chargeImmediately: booleanValidatorOptional,
   saveCardOnFile: booleanValidatorOptional,
-  signatureUrl: stringValidator5000Optional,
+  signatureUrl: httpsEmbedLinkValidatorOptional,
   maxLength: numberValidatorOptional,
   minLength: numberValidatorOptional,
   repeat: booleanValidatorOptional,
@@ -5155,7 +5184,7 @@ export const blockStyleValidator = objectValidator({
   textColor: stringValidatorOptional,
 }, { isOptional: true, emptyOk: true })
 
-export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K } } >({
+const blockUnionValidator = orValidator<{ [K in BlockType]: Block & { type: K } } >({
   h1: objectValidator<BlockContentH1>({
     type: exactMatchValidator(['h1']),
     info: objectValidator<BlockContentH1['info']>({
@@ -5187,7 +5216,7 @@ export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K 
   image: objectValidator<BlockContentImage>({
     type: exactMatchValidator(['image']),
     info: objectValidator<BlockContentImage['info']>({
-      link: stringValidator5000EmptyOkay,
+      link: httpsEmbedLinkValidatorEmptyOkay,
       name: stringValidatorOptional,
       alt: stringValidatorOptional,
       height: numberValidatorOptional,
@@ -5200,7 +5229,7 @@ export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K 
   pdf: objectValidator<BlockContentPDF>({
     type: exactMatchValidator(['pdf']),
     info: objectValidator<BlockContentPDF['info']>({
-      link: stringValidator5000EmptyOkay,
+      link: httpsEmbedLinkValidatorEmptyOkay,
       name: stringValidatorOptional,
       alt: stringValidatorOptional,
       height: numberValidatorOptional,
@@ -5213,7 +5242,7 @@ export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K 
   youtube: objectValidator<BlockContentYoutube>({
     type: exactMatchValidator(['youtube']),
     info: objectValidator<BlockContentYoutube['info']>({
-      link: stringValidator5000EmptyOkay,
+      link: httpsEmbedLinkValidatorEmptyOkay,
       name: stringValidatorOptional,
       alt: stringValidatorOptional,
       height: numberValidatorOptional,
@@ -5226,7 +5255,7 @@ export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K 
   iframe: objectValidator<BlockContentIFrame>({
     type: exactMatchValidator(['iframe']),
     info: objectValidator<BlockContentIFrame['info']>({
-      link: stringValidator5000EmptyOkay,
+      link: httpsEmbedLinkValidatorEmptyOkay,
       name: stringValidatorOptional,
       alt: stringValidatorOptional,
       height: numberValidatorOptional,
@@ -5244,6 +5273,28 @@ export const blockValidator = orValidator<{ [K in BlockType]: Block & { type: K 
     style: blockStyleValidator,
   }),
 })
+
+// Block types whose `info.link` is the address of an embedded frame or document
+const HTTPS_LINK_BLOCK_TYPES: BlockType[] = ['image', 'pdf', 'youtube', 'iframe']
+
+// blockUnionValidator tries each block shape and reports only a generic mismatch, so the link rule is
+// checked first here, where its own message can reach the caller.
+export const blockValidator: ValidatorDefinition<Block> = {
+  ...blockUnionValidator,
+  validate: ((o?: any) => {
+    const validate_block = blockUnionValidator.validate(o) as EscapeFunction<Block>
+    return (value: JSONType) => {
+      const block = value as any
+      if (
+        is_object(block) && HTTPS_LINK_BLOCK_TYPES.includes(block.type)
+        && is_object(block.info) && typeof block.info.link === 'string'
+      ) {
+        httpsEmbedLinkValidatorEmptyOkay.validate()(block.info.link)
+      }
+      return validate_block(value)
+    }
+  }) as EscapeBuilder<Block>,
+}
 
 const _BLOCK_TYPES: { [K in BlockType]: any } = {
   h1: '',

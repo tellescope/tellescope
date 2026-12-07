@@ -58,7 +58,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { phoneValidator, is_valid_mm_dd_yyyy } from "@tellescope/validation";
 import { TIMEZONES } from "@tellescope/types-models";
-import { WithTheme, contact_is_valid, useAddGTMTag, useFileUpload, useFormFields, useFormResponses, useResolvedSession, value_is_loaded } from "../index";
+import { WithTheme, contact_is_valid, initialize_sanitized_ga4, useAddGTMTag, useFileUpload, useFormFields, useFormResponses, useResolvedSession, value_is_loaded } from "../index";
 import ReactGA from "react-ga4";
 import isEmail from "validator/lib/isEmail";
 import { MM_DD_YYYY_to_YYYY_MM_DD, TRANSLATION_LANGUAGES, append_current_utm_params, insurance_relationships_for_field, emit_gtm_event, chargebee_answer_is_confirmed, field_can_autoadvance, getLocalTimezone, get_time_values, get_utm_params, languageLabelForCode, mm_dd_yyyy, object_is_empty, replace_form_field_template_values, responses_satisfy_conditions, translationLanguageCodeForLanguage, update_local_storage } from "@tellescope/utilities";
@@ -704,7 +704,7 @@ export var useTellescopeForm = function (_a) {
         if (!ga4measurementId)
             return;
         if (!gaEventRef.current['initialize']) {
-            ReactGA.initialize(ga4measurementId);
+            initialize_sanitized_ga4(ga4measurementId);
             gaEventRef.current['initialize'] = true;
         }
         if (gaEventRef.current[activeField.value.id])

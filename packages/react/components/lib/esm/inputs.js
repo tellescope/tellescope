@@ -58,7 +58,7 @@ var __rest = (this && this.__rest) || function (s, e) {
 };
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useCallback, useContext, useState } from "react";
-import { useDropzone } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
 import { Session, } from "@tellescope/sdk";
 import { Flex, } from "./layout";
 import { 
@@ -76,13 +76,19 @@ export var DefaultDropzoneContent = function (_a) {
                 : file ? "".concat(file.name, " selected!")
                     : label !== null && label !== void 0 ? label : "Select a File" })) })));
 };
+// 5MB: avatars are downloaded in full wherever they are displayed
+export var MAX_AVATAR_FILE_SIZE = 5 * 1024 * 1024;
+export var AVATAR_FILE_TOO_LARGE_MESSAGE = 'Image must be 5MB or smaller';
 export var FileDropzone = function (_a) {
-    var accept = _a.accept, file = _a.file, label = _a.label, style = _a.style, dropzoneStyle = _a.dropzoneStyle, onChange = _a.onChange, _b = _a.DropzoneComponent, DropzoneComponent = _b === void 0 ? DefaultDropzoneContent : _b;
-    var onDrop = useCallback(function (acceptedFiles) {
+    var accept = _a.accept, file = _a.file, label = _a.label, style = _a.style, dropzoneStyle = _a.dropzoneStyle, onChange = _a.onChange, maxSize = _a.maxSize, onReject = _a.onReject, _b = _a.DropzoneComponent, DropzoneComponent = _b === void 0 ? DefaultDropzoneContent : _b;
+    var onDrop = useCallback(function (acceptedFiles, fileRejections) {
         var newFile = acceptedFiles.pop();
-        onChange(newFile);
-    }, [onChange]);
-    var _c = useDropzone({ onDrop: onDrop }), getRootProps = _c.getRootProps, getInputProps = _c.getInputProps, isDragActive = _c.isDragActive;
+        onChange(newFile); // also clears an earlier selection when the new file is rejected
+        if (!newFile && fileRejections.some(function (r) { return r.errors.some(function (e) { return e.code === ErrorCode.FileTooLarge; }); })) {
+            onReject === null || onReject === void 0 ? void 0 : onReject();
+        }
+    }, [onChange, onReject]);
+    var _c = useDropzone({ onDrop: onDrop, maxSize: maxSize }), getRootProps = _c.getRootProps, getInputProps = _c.getInputProps, isDragActive = _c.isDragActive;
     return (_jsxs("div", __assign({}, getRootProps(), { style: style }, { children: [_jsx("input", __assign({}, getInputProps({ multiple: false, accept: accept }))), _jsx(DropzoneComponent, { label: label, isDragActive: isDragActive, file: file, style: dropzoneStyle })] })));
 };
 export var useFileDropzone = function (_a) {
