@@ -111,7 +111,7 @@ export interface List_T<T extends Item, P = {}> extends ListOptions<T, P>, WithH
     reverse?: boolean;
     scrollToBottom?: boolean;
 }
-export declare const List: <T extends Item, P = {}>({ scrollToBottom, items, hoveredColor, notHoveredColor, emptyComponent, render, renderProps, onClick, reverse, style, rowStyle, }: List_T<T, {}> & Styled) => JSX.Element;
+export declare const List: <T extends Item, P = {}>({ scrollToBottom, items, hoveredColor, notHoveredColor, emptyComponent, render, renderProps, onClick, reverse, style, rowStyle, }: List_T<T> & Styled) => JSX.Element;
 export type TitleComponentType = React.JSXElementConstructor<{
     title?: React.ReactNode;
     titleStyle?: React.CSSProperties;
@@ -155,16 +155,16 @@ export interface ScrollingListProps<T extends {
 export declare const ScrollingList: <T extends {
     id: string | number;
 }>({ title, maxHeight, maxWidth, minHeight, titleStyle, items, emptyText, doneLoading, loadMore, Item, renderItem, TitleComponent, titleActionsComponent, style, header, itemContainerStyle, virtualization, loadMoreOptions, initialScrollOffset, scrollRef, }: ScrollingListProps<T> & {
-    noParentScroll?: boolean | undefined;
-    initialScrollOffset?: number | undefined;
+    noParentScroll?: boolean;
+    initialScrollOffset?: number;
 }) => JSX.Element;
 export declare const DraggableList: <T extends {
     id: string | number;
 }>({ title, titleStyle, items: _items, emptyText, Item, TitleComponent, titleActionsComponent, style, noWrap, header, itemContainerStyle, onReorder, virtualization, doneLoading, loadMore, maxWidth, minHeight, maxHeight, loadMoreOptions, }: ScrollingListProps<T> & {
-    onReorder?: ((updated: {
+    onReorder?: (updated: {
         id: string;
         index: number;
-    }[]) => any) | undefined;
+    }[]) => any;
 }) => JSX.Element;
 export {};
 //# sourceMappingURL=layout.d.ts.map

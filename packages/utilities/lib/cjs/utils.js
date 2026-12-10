@@ -1,15 +1,4 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -24,26 +13,6 @@ var __createBinding = (this && this.__createBinding) || (Object.create ? (functi
 var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
-var __rest = (this && this.__rest) || function (s, e) {
-    var t = {};
-    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-        t[p] = s[p];
-    if (s != null && typeof Object.getOwnPropertySymbols === "function")
-        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-                t[p[i]] = s[p[i]];
-        }
-    return t;
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
@@ -51,59 +20,58 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.calculate_days_between_dates = exports.parse_date_string = exports.yyyy_mm_dd_padded = exports.mm_dd_yyyy = exports.yyyy_mm_dd_numeric = exports.yyyy_mm_dd = exports.formatted_date_hh_mm = exports.get_add_to_gcal_link = exports.formatted_date = exports.get_time_values = exports.MONTHS = exports.MONTHS_FULL = exports.sorted_records = exports.wait = exports.findFirstUnansweredField = exports.throwFunction = exports.ensure_https_url = exports.is_https_embed_url = exports.HTTPS_EMBED_URL_PATTERN = exports.to_absolute_url = exports.build_portal_link_string = exports.build_content_link_string = exports.build_shared_file_link_string = exports.build_file_link_string = exports.build_form_group_link_string = exports.build_form_link_string = exports.build_link_string = exports.getTemplatedData = exports.parse_link_template = exports.map_object = exports.format_stripe_subscription_interval = exports.truncate_string = exports.defined_fields = exports.user_is_active = exports.user_display_name = exports.objects_equivalent = exports.to_object_id = exports.url_safe_path = exports.is_whitespace = exports.matching_fields = exports.is_object = exports.filter_object = exports.is_defined = exports.is_truthy = exports.object_is_empty = exports.first_letter_lowercase = exports.first_letter_capitalized = exports.user_is_locked_out = exports.user_is_admin = exports.ObjectId = void 0;
 exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = void 0;
 exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = exports.evaluate_conditional_logic_for_enduser_fields = exports.UPCOMING_EVENT_COUNT_KEY = void 0;
-exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = exports.PUBLIC_FORM_RESTART_URL_KEY = exports.sanitized_page_location = exports.reset_captured_url_credentials = exports.get_captured_url_param = exports.scrub_url_credentials = exports.remove_query_params = exports.WEBAPP_URL_CREDENTIAL_RULES = exports.PORTAL_URL_CREDENTIAL_RULES = exports.append_current_utm_params = void 0;
-exports.constructT2BaseURL = exports.formatDuration = exports.calculateTimeTrackDuration = exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = void 0;
-var types_models_1 = require("@tellescope/types-models");
-var constants_1 = require("@tellescope/constants");
-var sanitize_html_1 = __importDefault(require("sanitize-html"));
-var luxon_1 = require("luxon");
-var objectid_1 = require("./ObjectId/objectid");
+exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.CURRENT_DATE_TEMPLATE = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = exports.PUBLIC_FORM_RESTART_URL_KEY = exports.sanitized_page_location = exports.reset_captured_url_credentials = exports.get_captured_url_param = exports.scrub_url_credentials = exports.remove_query_params = exports.WEBAPP_URL_CREDENTIAL_RULES = exports.PORTAL_URL_CREDENTIAL_RULES = exports.append_current_utm_params = void 0;
+exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = void 0;
+exports.calculateTimeTrackDuration = calculateTimeTrackDuration;
+exports.formatDuration = formatDuration;
+exports.constructT2BaseURL = constructT2BaseURL;
+const types_models_1 = require("@tellescope/types-models");
+const constants_1 = require("@tellescope/constants");
+const sanitize_html_1 = __importDefault(require("sanitize-html"));
+const luxon_1 = require("luxon");
+const objectid_1 = require("./ObjectId/objectid");
 Object.defineProperty(exports, "ObjectId", { enumerable: true, get: function () { return objectid_1.ObjectId; } });
+__exportStar(require("./ai_credits"), exports);
 __exportStar(require("./ai_summary"), exports);
 __exportStar(require("./translation"), exports);
-var user_is_admin = function (u) { var _a; return u.type === 'enduser' ? false : !!((_a = u === null || u === void 0 ? void 0 : u.roles) === null || _a === void 0 ? void 0 : _a.includes(constants_1.ADMIN_ROLE)); };
+const user_is_admin = (u) => { var _a; return u.type === 'enduser' ? false : !!((_a = u === null || u === void 0 ? void 0 : u.roles) === null || _a === void 0 ? void 0 : _a.includes(constants_1.ADMIN_ROLE)); 
+    // lockedOutUntil: -1 => not locked, 0 => locked indefinitely, > 0 => locked until unix time in MS
+    // by default only explicit locks count, mirroring billable-user logic in the /usage endpoint
+    // pass includeFailedLoginAttempts to also count automatic lockout (10+ failed logins), mirroring isAccountAccessible in the API
+};
 exports.user_is_admin = user_is_admin;
 // lockedOutUntil: -1 => not locked, 0 => locked indefinitely, > 0 => locked until unix time in MS
 // by default only explicit locks count, mirroring billable-user logic in the /usage endpoint
 // pass includeFailedLoginAttempts to also count automatic lockout (10+ failed logins), mirroring isAccountAccessible in the API
-var user_is_locked_out = function (u, options) { return ((typeof u.lockedOutUntil === 'number' && (u.lockedOutUntil === 0 || u.lockedOutUntil > Date.now()))
-    || (!!(options === null || options === void 0 ? void 0 : options.includeFailedLoginAttempts) && typeof u.failedLoginAttempts === 'number' && u.failedLoginAttempts >= 10)); };
+const user_is_locked_out = (u, options) => ((typeof u.lockedOutUntil === 'number' && (u.lockedOutUntil === 0 || u.lockedOutUntil > Date.now()))
+    || (!!(options === null || options === void 0 ? void 0 : options.includeFailedLoginAttempts) && typeof u.failedLoginAttempts === 'number' && u.failedLoginAttempts >= 10));
 exports.user_is_locked_out = user_is_locked_out;
-var first_letter_capitalized = function (s) {
-    if (s === void 0) { s = ''; }
-    return s.charAt(0).toUpperCase() + s.slice(1);
-};
+const first_letter_capitalized = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
 exports.first_letter_capitalized = first_letter_capitalized;
-var first_letter_lowercase = function (s) {
-    if (s === void 0) { s = ''; }
-    return s.charAt(0).toLowerCase() + s.slice(1);
-};
+const first_letter_lowercase = (s = '') => s.charAt(0).toLowerCase() + s.slice(1);
 exports.first_letter_lowercase = first_letter_lowercase;
-var object_is_empty = function (o) { return Object.keys(o).length === 0 && o.constructor === Object; };
+const object_is_empty = (o) => Object.keys(o).length === 0 && o.constructor === Object;
 exports.object_is_empty = object_is_empty;
-var is_truthy = function (f) { return !!f; };
+const is_truthy = (f) => !!f;
 exports.is_truthy = is_truthy;
-var is_defined = function (f) { return f !== undefined; };
+const is_defined = (f) => f !== undefined;
 exports.is_defined = is_defined;
-var filter_object = function (o, validator) {
-    if (o === void 0) { o = {}; }
-    if (validator === void 0) { validator = exports.is_defined; }
-    var newObject = {};
-    for (var f in o) {
-        var value = o[f];
+const filter_object = (o = {}, validator = exports.is_defined) => {
+    const newObject = {};
+    for (const f in o) {
+        const value = o[f];
         if (validator(value))
             newObject[f] = value;
     }
     return newObject;
 };
 exports.filter_object = filter_object;
-var is_object = function (obj) { return typeof obj === "object" && obj !== null; };
+const is_object = (obj) => typeof obj === "object" && obj !== null;
 exports.is_object = is_object;
 // fields that are defined and match by equality
-var matching_fields = function (fields, o1, o2) {
-    var matches = {};
-    for (var _i = 0, fields_1 = fields; _i < fields_1.length; _i++) {
-        var k = fields_1[_i];
+const matching_fields = (fields, o1, o2) => {
+    const matches = {};
+    for (const k of fields) {
         if (o1[k] && o1[k] === o2[k]) { // may need deeper equality check for objects
             matches[k] = o1[k];
         }
@@ -111,23 +79,14 @@ var matching_fields = function (fields, o1, o2) {
     return matches;
 };
 exports.matching_fields = matching_fields;
-var WHITE_SPACE_EXP = /^\s*$/;
-var is_whitespace = function (s) {
-    if (s === void 0) { s = ''; }
-    return WHITE_SPACE_EXP.test(s);
-};
+const WHITE_SPACE_EXP = /^\s*$/;
+const is_whitespace = (s = '') => WHITE_SPACE_EXP.test(s);
 exports.is_whitespace = is_whitespace;
-var url_safe_path = function (p) {
-    if (p === void 0) { p = ''; }
-    return p.replace(/_/g, '-');
-};
+const url_safe_path = (p = '') => p.replace(/_/g, '-');
 exports.url_safe_path = url_safe_path;
-var to_object_id = function (s) {
-    if (s === void 0) { s = ''; }
-    return new objectid_1.ObjectId(s);
-};
+const to_object_id = (s = '') => new objectid_1.ObjectId(s);
 exports.to_object_id = to_object_id;
-var objects_equivalent = function (o1, o2) {
+const objects_equivalent = (o1, o2) => {
     if (o1 === null || o2 === null)
         return o1 === o2; // null is base case for typeof === object
     // date case
@@ -139,19 +98,16 @@ var objects_equivalent = function (o1, o2) {
     }
     if (typeof o1 !== "object" || typeof o2 !== 'object')
         return o1 === o2; // base case  
-    var k1 = Object.keys(o1), k2 = Object.keys(o2);
-    for (var _i = 0, k1_1 = k1; _i < k1_1.length; _i++) { // keys must be equal sets
-        var k = k1_1[_i];
+    const k1 = Object.keys(o1), k2 = Object.keys(o2);
+    for (const k of k1) { // keys must be equal sets
         if (!k2.includes(k))
             return false;
     }
-    for (var _a = 0, k2_1 = k2; _a < k2_1.length; _a++) { // keys must be equal sets
-        var k = k2_1[_a];
+    for (const k of k2) { // keys must be equal sets
         if (!k1.includes(k))
             return false;
     }
-    for (var _b = 0, k1_2 = k1; _b < k1_2.length; _b++) { // recurse in case 
-        var k = k1_2[_b];
+    for (const k of k1) { // recurse in case 
         if (!(0, exports.objects_equivalent)(o1[k], o2[k])) {
             return false;
         }
@@ -159,14 +115,14 @@ var objects_equivalent = function (o1, o2) {
     return true;
 };
 exports.objects_equivalent = objects_equivalent;
-var user_display_name = function (user) {
+const user_display_name = (user) => {
     if (!user)
         return '';
-    var fname = user.fname, lname = user.lname, email = user.email, phone = user.phone, id = user.id, displayName = user.displayName, internalDisplayName = user.internalDisplayName;
+    const { fname, lname, email, phone, id, displayName, internalDisplayName } = user;
     if (internalDisplayName)
         return internalDisplayName;
     if (fname && lname)
-        return "".concat(fname, " ").concat(lname);
+        return `${fname} ${lname}`;
     if (fname)
         return fname;
     if (displayName)
@@ -176,21 +132,21 @@ var user_display_name = function (user) {
     if (phone)
         return phone;
     if (id)
-        return "User ".concat(id);
+        return `User ${id}`;
     return '';
 };
 exports.user_display_name = user_display_name;
-var user_is_active = function (user, options) {
+const user_is_active = (user, options) => {
     if (!user)
         return null;
-    var activeThresholdMS = (options === null || options === void 0 ? void 0 : options.activeThresholdMS) || 300000; // 5 minutes
-    var inactiveThresholdMS = (options === null || options === void 0 ? void 0 : options.inactiveThresholdMS) || 1500000; // 15 minutes
+    const activeThresholdMS = (options === null || options === void 0 ? void 0 : options.activeThresholdMS) || 300000; // 5 minutes
+    const inactiveThresholdMS = (options === null || options === void 0 ? void 0 : options.inactiveThresholdMS) || 1500000; // 15 minutes
     if (activeThresholdMS < 0)
         throw new Error('activeThresholdMS must be positive');
     if (inactiveThresholdMS < 0)
         throw new Error('inactiveThresholdMS must be positive');
-    var lastLogout = new Date(user.lastLogout).getTime();
-    var lastActive = new Date(user.lastActive).getTime();
+    const lastLogout = new Date(user.lastLogout).getTime();
+    const lastActive = new Date(user.lastActive).getTime();
     if (lastLogout > lastActive)
         return 'Unavailable';
     if (Date.now() - lastActive < activeThresholdMS)
@@ -200,56 +156,54 @@ var user_is_active = function (user, options) {
     return 'Unavailable';
 };
 exports.user_is_active = user_is_active;
-var defined_fields = function (o) {
-    var filtered = {};
-    for (var field in o) {
+const defined_fields = (o) => {
+    const filtered = {};
+    for (const field in o) {
         if (o[field] !== undefined)
             filtered[field] = o[field];
     }
     return filtered;
 };
 exports.defined_fields = defined_fields;
-var truncate_string = function (s, options) {
+const truncate_string = (s = '', options = {}) => {
     var _a, _b;
-    if (s === void 0) { s = ''; }
-    if (options === void 0) { options = {}; }
     if (typeof s !== 'string')
         return ''; // safeguard
     if (typeof options.length === 'number' && options.length < 0)
         throw new Error("Length must be positive");
-    var showEllipsis = (_a = options.showEllipsis) !== null && _a !== void 0 ? _a : true;
-    var length = (_b = options.length) !== null && _b !== void 0 ? _b : 25;
+    const showEllipsis = (_a = options.showEllipsis) !== null && _a !== void 0 ? _a : true;
+    const length = (_b = options.length) !== null && _b !== void 0 ? _b : 25;
     return (s.substring(0, length) +
         (showEllipsis && s.length > length ? '...' : ''));
 };
 exports.truncate_string = truncate_string;
 // Helper function to format Stripe subscription interval display
-var format_stripe_subscription_interval = function (interval, intervalCount) {
+const format_stripe_subscription_interval = (interval, intervalCount) => {
     if (!interval || !intervalCount)
         return '/month'; // default fallback
     if (intervalCount === 1) {
-        return "/".concat(interval); // "/month", "/week", "/year", "/day"
+        return `/${interval}`; // "/month", "/week", "/year", "/day"
     }
     // Pluralize the interval
-    var pluralInterval = interval === 'day' ? 'days'
+    const pluralInterval = interval === 'day' ? 'days'
         : interval === 'week' ? 'weeks'
             : interval === 'month' ? 'months'
                 : interval === 'year' ? 'years'
                     : interval;
-    return "/".concat(intervalCount, " ").concat(pluralInterval); // "/12 weeks", "/3 months", etc.
+    return `/${intervalCount} ${pluralInterval}`; // "/12 weeks", "/3 months", etc.
 };
 exports.format_stripe_subscription_interval = format_stripe_subscription_interval;
-var map_object = function (object, handler) { return (Object.keys(object).map(function (key) { return handler(key, object[key]); })); };
+const map_object = (object, handler) => (Object.keys(object).map((key) => handler(key, object[key])));
 exports.map_object = map_object;
-var _a = [0, 1, 2, 3], LINK_START = _a[0], LINK_END = _a[1], TEXT_START = _a[2], TEXT_END = _a[3];
-var parse_link_template = function (text, startFrom) {
-    var start = 0;
-    var state = LINK_START;
-    var linkChars = [];
-    var linkTextChars = [];
-    var additionalOpenBraceCount = 0;
-    for (var i = startFrom || 0; i < text.length; i++) {
-        var char = text[i];
+const [LINK_START, LINK_END, TEXT_START, TEXT_END] = [0, 1, 2, 3];
+const parse_link_template = (text, startFrom) => {
+    let start = 0;
+    let state = LINK_START;
+    let linkChars = [];
+    const linkTextChars = [];
+    let additionalOpenBraceCount = 0;
+    for (let i = startFrom || 0; i < text.length; i++) {
+        const char = text[i];
         if (state === LINK_START) {
             if (char === '{') {
                 start = i;
@@ -299,27 +253,24 @@ var parse_link_template = function (text, startFrom) {
     return null;
 };
 exports.parse_link_template = parse_link_template;
-var findTemplateElement = function (text) {
-    var startIndex = text.indexOf('{{');
+const findTemplateElement = (text) => {
+    const startIndex = text.indexOf('{{');
     if (startIndex === -1)
         return undefined;
-    var endIndex = text.indexOf('}}');
+    const endIndex = text.indexOf('}}');
     if (endIndex === -1)
         return undefined;
     // omits start '{{' with +2, endIndex is not inclusive, so it omits last '}}' 
     return text.substring(startIndex + 2, endIndex);
 };
-var getTemplatedData = function (text) {
-    var value = findTemplateElement(text);
-    var badValue = function (reason) {
-        if (reason === void 0) { reason = ''; }
-        throw Error("Unrecognized template field: ".concat(value).concat(reason && " (".concat(reason, ")")));
-    };
+const getTemplatedData = (text) => {
+    const value = findTemplateElement(text);
+    const badValue = (reason = '') => { throw Error(`Unrecognized template field: ${value}${reason && ` (${reason})`}`); };
     if (value === undefined)
         return badValue();
     if (value.startsWith('forms') || value.startsWith('form_groups')) {
-        var _a = value.split('.'), _1 = _a[0], formId = _a[1], _field = _a[2], rest = _a.slice(3);
-        var field = _field + (rest.length
+        const [_, formId, _field, ...rest] = value.split('.');
+        const field = _field + (rest.length
             ? ('.' + rest.join('.'))
             : '');
         if (field.startsWith('link')) {
@@ -328,7 +279,7 @@ var getTemplatedData = function (text) {
         return badValue();
     }
     if (value.startsWith('files')) {
-        var _b = value.split('.'), _2 = _b[0], fileId = _b[1], field = _b[2];
+        const [_, fileId, field] = value.split('.');
         // 'shared-link' is the same link for a recipient who is not the patient; it differs only in how
         // the server treats the patient's MFA and OTP recovery, so it renders identically here
         if (field.startsWith('shared-link')) {
@@ -337,46 +288,46 @@ var getTemplatedData = function (text) {
         if (field.startsWith('link')) {
             return { id: fileId, displayName: field.substring(5) };
         }
-        throw Error("Unrecognized template field: ".concat(value));
+        throw Error(`Unrecognized template field: ${value}`);
     }
     if (value.startsWith('content')) {
-        var _d = value.split('.'), _3 = _d[0], fileId = _d[1], field = _d[2];
+        const [_, fileId, field] = value.split('.');
         if (field.startsWith('link')) {
             return { id: fileId, displayName: field.substring(5) };
         }
-        throw Error("Unrecognized template field: ".concat(value));
+        throw Error(`Unrecognized template field: ${value}`);
     }
     if (value.startsWith('portal.')) {
-        var _e = value.split('.'), _4 = _e[0], action = _e[1], pageWithText = _e[2];
+        const [_, action, pageWithText] = value.split('.');
         if (action.startsWith('link') && pageWithText) {
-            var _f = pageWithText.split(':').map(function (s) { return s.trim(); }), page = _f[0], displayName = _f[1];
+            const [page, displayName] = pageWithText.split(':').map(s => s.trim());
             if (page && displayName) {
-                return { page: page, displayName: displayName };
+                return { page, displayName };
             }
         }
-        throw Error("Unrecognized template field: ".concat(value));
+        throw Error(`Unrecognized template field: ${value}`);
     }
     return badValue();
 };
 exports.getTemplatedData = getTemplatedData;
-var build_link_string = function (d) { return "{".concat(d.url, "}[").concat(d.displayName, "]"); };
+const build_link_string = d => `{${d.url}}[${d.displayName}]`;
 exports.build_link_string = build_link_string;
-var build_form_link_string = function (d) { return "{{forms.".concat(d.id, ".link:").concat(d.displayName, "}}"); };
+const build_form_link_string = d => `{{forms.${d.id}.link:${d.displayName}}}`;
 exports.build_form_link_string = build_form_link_string;
-var build_form_group_link_string = function (d) { return "{{form_groups.".concat(d.id, ".link:").concat(d.displayName, "}}"); };
+const build_form_group_link_string = d => `{{form_groups.${d.id}.link:${d.displayName}}}`;
 exports.build_form_group_link_string = build_form_group_link_string;
-var build_file_link_string = function (d) { return "{{files.".concat(d.id, ".link:").concat(d.displayName, "}}"); };
+const build_file_link_string = d => `{{files.${d.id}.link:${d.displayName}}}`;
 exports.build_file_link_string = build_file_link_string;
 // For sharing a document with someone who is NOT the patient. The session it mints is confined to
 // this one file, skips the organization's MFA requirement (the recipient cannot answer a challenge
 // sent to the patient), and is refused OTP recovery for the same reason.
-var build_shared_file_link_string = function (d) { return "{{files.".concat(d.id, ".shared-link:").concat(d.displayName, "}}"); };
+const build_shared_file_link_string = d => `{{files.${d.id}.shared-link:${d.displayName}}}`;
 exports.build_shared_file_link_string = build_shared_file_link_string;
-var build_content_link_string = function (d) { return "{{content.".concat(d.id, ".link:").concat(d.displayName, "}}"); };
+const build_content_link_string = d => `{{content.${d.id}.link:${d.displayName}}}`;
 exports.build_content_link_string = build_content_link_string;
-var build_portal_link_string = function (d) { return "{{portal.link.".concat(d.page, ":").concat(d.displayName, "}}"); };
+const build_portal_link_string = d => `{{portal.link.${d.page}:${d.displayName}}}`;
 exports.build_portal_link_string = build_portal_link_string;
-var to_absolute_url = function (link) { return link.startsWith('http') ? link : '//' + link; }; // ensure absolute url
+const to_absolute_url = (link) => link.startsWith('http') ? link : '//' + link; // ensure absolute url
 exports.to_absolute_url = to_absolute_url;
 /**
  * An absolute `https://` URL with a non-empty host. Shared by {@link is_https_embed_url} and the
@@ -388,69 +339,59 @@ exports.HTTPS_EMBED_URL_PATTERN = /^https:\/\/[^\s/?#\\]+/i;
  * `https://` URL with a non-empty host. Tests the exact string — nothing is trimmed or stripped —
  * so a caller must render the same string it tested.
  */
-var is_https_embed_url = function (url) { return (typeof url === 'string' && exports.HTTPS_EMBED_URL_PATTERN.test(url)); };
+const is_https_embed_url = (url) => (typeof url === 'string' && exports.HTTPS_EMBED_URL_PATTERN.test(url));
 exports.is_https_embed_url = is_https_embed_url;
-var ensure_https_url = function (url) {
+const ensure_https_url = (url) => {
     if (!url)
         return url;
     if (url.startsWith('http://') || url.startsWith('https://'))
         return url;
-    return "https://".concat(url);
+    return `https://${url}`;
 };
 exports.ensure_https_url = ensure_https_url;
-var throwFunction = function (s) { throw s; };
+const throwFunction = (s) => { throw s; };
 exports.throwFunction = throwFunction;
-var findFirstUnansweredField = function (fields, existingResponses) {
+const findFirstUnansweredField = (fields, existingResponses) => {
     var _a;
     if (!existingResponses || existingResponses.length === 0) {
         return undefined;
     }
     // Create a simple map of field responses for quick lookup
-    var responseMap = new Map(existingResponses.map(function (r) { return [r.fieldId, r]; }));
+    const responseMap = new Map(existingResponses.map(r => [r.fieldId, r]));
     // Find root field
-    var rootField = fields.find(function (f) { return f.previousFields.find(function (p) { return p.type === 'root'; }); });
+    const rootField = fields.find(f => f.previousFields.find((p) => p.type === 'root'));
     if (!rootField)
         return undefined;
     // Traverse fields in order to find first unanswered
-    var visited = new Set();
-    var toProcess = [rootField];
-    var _loop_1 = function () {
-        var currentField = toProcess.shift();
+    const visited = new Set();
+    const toProcess = [rootField];
+    while (toProcess.length > 0) {
+        const currentField = toProcess.shift();
         if (visited.has(currentField.id))
-            return "continue";
+            continue;
         visited.add(currentField.id);
         // Check if this field has a response
-        var response = responseMap.get(currentField.id);
+        const response = responseMap.get(currentField.id);
         if (!response || !((_a = response.answer) === null || _a === void 0 ? void 0 : _a.value)) {
-            return { value: currentField.id };
+            return currentField.id;
         }
         // Add next fields to process
-        var nextFields = fields.filter(function (f) {
-            return f.previousFields.some(function (p) { var _a; return p.type !== 'root' && ((_a = p.info) === null || _a === void 0 ? void 0 : _a.fieldId) === currentField.id; });
-        });
-        toProcess.push.apply(toProcess, nextFields);
-    };
-    while (toProcess.length > 0) {
-        var state_1 = _loop_1();
-        if (typeof state_1 === "object")
-            return state_1.value;
+        const nextFields = fields.filter(f => f.previousFields.some((p) => { var _a; return p.type !== 'root' && ((_a = p.info) === null || _a === void 0 ? void 0 : _a.fieldId) === currentField.id; }));
+        toProcess.push(...nextFields);
     }
     return undefined; // All questions are answered
 };
 exports.findFirstUnansweredField = findFirstUnansweredField;
-var wait = function (f, ms) {
-    if (ms === void 0) { ms = 1000; }
-    return new Promise(function (resolve, reject) {
-        setTimeout(function () { return f ? f.then(resolve).catch(reject) : resolve(); }, ms);
-    });
-};
+const wait = (f, ms = 1000) => new Promise((resolve, reject) => {
+    setTimeout(() => f ? f.then(resolve).catch(reject) : resolve(), ms);
+});
 exports.wait = wait;
-var sorted_records = function (records, options) {
-    return __spreadArray([], records, true).sort(function (_r1, _r2) {
+const sorted_records = (records, options) => {
+    return [...records].sort((_r1, _r2) => {
         var _a, _b;
-        var r1 = (options === null || options === void 0 ? void 0 : options.direction) === 'oldFirst' ? _r2 : _r1;
-        var r2 = (options === null || options === void 0 ? void 0 : options.direction) === 'oldFirst' ? _r1 : _r2;
-        var result = (new Date(r1[(_a = options === null || options === void 0 ? void 0 : options.key) !== null && _a !== void 0 ? _a : 'createdAt']).getTime()
+        const r1 = (options === null || options === void 0 ? void 0 : options.direction) === 'oldFirst' ? _r2 : _r1;
+        const r2 = (options === null || options === void 0 ? void 0 : options.direction) === 'oldFirst' ? _r1 : _r2;
+        const result = (new Date(r1[(_a = options === null || options === void 0 ? void 0 : options.key) !== null && _a !== void 0 ? _a : 'createdAt']).getTime()
             - new Date(r2[(_b = options === null || options === void 0 ? void 0 : options.key) !== null && _b !== void 0 ? _b : 'createdAt']).getTime());
         if ((options === null || options === void 0 ? void 0 : options.reverseIfEqual) && result === 0)
             return -1;
@@ -486,25 +427,25 @@ exports.MONTHS = [
     'Nov',
     'Dec'
 ];
-var get_time_values = function (date, options) {
-    var dayOfMonth = date.getDate();
-    var monthNumber = date.getMonth() + 1;
-    var month = ((options === null || options === void 0 ? void 0 : options.fullMonth) ? exports.MONTHS_FULL : exports.MONTHS)[monthNumber - 1];
-    var hours = date.getHours();
-    var minutesRaw = date.getMinutes();
-    var secondsRaw = date.getSeconds();
-    var seconds = secondsRaw >= 10 ? secondsRaw : "0".concat(secondsRaw);
-    var minutes = minutesRaw >= 10 ? minutesRaw : "0".concat(minutesRaw);
-    var year = date.getFullYear();
-    var amPm = hours < 12 ? 'am' : 'pm';
-    var hoursAmPm = (hours === 0
+const get_time_values = (date, options) => {
+    const dayOfMonth = date.getDate();
+    const monthNumber = date.getMonth() + 1;
+    const month = ((options === null || options === void 0 ? void 0 : options.fullMonth) ? exports.MONTHS_FULL : exports.MONTHS)[monthNumber - 1];
+    const hours = date.getHours();
+    const minutesRaw = date.getMinutes();
+    const secondsRaw = date.getSeconds();
+    const seconds = secondsRaw >= 10 ? secondsRaw : `0${secondsRaw}`;
+    const minutes = minutesRaw >= 10 ? minutesRaw : `0${minutesRaw}`;
+    const year = date.getFullYear();
+    const amPm = hours < 12 ? 'am' : 'pm';
+    const hoursAmPm = (hours === 0
         ? 12
         : hours <= 12 ? hours : hours - 12);
-    return { dayOfMonth: dayOfMonth, monthNumber: monthNumber, month: month, hours: hours, hoursAmPm: hoursAmPm, amPm: amPm, minutes: minutes, year: year, seconds: seconds };
+    return { dayOfMonth, monthNumber, month, hours, hoursAmPm, amPm, minutes, year, seconds };
 };
 exports.get_time_values = get_time_values;
-var formatted_date = function (date) {
-    var _a = (0, exports.get_time_values)(date), dayOfMonth = _a.dayOfMonth, month = _a.month, year = _a.year, hoursAmPm = _a.hoursAmPm, amPm = _a.amPm, minutes = _a.minutes;
+const formatted_date = (date) => {
+    const { dayOfMonth, month, year, hoursAmPm, amPm, minutes } = (0, exports.get_time_values)(date);
     if (isNaN(dayOfMonth)
         || !month
         || isNaN(year)
@@ -513,38 +454,38 @@ var formatted_date = function (date) {
         || (typeof minutes === 'number' && isNaN(minutes))) {
         return '';
     }
-    return "".concat(month, " ").concat(dayOfMonth, " ").concat(year, ", ").concat(hoursAmPm, ":").concat(minutes).concat(amPm);
+    return `${month} ${dayOfMonth} ${year}, ${hoursAmPm}:${minutes}${amPm}`;
 };
 exports.formatted_date = formatted_date;
-var get_add_to_gcal_link = function (event) {
-    var start = luxon_1.DateTime.fromMillis(event.startTimeInMS, { zone: 'UTC' });
-    var end = luxon_1.DateTime.fromMillis(event.startTimeInMS + event.durationInMinutes * 60 * 1000, { zone: 'UTC' });
-    var startString = "".concat(start.toFormat('yyyyLLdd'), "T").concat(start.toFormat('HHmmss'), "Z");
-    var endString = "".concat(end.toFormat('yyyyLLdd'), "T").concat(end.toFormat('HHmmss'), "Z");
-    var description = event.displayDescription || event.description || '';
-    var videoURL = (event.videoURL || event.externalVideoURL || event.healthieZoomJoinURL);
-    return ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=".concat((event.displayTitle || event.title).replaceAll(' ', '+'), "&details=").concat(videoURL || '').concat(videoURL ? '<br/>' : '').concat(description, "&dates=").concat(startString, "/").concat(endString));
+const get_add_to_gcal_link = (event) => {
+    const start = luxon_1.DateTime.fromMillis(event.startTimeInMS, { zone: 'UTC' });
+    const end = luxon_1.DateTime.fromMillis(event.startTimeInMS + event.durationInMinutes * 60 * 1000, { zone: 'UTC' });
+    const startString = `${start.toFormat('yyyyLLdd')}T${start.toFormat('HHmmss')}Z`;
+    const endString = `${end.toFormat('yyyyLLdd')}T${end.toFormat('HHmmss')}Z`;
+    const description = event.displayDescription || event.description || '';
+    const videoURL = (event.videoURL || event.externalVideoURL || event.healthieZoomJoinURL);
+    return (`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${(event.displayTitle || event.title).replaceAll(' ', '+')}&details=${videoURL || ''}${videoURL ? '<br/>' : ''}${description}&dates=${startString}/${endString}`);
 };
 exports.get_add_to_gcal_link = get_add_to_gcal_link;
-var formatted_date_hh_mm = function (date) {
-    var _a = (0, exports.get_time_values)(date), minutes = _a.minutes, hoursAmPm = _a.hoursAmPm, amPm = _a.amPm;
-    return "".concat(hoursAmPm, ":").concat(minutes).concat(amPm);
+const formatted_date_hh_mm = (date) => {
+    const { minutes, hoursAmPm, amPm, } = (0, exports.get_time_values)(date);
+    return `${hoursAmPm}:${minutes}${amPm}`;
 };
 exports.formatted_date_hh_mm = formatted_date_hh_mm;
 /** @deprecated uses month name instead of number */
-var yyyy_mm_dd = function (date) {
-    var _a = (0, exports.get_time_values)(date), dayOfMonth = _a.dayOfMonth, month = _a.month, year = _a.year;
-    return "".concat(year, "-").concat(month, "-").concat(dayOfMonth);
+const yyyy_mm_dd = (date) => {
+    const { dayOfMonth, month, year } = (0, exports.get_time_values)(date);
+    return `${year}-${month}-${dayOfMonth}`;
 };
 exports.yyyy_mm_dd = yyyy_mm_dd;
-var yyyy_mm_dd_numeric = function (date) {
-    var _a = (0, exports.get_time_values)(date), dayOfMonth = _a.dayOfMonth, monthNumber = _a.monthNumber, year = _a.year;
-    return "".concat(year, "-").concat(monthNumber, "-").concat(dayOfMonth);
+const yyyy_mm_dd_numeric = (date) => {
+    const { dayOfMonth, monthNumber, year } = (0, exports.get_time_values)(date);
+    return `${year}-${monthNumber}-${dayOfMonth}`;
 };
 exports.yyyy_mm_dd_numeric = yyyy_mm_dd_numeric;
-var mm_dd_yyyy = function (date) {
-    var _a = (0, exports.get_time_values)(date), dayOfMonth = _a.dayOfMonth, monthNumber = _a.monthNumber, year = _a.year;
-    return "".concat(monthNumber < 10 ? '0' : '').concat(monthNumber, "-").concat(dayOfMonth < 10 ? '0' : '').concat(dayOfMonth, "-").concat(year);
+const mm_dd_yyyy = (date) => {
+    const { dayOfMonth, monthNumber, year } = (0, exports.get_time_values)(date);
+    return `${monthNumber < 10 ? '0' : ''}${monthNumber}-${dayOfMonth < 10 ? '0' : ''}${dayOfMonth}-${year}`;
 };
 exports.mm_dd_yyyy = mm_dd_yyyy;
 /**
@@ -556,9 +497,9 @@ exports.mm_dd_yyyy = mm_dd_yyyy;
  * and — also like them — an invalid Date formats as `NaN-NaN-NaN` rather than being rejected, so parse
  * and check a stored date string (see `parse_date_string`) before handing it here.
  */
-var yyyy_mm_dd_padded = function (date) {
-    var _a = (0, exports.get_time_values)(date), dayOfMonth = _a.dayOfMonth, monthNumber = _a.monthNumber, year = _a.year;
-    return "".concat(year, "-").concat(monthNumber < 10 ? '0' : '').concat(monthNumber, "-").concat(dayOfMonth < 10 ? '0' : '').concat(dayOfMonth);
+const yyyy_mm_dd_padded = (date) => {
+    const { dayOfMonth, monthNumber, year } = (0, exports.get_time_values)(date);
+    return `${year}-${monthNumber < 10 ? '0' : ''}${monthNumber}-${dayOfMonth < 10 ? '0' : ''}${dayOfMonth}`;
 };
 exports.yyyy_mm_dd_padded = yyyy_mm_dd_padded;
 /**
@@ -570,18 +511,18 @@ exports.yyyy_mm_dd_padded = yyyy_mm_dd_padded;
  *   - MM-DD-YYYY: "01-15-2024"
  * @returns Luxon DateTime object or null if parsing fails
  */
-var parse_date_string = function (dateString) {
+const parse_date_string = (dateString) => {
     if (!dateString)
         return null;
     // Try ISO format first (with or without time)
-    var parsed = luxon_1.DateTime.fromISO(dateString, { zone: 'utc' });
+    let parsed = luxon_1.DateTime.fromISO(dateString, { zone: 'utc' });
     if (parsed.isValid) {
         return parsed;
     }
     // Try MM-DD-YYYY format (common in US date entry)
     if (constants_1.MM_DD_YYYY_REGEX.test(dateString)) {
-        var _a = dateString.split('-').map(Number), month = _a[0], day = _a[1], year = _a[2];
-        parsed = luxon_1.DateTime.fromObject({ year: year, month: month, day: day }, { zone: 'utc' });
+        const [month, day, year] = dateString.split('-').map(Number);
+        parsed = luxon_1.DateTime.fromObject({ year, month, day }, { zone: 'utc' });
         if (parsed.isValid) {
             return parsed;
         }
@@ -597,23 +538,23 @@ exports.parse_date_string = parse_date_string;
  * @returns Number of days between the two dates (absolute value, rounded down)
  * @throws Error if either date cannot be parsed
  */
-var calculate_days_between_dates = function (date1, date2) {
+const calculate_days_between_dates = (date1, date2) => {
     // Handle $now special case - use current UTC time
-    var d1 = date1 === '$now'
+    const d1 = date1 === '$now'
         ? luxon_1.DateTime.utc()
         : (date1 instanceof Date ? luxon_1.DateTime.fromJSDate(date1, { zone: 'utc' }) : (0, exports.parse_date_string)(date1));
-    var d2 = date2 === '$now'
+    const d2 = date2 === '$now'
         ? luxon_1.DateTime.utc()
         : (date2 instanceof Date ? luxon_1.DateTime.fromJSDate(date2, { zone: 'utc' }) : (0, exports.parse_date_string)(date2));
     if (!d1 || !d1.isValid) {
-        throw new Error("Invalid date1: ".concat(date1));
+        throw new Error(`Invalid date1: ${date1}`);
     }
     if (!d2 || !d2.isValid) {
-        throw new Error("Invalid date2: ".concat(date2));
+        throw new Error(`Invalid date2: ${date2}`);
     }
     // Use Luxon's diff method to get the difference in days
     // startOf('day') ensures we're comparing dates at midnight UTC, avoiding partial day issues
-    var diff = d2.startOf('day').diff(d1.startOf('day'), 'days');
+    const diff = d2.startOf('day').diff(d1.startOf('day'), 'days');
     return Math.floor(Math.abs(diff.days));
 };
 exports.calculate_days_between_dates = calculate_days_between_dates;
@@ -626,7 +567,7 @@ exports.calculate_days_between_dates = calculate_days_between_dates;
  * @param enduserFields - Object containing enduser custom fields
  * @returns Resolved date value as a string
  */
-var resolve_date_value = function (dateRef, enduserFields) {
+const resolve_date_value = (dateRef, enduserFields) => {
     // Handle $now special case
     if (dateRef === '$now') {
         return '$now';
@@ -648,9 +589,9 @@ exports.resolve_date_value = resolve_date_value;
  * @returns Number of days between the two dates (absolute value, rounded down)
  * @throws Error if either date cannot be resolved or parsed
  */
-var calculate_days_between_dates_from_enduser = function (date1Ref, date2Ref, enduserFields) {
-    var date1Value = (0, exports.resolve_date_value)(date1Ref, enduserFields);
-    var date2Value = (0, exports.resolve_date_value)(date2Ref, enduserFields);
+const calculate_days_between_dates_from_enduser = (date1Ref, date2Ref, enduserFields) => {
+    const date1Value = (0, exports.resolve_date_value)(date1Ref, enduserFields);
+    const date2Value = (0, exports.resolve_date_value)(date2Ref, enduserFields);
     return (0, exports.calculate_days_between_dates)(date1Value, date2Value);
 };
 exports.calculate_days_between_dates_from_enduser = calculate_days_between_dates_from_enduser;
@@ -663,37 +604,36 @@ exports.calculate_days_between_dates_from_enduser = calculate_days_between_dates
  * @param silent - If true, suppresses error console logs (useful for testing error cases)
  * @returns Number of days as a number, or empty string if calculation fails
  */
-var calculate_date_difference_for_set_fields = function (dateDifferenceOptions, enduserFields, fieldName, silent) {
-    if (silent === void 0) { silent = false; }
+const calculate_date_difference_for_set_fields = (dateDifferenceOptions, enduserFields, fieldName, silent = false) => {
     try {
         if (!dateDifferenceOptions) {
             if (!silent) {
-                console.error("Date Difference field '".concat(fieldName, "' is missing dateDifferenceOptions"));
+                console.error(`Date Difference field '${fieldName}' is missing dateDifferenceOptions`);
             }
             return '';
         }
-        var daysDifference = (0, exports.calculate_days_between_dates_from_enduser)(dateDifferenceOptions.date1, dateDifferenceOptions.date2, enduserFields);
+        const daysDifference = (0, exports.calculate_days_between_dates_from_enduser)(dateDifferenceOptions.date1, dateDifferenceOptions.date2, enduserFields);
         return daysDifference;
     }
     catch (error) {
         if (!silent) {
-            console.error("Error calculating date difference for field '".concat(fieldName, "':"), error);
+            console.error(`Error calculating date difference for field '${fieldName}':`, error);
         }
         return '';
     }
 };
 exports.calculate_date_difference_for_set_fields = calculate_date_difference_for_set_fields;
-var fullMonth_day_year = function (date) {
-    var _a = (0, exports.get_time_values)(date, { fullMonth: true }), dayOfMonth = _a.dayOfMonth, month = _a.month, year = _a.year;
-    return "".concat(month, " ").concat(dayOfMonth, ", ").concat(year);
+const fullMonth_day_year = (date) => {
+    const { dayOfMonth, month, year } = (0, exports.get_time_values)(date, { fullMonth: true });
+    return `${month} ${dayOfMonth}, ${year}`;
 };
 exports.fullMonth_day_year = fullMonth_day_year;
-var time_for_calendar_event = function (event) {
-    var start = new Date(event.startTimeInMS);
-    var end = new Date(event.startTimeInMS + event.durationInMinutes * 60 * 1000);
-    var _a = (0, exports.get_time_values)(start), hoursAmPm = _a.hoursAmPm, minutes = _a.minutes, amPm = _a.amPm;
-    var _b = (0, exports.get_time_values)(end), hoursEnd = _b.hoursAmPm, minutesEnd = _b.minutes, amPmEnd = _b.amPm;
-    return "".concat(hoursAmPm, ":").concat(minutes).concat(amPm === amPmEnd ? '' : amPm, "-").concat(hoursEnd, ":").concat(minutesEnd).concat(amPmEnd);
+const time_for_calendar_event = (event) => {
+    const start = new Date(event.startTimeInMS);
+    const end = new Date(event.startTimeInMS + event.durationInMinutes * 60 * 1000);
+    const { hoursAmPm, minutes, amPm } = (0, exports.get_time_values)(start);
+    const { hoursAmPm: hoursEnd, minutes: minutesEnd, amPm: amPmEnd } = (0, exports.get_time_values)(end);
+    return `${hoursAmPm}:${minutes}${amPm === amPmEnd ? '' : amPm}-${hoursEnd}:${minutesEnd}${amPmEnd}`;
 };
 exports.time_for_calendar_event = time_for_calendar_event;
 /**
@@ -701,93 +641,97 @@ exports.time_for_calendar_event = time_for_calendar_event;
  * `dangerouslySetInnerHTML`). This helper is retained for the validation/escaping path, where it
  * operates on plain field values and is intentionally minimal so it does not alter their contents.
  */
-var remove_script_tags = function (s) { return s.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, ''); };
+const remove_script_tags = (s) => s.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
 exports.remove_script_tags = remove_script_tags;
-var remove_style_tags = function (s) { return s.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, ''); };
+const remove_style_tags = (s) => s.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '');
 exports.remove_style_tags = remove_style_tags;
-var remove_image_tags = function (s) { return s.replace(/<img[\s\S]*?>/gi, ''); };
+const remove_image_tags = (s) => s.replace(/<img[\s\S]*?>/gi, '');
 exports.remove_image_tags = remove_image_tags;
 // Sanitizes HTML to allow safe hyperlinks and basic text formatting while removing potentially harmful tags
-var sanitize_html_with_links = function (html) {
-    return (0, sanitize_html_1.default)(html, {
-        allowedTags: ['a', 'strong', 'b', 'em', 'i', 'u', 'br', 'p', 'img', 'div', 'span'],
-        allowedAttributes: {
-            'a': ['href', 'target', 'rel', 'style'],
-            'img': ['src', 'alt', 'width', 'height', 'style'],
-            'div': ['style'],
-            'span': ['style'],
-            'p': ['style'],
-            'strong': ['style'],
-            'b': ['style'],
-            'em': ['style'],
-            'i': ['style'],
-            'u': ['style']
-        },
-        // Automatically add security attributes to external links
-        transformTags: {
-            'a': function (tagName, attribs) {
-                var href = attribs.href || '';
-                // Add target="_blank" and security attributes for external links
-                if (href.startsWith('http://') || href.startsWith('https://')) {
-                    return {
-                        tagName: tagName,
-                        attribs: __assign(__assign({}, attribs), { target: '_blank', rel: 'noopener noreferrer' })
-                    };
-                }
-                return { tagName: tagName, attribs: attribs };
+const sanitize_html_with_links = (html) => (0, sanitize_html_1.default)(html, {
+    allowedTags: ['a', 'strong', 'b', 'em', 'i', 'u', 'br', 'p', 'img', 'div', 'span'],
+    allowedAttributes: {
+        'a': ['href', 'target', 'rel', 'style'],
+        'img': ['src', 'alt', 'width', 'height', 'style'],
+        'div': ['style'],
+        'span': ['style'],
+        'p': ['style'],
+        'strong': ['style'],
+        'b': ['style'],
+        'em': ['style'],
+        'i': ['style'],
+        'u': ['style']
+    },
+    // Automatically add security attributes to external links
+    transformTags: {
+        'a': (tagName, attribs) => {
+            const href = attribs.href || '';
+            // Add target="_blank" and security attributes for external links
+            if (href.startsWith('http://') || href.startsWith('https://')) {
+                return {
+                    tagName,
+                    attribs: {
+                        ...attribs,
+                        target: '_blank',
+                        rel: 'noopener noreferrer'
+                    }
+                };
             }
-        },
-        // Allow only safe protocols for images
-        allowedSchemesByTag: {
-            img: ['http', 'https', 'data']
+            return { tagName, attribs };
         }
-    });
-};
+    },
+    // Allow only safe protocols for images
+    allowedSchemesByTag: {
+        img: ['http', 'https', 'data']
+    }
+});
 exports.sanitize_html_with_links = sanitize_html_with_links;
 // Sanitizes HTML for CMS content - allows rich formatting while blocking XSS attacks
 // More permissive than sanitize_html_with_links to support headers, lists, tables, etc.
-var sanitize_html_for_cms = function (html) {
-    return (0, sanitize_html_1.default)(html, {
-        allowedTags: [
-            'a', 'strong', 'b', 'em', 'i', 'u', 'br', 'p', 'img', 'div', 'span',
-            'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-            'ul', 'ol', 'li',
-            'table', 'thead', 'tbody', 'tr', 'td', 'th',
-            'blockquote', 'code', 'pre',
-            'hr',
-        ],
-        allowedAttributes: {
-            'a': ['href', 'target', 'rel', 'style'],
-            'img': ['src', 'alt', 'width', 'height', 'style'],
-            'div': ['style', 'class'],
-            'span': ['style', 'class'],
-            'p': ['style', 'class'],
-            'table': ['style', 'class'],
-            'td': ['style', 'colspan', 'rowspan'],
-            'th': ['style', 'colspan', 'rowspan'],
-            'h1': ['style'], 'h2': ['style'], 'h3': ['style'],
-            'h4': ['style'], 'h5': ['style'], 'h6': ['style'],
-            'ul': ['style'], 'ol': ['style'], 'li': ['style'],
-            'blockquote': ['style'], 'code': ['style'], 'pre': ['style'],
-        },
-        transformTags: {
-            'a': function (tagName, attribs) {
-                var href = attribs.href || '';
-                if (href.startsWith('http://') || href.startsWith('https://')) {
-                    return {
-                        tagName: tagName,
-                        attribs: __assign(__assign({}, attribs), { target: '_blank', rel: 'noopener noreferrer' })
-                    };
-                }
-                return { tagName: tagName, attribs: attribs };
+const sanitize_html_for_cms = (html) => (0, sanitize_html_1.default)(html, {
+    allowedTags: [
+        'a', 'strong', 'b', 'em', 'i', 'u', 'br', 'p', 'img', 'div', 'span',
+        'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'ul', 'ol', 'li',
+        'table', 'thead', 'tbody', 'tr', 'td', 'th',
+        'blockquote', 'code', 'pre',
+        'hr',
+    ],
+    allowedAttributes: {
+        'a': ['href', 'target', 'rel', 'style'],
+        'img': ['src', 'alt', 'width', 'height', 'style'],
+        'div': ['style', 'class'],
+        'span': ['style', 'class'],
+        'p': ['style', 'class'],
+        'table': ['style', 'class'],
+        'td': ['style', 'colspan', 'rowspan'],
+        'th': ['style', 'colspan', 'rowspan'],
+        'h1': ['style'], 'h2': ['style'], 'h3': ['style'],
+        'h4': ['style'], 'h5': ['style'], 'h6': ['style'],
+        'ul': ['style'], 'ol': ['style'], 'li': ['style'],
+        'blockquote': ['style'], 'code': ['style'], 'pre': ['style'],
+    },
+    transformTags: {
+        'a': (tagName, attribs) => {
+            const href = attribs.href || '';
+            if (href.startsWith('http://') || href.startsWith('https://')) {
+                return {
+                    tagName,
+                    attribs: {
+                        ...attribs,
+                        target: '_blank',
+                        rel: 'noopener noreferrer'
+                    }
+                };
             }
-        },
-        allowedSchemesByTag: {
-            img: ['http', 'https', 'data'],
-            a: ['http', 'https', 'mailto', 'tel']
+            return { tagName, attribs };
         }
-    });
-};
+    },
+    allowedSchemesByTag: {
+        img: ['http', 'https', 'data'],
+        a: ['http', 'https', 'mailto', 'tel']
+    }
+});
 exports.sanitize_html_for_cms = sanitize_html_for_cms;
 /**
  * Canonical sanitizer for HTML that will be rendered (e.g. via `dangerouslySetInnerHTML`):
@@ -800,7 +744,7 @@ exports.sanitize_html_for_cms = sanitize_html_for_cms;
  * If a specific surface needs embeds (e.g. YouTube), add `iframe` with `allowedIframeHostnames`
  * for that surface rather than loosening this shared function.
  */
-var sanitize_user_html = function (html) {
+const sanitize_user_html = (html) => {
     if (typeof html !== 'string' || !html)
         return '';
     return (0, sanitize_html_1.default)(html, {
@@ -858,12 +802,12 @@ var sanitize_user_html = function (html) {
         allowProtocolRelative: true,
         // Harden external links against reverse-tabnabbing.
         transformTags: {
-            a: function (tagName, attribs) {
-                var href = attribs.href || '';
+            a: (tagName, attribs) => {
+                const href = attribs.href || '';
                 if (href.startsWith('http://') || href.startsWith('https://')) {
-                    return { tagName: tagName, attribs: __assign(__assign({}, attribs), { target: '_blank', rel: 'noopener noreferrer' }) };
+                    return { tagName, attribs: { ...attribs, target: '_blank', rel: 'noopener noreferrer' } };
                 }
-                return { tagName: tagName, attribs: attribs };
+                return { tagName, attribs };
             },
         },
     });
@@ -922,7 +866,7 @@ exports.DEFAULT_IFRAME_SANDBOX = 'allow-scripts allow-same-origin allow-forms al
  * Current callers: the live form's field description (`Forms/forms.tsx`, `Forms/forms.v2.tsx`).
  * The read-only submitted-response views intentionally stay on `sanitize_user_html`.
  */
-var sanitize_user_html_with_iframes = function (html) {
+const sanitize_user_html_with_iframes = (html) => {
     if (typeof html !== 'string' || !html)
         return '';
     return (0, sanitize_html_1.default)(html, {
@@ -989,33 +933,37 @@ var sanitize_user_html_with_iframes = function (html) {
         allowIframeRelativeUrls: false,
         transformTags: {
             // Harden external links against reverse-tabnabbing.
-            a: function (tagName, attribs) {
-                var href = attribs.href || '';
+            a: (tagName, attribs) => {
+                const href = attribs.href || '';
                 if (href.startsWith('http://') || href.startsWith('https://')) {
-                    return { tagName: tagName, attribs: __assign(__assign({}, attribs), { target: '_blank', rel: 'noopener noreferrer' }) };
+                    return { tagName, attribs: { ...attribs, target: '_blank', rel: 'noopener noreferrer' } };
                 }
-                return { tagName: tagName, attribs: attribs };
+                return { tagName, attribs };
             },
-            iframe: function (tagName, attribs) {
+            iframe: (tagName, attribs) => {
                 var _a;
                 // Strip the characters browsers ignore in URLs, matching sanitize-html's own naughtyHref.
-                var src = (attribs.src || '').replace(/[\x00-\x20]+/g, '');
+                const src = (attribs.src || '').replace(/[\x00-\x20]+/g, '');
                 // Absolute https with a non-empty host, only. Dropping `src` hands the element to
                 // exclusiveFilter below, which removes it along with its fallback content.
                 if (!exports.HTTPS_EMBED_URL_PATTERN.test(src))
-                    return { tagName: tagName, attribs: {} };
+                    return { tagName, attribs: {} };
                 return {
-                    tagName: tagName,
-                    attribs: __assign(__assign({}, attribs), { src: src, 
+                    tagName,
+                    attribs: {
+                        ...attribs,
+                        src,
                         // `??` rather than `||`: sandbox="" is the MOST restrictive value (it grants nothing),
                         // so an explicit empty string must be honored rather than replaced by the default.
-                        sandbox: (_a = attribs.sandbox) !== null && _a !== void 0 ? _a : exports.DEFAULT_IFRAME_SANDBOX, referrerpolicy: attribs.referrerpolicy || 'strict-origin-when-cross-origin' }),
+                        sandbox: (_a = attribs.sandbox) !== null && _a !== void 0 ? _a : exports.DEFAULT_IFRAME_SANDBOX,
+                        referrerpolicy: attribs.referrerpolicy || 'strict-origin-when-cross-origin',
+                    },
                 };
             },
         },
         // Removes src-less iframes AND their fallback content. Returning a non-allowlisted tagName from
         // transformTags does NOT do this — sanitize-html drops the tag but emits the text inside it.
-        exclusiveFilter: function (frame) { return frame.tag === 'iframe' && !frame.attribs.src; },
+        exclusiveFilter: frame => frame.tag === 'iframe' && !frame.attribs.src,
         // sanitize-html >= 2.11 deletes empty non-boolean attributes, and `sandbox` is on its
         // nonBooleanAttributes list. Without this, an author's `sandbox=""` — the MOST restrictive
         // value — is dropped and the frame renders with NO sandbox: strictly more permissive than both
@@ -1033,12 +981,12 @@ var sanitize_user_html_with_iframes = function (html) {
     });
 };
 exports.sanitize_user_html_with_iframes = sanitize_user_html_with_iframes;
-var query_string_for_object = function (query) {
-    var queryString = '';
+const query_string_for_object = (query) => {
+    let queryString = '';
     if (query && !(0, exports.object_is_empty)(query)) {
         queryString = '?';
-        for (var key in query) {
-            queryString += "".concat(key, "=").concat(query[key], "&");
+        for (const key in query) {
+            queryString += `${key}=${query[key]}&`;
         }
     }
     return queryString;
@@ -1049,67 +997,59 @@ exports.STAGING_API_URL = 'https://staging-api.tellescope.com';
 exports.TEST_API_URL = "http://localhost:8080";
 /** True for a page served from localhost or 127.0.0.1 on any port: a local dev server, or a parallel
  *  "slot" checkout on non-default ports. Safe outside a browser (React Native). */
-var isLocalDevOrigin = function () { return (typeof window !== 'undefined' && !!window.location
-    && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)); };
+const isLocalDevOrigin = () => (typeof window !== 'undefined' && !!window.location
+    && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname));
 exports.isLocalDevOrigin = isLocalDevOrigin;
 // Local overrides, set once by each app's entry point from its Vite env (VITE_TELLESCOPE_HOST and, for
 // the webapp, VITE_TELLESCOPE_PORTAL_URL). Library code cannot read import.meta.env itself because it
 // is also compiled to CommonJS for Node consumers. Unset (the default) leaves every helper below
 // exactly as before.
-var localApiURL;
-var localPortalURL;
-var setLocalApiURL = function (url) { localApiURL = url || undefined; };
+let localApiURL;
+let localPortalURL;
+const setLocalApiURL = (url) => { localApiURL = url || undefined; };
 exports.setLocalApiURL = setLocalApiURL;
-var setLocalPortalURL = function (url) { localPortalURL = url || undefined; };
+const setLocalPortalURL = (url) => { localPortalURL = url || undefined; };
 exports.setLocalPortalURL = setLocalPortalURL;
-var getEnvironment = function () { return (window.location.origin.includes('staging')
+const getEnvironment = () => (window.location.origin.includes('staging')
     ? 'staging'
     : (window.location.origin.includes('localhost:') || window.location.origin.includes('127.0.0.1:')) // don't check for Tellescope, may be hosted on a custom URL
         ? 'test'
-        : 'prod'); };
+        : 'prod');
 exports.getEnvironment = getEnvironment;
-var getApiURL = function () { return (window.location.origin.includes('staging')
+const getApiURL = () => (window.location.origin.includes('staging')
     ? exports.STAGING_API_URL
     : (window.location.origin.includes('localhost:') || window.location.origin.includes('127.0.0.1:')) // don't check for Tellescope, may be hosted on a custom URL
         ? (localApiURL || exports.TEST_API_URL) // a slot's API when the app set it; the default local API otherwise
-        : exports.PROD_API_URL); };
+        : exports.PROD_API_URL);
 exports.getApiURL = getApiURL;
-var PUBLIC_ASSET_BUCKET = "tellescope-public-files";
-var getBuiltInPublicFileName = function (_a) {
-    var _b;
-    var name = _a.name, organizationIds = _a.organizationIds;
-    return ("".concat(name).concat((_b = organizationIds === null || organizationIds === void 0 ? void 0 : organizationIds[organizationIds.length - 1]) !== null && _b !== void 0 ? _b : ''));
+const PUBLIC_ASSET_BUCKET = "tellescope-public-files";
+const getBuiltInPublicFileName = ({ name, organizationIds }) => {
+    var _a;
+    return (`${name}${(_a = organizationIds === null || organizationIds === void 0 ? void 0 : organizationIds[organizationIds.length - 1]) !== null && _a !== void 0 ? _a : ''}`);
 };
 exports.getBuiltInPublicFileName = getBuiltInPublicFileName;
-var getOrgnizationLogoURL = function (_a) {
-    var organizationIds = _a.organizationIds, id = _a.id, businessId = _a.businessId, logoVersion = _a.logoVersion, args = __rest(_a, ["organizationIds", "id", "businessId", "logoVersion"]);
-    return ((0, exports.getPublicFileURL)(__assign(__assign({}, args), { version: logoVersion, businessId: businessId !== null && businessId !== void 0 ? businessId : id, name: (0, exports.getBuiltInPublicFileName)({ organizationIds: organizationIds, name: 'logo' }) })));
-};
+const getOrgnizationLogoURL = ({ organizationIds, id, businessId, logoVersion, ...args }) => ((0, exports.getPublicFileURL)({ ...args, version: logoVersion, businessId: businessId !== null && businessId !== void 0 ? businessId : id, name: (0, exports.getBuiltInPublicFileName)({ organizationIds, name: 'logo' }) }));
 exports.getOrgnizationLogoURL = getOrgnizationLogoURL;
-var getOrgnizationFaviconURL = function (_a) {
-    var organizationIds = _a.organizationIds, businessId = _a.businessId, id = _a.id, faviconVersion = _a.faviconVersion, args = __rest(_a, ["organizationIds", "businessId", "id", "faviconVersion"]);
-    return ((0, exports.getPublicFileURL)(__assign(__assign({}, args), { version: faviconVersion, businessId: businessId !== null && businessId !== void 0 ? businessId : id, name: (0, exports.getBuiltInPublicFileName)({ organizationIds: organizationIds, name: 'favicon' }) })));
-};
+const getOrgnizationFaviconURL = ({ organizationIds, businessId, id, faviconVersion, ...args }) => ((0, exports.getPublicFileURL)({ ...args, version: faviconVersion, businessId: businessId !== null && businessId !== void 0 ? businessId : id, name: (0, exports.getBuiltInPublicFileName)({ organizationIds, name: 'favicon' }) }));
 exports.getOrgnizationFaviconURL = getOrgnizationFaviconURL;
-var getPublicFileURL = function (_a) {
-    var businessId = _a.businessId, name = _a.name, version = _a.version, apiURL = _a.apiURL;
-    var api = apiURL || (0, exports.getApiURL)();
-    var ENV_PREFIX = api === exports.PROD_API_URL ? "prod"
+const getPublicFileURL = ({ businessId, name, version, apiURL }) => {
+    const api = apiURL || (0, exports.getApiURL)();
+    const ENV_PREFIX = api === exports.PROD_API_URL ? "prod"
         : api === exports.STAGING_API_URL ? "staging"
             : "test";
-    return "https://".concat(PUBLIC_ASSET_BUCKET, ".s3.amazonaws.com/").concat(ENV_PREFIX, "/").concat(businessId, "/").concat(name, "?version=").concat(version !== null && version !== void 0 ? version : 0);
+    return `https://${PUBLIC_ASSET_BUCKET}.s3.amazonaws.com/${ENV_PREFIX}/${businessId}/${name}?version=${version !== null && version !== void 0 ? version : 0}`;
 };
 exports.getPublicFileURL = getPublicFileURL;
-var getDefaultPortalURL = function (_a) {
-    var subdomain = _a.subdomain;
-    var api = (0, exports.getApiURL)();
+const getDefaultPortalURL = ({ subdomain }) => {
+    const api = (0, exports.getApiURL)();
     if ((0, exports.getEnvironment)() === 'test')
-        return localPortalURL || "http://localhost:3030"; // local checkout (main or slot)
-    return ("https://".concat(subdomain, ".").concat(api === exports.PROD_API_URL ? 'portal' : 'staging-portal', ".tellescope.com"));
+        return localPortalURL || `http://localhost:3030`; // local checkout (main or slot)
+    return (`https://${subdomain}.${api === exports.PROD_API_URL ? 'portal' : 'staging-portal'}.tellescope.com`);
 };
 exports.getDefaultPortalURL = getDefaultPortalURL;
-var matches_organization = function (value, orgInfo) {
-    var _a, _b, _d, _e;
+const matches_organization = (value, orgInfo) => {
+    var _a, _b;
+    var _d, _e;
     // case of organization model itself where businessId isn't necessarily set
     if (value.id === (orgInfo === null || orgInfo === void 0 ? void 0 : orgInfo.businessId) && !(orgInfo === null || orgInfo === void 0 ? void 0 : orgInfo.organizationIds))
         return true;
@@ -1118,19 +1058,17 @@ var matches_organization = function (value, orgInfo) {
         return true;
     if ((value === null || value === void 0 ? void 0 : value.businessId) !== (orgInfo === null || orgInfo === void 0 ? void 0 : orgInfo.businessId))
         return false;
-    if (((_b = value === null || value === void 0 ? void 0 : value.organizationIds) !== null && _b !== void 0 ? _b : []).length !== ((_d = orgInfo.organizationIds) !== null && _d !== void 0 ? _d : []).length)
+    if (((_d = value === null || value === void 0 ? void 0 : value.organizationIds) !== null && _d !== void 0 ? _d : []).length !== ((_e = orgInfo.organizationIds) !== null && _e !== void 0 ? _e : []).length)
         return false;
     // since length is same, we need a 1-way match that all organizationIds in orgInfo are found in value.organizationIds
-    var mismatch = (_e = orgInfo.organizationIds) === null || _e === void 0 ? void 0 : _e.find(function (id) { var _a, _b; return !((_b = ((_a = value === null || value === void 0 ? void 0 : value.organizationIds) !== null && _a !== void 0 ? _a : [])) === null || _b === void 0 ? void 0 : _b.includes(id)); });
+    const mismatch = (_b = orgInfo.organizationIds) === null || _b === void 0 ? void 0 : _b.find(id => { var _a; var _b; return !((_a = ((_b = value === null || value === void 0 ? void 0 : value.organizationIds) !== null && _b !== void 0 ? _b : [])) === null || _a === void 0 ? void 0 : _a.includes(id)); });
     if (mismatch)
         return false;
     return true;
 };
 exports.matches_organization = matches_organization;
-var is_suborganization = function (_a) {
-    var parent = _a.parent, child = _a.child;
-    for (var _i = 0, parent_1 = parent; _i < parent_1.length; _i++) {
-        var value = parent_1[_i];
+const is_suborganization = ({ parent, child }) => {
+    for (const value of parent) {
         if (!child.includes(value))
             return false;
     }
@@ -1143,8 +1081,9 @@ exports.is_suborganization = is_suborganization;
 //   .find(sharedIds => 
 //     u.organizationIds?.find(ids => objects_equivalent(sharedIds, ids))
 //   )
-var user_has_record_access = function (user, record) {
-    var _a, _b, _d;
+const user_has_record_access = (user, record) => {
+    var _a;
+    var _b, _d;
     if (user.businessId !== record.businessId)
         return false;
     if (!((_a = user.organizationIds) === null || _a === void 0 ? void 0 : _a.length))
@@ -1154,8 +1093,7 @@ var user_has_record_access = function (user, record) {
             return true;
         }
     }
-    for (var _i = 0, _e = (_d = record.sharedWithOrganizations) !== null && _d !== void 0 ? _d : []; _i < _e.length; _i++) {
-        var organizationIds = _e[_i];
+    for (const organizationIds of (_d = record.sharedWithOrganizations) !== null && _d !== void 0 ? _d : []) {
         // this must be an exact match
         if ((0, exports.objects_equivalent)(organizationIds, user.organizationIds))
             return true;
@@ -1163,10 +1101,11 @@ var user_has_record_access = function (user, record) {
     return false;
 };
 exports.user_has_record_access = user_has_record_access;
-var is_table_input_response = function (v) { return (!!(Array.isArray(v) && Array.isArray(v[0]) && v[0][0].label)); };
+const is_table_input_response = (v) => (!!(Array.isArray(v) && Array.isArray(v[0]) && v[0][0].label));
 exports.is_table_input_response = is_table_input_response;
-var form_response_value_to_string = function (value, options) {
-    var _a, _b, _d, _e, _f, _g;
+const form_response_value_to_string = (value, options) => {
+    var _a, _b, _d, _e, _f;
+    var _g;
     if (value === null || value === undefined)
         return '';
     if (value && typeof value === 'string' && (0, exports.is_checkbox_custom_field_value)(value)) {
@@ -1174,7 +1113,7 @@ var form_response_value_to_string = function (value, options) {
             return value;
         return "✅";
     }
-    var maybeDate = (((options === null || options === void 0 ? void 0 : options.convertISODate) && typeof value === 'string')
+    const maybeDate = (((options === null || options === void 0 ? void 0 : options.convertISODate) && typeof value === 'string')
         ? (0, exports.is_full_iso_string_heuristic)(value)
         : undefined);
     if (maybeDate) {
@@ -1187,10 +1126,10 @@ var form_response_value_to_string = function (value, options) {
         return value;
     if (typeof value === 'number' || typeof value === 'boolean')
         return value.toString();
-    var anyValue = value;
+    const anyValue = value;
     if ((anyValue === null || anyValue === void 0 ? void 0 : anyValue.value) !== 'object' && (anyValue === null || anyValue === void 0 ? void 0 : anyValue.unit)
         && typeof (anyValue === null || anyValue === void 0 ? void 0 : anyValue.value) !== 'object' && typeof (anyValue === null || anyValue === void 0 ? void 0 : anyValue.unit) !== 'object') {
-        return "".concat(anyValue.value, " ").concat(anyValue.unit);
+        return `${anyValue.value} ${anyValue.unit}`;
     }
     if ((anyValue === null || anyValue === void 0 ? void 0 : anyValue.text) && (anyValue === null || anyValue === void 0 ? void 0 : anyValue.recordId))
         return anyValue.text;
@@ -1199,38 +1138,37 @@ var form_response_value_to_string = function (value, options) {
     }
     else if (Array.isArray(anyValue)) {
         // VALUE MAY BE UNDEFINED
-        var value_1 = anyValue[0];
-        if ((value_1 === null || value_1 === void 0 ? void 0 : value_1.text) && (value_1 === null || value_1 === void 0 ? void 0 : value_1.recordId)) { // DatabaseSelect repsonse
-            return (anyValue.map(function (row) { return (row.text || 'No response provided'); }).join(', '));
+        const value = anyValue[0];
+        if ((value === null || value === void 0 ? void 0 : value.text) && (value === null || value === void 0 ? void 0 : value.recordId)) { // DatabaseSelect repsonse
+            return (anyValue.map(row => (row.text || 'No response provided')).join(', '));
         }
         if (Array.isArray(anyValue) && (((_a = anyValue[0]) === null || _a === void 0 ? void 0 : _a.displayTerm) || ((_b = anyValue[0]) === null || _b === void 0 ? void 0 : _b.drugName))) {
-            return anyValue.map(function (medication) {
+            return anyValue.map((medication = {}) => {
                 var _a, _b, _d;
-                if (medication === void 0) { medication = {}; }
-                return "".concat(medication.drugName && medication.drugName !== 'Unknown' ? medication.drugName : medication.displayTerm, "\n").concat(((_a = medication.dosage) === null || _a === void 0 ? void 0 : _a.quantity) ? "".concat(medication.dosage.quantity, " units") : '').concat(((_b = medication.dosage) === null || _b === void 0 ? void 0 : _b.frequency) ? "".concat(((_d = medication.dosage) === null || _d === void 0 ? void 0 : _d.quantity) ? ', ' : '').concat(medication.dosage.frequency, "x daily") : '', "\nReason: ").concat(medication.reasonForTaking || 'Not provided');
+                return `${medication.drugName && medication.drugName !== 'Unknown' ? medication.drugName : medication.displayTerm}
+${((_a = medication.dosage) === null || _a === void 0 ? void 0 : _a.quantity) ? `${medication.dosage.quantity} units` : ''}${((_b = medication.dosage) === null || _b === void 0 ? void 0 : _b.frequency) ? `${((_d = medication.dosage) === null || _d === void 0 ? void 0 : _d.quantity) ? ', ' : ''}${medication.dosage.frequency}x daily` : ''}
+Reason: ${medication.reasonForTaking || 'Not provided'}`;
             }).join('\n\n');
         }
-        if (Array.isArray(value_1) && value_1[0].label) { // is Table Input response --> todo: replace with is_table_input_response
+        if (Array.isArray(value) && value[0].label) { // is Table Input response --> todo: replace with is_table_input_response
             return (anyValue
-                .map(function (row) {
-                return row
-                    .map(function (c) { return c.entry || 'No response provided'; })
-                    .join(', ');
-            })
+                .map(row => row
+                .map((c) => c.entry || 'No response provided')
+                .join(', '))
                 .join('\n'));
         }
         if (Array.isArray(anyValue) && (((_d = anyValue[0]) === null || _d === void 0 ? void 0 : _d.display) || ((_e = anyValue[0]) === null || _e === void 0 ? void 0 : _e.code))) {
-            return anyValue.map(function (v) { return "".concat(v.display, " (").concat(v.code, ")"); }).join('\n\n');
+            return anyValue.map((v) => `${v.display} (${v.code})`).join('\n\n');
         }
-        return anyValue.map(function (v) { return typeof v === 'object' ? ((v === null || v === void 0 ? void 0 : v.name) || (v === null || v === void 0 ? void 0 : v.text) || (v === null || v === void 0 ? void 0 : v.label) || JSON.stringify(v)) : v; }).join(', ');
+        return anyValue.map((v) => typeof v === 'object' ? ((v === null || v === void 0 ? void 0 : v.name) || (v === null || v === void 0 ? void 0 : v.text) || (v === null || v === void 0 ? void 0 : v.label) || JSON.stringify(v)) : v).join(', ');
     }
     else if (anyValue.fullName) { // signature
         return anyValue.fullName;
     }
     if (typeof anyValue === 'object') {
-        var response = "\n";
-        for (var k in anyValue) {
-            response += "".concat(k, ": ").concat((_f = anyValue[k]) === null || _f === void 0 ? void 0 : _f.toString(), "\n");
+        let response = `\n`;
+        for (const k in anyValue) {
+            response += `${k}: ${(_f = anyValue[k]) === null || _f === void 0 ? void 0 : _f.toString()}\n`;
         }
         return response;
         // return JSON.stringify(anyValue, null, 2)
@@ -1238,32 +1176,32 @@ var form_response_value_to_string = function (value, options) {
     return (_g = value === null || value === void 0 ? void 0 : value.toString()) !== null && _g !== void 0 ? _g : '';
 };
 exports.form_response_value_to_string = form_response_value_to_string;
-var is_organization_owner = function (organization, userId) { return (organization.owner // when owner is defined, creator is not relevant / overridden
+const is_organization_owner = (organization, userId) => (organization.owner // when owner is defined, creator is not relevant / overridden
     ? organization.owner === userId
-    : organization.creator === userId); };
+    : organization.creator === userId);
 exports.is_organization_owner = is_organization_owner;
-var update_local_storage = function (key, value) {
+const update_local_storage = (key, value) => {
     try {
         window.localStorage[key] = value;
     }
     catch (err) { }
 };
 exports.update_local_storage = update_local_storage;
-var read_local_storage = function (key) {
+const read_local_storage = (key) => {
     try {
         return window.localStorage[key];
     }
     catch (err) { }
 };
 exports.read_local_storage = read_local_storage;
-var payment_cost_to_string = function (c) {
+const payment_cost_to_string = (c) => {
     if (c.currency === 'USD') {
-        return "$".concat((c.amount / 100).toFixed(2));
+        return `$${(c.amount / 100).toFixed(2)}`;
     }
     return '';
 };
 exports.payment_cost_to_string = payment_cost_to_string;
-var safeJSONParse = function (s) {
+const safeJSONParse = (s) => {
     try {
         if (!s)
             return undefined;
@@ -1276,19 +1214,19 @@ var safeJSONParse = function (s) {
 exports.safeJSONParse = safeJSONParse;
 // Raw JSON body templates may use {{...}} placeholders unquoted (e.g. "amount": {{purchase.cost.amount}})
 // so numeric values are sent as numbers after substitution. Normalize placeholders to 0 before validating.
-var safeJSONParseTemplate = function (s) { return (0, exports.safeJSONParse)(s === null || s === void 0 ? void 0 : s.replace(/\{\{[^{}]*\}\}/g, '0')); };
+const safeJSONParseTemplate = (s) => (0, exports.safeJSONParse)(s === null || s === void 0 ? void 0 : s.replace(/\{\{[^{}]*\}\}/g, '0'));
 exports.safeJSONParseTemplate = safeJSONParseTemplate;
-var timezone_for_enduser = function (e) { return (e.timezone
+const timezone_for_enduser = (e) => (e.timezone
     ? e.timezone
     : (e.state
         ? types_models_1.USA_STATE_TO_TIMEZONE[e.state]
-        : undefined)); };
+        : undefined));
 exports.timezone_for_enduser = timezone_for_enduser;
-var sanitize_html = function (t) { return (0, sanitize_html_1.default)(t, { allowedTags: [], allowedAttributes: {} }); };
+const sanitize_html = (t) => (0, sanitize_html_1.default)(t, { allowedTags: [], allowedAttributes: {} });
 exports.sanitize_html = sanitize_html;
 // Plain-text body of a content record, or null when there's no readable text.
 // PDF and Video carry their content in an attached file, which can't be read here.
-var plaintext_for_managed_content_record = function (record) {
+const plaintext_for_managed_content_record = (record) => {
     var _a;
     if (record.type === 'PDF')
         return null;
@@ -1296,40 +1234,38 @@ var plaintext_for_managed_content_record = function (record) {
         return null;
     // legacy records predate blocks and carry their body in htmlContent / textContent
     if (!((_a = record.blocks) === null || _a === void 0 ? void 0 : _a.length)) {
-        var legacy = record.textContent || (record.htmlContent ? (0, exports.sanitize_html)(record.htmlContent) : '');
+        const legacy = record.textContent || (record.htmlContent ? (0, exports.sanitize_html)(record.htmlContent) : '');
         return legacy || null;
     }
     return (record
         .blocks
-        .filter(function (b) { return (b.type === 'h1'
+        .filter(b => (b.type === 'h1'
         || b.type === 'h2'
         || b.type === 'html'
-        || b.type === 'raw-html'); })
-        .map(function (b) { return (b.type === 'h1'
+        || b.type === 'raw-html'))
+        .map(b => (b.type === 'h1'
         ? b.info.text
         : b.type === 'h2'
             ? b.info.text
             : (b.type === 'html' || b.type === 'raw-html')
                 ? (0, exports.sanitize_html)(b.info.html)
-                : ''); })
+                : ''))
         .join('\n'));
 };
 exports.plaintext_for_managed_content_record = plaintext_for_managed_content_record;
 // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
-var shuffle_array_in_place = function (array) {
-    var _a;
-    for (var i = array.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        _a = [array[j], array[i]], array[i] = _a[0], array[j] = _a[1];
+const shuffle_array_in_place = (array) => {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
     }
 };
 exports.shuffle_array_in_place = shuffle_array_in_place;
-var evaluate_conditional_logic = function (conditions, evaluate) {
-    var key = Object.keys(conditions)[0]; // string is form id
+const evaluate_conditional_logic = (conditions, evaluate) => {
+    const key = Object.keys(conditions)[0]; // string is form id
     if (key === '$and') {
-        var andConditions = conditions[key];
-        for (var _i = 0, andConditions_1 = andConditions; _i < andConditions_1.length; _i++) {
-            var c = andConditions_1[_i];
+        const andConditions = conditions[key];
+        for (const c of andConditions) {
             if (!(0, exports.evaluate_conditional_logic)(c, evaluate)) {
                 return false;
             }
@@ -1337,9 +1273,8 @@ var evaluate_conditional_logic = function (conditions, evaluate) {
         return true;
     }
     else if (key === '$or') {
-        var orConditions = conditions[key];
-        for (var _a = 0, orConditions_1 = orConditions; _a < orConditions_1.length; _a++) {
-            var c = orConditions_1[_a];
+        const orConditions = conditions[key];
+        for (const c of orConditions) {
             if ((0, exports.evaluate_conditional_logic)(c, evaluate)) {
                 return true;
             }
@@ -1347,7 +1282,7 @@ var evaluate_conditional_logic = function (conditions, evaluate) {
         return false;
     }
     else if (key === 'condition') {
-        var evalKey = Object.keys(conditions[key])[0];
+        const evalKey = Object.keys(conditions[key])[0];
         return evaluate(evalKey, 
         // @ts-ignore
         conditions[key][evalKey]);
@@ -1355,7 +1290,7 @@ var evaluate_conditional_logic = function (conditions, evaluate) {
     return true;
 };
 exports.evaluate_conditional_logic = evaluate_conditional_logic;
-var evaluate_string_field_comparison = function (fieldValue, operator) {
+const evaluate_string_field_comparison = (fieldValue, operator) => {
     var _a, _b;
     if (typeof operator === 'string')
         return (fieldValue !== null && fieldValue !== void 0 ? fieldValue : '') === operator;
@@ -1389,39 +1324,37 @@ exports.evaluate_string_field_comparison = evaluate_string_field_comparison;
  *
  * An absent or empty title never matches a non-empty list.
  */
-var title_matches_partials = function (value, partials, partialsIgnoreCase) {
-    var clean = function (list) { return ((list !== null && list !== void 0 ? list : [])
-        .map(function (p) { return typeof p === 'string' ? p.trim() : ''; })
-        .filter(function (p) { return !!p; })); };
-    var caseSensitive = clean(partials);
-    var caseInsensitive = clean(partialsIgnoreCase);
+const title_matches_partials = (value, partials, partialsIgnoreCase) => {
+    const clean = (list) => ((list !== null && list !== void 0 ? list : [])
+        .map(p => typeof p === 'string' ? p.trim() : '')
+        .filter(p => !!p));
+    const caseSensitive = clean(partials);
+    const caseInsensitive = clean(partialsIgnoreCase);
     if (caseSensitive.length === 0 && caseInsensitive.length === 0)
         return true;
-    var title = value !== null && value !== void 0 ? value : '';
+    const title = value !== null && value !== void 0 ? value : '';
     if (!title)
         return false; // a filter is set and there is nothing to match it against
-    if (caseSensitive.length && !caseSensitive.some(function (p) { return title.includes(p); }))
+    if (caseSensitive.length && !caseSensitive.some(p => title.includes(p)))
         return false;
     if (caseInsensitive.length) {
-        var lowercased_1 = title.toLowerCase();
-        if (!caseInsensitive.some(function (p) { return lowercased_1.includes(p.toLowerCase()); }))
+        const lowercased = title.toLowerCase();
+        if (!caseInsensitive.some(p => lowercased.includes(p.toLowerCase())))
             return false;
     }
     return true;
 };
 exports.title_matches_partials = title_matches_partials;
-var evaluate_conditional_logic_for_medication_title = function (title, conditions) { return (0, exports.evaluate_conditional_logic)(conditions, function (key, value) {
-    return key === 'title' ? (0, exports.evaluate_string_field_comparison)(title, value) : true;
-}); };
+const evaluate_conditional_logic_for_medication_title = (title, conditions) => (0, exports.evaluate_conditional_logic)(conditions, (key, value) => key === 'title' ? (0, exports.evaluate_string_field_comparison)(title, value) : true);
 exports.evaluate_conditional_logic_for_medication_title = evaluate_conditional_logic_for_medication_title;
-var get_conditional_logic_values = function (conditions) {
-    var key = Object.keys(conditions)[0];
+const get_conditional_logic_values = (conditions) => {
+    const key = Object.keys(conditions)[0];
     if (key === '$and') {
-        var andConditions = conditions[key];
+        const andConditions = conditions[key];
         return andConditions.flatMap(exports.get_conditional_logic_values);
     }
     else if (key === '$or') {
-        var orConditions = conditions[key];
+        const orConditions = conditions[key];
         return orConditions.flatMap(exports.get_conditional_logic_values);
     }
     else if (key === 'condition') {
@@ -1435,18 +1368,18 @@ var get_conditional_logic_values = function (conditions) {
     return [];
 };
 exports.get_conditional_logic_values = get_conditional_logic_values;
-var replace_keys_and_values_in_object = function (value, replacer) {
-    var replacement = replacer(value);
+const replace_keys_and_values_in_object = (value, replacer) => {
+    const replacement = replacer(value);
     if (replacement !== value)
         return replacement;
     if (Array.isArray(value)) {
-        return __spreadArray([], value, true).map(function (v) { return (0, exports.replace_keys_and_values_in_object)(v, replacer); });
+        return [...value].map(v => (0, exports.replace_keys_and_values_in_object)(v, replacer));
     }
     // make sure it's a basic object (constructor === Object) and not a Class, Date, etc.
     if (value && typeof value === 'object' && value.constructor === Object) {
         // don't deep copy, so that we replace keys rather than adding new keys
-        var newValue = {};
-        for (var k in value) {
+        const newValue = {};
+        for (const k in value) {
             newValue[(0, exports.replace_keys_and_values_in_object)(k, replacer)] = (0, exports.replace_keys_and_values_in_object)(value[k], replacer);
         }
         return newValue;
@@ -1477,13 +1410,13 @@ exports.replace_keys_and_values_in_object = replace_keys_and_values_in_object;
 //     null, 2
 //   )
 // )
-var age_for_dob_mmddyyyy = function (mmddyyyy) {
-    var _a = mmddyyyy.split('-').map(function (s) { return parseInt(s); }), mm = _a[0], dd = _a[1], yyyy = _a[2]; // ensure second argument to parseInt is not provided
+const age_for_dob_mmddyyyy = (mmddyyyy) => {
+    const [mm, dd, yyyy] = mmddyyyy.split('-').map(s => parseInt(s)); // ensure second argument to parseInt is not provided
     if (isNaN(mm) || isNaN(dd) || isNaN(yyyy))
         return '';
-    var monthIndexedByOne = new Date().getMonth() + 1;
-    var ageForYear = new Date().getFullYear() - yyyy;
-    var actualAge = (
+    const monthIndexedByOne = new Date().getMonth() + 1;
+    const ageForYear = new Date().getFullYear() - yyyy;
+    const actualAge = (
     // dob is previous month, or dob is current month and day has passed
     (mm < monthIndexedByOne || (mm === monthIndexedByOne && dd <= new Date().getDate()))
         ? ageForYear
@@ -1491,8 +1424,9 @@ var age_for_dob_mmddyyyy = function (mmddyyyy) {
     return actualAge;
 };
 exports.age_for_dob_mmddyyyy = age_for_dob_mmddyyyy;
-var get_enduser_field_value_for_key = function (enduser, key) {
-    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _w, _x, _y, _z, _0, _5, _6, _7, _8, _9, _10, _11;
+const get_enduser_field_value_for_key = (enduser, key) => {
+    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5;
+    var _6, _7;
     if (key === 'insurance.payerName')
         return (_a = enduser === null || enduser === void 0 ? void 0 : enduser.insurance) === null || _a === void 0 ? void 0 : _a.payerName;
     if (key === 'insurance.memberId')
@@ -1535,24 +1469,24 @@ var get_enduser_field_value_for_key = function (enduser, key) {
         return (_x = enduser === null || enduser === void 0 ? void 0 : enduser.insuranceSecondary) === null || _x === void 0 ? void 0 : _x.startDate;
     if (key === 'insurance.relationshipDetails') {
         try {
-            return JSON.stringify((_z = (_y = enduser === null || enduser === void 0 ? void 0 : enduser.insurance) === null || _y === void 0 ? void 0 : _y.relationshipDetails) !== null && _z !== void 0 ? _z : {});
+            return JSON.stringify((_6 = (_y = enduser === null || enduser === void 0 ? void 0 : enduser.insurance) === null || _y === void 0 ? void 0 : _y.relationshipDetails) !== null && _6 !== void 0 ? _6 : {});
         }
         catch (err) { }
     }
     if (key === 'insuranceSecondary.relationshipDetails') {
         try {
-            return JSON.stringify((_5 = (_0 = enduser === null || enduser === void 0 ? void 0 : enduser.insuranceSecondary) === null || _0 === void 0 ? void 0 : _0.relationshipDetails) !== null && _5 !== void 0 ? _5 : {});
+            return JSON.stringify((_7 = (_z = enduser === null || enduser === void 0 ? void 0 : enduser.insuranceSecondary) === null || _z === void 0 ? void 0 : _z.relationshipDetails) !== null && _7 !== void 0 ? _7 : {});
         }
         catch (err) { }
     }
     if (key === 'height.value')
-        return (_6 = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _6 === void 0 ? void 0 : _6.value;
+        return (_0 = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _0 === void 0 ? void 0 : _0.value;
     if (key === 'height.unit')
-        return (_7 = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _7 === void 0 ? void 0 : _7.unit;
+        return (_1 = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _1 === void 0 ? void 0 : _1.unit;
     if (key === 'weight.value')
-        return (_8 = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _8 === void 0 ? void 0 : _8.value;
+        return (_2 = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _2 === void 0 ? void 0 : _2.value;
     if (key === 'weight.unit')
-        return (_9 = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _9 === void 0 ? void 0 : _9.unit;
+        return (_3 = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _3 === void 0 ? void 0 : _3.unit;
     try {
         if (key === 'createdAt' && enduser._id) {
             return enduser._id.getTimestamp().toISOString();
@@ -1568,22 +1502,23 @@ var get_enduser_field_value_for_key = function (enduser, key) {
     if (key === "Healthie ID") {
         return (enduser.source === constants_1.HEALTHIE_TITLE && enduser.externalId
             ? enduser.externalId
-            : (_11 = (_10 = enduser.references) === null || _10 === void 0 ? void 0 : _10.find(function (r) { return r.type === constants_1.HEALTHIE_TITLE; })) === null || _11 === void 0 ? void 0 : _11.id);
+            : (_5 = (_4 = enduser.references) === null || _4 === void 0 ? void 0 : _4.find(r => r.type === constants_1.HEALTHIE_TITLE)) === null || _5 === void 0 ? void 0 : _5.id);
     }
     return enduser === null || enduser === void 0 ? void 0 : enduser[key];
 };
 exports.get_enduser_field_value_for_key = get_enduser_field_value_for_key;
 exports.UPCOMING_EVENT_COUNT_KEY = '__upcomingEvents__';
-var evaluate_conditional_logic_for_enduser_fields = function (enduser, conditions, o) { return ((0, exports.evaluate_conditional_logic)(conditions, function (key, value) {
-    var _a, _b, _d, _e, _f, _g, _h;
+const evaluate_conditional_logic_for_enduser_fields = (enduser, conditions, o) => ((0, exports.evaluate_conditional_logic)(conditions, (key, value) => {
+    var _a, _b, _d, _e, _f;
+    var _g, _h;
     return ((key === 'Age' && typeof value === 'object')
-        ? (function () {
+        ? (() => {
             if (!enduser.dateOfBirth)
                 return false;
-            var age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
+            const age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
             if (age === '')
                 return false;
-            var result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
+            const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
                 ? (age < parseInt(value['$lt']))
                 : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
                     ? (age > parseInt(value['$gt']))
@@ -1603,19 +1538,19 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
         //     )
         //   })()
         : (key === exports.UPCOMING_EVENT_COUNT_KEY && typeof value === 'object')
-            ? (function () {
+            ? (() => {
                 var _a, _b;
                 if (o === null || o === void 0 ? void 0 : o.ignoreUpcomingEvents)
                     return true;
-                var templateIds = (_a = value === null || value === void 0 ? void 0 : value['$templateIds']) !== null && _a !== void 0 ? _a : [];
-                var fromOffset = value === null || value === void 0 ? void 0 : value['$fromOffset'];
-                var toOffset = value === null || value === void 0 ? void 0 : value['$toOffset'];
-                var upcomingEventCount = (_b = ((enduser._upcomingEvents || [])
-                    .filter(function (e) { return templateIds.length === 0 || templateIds.includes(e.templateId); })
-                    .filter(function (e) { return e.startTimeInMS >= (Date.now() + (fromOffset || 0)); }) // by default, from offset should be zero, as this used to be limited to "upcoming events"
-                    .filter(function (e) { return !toOffset || (e.startTimeInMS <= (Date.now() + toOffset)); })
+                const templateIds = (_a = value === null || value === void 0 ? void 0 : value['$templateIds']) !== null && _a !== void 0 ? _a : [];
+                const fromOffset = value === null || value === void 0 ? void 0 : value['$fromOffset'];
+                const toOffset = value === null || value === void 0 ? void 0 : value['$toOffset'];
+                const upcomingEventCount = (_b = ((enduser._upcomingEvents || [])
+                    .filter(e => templateIds.length === 0 || templateIds.includes(e.templateId))
+                    .filter(e => e.startTimeInMS >= (Date.now() + (fromOffset || 0))) // by default, from offset should be zero, as this used to be limited to "upcoming events"
+                    .filter(e => !toOffset || (e.startTimeInMS <= (Date.now() + toOffset)))
                     .length)) !== null && _b !== void 0 ? _b : 0;
-                var result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
+                const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
                     ? (upcomingEventCount < parseInt(value['$lt']))
                     : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
                         ? (upcomingEventCount > parseInt(value['$gt']))
@@ -1623,14 +1558,14 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                 return result;
             })()
             : key === 'BMI' && typeof value === 'object'
-                ? (function () {
+                ? (() => {
                     var _a, _b, _d, _e;
-                    var height = parseInt(((_b = (_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) === null || _b === void 0 ? void 0 : _b.toString()) || '0');
-                    var weight = parseInt(((_e = (_d = enduser.weight) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) || '0');
+                    const height = parseInt(((_b = (_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) === null || _b === void 0 ? void 0 : _b.toString()) || '0');
+                    const weight = parseInt(((_e = (_d = enduser.weight) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) || '0');
                     if (!(height && weight))
                         return false;
-                    var bmi = 703 * weight / (height * height);
-                    var result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
+                    const bmi = 703 * weight / (height * height);
+                    const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
                         ? (bmi < parseInt(value['$lt']))
                         : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
                             ? (bmi > parseInt(value['$gt']))
@@ -1638,12 +1573,12 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                     return result;
                 })()
                 : key === 'relationships' && typeof value === 'string'
-                    ? (!!((_a = enduser === null || enduser === void 0 ? void 0 : enduser.relationships) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.type === (0, constants_1.get_inverse_relationship_type)(value); })))
+                    ? (!!((_a = enduser === null || enduser === void 0 ? void 0 : enduser.relationships) === null || _a === void 0 ? void 0 : _a.find(r => r.type === (0, constants_1.get_inverse_relationship_type)(value))))
                     : key === 'customTypeId'
-                        ? (function () {
-                            var enduserCustomTypeId = enduser.customTypeId;
+                        ? (() => {
+                            const enduserCustomTypeId = enduser.customTypeId;
                             // Helper function to check if a value represents the default type (Patient)
-                            var isDefaultType = function (val) { return !val; };
+                            const isDefaultType = (val) => !val;
                             if (typeof value === 'string') {
                                 // Direct string comparison
                                 if (isDefaultType(value)) {
@@ -1653,8 +1588,8 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                             }
                             else if (typeof value === 'object' && value !== null) {
                                 // Handle operators like $ne, $in, etc.
-                                var operator = Object.keys(value)[0];
-                                var operatorValue = Object.values(value)[0];
+                                const operator = Object.keys(value)[0];
+                                const operatorValue = Object.values(value)[0];
                                 if (operator === '$ne') {
                                     if (isDefaultType(operatorValue)) {
                                         return !isDefaultType(enduserCustomTypeId);
@@ -1682,38 +1617,39 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                         : (key === 'Programs' && typeof value === 'object' && value !== null
                             && (typeof value['$in'] === 'string'
                                 || typeof value['$nin'] === 'string'))
-                            ? (function () {
+                            ? (() => {
                                 var _a;
-                                var inName = value['$in'];
-                                var isNegated = typeof inName !== 'string';
-                                var name = isNegated ? value['$nin'] : inName;
+                                const inName = value['$in'];
+                                const isNegated = typeof inName !== 'string';
+                                const name = isNegated ? value['$nin'] : inName;
                                 // A blank name is an unconfigured condition and matches nobody in BOTH directions. Note this is
                                 // a deliberate DIVERGENCE from Journeys, not a copy of it: `{ Journeys: { $nin: '' } }` matches
                                 // everybody, because the blank id is simply absent from enduser.journeys. Failing open on $nin
                                 // would fire a trigger for every patient in the organization, so Programs fails closed instead.
                                 if (!name)
                                     return false;
-                                var status = value['$status'];
-                                var matchStatus = typeof status === 'string' && status ? status : undefined;
-                                var hasProgram = !!((_a = enduser.programs) === null || _a === void 0 ? void 0 : _a.find(function (p) { return ((p === null || p === void 0 ? void 0 : p.name) === name
-                                    && (!matchStatus || (p === null || p === void 0 ? void 0 : p.status) === matchStatus)); }));
+                                const status = value['$status'];
+                                const matchStatus = typeof status === 'string' && status ? status : undefined;
+                                const hasProgram = !!((_a = enduser.programs) === null || _a === void 0 ? void 0 : _a.find(p => ((p === null || p === void 0 ? void 0 : p.name) === name
+                                    && (!matchStatus || (p === null || p === void 0 ? void 0 : p.status) === matchStatus))));
                                 return isNegated ? !hasProgram : hasProgram;
                             })()
                             : typeof value === 'object'
-                                ? (function () {
-                                    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l;
-                                    var k = Object.keys(value)[0];
-                                    var v = Object.values(value)[0];
+                                ? (() => {
+                                    var _a, _b, _d, _e, _f, _g;
+                                    var _h, _j, _k, _l;
+                                    const k = Object.keys(value)[0];
+                                    const v = Object.values(value)[0];
                                     if (key === 'Journeys' && (k === '$in' || k === '$nin')) {
-                                        var isInJourney = ((_a = enduser === null || enduser === void 0 ? void 0 : enduser.journeys) === null || _a === void 0 ? void 0 : _a[v]) !== undefined;
+                                        const isInJourney = ((_a = enduser === null || enduser === void 0 ? void 0 : enduser.journeys) === null || _a === void 0 ? void 0 : _a[v]) !== undefined;
                                         return ((k === '$in' && isInJourney)
                                             || (k === "$nin" && !isInJourney));
                                     }
                                     if (k === '$lt' || k === '$gt') {
-                                        var enduserValue = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key];
+                                        const enduserValue = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key];
                                         if (typeof enduserValue !== 'number')
                                             return false;
-                                        var _v = (typeof v === 'number'
+                                        const _v = (typeof v === 'number'
                                             ? v
                                             : parseInt(v));
                                         if (isNaN(_v))
@@ -1722,9 +1658,9 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                                             || (k === '$gt' && enduserValue > _v));
                                     }
                                     if (k === '$contains' || k === '$doesNotContain') {
-                                        var enduserValue = ((_e = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _e !== void 0 ? _e : (0, exports.get_enduser_field_value_for_key)(enduser, key));
-                                        var contains = (Array.isArray(enduserValue)
-                                            ? !!enduserValue.find(function (ev) { return typeof ev === 'string' && ev.includes(v); })
+                                        const enduserValue = ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                        const contains = (Array.isArray(enduserValue)
+                                            ? !!enduserValue.find((ev) => typeof ev === 'string' && ev.includes(v))
                                             : typeof enduserValue === 'string'
                                                 ? enduserValue.includes(v)
                                                 : enduserValue === v);
@@ -1732,36 +1668,36 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                                             || (k === '$doesNotContain' && !contains));
                                     }
                                     if (k === '$isSet' || k === '$isNotSet') {
-                                        var enduserValue = ((_g = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[key]) !== null && _g !== void 0 ? _g : (0, exports.get_enduser_field_value_for_key)(enduser, key));
-                                        var isSet = (Array.isArray(enduserValue)
+                                        const enduserValue = ((_j = (_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key]) !== null && _j !== void 0 ? _j : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                        const isSet = (Array.isArray(enduserValue)
                                             ? enduserValue.length > 0
                                             : !!enduserValue);
                                         return (k === "$isSet" && isSet) || (k === '$isNotSet' && !isSet);
                                     }
                                     // should negate the typeof value === 'string' (defaults to $equals) condition
                                     if (k === '$ne') {
-                                        var enduserValue = ((_j = (_h = enduser.fields) === null || _h === void 0 ? void 0 : _h[key]) !== null && _j !== void 0 ? _j : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                        const enduserValue = ((_k = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[key]) !== null && _k !== void 0 ? _k : (0, exports.get_enduser_field_value_for_key)(enduser, key));
                                         return !(enduserValue === v
                                             || (Array.isArray(enduserValue) && (enduserValue).includes(v)));
                                     }
                                     // Find $before/$after operator regardless of key order (resilient to $offsetMs appearing first)
                                     // Placed at end of operator chain so other operators get evaluated first if they share keys
-                                    var dateOperator = Object.keys(value).find(function (k) { return k === '$before' || k === '$after'; });
+                                    const dateOperator = Object.keys(value).find(k => k === '$before' || k === '$after');
                                     if (dateOperator) {
-                                        var dateValue = value[dateOperator];
-                                        var vDate = dateValue === '$now' ? new Date() : new Date(dateValue);
+                                        const dateValue = value[dateOperator];
+                                        let vDate = dateValue === '$now' ? new Date() : new Date(dateValue);
                                         if (isNaN(vDate.getTime()))
                                             return false;
                                         // Apply offset to comparison date if specified
-                                        var offsetMs = value === null || value === void 0 ? void 0 : value['$offsetMs'];
+                                        const offsetMs = value === null || value === void 0 ? void 0 : value['$offsetMs'];
                                         if (typeof offsetMs === 'number') {
                                             vDate = new Date(vDate.getTime() + offsetMs);
                                         }
-                                        var eDateField = (_l = (_k = enduser.fields) === null || _k === void 0 ? void 0 : _k[key]) !== null && _l !== void 0 ? _l : (0, exports.get_enduser_field_value_for_key)(enduser, key);
+                                        const eDateField = (_l = (_g = enduser.fields) === null || _g === void 0 ? void 0 : _g[key]) !== null && _l !== void 0 ? _l : (0, exports.get_enduser_field_value_for_key)(enduser, key);
                                         if (!eDateField)
                                             return false;
                                         // Handle Date objects (from MongoDB), ISO strings, and MM-DD-YYYY strings
-                                        var eDate = void 0;
+                                        let eDate;
                                         if (eDateField instanceof Date) {
                                             eDate = eDateField;
                                         }
@@ -1781,24 +1717,24 @@ var evaluate_conditional_logic_for_enduser_fields = function (enduser, condition
                                     return false;
                                 })()
                                 : typeof value === 'string'
-                                    ? (((_d = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key]) !== null && _d !== void 0 ? _d : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === value
-                                        || ((_f = (_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key]) !== null && _f !== void 0 ? _f : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === parseInt(value)
-                                        || (Array.isArray((_g = enduser.fields) === null || _g === void 0 ? void 0 : _g[key])
-                                            && ((_h = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _h === void 0 ? void 0 : _h[key]).includes(value))
+                                    ? (((_g = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key]) !== null && _g !== void 0 ? _g : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === value
+                                        || ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === parseInt(value)
+                                        || (Array.isArray((_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key])
+                                            && ((_f = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _f === void 0 ? void 0 : _f[key]).includes(value))
                                         || (Array.isArray((0, exports.get_enduser_field_value_for_key)(enduser, key))
                                             && enduser[key].includes(value)))
                                     : false);
-})); };
+}));
 exports.evaluate_conditional_logic_for_enduser_fields = evaluate_conditional_logic_for_enduser_fields;
-var string_matches_key_or_value = function (value, match) {
+const string_matches_key_or_value = (value, match) => {
     if (typeof value === 'string') {
         return value === match;
     }
     if (Array.isArray(value)) {
-        return value.find(function (v) { return (0, exports.string_matches_key_or_value)(v, match); }) !== undefined;
+        return value.find(v => (0, exports.string_matches_key_or_value)(v, match)) !== undefined;
     }
     if (value && typeof value === 'object') {
-        for (var k in value) {
+        for (const k in value) {
             if (k === match)
                 return true;
             if ((0, exports.string_matches_key_or_value)(value[k], match))
@@ -1825,24 +1761,22 @@ exports.string_matches_key_or_value = string_matches_key_or_value;
 //     UPCOMING_EVENT_COUNT_KEY,
 //   )
 // )
-var getLocalTimezone = function () { return Intl.DateTimeFormat().resolvedOptions().timeZone; };
+const getLocalTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 exports.getLocalTimezone = getLocalTimezone;
-var YYYY_MM_DD_to_MM_DD_YYYY = function (yyyyMmDd, delimiter) {
-    if (delimiter === void 0) { delimiter = '-'; }
+const YYYY_MM_DD_to_MM_DD_YYYY = (yyyyMmDd, delimiter = '-') => {
     if (!yyyyMmDd)
         return ''; // also handles null/undefined if provided mistakenly
-    var _a = yyyyMmDd.split(delimiter), yyyy = _a[0], mm = _a[1], dd = _a[2];
-    return "".concat(mm, "-").concat(dd, "-").concat(yyyy);
+    const [yyyy, mm, dd] = yyyyMmDd.split(delimiter);
+    return `${mm}-${dd}-${yyyy}`;
 };
 exports.YYYY_MM_DD_to_MM_DD_YYYY = YYYY_MM_DD_to_MM_DD_YYYY;
-var MM_DD_YYYY_to_YYYY_MM_DD = function (MMDDYYYY, delimiter) {
-    if (delimiter === void 0) { delimiter = '-'; }
-    var _a = MMDDYYYY.split(delimiter), mm = _a[0], dd = _a[1], yyyy = _a[2];
-    return "".concat(yyyy, "-").concat(mm, "-").concat(dd);
+const MM_DD_YYYY_to_YYYY_MM_DD = (MMDDYYYY, delimiter = '-') => {
+    const [mm, dd, yyyy] = MMDDYYYY.split(delimiter);
+    return `${yyyy}-${mm}-${dd}`;
 };
 exports.MM_DD_YYYY_to_YYYY_MM_DD = MM_DD_YYYY_to_YYYY_MM_DD;
-var get_recent_engagement_date = function (e) {
-    var dates = [];
+const get_recent_engagement_date = (e) => {
+    const dates = [];
     if (e.recentEventBookedAt) {
         dates.push(new Date(e.recentEventBookedAt).getTime());
     }
@@ -1861,12 +1795,12 @@ var get_recent_engagement_date = function (e) {
     if (e.recentInboundEmailAt) {
         dates.push(new Date(e.recentInboundEmailAt).getTime());
     }
-    var max = dates.sort().pop();
+    const max = dates.sort().pop();
     return max ? new Date(max) : undefined;
 };
 exports.get_recent_engagement_date = get_recent_engagement_date;
-var get_recent_outbound_communication_date = function (e) {
-    var dates = [];
+const get_recent_outbound_communication_date = (e) => {
+    const dates = [];
     if (e.recentOutboundCallAt) {
         dates.push(new Date(e.recentOutboundCallAt).getTime());
     }
@@ -1879,13 +1813,13 @@ var get_recent_outbound_communication_date = function (e) {
     if (e.recentOutboundEmailAt) {
         dates.push(new Date(e.recentOutboundEmailAt).getTime());
     }
-    var max = dates.sort().pop();
+    const max = dates.sort().pop();
     return max ? new Date(max) : undefined;
 };
 exports.get_recent_outbound_communication_date = get_recent_outbound_communication_date;
 // https://www.w3schools.com/tags/ref_urlencode.ASP
 // AWS provides = instead of % for some reason, so handle accoringly
-var URIReplacements = {
+const URIReplacements = {
     "=21": "!",
     "=22": "\"",
     "=23": "#",
@@ -1981,31 +1915,31 @@ var URIReplacements = {
     "=7D": "}",
     "=7E": "~",
     "=7F": "",
-    "=80": "",
-    "=E2=82=AC": "",
+    "=80": "", //"€",
+    "=E2=82=AC": "", //"€",
     "=81": "",
-    "=82": "",
-    "=E2=80=9A": "",
-    "=83": "",
-    "=C6=92": "",
-    "=84": "",
-    "=E2=80=9E": "",
-    "=85": "",
-    "=E2=80=A6": "",
-    "=86": "",
-    "=E2=80=A0": "",
-    "=87": "",
-    "=E2=80=A1": "",
-    "=88": "",
-    "=CB=86": "",
-    "=89": "",
-    "=E2=80=B0": "",
-    "=8A": "",
-    "=C5=A0": "",
-    "=8B": "",
-    "=E2=80=B9": "",
-    "=8C": "",
-    "=C5=92": "",
+    "=82": "", //"‚",
+    "=E2=80=9A": "", //"‚",
+    "=83": "", //"ƒ",
+    "=C6=92": "", //"ƒ",
+    "=84": "", //"„",
+    "=E2=80=9E": "", //"„",
+    "=85": "", //"…",
+    "=E2=80=A6": "", //"…",
+    "=86": "", //"†",
+    "=E2=80=A0": "", //"†",
+    "=87": "", //"‡",
+    "=E2=80=A1": "", //"‡",
+    "=88": "", //"ˆ",
+    "=CB=86": "", //"ˆ",
+    "=89": "", //"‰",
+    "=E2=80=B0": "", //"‰",
+    "=8A": "", //"Š",
+    "=C5=A0": "", //"Š",
+    "=8B": "", //"‹",
+    "=E2=80=B9": "", //"‹",
+    "=8C": "", //"Œ",
+    "=C5=92": "", //"Œ",
     "=8D": "",
     "=C5=8D": "",
     "=8E": "Ž",
@@ -2031,270 +1965,260 @@ var URIReplacements = {
     "=CB=9C": "˜",
     "=99": "™",
     "=E2=84": "™",
-    "=9A": "",
-    "=C5=A1": "",
-    "=9B": "",
-    "=E2=80": "",
-    "=9C": "",
-    "=C5=93": "",
-    "=9D": "",
-    "=9E": "",
-    "=C5=BE": "",
-    "=9F": "",
-    "=C5=B8": "",
+    "=9A": "", // "š",
+    "=C5=A1": "", // "š",
+    "=9B": "", // "›",
+    "=E2=80": "", // "›",
+    "=9C": "", //"œ",
+    "=C5=93": "", //"œ",
+    "=9D": "", //"",
+    "=9E": "", //"ž",
+    "=C5=BE": "", //"ž",
+    "=9F": "", //"Ÿ",
+    "=C5=B8": "", //"Ÿ",
     "=A0": "",
     "=C2=A0": "",
-    "=A1": "",
-    "=C2=A1": "",
-    "=A2": "",
-    "=C2=A2": "",
-    "=A3": "",
-    "=C2=A3": "",
-    "=A4": "",
-    "=C2=A4": "",
-    "=A5": "",
-    "=C2=A5": "",
-    "=A6": "",
-    "=C2=A6": "",
-    "=A7": "",
-    "=C2=A7": "",
-    "=A8": "",
-    "=C2=A8": "",
-    "=A9": "",
-    "=C2=A9": "",
-    "=AA": "",
-    "=C2=AA": "",
-    "=AB": "",
-    "=C2=AB": "",
-    "=AC": "",
-    "=C2=AC": "",
-    "=AD": "",
-    "=C2=AD": "",
-    "=AE": "",
-    "=C2=AE": "",
-    "=AF": "",
-    "=C2=AF": "",
-    "=B0": "",
-    "=C2=B0": "",
-    "=B1": "",
-    "=C2=B1": "",
-    "=B2": "",
-    "=C2=B2": "",
-    "=B3": "",
-    "=C2=B3": "",
-    "=B4": "",
-    "=C2=B4": "",
-    "=B5": "",
-    "=C2=B5": "",
-    "=B6": "",
-    "=C2=B6": "",
-    "=B7": "",
-    "=C2=B7": "",
-    "=B8": "",
-    "=C2=B8": "",
-    "=B9": "",
-    "=C2=B9": "",
-    "=BA": "",
-    "=C2=BA": "",
-    "=BB": "",
-    "=C2=BB": "",
-    "=BC": "",
-    "=C2=BC": "",
-    "=BD": "",
-    "=C2=BD": "",
-    "=BE": "",
-    "=C2=BE": "",
-    "=BF": "",
-    "=C2=BF": "",
-    "=C0": "",
-    "=C3=80": "",
-    "=C1": "",
-    "=C3=81": "",
-    "=C2": "",
-    "=C3=82": "",
-    "=C3": "",
-    "=C3=83": "",
-    "=C4": "",
-    "=C3=84": "",
-    "=C5": "",
-    "=C3=85": "",
-    "=C6": "",
-    "=C3=86": "",
-    "=C7": "",
-    "=C3=87": "",
-    "=C8": "",
-    "=C3=88": "",
-    "=C9": "",
-    "=C3=89": "",
-    "=CA": "",
-    "=C3=8A": "",
-    "=CB": "",
-    "=C3=8B": "",
-    "=CC": "",
-    "=C3=8C": "",
-    "=CD": "",
-    "=C3=8D": "",
-    "=CE": "",
-    "=C3=8E": "",
-    "=CF": "",
-    "=C3=8F": "",
-    "=D0": "",
-    "=C3=90": "",
-    "=D1": "",
-    "=C3=91": "",
-    "=D2": "",
-    "=C3=92": "",
-    "=D3": "",
-    "=C3=93": "",
-    "=D4": "",
-    "=C3=94": "",
-    "=D5": "",
-    "=C3=95": "",
-    "=D6": "",
-    "=C3=96": "",
-    "=D7": "",
-    "=C3=97": "",
-    "=D8": "",
-    "=C3=98": "",
-    "=D9": "",
-    "=C3=99": "",
-    "=DA": "",
-    "=C3=9A": "",
-    "=DB": "",
-    "=C3=9B": "",
-    "=DC": "",
-    "=C3=9C": "",
-    "=DD": "",
-    "=C3=9D": "",
-    "=DE": "",
-    "=C3=9E": "",
-    "=DF": "",
-    "=C3=9F": "",
-    "=E0": "",
-    "=C3=A0": "",
-    "=E1": "",
-    "=C3=A1": "",
-    "=E2": "",
-    "=C3=A2": "",
-    "=E3": "",
-    "=C3=A3": "",
-    "=E4": "",
-    "=C3=A4": "",
-    "=E5": "",
-    "=C3=A5": "",
-    "=E6": "",
-    "=C3=A6": "",
-    "=E7": "",
-    "=C3=A7": "",
-    "=E8": "",
-    "=C3=A8": "",
-    "=E9": "",
-    "=C3=A9": "",
-    "=EA": "",
-    "=C3=AA": "",
-    "=EB": "",
-    "=C3=AB": "",
-    "=EC": "",
-    "=C3=AC": "",
-    "=ED": "",
-    "=C3=AD": "",
-    "=EE": "",
-    "=C3=AE": "",
-    "=EF": "",
-    "=C3=AF": "",
-    "=F0": "",
-    "=C3=B0": "",
-    "=F1": "",
-    "=C3=B1": "",
-    "=F2": "",
-    "=C3=B2": "",
-    "=F3": "",
-    "=C3=B3": "",
-    "=F4": "",
-    "=C3=B4": "",
-    "=F5": "",
-    "=C3=B5": "",
-    "=F6": "",
-    "=C3=B6": "",
-    "=F7": "",
-    "=C3=B7": "",
-    "=F8": "",
-    "=C3=B8": "",
-    "=F9": "",
-    "=C3=B9": "",
-    "=FA": "",
-    "=C3=BA": "",
-    "=FB": "",
-    "=C3=BB": "",
-    "=FC": "",
-    "=C3=BC": "",
-    "=FD": "",
-    "=C3=BD": "",
-    "=FE": "",
-    "=C3=BE": "",
-    "=FF": "",
+    "=A1": "", //"¡",
+    "=C2=A1": "", //"¡",
+    "=A2": "", //"¢",
+    "=C2=A2": "", //"¢",
+    "=A3": "", //"£",
+    "=C2=A3": "", //"£",
+    "=A4": "", //"¤",
+    "=C2=A4": "", //"¤",
+    "=A5": "", //"¥",
+    "=C2=A5": "", //"¥",
+    "=A6": "", //"¦",
+    "=C2=A6": "", //"¦",
+    "=A7": "", //"§",
+    "=C2=A7": "", //"§",
+    "=A8": "", //"¨",
+    "=C2=A8": "", //"¨",
+    "=A9": "", //"©",
+    "=C2=A9": "", //"©",
+    "=AA": "", //"ª",
+    "=C2=AA": "", //"ª",
+    "=AB": "", //"«",
+    "=C2=AB": "", //"«",
+    "=AC": "", //"¬",
+    "=C2=AC": "", //"¬",
+    "=AD": "", //"­",
+    "=C2=AD": "", //"­",
+    "=AE": "", //"®",
+    "=C2=AE": "", //"®",
+    "=AF": "", //"¯",
+    "=C2=AF": "", //"¯",
+    "=B0": "", //"°",
+    "=C2=B0": "", //"°",
+    "=B1": "", //"±",
+    "=C2=B1": "", //"±",
+    "=B2": "", //"²",
+    "=C2=B2": "", //"²",
+    "=B3": "", //"³",
+    "=C2=B3": "", //"³",
+    "=B4": "", //"´",
+    "=C2=B4": "", //"´",
+    "=B5": "", //"µ",
+    "=C2=B5": "", //"µ",
+    "=B6": "", //"¶",
+    "=C2=B6": "", //"¶",
+    "=B7": "", //"·",
+    "=C2=B7": "", //"·",
+    "=B8": "", //"¸",
+    "=C2=B8": "", //"¸",
+    "=B9": "", //"¹",
+    "=C2=B9": "", //"¹",
+    "=BA": "", //"º",
+    "=C2=BA": "", //"º",
+    "=BB": "", //"»",
+    "=C2=BB": "", //"»",
+    "=BC": "", //"¼",
+    "=C2=BC": "", //"¼",
+    "=BD": "", //"½",
+    "=C2=BD": "", //"½",
+    "=BE": "", //"¾",
+    "=C2=BE": "", //"¾",
+    "=BF": "", //"¿",
+    "=C2=BF": "", //"¿",
+    "=C0": "", //"À",
+    "=C3=80": "", //"À",
+    "=C1": "", //"Á",
+    "=C3=81": "", //"Á",
+    "=C2": "", //"Â",
+    "=C3=82": "", //"Â",
+    "=C3": "", //"Ã",
+    "=C3=83": "", //"Ã",
+    "=C4": "", //"Ä",
+    "=C3=84": "", //"Ä",
+    "=C5": "", //"Å",
+    "=C3=85": "", //"Å",
+    "=C6": "", //"Æ",
+    "=C3=86": "", //"Æ",
+    "=C7": "", //"Ç",
+    "=C3=87": "", //"Ç",
+    "=C8": "", //"È",
+    "=C3=88": "", //"È",
+    "=C9": "", //"É",
+    "=C3=89": "", //"É",
+    "=CA": "", //"Ê",
+    "=C3=8A": "", //"Ê",
+    "=CB": "", //"Ë",
+    "=C3=8B": "", //"Ë",
+    "=CC": "", //"Ì",
+    "=C3=8C": "", //"Ì",
+    "=CD": "", //"Í",
+    "=C3=8D": "", //"Í",
+    "=CE": "", //"Î",
+    "=C3=8E": "", //"Î",
+    "=CF": "", //"Ï",
+    "=C3=8F": "", //"Ï",
+    "=D0": "", //"Ð",
+    "=C3=90": "", //"Ð",
+    "=D1": "", //"Ñ",
+    "=C3=91": "", //"Ñ",
+    "=D2": "", //"Ò",
+    "=C3=92": "", //"Ò",
+    "=D3": "", //"Ó",
+    "=C3=93": "", //"Ó",
+    "=D4": "", //"Ô",
+    "=C3=94": "", //"Ô",
+    "=D5": "", //"Õ",
+    "=C3=95": "", //"Õ",
+    "=D6": "", //"Ö",
+    "=C3=96": "", //"Ö",
+    "=D7": "", //"×",
+    "=C3=97": "", //"×",
+    "=D8": "", //"Ø",
+    "=C3=98": "", //"Ø",
+    "=D9": "", //"Ù",
+    "=C3=99": "", //"Ù",
+    "=DA": "", //"Ú",
+    "=C3=9A": "", //"Ú",
+    "=DB": "", //"Û",
+    "=C3=9B": "", //"Û",
+    "=DC": "", //"Ü",
+    "=C3=9C": "", //"Ü",
+    "=DD": "", //"Ý",
+    "=C3=9D": "", //"Ý",
+    "=DE": "", //"Þ",
+    "=C3=9E": "", //"Þ",
+    "=DF": "", //"ß",
+    "=C3=9F": "", //"ß",
+    "=E0": "", //"à",
+    "=C3=A0": "", //"à",
+    "=E1": "", //"á",
+    "=C3=A1": "", //"á",
+    "=E2": "", //"â",
+    "=C3=A2": "", //"â",
+    "=E3": "", //"ã",
+    "=C3=A3": "", //"ã",
+    "=E4": "", //"ä",
+    "=C3=A4": "", //"ä",
+    "=E5": "", //"å",
+    "=C3=A5": "", //"å",
+    "=E6": "", //"æ",
+    "=C3=A6": "", //"æ",
+    "=E7": "", //"ç",
+    "=C3=A7": "", //"ç",
+    "=E8": "", //"è",
+    "=C3=A8": "", //"è",
+    "=E9": "", //"é",
+    "=C3=A9": "", //"é",
+    "=EA": "", //"ê",
+    "=C3=AA": "", //"ê",
+    "=EB": "", //"ë",
+    "=C3=AB": "", //"ë",
+    "=EC": "", //"ì",
+    "=C3=AC": "", //"ì",
+    "=ED": "", //"í",
+    "=C3=AD": "", //"í",
+    "=EE": "", //"î",
+    "=C3=AE": "", //"î",
+    "=EF": "", //"ï",
+    "=C3=AF": "", //"ï",
+    "=F0": "", //"ð",
+    "=C3=B0": "", //"ð",
+    "=F1": "", //"ñ",
+    "=C3=B1": "", //"ñ",
+    "=F2": "", //"ò",
+    "=C3=B2": "", //"ò",
+    "=F3": "", //"ó",
+    "=C3=B3": "", //"ó",
+    "=F4": "", //"ô",
+    "=C3=B4": "", //"ô",
+    "=F5": "", //"õ",
+    "=C3=B5": "", //"õ",
+    "=F6": "", //"ö",
+    "=C3=B6": "", //"ö",
+    "=F7": "", //"÷",
+    "=C3=B7": "", //"÷",
+    "=F8": "", //"ø",
+    "=C3=B8": "", //"ø",
+    "=F9": "", //"ù",
+    "=C3=B9": "", //"ù",
+    "=FA": "", //"ú",
+    "=C3=BA": "", //"ú",
+    "=FB": "", //"û",
+    "=C3=BB": "", //"û",
+    "=FC": "", //"ü",
+    "=C3=BC": "", //"ü",
+    "=FD": "", //"ý",
+    "=C3=BD": "", //"ý",
+    "=FE": "", //"þ",
+    "=C3=BE": "", //"þ",
+    "=FF": "", //"ÿ",
     "=C3=BF": "", // "ÿ"
 };
 // raw quoted-printable decoder - display code must go through decode_email_for_display instead,
 // which only applies this to inbound bodies (outbound bodies are never QP encoded)
-var URIDecodeEmail = function (content, verbose) { return (content
+const URIDecodeEmail = (content, verbose) => (content
     .replace(/=\s/gi, '')
     .replaceAll("\r\n", '')
-    .replace(/=21|=3D|=22|=23|=24|=25|=26|=27|=28|=29|=2A|=2B|=2C|=2D|=2E|=2F|=30|=31|=32|=33|=34|=35|=36|=37|=38|=39|=3A|=3B|=3C|=3E|=3F|=40|=41|=42|=43|=44|=45|=46|=47|=48|=49|=4A|=4B|=4C|=4D|=4E|=4F|=50|=51|=52|=53|=54|=55|=56|=57|=58|=59|=5A|=5B|=5C|=5D|=5E|=5F|=60|=61|=62|=63|=64|=65|=66|=67|=68|=69|=6A|=6B|=6C|=6D|=6E|=6F|=70|=71|=72|=73|=74|=75|=76|=77|=78|=79|=7A|=7B|=7C|=7D|=7E|=7F|=80|=E2=82=AC|=81|=82|=E2=80=9A|=83|=C6=92|=84|=E2=80=9E|=85|=E2=80=A6|=86|=E2=80=A0|=87|=E2=80=A1|=88|=CB=86|=89|=E2=80=B0|=8A|=C5=A0|=8B|=E2=80=B9|=8C|=C5=92|=8D|=C5=8D|=8E|=C5=BD|=8F|=90|=C2=90|=91|=E2=80=98|=92|=E2=80=99|=93|=E2=80=9C|=94|=E2=80=9D|=95|=E2=80=A2|=96|=E2=80=93|=97|=E2=80=94|=98|=CB=9C|=99|=E2=84|=9A|=C5=A1|=9B|=E2=80|=9C|=C5=93|=9D|=9E|=C5=BE|=9F|=C5=B8|=A0|=C2=A0|=A1|=C2=A1|=A2|=C2=A2|=A3|=C2=A3|=A4|=C2=A4|=A5|=C2=A5|=A6|=C2=A6|=A7|=C2=A7|=A8|=C2=A8|=A9|=C2=A9|=AA|=C2=AA|=AB|=C2=AB|=AC|=C2=AC|=AD|=C2=AD|=AE|=C2=AE|=AF|=C2=AF|=B0|=C2=B0|=B1|=C2=B1|=B2|=C2=B2|=B3|=C2=B3|=B4|=C2=B4|=B5|=C2=B5|=B6|=C2=B6|=B7|=C2=B7|=B8|=C2=B8|=B9|=C2=B9|=BA|=C2=BA|=BB|=C2=BB|=BC|=C2=BC|=BD|=C2=BD|=BE|=C2=BE|=BF|=C2=BF|=C0|=C3=80|=C1|=C3=81|=C2|=C3=82|=C3|=C3=83|=C4|=C3=84|=C5|=C3=85|=C6|=C3=86|=C7|=C3=87|=C8|=C3=88|=C9|=C3=89|=CA|=C3=8A|=CB|=C3=8B|=CC|=C3=8C|=CD|=C3=8D|=CE|=C3=8E|=CF|=C3=8F|=D0|=C3=90|=D1|=C3=91|=D2|=C3=92|=D3|=C3=93|=D4|=C3=94|=D5|=C3=95|=D6|=C3=96|=D7|=C3=97|=D8|=C3=98|=D9|=C3=99|=DA|=C3=9A|=DB|=C3=9B|=DC|=C3=9C|=DD|=C3=9D|=DE|=C3=9E|=DF|=C3=9F|=E0|=C3=A0|=E1|=C3=A1|=E2|=C3=A2|=E3|=C3=A3|=E4|=C3=A4|=E5|=C3=A5|=E6|=C3=A6|=E7|=C3=A7|=E8|=C3=A8|=E9|=C3=A9|=EA|=C3=AA|=EB|=C3=AB|=EC|=C3=AC|=ED|=C3=AD|=EE|=C3=AE|=EF|=C3=AF|=F0|=C3=B0|=F1|=C3=B1|=F2|=C3=B2|=F3|=C3=B3|=F4|=C3=B4|=F5|=C3=B5|=F6|=C3=B6|=F7|=C3=B7|=F8|=C3=B8|=F9|=C3=B9|=FA|=C3=BA|=FB|=C3=BB|=FC|=C3=BC|=FD|=C3=BD|=FE|=C3=BE|=FF|=C3=BF/gi, function (k) {
+    .replace(/=21|=3D|=22|=23|=24|=25|=26|=27|=28|=29|=2A|=2B|=2C|=2D|=2E|=2F|=30|=31|=32|=33|=34|=35|=36|=37|=38|=39|=3A|=3B|=3C|=3E|=3F|=40|=41|=42|=43|=44|=45|=46|=47|=48|=49|=4A|=4B|=4C|=4D|=4E|=4F|=50|=51|=52|=53|=54|=55|=56|=57|=58|=59|=5A|=5B|=5C|=5D|=5E|=5F|=60|=61|=62|=63|=64|=65|=66|=67|=68|=69|=6A|=6B|=6C|=6D|=6E|=6F|=70|=71|=72|=73|=74|=75|=76|=77|=78|=79|=7A|=7B|=7C|=7D|=7E|=7F|=80|=E2=82=AC|=81|=82|=E2=80=9A|=83|=C6=92|=84|=E2=80=9E|=85|=E2=80=A6|=86|=E2=80=A0|=87|=E2=80=A1|=88|=CB=86|=89|=E2=80=B0|=8A|=C5=A0|=8B|=E2=80=B9|=8C|=C5=92|=8D|=C5=8D|=8E|=C5=BD|=8F|=90|=C2=90|=91|=E2=80=98|=92|=E2=80=99|=93|=E2=80=9C|=94|=E2=80=9D|=95|=E2=80=A2|=96|=E2=80=93|=97|=E2=80=94|=98|=CB=9C|=99|=E2=84|=9A|=C5=A1|=9B|=E2=80|=9C|=C5=93|=9D|=9E|=C5=BE|=9F|=C5=B8|=A0|=C2=A0|=A1|=C2=A1|=A2|=C2=A2|=A3|=C2=A3|=A4|=C2=A4|=A5|=C2=A5|=A6|=C2=A6|=A7|=C2=A7|=A8|=C2=A8|=A9|=C2=A9|=AA|=C2=AA|=AB|=C2=AB|=AC|=C2=AC|=AD|=C2=AD|=AE|=C2=AE|=AF|=C2=AF|=B0|=C2=B0|=B1|=C2=B1|=B2|=C2=B2|=B3|=C2=B3|=B4|=C2=B4|=B5|=C2=B5|=B6|=C2=B6|=B7|=C2=B7|=B8|=C2=B8|=B9|=C2=B9|=BA|=C2=BA|=BB|=C2=BB|=BC|=C2=BC|=BD|=C2=BD|=BE|=C2=BE|=BF|=C2=BF|=C0|=C3=80|=C1|=C3=81|=C2|=C3=82|=C3|=C3=83|=C4|=C3=84|=C5|=C3=85|=C6|=C3=86|=C7|=C3=87|=C8|=C3=88|=C9|=C3=89|=CA|=C3=8A|=CB|=C3=8B|=CC|=C3=8C|=CD|=C3=8D|=CE|=C3=8E|=CF|=C3=8F|=D0|=C3=90|=D1|=C3=91|=D2|=C3=92|=D3|=C3=93|=D4|=C3=94|=D5|=C3=95|=D6|=C3=96|=D7|=C3=97|=D8|=C3=98|=D9|=C3=99|=DA|=C3=9A|=DB|=C3=9B|=DC|=C3=9C|=DD|=C3=9D|=DE|=C3=9E|=DF|=C3=9F|=E0|=C3=A0|=E1|=C3=A1|=E2|=C3=A2|=E3|=C3=A3|=E4|=C3=A4|=E5|=C3=A5|=E6|=C3=A6|=E7|=C3=A7|=E8|=C3=A8|=E9|=C3=A9|=EA|=C3=AA|=EB|=C3=AB|=EC|=C3=AC|=ED|=C3=AD|=EE|=C3=AE|=EF|=C3=AF|=F0|=C3=B0|=F1|=C3=B1|=F2|=C3=B2|=F3|=C3=B3|=F4|=C3=B4|=F5|=C3=B5|=F6|=C3=B6|=F7|=C3=B7|=F8|=C3=B8|=F9|=C3=B9|=FA|=C3=BA|=FB|=C3=BB|=FC|=C3=BC|=FD|=C3=BD|=FE|=C3=BE|=FF|=C3=BF/gi, (k, ...v) => {
     // verbose 
     //   ? console.log(k, v[1]?.substring(v[0] - 8, v[0] + 8)) 
     //   : undefined,
     var _a;
-    var v = [];
-    for (var _i = 1; _i < arguments.length; _i++) {
-        v[_i - 1] = arguments[_i];
-    }
     // const [i, s] = v
     // const match = s.substring(i, i + k.length) // match just equals k when used this way, but can -/+ to see longer string
-    var toReturn = (_a = URIReplacements[k]) !== null && _a !== void 0 ? _a : k;
+    const toReturn = (_a = URIReplacements[k]) !== null && _a !== void 0 ? _a : k;
     // if (i > 3700 && i < 4000) {
     //   if (verbose) { console.log(s.substring(i - 25, i + k.length + 25).replace(k, '=')) }
     //   return match
     // }
     return toReturn;
-})); };
+}));
 exports.URIDecodeEmail = URIDecodeEmail;
 /* Outbound email bodies are stored exactly as handed to the mail provider (worker/app.js
    handleOutgoingEmail persists message.htmlmessage verbatim; SES/Gmail/Outlook/Paubox apply
    their own transfer encoding), so they are never quoted-printable encoded. Only inbound MIME
    bodies, parsed by worker/modules/email_parser.js, can be. Decoding an outbound body corrupts
    it: `?id=500044` -> `?idP0044`, `&sid=3El` -> `&sid>l`. */
-var decode_email_for_display = function (content, _a) {
-    var inbound = _a.inbound;
-    return (inbound === true ? (0, exports.URIDecodeEmail)(content) : content);
-};
+const decode_email_for_display = (content, { inbound }) => (inbound === true ? (0, exports.URIDecodeEmail)(content) : content);
 exports.decode_email_for_display = decode_email_for_display;
-var mfa_is_enabled = function (u) {
+const mfa_is_enabled = (u) => {
     var _a, _b;
     return (!!((_a = u === null || u === void 0 ? void 0 : u.mfa) === null || _a === void 0 ? void 0 : _a.email) || !!((_b = u === null || u === void 0 ? void 0 : u.mfa) === null || _b === void 0 ? void 0 : _b.authenticator));
 };
 exports.mfa_is_enabled = mfa_is_enabled;
-var get_next_reminder_timestamp = function (_a) {
-    var startTimeInMS = _a.startTimeInMS, _reminders = _a.reminders, _b = _a.attendees, attendees = _b === void 0 ? [] : _b;
-    var reminders = _reminders || [];
+const get_next_reminder_timestamp = ({ startTimeInMS, reminders: _reminders, attendees = [] }) => {
+    let reminders = _reminders || [];
     // don't process add-to-journey reminders unless at least 1 enduser is attending
     try {
-        reminders = reminders.filter(function (r) {
-            return attendees.filter(function (a) { return a.type === 'enduser'; }).length > 0
-                || (r.type !== 'add-to-journey');
-        });
+        reminders = reminders.filter(r => attendees.filter(a => a.type === 'enduser').length > 0
+            || (r.type !== 'add-to-journey'));
     }
     catch (err) {
         console.error(err);
     }
-    var pending = reminders === null || reminders === void 0 ? void 0 : reminders.filter(function (r) { return !r.didRemind; });
+    const pending = reminders === null || reminders === void 0 ? void 0 : reminders.filter(r => !r.didRemind);
     if (!(pending === null || pending === void 0 ? void 0 : pending.length))
         return -1;
-    var maxMsBeforeStartTime = Math.max.apply(Math, pending.map(function (p) { return p.msBeforeStartTime; }));
+    const maxMsBeforeStartTime = Math.max(...pending.map(p => p.msBeforeStartTime));
     return startTimeInMS - maxMsBeforeStartTime;
 };
 exports.get_next_reminder_timestamp = get_next_reminder_timestamp;
-var capture_is_supported = function () {
+const capture_is_supported = () => {
     try {
         return document.createElement('input').capture !== undefined;
     }
@@ -2304,11 +2228,11 @@ var capture_is_supported = function () {
     }
 };
 exports.capture_is_supported = capture_is_supported;
-var batch_array = function (array, size) {
-    var batches = [];
-    for (var i = 0; i < Math.ceil(array.length / size); i++) {
-        var batch = [];
-        for (var j = i * size; j < (i + 1) * size; j++) {
+const batch_array = (array, size) => {
+    const batches = [];
+    for (let i = 0; i < Math.ceil(array.length / size); i++) {
+        const batch = [];
+        for (let j = i * size; j < (i + 1) * size; j++) {
             if (j >= array.length)
                 break;
             batch.push(array[j]);
@@ -2318,20 +2242,19 @@ var batch_array = function (array, size) {
     return batches;
 };
 exports.batch_array = batch_array;
-var calculate_form_scoring = function (_a) {
-    var _b, _d;
-    var response = _a.response, form = _a.form;
-    if (!((_b = form.scoring) === null || _b === void 0 ? void 0 : _b.length))
+const calculate_form_scoring = ({ response, form, }) => {
+    var _a, _b;
+    if (!((_a = form.scoring) === null || _a === void 0 ? void 0 : _a.length))
         return;
-    var scores = {};
-    var _loop_2 = function (scoreCondition) {
-        var r = (_d = response.responses) === null || _d === void 0 ? void 0 : _d.find(function (r) { return r.fieldId === scoreCondition.fieldId
+    const scores = {};
+    for (const scoreCondition of form.scoring) {
+        const r = (_b = response.responses) === null || _b === void 0 ? void 0 : _b.find(r => r.fieldId === scoreCondition.fieldId
             && (r.answer.type !== 'multiple_choice'
                 || (Array.isArray(r.answer.value)
                     && typeof scoreCondition.response === 'string'
-                    && r.answer.value.includes(scoreCondition.response))); });
+                    && r.answer.value.includes(scoreCondition.response))));
         if (!r)
-            return "continue";
+            continue;
         if (scores[scoreCondition.title] === undefined) {
             scores[scoreCondition.title] = 0;
         }
@@ -2341,17 +2264,13 @@ var calculate_form_scoring = function (_a) {
         else if (typeof r.answer.value === 'number') {
             scores[scoreCondition.title] += r.answer.value;
         }
-    };
-    for (var _i = 0, _e = form.scoring; _i < _e.length; _i++) {
-        var scoreCondition = _e[_i];
-        _loop_2(scoreCondition);
     }
     if ((0, exports.object_is_empty)(scores))
         return;
-    var scoresList = [];
-    for (var title in scores) {
+    const scoresList = [];
+    for (const title in scores) {
         scoresList.push({
-            title: title,
+            title,
             value: scores[title]
         });
     }
@@ -2361,10 +2280,10 @@ exports.calculate_form_scoring = calculate_form_scoring;
 // don't change order without updating responses_satisfy_conditions calculations
 exports.FORM_LOGIC_CALCULATED_FIELDS = ['Calculated: BMI', 'Calculated: Age', 'Calculated: Score', 'Gender', 'State'];
 exports.FORM_LOGIC_URL_PARAMETER = 'URL Logic Parameter';
-var calculate_bmi = function (e) {
+const calculate_bmi = (e) => {
     var _a, _b, _d, _e;
-    var height = typeof ((_a = e.height) === null || _a === void 0 ? void 0 : _a.value) === 'number' ? e.height.value : parseInt(((_b = e.height) === null || _b === void 0 ? void 0 : _b.value) || '0');
-    var weight = typeof ((_d = e.weight) === null || _d === void 0 ? void 0 : _d.value) === 'number' ? e.weight.value : parseInt(((_e = e.weight) === null || _e === void 0 ? void 0 : _e.value) || '0');
+    const height = typeof ((_a = e.height) === null || _a === void 0 ? void 0 : _a.value) === 'number' ? e.height.value : parseInt(((_b = e.height) === null || _b === void 0 ? void 0 : _b.value) || '0');
+    const weight = typeof ((_d = e.weight) === null || _d === void 0 ? void 0 : _d.value) === 'number' ? e.weight.value : parseInt(((_e = e.weight) === null || _e === void 0 ? void 0 : _e.value) || '0');
     if (!height)
         return -1;
     if (!weight)
@@ -2372,28 +2291,28 @@ var calculate_bmi = function (e) {
     return (703 * weight / (height * height));
 };
 exports.calculate_bmi = calculate_bmi;
-var calculate_bmi_from_responses = function (responses) {
+const calculate_bmi_from_responses = (responses) => {
     var _a, _b, _d, _e;
     // Find height from intake fields
-    var h = (((_a = responses.find(function (r) { return r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Height'; })) === null || _a === void 0 ? void 0 : _a.answer)
-        || ((_b = responses.find(function (r) { return r.answer.type === 'Height' && r.answer.value && r.computedValueKey === 'Height'; })) === null || _b === void 0 ? void 0 : _b.answer));
-    var height = (((h === null || h === void 0 ? void 0 : h.type) === 'number' && h.value)
+    const h = (((_a = responses.find(r => r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Height')) === null || _a === void 0 ? void 0 : _a.answer)
+        || ((_b = responses.find(r => r.answer.type === 'Height' && r.answer.value && r.computedValueKey === 'Height')) === null || _b === void 0 ? void 0 : _b.answer));
+    const height = (((h === null || h === void 0 ? void 0 : h.type) === 'number' && h.value)
         ? h.value
         : ((h === null || h === void 0 ? void 0 : h.type) === 'Height' && typeof ((_d = h.value) === null || _d === void 0 ? void 0 : _d.feet) === 'number')
             ? h.value.feet * 12 + (h.value.inches || 0)
             : undefined);
     // Find weight from intake fields
-    var w = (_e = responses.find(function (r) { return r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Weight'; })) === null || _e === void 0 ? void 0 : _e.answer;
-    var weight = (w === null || w === void 0 ? void 0 : w.type) === 'number' && w.value ? w.value : undefined;
+    const w = (_e = responses.find(r => r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Weight')) === null || _e === void 0 ? void 0 : _e.answer;
+    const weight = (w === null || w === void 0 ? void 0 : w.type) === 'number' && w.value ? w.value : undefined;
     if (!(height && weight))
         return undefined;
     return 703 * weight / (height * height);
 };
 exports.calculate_bmi_from_responses = calculate_bmi_from_responses;
-var evaluate_response_equals = function (answer, comparison) {
+const evaluate_response_equals = (answer, comparison) => {
     var _a, _b, _d, _e, _f, _g;
     if (answer.type === 'Database Select' && ((_a = answer.value) === null || _a === void 0 ? void 0 : _a.length)) {
-        return (!!answer.value.find(function (v) { return (v === null || v === void 0 ? void 0 : v.text) === comparison; }));
+        return (!!answer.value.find(v => (v === null || v === void 0 ? void 0 : v.text) === comparison));
     }
     if (answer.type === 'Insurance') {
         return ((_b = answer.value) === null || _b === void 0 ? void 0 : _b.payerName) === comparison;
@@ -2411,13 +2330,12 @@ var evaluate_response_equals = function (answer, comparison) {
         : answer.value === comparison);
 };
 // keep consistent with convert_form_logic_to_filter logic in analytics.ts
-var responses_satisfy_conditions = function (responses, conditions, options) {
+const responses_satisfy_conditions = (responses, conditions, options) => {
     var _a, _b;
-    var key = Object.keys(conditions)[0]; // string is form id
+    const key = Object.keys(conditions)[0]; // string is form id
     if (key === '$and') {
-        var andConditions = conditions[key];
-        for (var _i = 0, andConditions_2 = andConditions; _i < andConditions_2.length; _i++) {
-            var c = andConditions_2[_i];
+        const andConditions = conditions[key];
+        for (const c of andConditions) {
             if (!(0, exports.responses_satisfy_conditions)(responses, c, options)) {
                 return false;
             }
@@ -2425,9 +2343,8 @@ var responses_satisfy_conditions = function (responses, conditions, options) {
         return true;
     }
     else if (key === '$or') {
-        var orConditions = conditions[key];
-        for (var _d = 0, orConditions_2 = orConditions; _d < orConditions_2.length; _d++) {
-            var c = orConditions_2[_d];
+        const orConditions = conditions[key];
+        for (const c of orConditions) {
             if ((0, exports.responses_satisfy_conditions)(responses, c, options)) {
                 return true;
             }
@@ -2435,38 +2352,38 @@ var responses_satisfy_conditions = function (responses, conditions, options) {
         return false;
     }
     else if (key === 'condition') {
-        var fieldIdOrCalculated_1 = Object.keys(conditions[key])[0];
-        var answer = (fieldIdOrCalculated_1 === exports.FORM_LOGIC_CALCULATED_FIELDS[0] // bmi
-            ? (function () {
+        const fieldIdOrCalculated = Object.keys(conditions[key])[0];
+        const answer = (fieldIdOrCalculated === exports.FORM_LOGIC_CALCULATED_FIELDS[0] // bmi
+            ? (() => {
                 var _a, _b, _d, _e;
-                var h = (((_a = responses.find(function (r) { return r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Height'; })) === null || _a === void 0 ? void 0 : _a.answer)
-                    || ((_b = responses.find(function (r) { return r.answer.type === 'Height' && r.answer.value && r.computedValueKey === 'Height'; })) === null || _b === void 0 ? void 0 : _b.answer));
-                var w = (_d = responses.find(function (r) { return r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Weight'; })) === null || _d === void 0 ? void 0 : _d.answer;
-                var height = (((h === null || h === void 0 ? void 0 : h.type) === 'number' && h.value)
+                const h = (((_a = responses.find(r => r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Height')) === null || _a === void 0 ? void 0 : _a.answer)
+                    || ((_b = responses.find(r => r.answer.type === 'Height' && r.answer.value && r.computedValueKey === 'Height')) === null || _b === void 0 ? void 0 : _b.answer));
+                const w = (_d = responses.find(r => r.answer.type === 'number' && r.answer.value && r.computedValueKey === 'Weight')) === null || _d === void 0 ? void 0 : _d.answer;
+                const height = (((h === null || h === void 0 ? void 0 : h.type) === 'number' && h.value)
                     ? h.value
                     : ((h === null || h === void 0 ? void 0 : h.type) === 'Height' && typeof ((_e = h.value) === null || _e === void 0 ? void 0 : _e.feet) === 'number')
                         ? h.value.feet * 12 + (h.value.inches || 0)
                         : undefined);
-                var weight = (w === null || w === void 0 ? void 0 : w.type) === 'number' && w.value ? w === null || w === void 0 ? void 0 : w.value : undefined;
+                const weight = (w === null || w === void 0 ? void 0 : w.type) === 'number' && w.value ? w === null || w === void 0 ? void 0 : w.value : undefined;
                 if (!(height && weight))
                     return undefined;
-                var BMI = {
+                const BMI = {
                     type: 'number',
                     value: 703 * weight / (height * height)
                 };
                 return BMI;
             })()
-            : fieldIdOrCalculated_1 === exports.FORM_LOGIC_CALCULATED_FIELDS[1] // age
-                ? (function () {
+            : fieldIdOrCalculated === exports.FORM_LOGIC_CALCULATED_FIELDS[1] // age
+                ? (() => {
                     var _a, _b, _d;
-                    var dob = (options === null || options === void 0 ? void 0 : options.dateOfBirth) || ((_d = (_b = (_a = responses.find(function (r) { return r.answer.type === 'dateString' && r.answer.value && r.computedValueKey === 'Date of Birth'; })) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d.toString());
+                    const dob = (options === null || options === void 0 ? void 0 : options.dateOfBirth) || ((_d = (_b = (_a = responses.find(r => r.answer.type === 'dateString' && r.answer.value && r.computedValueKey === 'Date of Birth')) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d.toString());
                     if (!dob)
                         return undefined;
                     try {
-                        var age = (0, exports.age_for_dob_mmddyyyy)(dob);
+                        const age = (0, exports.age_for_dob_mmddyyyy)(dob);
                         if (typeof age !== 'number')
                             return undefined;
-                        var Age = {
+                        const Age = {
                             type: 'number',
                             value: age
                         };
@@ -2476,86 +2393,86 @@ var responses_satisfy_conditions = function (responses, conditions, options) {
                         console.error(err);
                     }
                 })()
-                : fieldIdOrCalculated_1 === exports.FORM_LOGIC_CALCULATED_FIELDS[2] // score
-                    ? (function () {
-                        var form = options === null || options === void 0 ? void 0 : options.form;
+                : fieldIdOrCalculated === exports.FORM_LOGIC_CALCULATED_FIELDS[2] // score
+                    ? (() => {
+                        const form = options === null || options === void 0 ? void 0 : options.form;
                         if (!form)
                             return undefined;
-                        var scores = (0, exports.calculate_form_scoring)({ response: { responses: options.activeResponses || responses }, form: form });
+                        const scores = (0, exports.calculate_form_scoring)({ response: { responses: options.activeResponses || responses }, form });
                         if (!(scores === null || scores === void 0 ? void 0 : scores.length))
                             return;
-                        var Score = {
+                        const Score = {
                             type: 'number',
                             value: scores[0].value,
                         };
                         return Score;
                     })()
-                    : fieldIdOrCalculated_1 === exports.FORM_LOGIC_CALCULATED_FIELDS[3] // gender
-                        ? (function () {
+                    : fieldIdOrCalculated === exports.FORM_LOGIC_CALCULATED_FIELDS[3] // gender
+                        ? (() => {
                             var _a, _b, _d;
-                            var gender = (((_d = // responses should be priority, in case they're being used to change gender
-                            (_b = (_a = responses.find(function (r) { return (r.answer.type === 'Dropdown' || r.answer.type === 'multiple_choice') && r.computedValueKey === 'Gender'; })) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d[0])
+                            const gender = (((_d = // responses should be priority, in case they're being used to change gender
+                            (_b = (_a = responses.find(r => (r.answer.type === 'Dropdown' || r.answer.type === 'multiple_choice') && r.computedValueKey === 'Gender')) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d[0])
                                 || (options === null || options === void 0 ? void 0 : options.gender));
-                            var Gender = {
+                            const Gender = {
                                 type: 'string',
                                 value: gender || '',
                             };
                             return Gender;
                         })()
-                        : fieldIdOrCalculated_1 === exports.FORM_LOGIC_CALCULATED_FIELDS[4] // state
-                            ? (function () {
+                        : fieldIdOrCalculated === exports.FORM_LOGIC_CALCULATED_FIELDS[4] // state
+                            ? (() => {
                                 var _a, _b, _d;
-                                var state = (((_d = (_b = (_a = responses.find(function (r) { return r.answer.type === 'Address' && r.computedValueKey === 'State'; })) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d.state)
+                                const state = (((_d = (_b = (_a = responses.find(r => r.answer.type === 'Address' && r.computedValueKey === 'State')) === null || _a === void 0 ? void 0 : _a.answer) === null || _b === void 0 ? void 0 : _b.value) === null || _d === void 0 ? void 0 : _d.state)
                                     || (options === null || options === void 0 ? void 0 : options.state));
-                                var State = {
+                                const State = {
                                     type: 'string',
                                     value: state || '',
                                 };
                                 return State;
                             })()
-                            : fieldIdOrCalculated_1 === exports.FORM_LOGIC_URL_PARAMETER
+                            : fieldIdOrCalculated === exports.FORM_LOGIC_URL_PARAMETER
                                 ? { type: 'string', value: (options === null || options === void 0 ? void 0 : options.urlLogicValue) || '' }
-                                : (_a = responses.find(function (r) { return r.fieldId === fieldIdOrCalculated_1; })) === null || _a === void 0 ? void 0 : _a.answer);
+                                : (_a = responses.find(r => r.fieldId === fieldIdOrCalculated)) === null || _a === void 0 ? void 0 : _a.answer);
         if (!answer)
             return false;
-        var comparison = conditions[key][fieldIdOrCalculated_1];
+        const comparison = conditions[key][fieldIdOrCalculated];
         if (typeof comparison === 'string') {
             return evaluate_response_equals(answer, comparison);
         }
         else {
-            var condition = Object.keys(comparison)[0];
-            var conditionValue_1 = comparison[condition];
+            const condition = Object.keys(comparison)[0];
+            const conditionValue = comparison[condition];
             if (condition === "$ne") {
-                return !evaluate_response_equals(answer, conditionValue_1);
+                return !evaluate_response_equals(answer, conditionValue);
             }
             if (condition === '$lt' || condition === '$gt') {
-                if (conditionValue_1 === '$now') {
+                if (conditionValue === '$now') {
                     if (answer.type === 'date' && answer.value) {
-                        var number_1 = Date.now();
-                        var answerNumber_1 = new Date(answer.value).getTime();
+                        const number = Date.now();
+                        const answerNumber = new Date(answer.value).getTime();
                         if (condition === '$lt') {
-                            return answerNumber_1 < number_1;
+                            return answerNumber < number;
                         }
                         if (condition === '$gt') {
-                            return answerNumber_1 > number_1;
+                            return answerNumber > number;
                         }
                     }
                     if (answer.type === 'dateString' && answer.value) {
-                        var number_2 = new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)((0, exports.mm_dd_yyyy)(new Date()))).getTime();
-                        var answerNumber_2 = new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)(answer.value)).getTime();
+                        const number = new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)((0, exports.mm_dd_yyyy)(new Date()))).getTime();
+                        const answerNumber = new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)(answer.value)).getTime();
                         if (condition === '$lt') {
-                            return answerNumber_2 < number_2;
+                            return answerNumber < number;
                         }
                         if (condition === '$gt') {
-                            return answerNumber_2 > number_2;
+                            return answerNumber > number;
                         }
                     }
                 }
                 // parseFloat, not parseInt: a Number question can be answered with a decimal, so a decimal threshold
                 // ("10.5") must compare as written. The age, BMI and upcoming-event evaluators above deliberately keep
                 // parseInt - those values are whole numbers by definition.
-                var number = parseFloat(conditionValue_1);
-                var answerNumber = ((answer.type === 'date' && answer.value)
+                const number = parseFloat(conditionValue);
+                const answerNumber = ((answer.type === 'date' && answer.value)
                     ? new Date(answer.value).getTime()
                     : (answer.type === 'dateString' && answer.value)
                         ? new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)(answer.value)).getTime()
@@ -2575,24 +2492,24 @@ var responses_satisfy_conditions = function (responses, conditions, options) {
                 return (answer.value !== undefined
                     && answer.value !== null
                     && answer.value !== ''
-                    && !(Array.isArray(answer.value) && answer.value.length === 0)) === conditionValue_1;
+                    && !(Array.isArray(answer.value) && answer.value.length === 0)) === conditionValue;
             }
             else if (condition === '$contains' || condition === '$doesNotContain') {
                 if (answer.value === undefined || answer.value === null || answer.value === '') {
                     return condition === '$doesNotContain'; // empty responses cannot contain anything
                 }
                 if (answer.type === 'Database Select' && ((_b = answer.value) === null || _b === void 0 ? void 0 : _b.length)) {
-                    var contains = !!answer.value.find(function (v) { var _a; return (_a = v.text) === null || _a === void 0 ? void 0 : _a.includes(conditionValue_1); });
+                    const contains = !!answer.value.find(v => { var _a; return (_a = v.text) === null || _a === void 0 ? void 0 : _a.includes(conditionValue); });
                     return ((contains && condition === '$contains')
                         || (!contains && condition === '$doesNotContain'));
                 }
                 if (Array.isArray(answer.value)) {
-                    var contains = answer.value.find(function (v) { return typeof v === 'string' && v.includes(conditionValue_1); });
+                    const contains = answer.value.find(v => typeof v === 'string' && v.includes(conditionValue));
                     return ((contains && condition === '$contains')
                         || (!contains && condition === '$doesNotContain'));
                 }
                 if (typeof answer.value === 'string') {
-                    var contains = answer.value.includes(conditionValue_1);
+                    const contains = answer.value.includes(conditionValue);
                     return ((contains && condition === '$contains')
                         || (!contains && condition === '$doesNotContain'));
                 }
@@ -2602,8 +2519,7 @@ var responses_satisfy_conditions = function (responses, conditions, options) {
     return true;
 };
 exports.responses_satisfy_conditions = responses_satisfy_conditions;
-var weighted_round_robin = function (_a) {
-    var _assignments = _a.assignments, _users = _a.users;
+const weighted_round_robin = ({ assignments: _assignments, users: _users }) => {
     if (!_users.length) {
         return { selected: undefined };
     }
@@ -2611,38 +2527,33 @@ var weighted_round_robin = function (_a) {
         return { selected: _users[0].id };
     }
     // ensure default value set (5) with max of 10
-    var users = _users.map(function (u) { return ({
+    const users = _users.map(u => ({
         id: u.id,
         ticketAssignmentPriority: Math.min(u.ticketAssignmentPriority || 5, 10),
-    }); });
-    var windowSize = users.reduce(function (t, u) { return t + u.ticketAssignmentPriority; }, 0);
+    }));
+    const windowSize = users.reduce((t, u) => t + u.ticketAssignmentPriority, 0);
     // descending, with newest timestamp at [0], oldest timestamp at [assignments.length - 1]
-    var assignments = (__spreadArray([], _assignments, true).sort(function (a1, a2) { return a2.timestamp - a1.timestamp; })
-        .filter(function (a, i) { return users.find(function (u) { return u.id === a.userId; }) && i < windowSize - 1; }) // pigeonhole to ensure 1 available user
+    const assignments = ([..._assignments] // sort a deep copy to defend against bad input 
+        .sort((a1, a2) => a2.timestamp - a1.timestamp)
+        .filter((a, i) => users.find(u => u.id === a.userId) && i < windowSize - 1) // pigeonhole to ensure 1 available user
     );
-    var capacityForUser = {};
-    for (var _i = 0, users_1 = users; _i < users_1.length; _i++) {
-        var user = users_1[_i];
+    const capacityForUser = {};
+    for (const user of users) {
         capacityForUser[user.id] = user.ticketAssignmentPriority;
     }
-    for (var _b = 0, assignments_1 = assignments; _b < assignments_1.length; _b++) {
-        var a = assignments_1[_b];
+    for (const a of assignments) {
         if (!capacityForUser[a.userId])
             continue;
         capacityForUser[a.userId] -= 1;
     }
     // find user with capacity who has gone the longest without a ticket assignment
-    var delayScores = {};
-    var _loop_3 = function (i) {
-        var delayIndex = assignments.findIndex(function (a) { return a.userId === users[i].id; });
+    const delayScores = {};
+    for (let i = 0; i < users.length; i++) {
+        const delayIndex = assignments.findIndex(a => a.userId === users[i].id);
         delayScores[users[i].id] = delayIndex === -1 ? assignments.length : delayIndex;
-    };
-    for (var i = 0; i < users.length; i++) {
-        _loop_3(i);
     }
-    var usersSorted = __spreadArray([], users, true).sort(function (u1, u2) { return delayScores[u2.id] - delayScores[u1.id]; });
-    for (var _d = 0, usersSorted_1 = usersSorted; _d < usersSorted_1.length; _d++) {
-        var user = usersSorted_1[_d];
+    const usersSorted = [...users].sort((u1, u2) => delayScores[u2.id] - delayScores[u1.id]);
+    for (const user of usersSorted) {
         if (capacityForUser[user.id] !== undefined && capacityForUser[user.id] > 0) {
             return { selected: user.id };
         }
@@ -2690,28 +2601,28 @@ exports.weighted_round_robin = weighted_round_robin;
 //
 // Note that INSURANCE_RELATIONSHIPS and INSURANCE_RELATIONSHIPS_ALPHABETICAL are the SAME array
 // object and .sort() mutates, so the fallback sorts a copy.
-var insurance_relationships_for_field = function (field) {
+const insurance_relationships_for_field = (field) => {
     var _a, _b, _d;
-    var allowed = ((((_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.billingProvider) === constants_1.CANVAS_TITLE || ((_b = field === null || field === void 0 ? void 0 : field.options) === null || _b === void 0 ? void 0 : _b.dataSource) === constants_1.CANVAS_TITLE)
+    const allowed = ((((_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.billingProvider) === constants_1.CANVAS_TITLE || ((_b = field === null || field === void 0 ? void 0 : field.options) === null || _b === void 0 ? void 0 : _b.dataSource) === constants_1.CANVAS_TITLE)
         ? constants_1.INSURANCE_RELATIONSHIPS_CANVAS
         : constants_1.INSURANCE_RELATIONSHIPS);
-    var configured = (_d = field === null || field === void 0 ? void 0 : field.settings) === null || _d === void 0 ? void 0 : _d.insuranceRelationships;
-    var selected = Array.from(new Set((Array.isArray(configured) ? configured : [])
-        .filter(function (r) { return allowed.includes(r); })));
+    const configured = (_d = field === null || field === void 0 ? void 0 : field.settings) === null || _d === void 0 ? void 0 : _d.insuranceRelationships;
+    const selected = Array.from(new Set((Array.isArray(configured) ? configured : [])
+        .filter(r => allowed.includes(r))));
     if (selected.length > 0) {
         return { options: selected, defaultRelationship: selected[0] };
     }
-    var options = __spreadArray([], allowed, true).sort(function (x, y) { return x.localeCompare(y); });
+    const options = [...allowed].sort((x, y) => x.localeCompare(y));
     // `includes` rather than a bare 'Self': the default has to be one of the options, or the MUI
     // Select renders blank. Self is in both lists today, so this changes nothing — it only keeps the
     // invariant if INSURANCE_RELATIONSHIPS_CANVAS_MAPPING ever loses its Self entry.
     return {
-        options: options,
+        options,
         defaultRelationship: options.includes('Self') ? 'Self' : options[0],
     };
 };
 exports.insurance_relationships_for_field = insurance_relationships_for_field;
-var validate_insurance_for_eligibility = function (enduser) {
+const validate_insurance_for_eligibility = (enduser) => {
     var _a, _b, _d;
     if (!enduser.insurance) {
         return "Insurance not set";
@@ -2741,7 +2652,7 @@ var validate_insurance_for_eligibility = function (enduser) {
     }
 };
 exports.validate_insurance_for_eligibility = validate_insurance_for_eligibility;
-var validate_organization_for_candid = function (organization) {
+const validate_organization_for_candid = (organization) => {
     var _a, _b, _d, _e, _f;
     if (!organization)
         return "Organization is required";
@@ -2763,7 +2674,7 @@ var validate_organization_for_candid = function (organization) {
         return "Billing organization address is required (ZIP+4)";
 };
 exports.validate_organization_for_candid = validate_organization_for_candid;
-var validate_provider_for_candid = function (user) {
+const validate_provider_for_candid = (user) => {
     if (!user)
         return "User is required";
     if (!user.fname)
@@ -2774,7 +2685,7 @@ var validate_provider_for_candid = function (user) {
         return "User NPI is required";
 };
 exports.validate_provider_for_candid = validate_provider_for_candid;
-var validate_enduser_for_candid = function (enduser) {
+const validate_enduser_for_candid = (enduser) => {
     if (!enduser)
         return "Enduser is required";
     if (!enduser.fname)
@@ -2795,7 +2706,7 @@ var validate_enduser_for_candid = function (enduser) {
         return "Address is required (ZIP)";
 };
 exports.validate_enduser_for_candid = validate_enduser_for_candid;
-var json_error_string = function (s) {
+const json_error_string = (s) => {
     try {
         return JSON.stringify(JSON.parse(s), null, 2);
     }
@@ -2804,7 +2715,7 @@ var json_error_string = function (s) {
     }
 };
 exports.json_error_string = json_error_string;
-var validate_enduser_for_gogo = function (enduser) {
+const validate_enduser_for_gogo = (enduser) => {
     if (!enduser)
         return "Enduser is required";
     if (!enduser.fname)
@@ -2823,7 +2734,7 @@ var validate_enduser_for_gogo = function (enduser) {
         return "Address is required (ZIP)";
 };
 exports.validate_enduser_for_gogo = validate_enduser_for_gogo;
-var validate_enduser_for_smart_meter = function (enduser) {
+const validate_enduser_for_smart_meter = (enduser) => {
     if (!enduser)
         return "Enduser is required";
     if (!enduser.fname)
@@ -2840,7 +2751,7 @@ var validate_enduser_for_smart_meter = function (enduser) {
         return "Address is required (ZIP)";
 };
 exports.validate_enduser_for_smart_meter = validate_enduser_for_smart_meter;
-var validate_enduser_for_dose_spot = function (enduser) {
+const validate_enduser_for_dose_spot = (enduser) => {
     var _a, _b;
     if (!enduser)
         return "Enduser is required";
@@ -2862,7 +2773,7 @@ var validate_enduser_for_dose_spot = function (enduser) {
         return "Address is required (ZIP)";
     if (!enduser.phone)
         return "Phone is required";
-    var age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
+    const age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
     if (typeof age === 'number' && age < 19) {
         if (!((_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value))
             return "Height is required for patients under 19";
@@ -2871,7 +2782,7 @@ var validate_enduser_for_dose_spot = function (enduser) {
     }
 };
 exports.validate_enduser_for_dose_spot = validate_enduser_for_dose_spot;
-var validate_enduser_for_script_sure = function (enduser) {
+const validate_enduser_for_script_sure = (enduser) => {
     if (!enduser)
         return "Enduser is required";
     if (!enduser.fname)
@@ -2902,12 +2813,12 @@ exports.validate_enduser_for_script_sure = validate_enduser_for_script_sure;
  * Returns undefined when the enduser is pushable, otherwise a message naming the offending fields.
  * Shared by the webapp (to disable the push button and explain why) and the API (the authoritative check).
  */
-var VITL_EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-var validate_enduser_for_vitl = function (enduser) {
+const VITL_EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+const validate_enduser_for_vitl = (enduser) => {
     var _a, _b, _d, _e, _f, _g, _h, _j, _k;
     if (!enduser)
         return "Enduser is required";
-    var missing = [];
+    const missing = [];
     if (!((_a = enduser.fname) === null || _a === void 0 ? void 0 : _a.trim()))
         missing.push("First Name");
     if (!((_b = enduser.lname) === null || _b === void 0 ? void 0 : _b.trim()))
@@ -2927,23 +2838,23 @@ var validate_enduser_for_vitl = function (enduser) {
     if (!((_k = enduser.dateOfBirth) === null || _k === void 0 ? void 0 : _k.trim()))
         missing.push("Date of Birth");
     if (missing.length) {
-        return "VITL requires the following, which ".concat(missing.length === 1 ? 'is' : 'are', " missing for this patient: ").concat(missing.join(', '));
+        return `VITL requires the following, which ${missing.length === 1 ? 'is' : 'are'} missing for this patient: ${missing.join(', ')}`;
     }
     // VITL requires a VALID email and rejects the whole request otherwise, so a present-but-malformed
     // address would produce exactly the confusing all-or-nothing vendor rejection this check exists to
     // prevent. Deliberately a shape check, not RFC 5322 — it only has to catch what VITL would reject.
     if (!VITL_EMAIL_REGEX.test(enduser.email.trim())) {
-        return "Email must be a valid email address to push to VITL (got \"".concat(enduser.email, "\")");
+        return `Email must be a valid email address to push to VITL (got "${enduser.email}")`;
     }
     // zipCode is free-form in our model (stringValidator25000EmptyOkay), so a record may hold "12345-6789".
     // VITL wants the 5-digit zip, and zipPlusFour is never appended, so require five digits to be derivable.
     if (!(0, exports.vitl_zipcode)(enduser.zipCode)) {
-        return "ZIP must contain a 5-digit zip code to push to VITL (got \"".concat(enduser.zipCode, "\")");
+        return `ZIP must contain a 5-digit zip code to push to VITL (got "${enduser.zipCode}")`;
     }
     // Our stored format is MM-DD-YYYY; VITL accepts only YYYY-MM-DD or MM/DD/YYYY. Sending an
     // unparseable value is a guaranteed rejection, so treat it as a pre-flight failure instead.
     if (!(0, exports.vitl_date_of_birth)(enduser.dateOfBirth)) {
-        return "Date of Birth must be a real date in MM-DD-YYYY format to push to VITL (got \"".concat(enduser.dateOfBirth, "\")");
+        return `Date of Birth must be a real date in MM-DD-YYYY format to push to VITL (got "${enduser.dateOfBirth}")`;
     }
 };
 exports.validate_enduser_for_vitl = validate_enduser_for_vitl;
@@ -2957,15 +2868,15 @@ exports.validate_enduser_for_vitl = validate_enduser_for_vitl;
  * Metriport patient sync (where undefined means the stored value is forwarded for the vendor to
  * reject in its own words).
  */
-var five_digit_zipcode = function (zipCode) {
-    var trimmed = (zipCode !== null && zipCode !== void 0 ? zipCode : '').trim();
+const five_digit_zipcode = (zipCode) => {
+    const trimmed = (zipCode !== null && zipCode !== void 0 ? zipCode : '').trim();
     // "12345-6789" / "12345 6789" — a separator, then anything.
-    var separated = /^(\d{5})[^\d].*$/.exec(trimmed);
+    const separated = /^(\d{5})[^\d].*$/.exec(trimmed);
     if (separated)
         return separated[1];
     // "12345" or a run-together "123456789". Exactly 5 or exactly 9 digits, so a 6- or 7-digit value is
     // still refused rather than silently truncated to something that is not this patient's zip.
-    var digitsOnly = /^(\d{5})(?:\d{4})?$/.exec(trimmed);
+    const digitsOnly = /^(\d{5})(?:\d{4})?$/.exec(trimmed);
     return digitsOnly ? digitsOnly[1] : undefined;
 };
 exports.five_digit_zipcode = five_digit_zipcode;
@@ -2979,19 +2890,19 @@ exports.vitl_zipcode = exports.five_digit_zipcode;
  * Returns undefined — never a partially-converted string — when the input is not a real calendar date,
  * so callers cannot accidentally forward "undefined-undefined-garbage" to the vendor.
  */
-var vitl_date_of_birth = function (dateOfBirth) {
-    var match = /^(\d{2})-(\d{2})-(\d{4})$/.exec((dateOfBirth !== null && dateOfBirth !== void 0 ? dateOfBirth : '').trim());
+const vitl_date_of_birth = (dateOfBirth) => {
+    const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec((dateOfBirth !== null && dateOfBirth !== void 0 ? dateOfBirth : '').trim());
     if (!match)
         return undefined;
-    var mm = match[1], dd = match[2], yyyy = match[3];
-    var _a = [parseInt(mm, 10), parseInt(dd, 10), parseInt(yyyy, 10)], month = _a[0], day = _a[1], year = _a[2];
+    const [, mm, dd, yyyy] = match;
+    const [month, day, year] = [parseInt(mm, 10), parseInt(dd, 10), parseInt(yyyy, 10)];
     // Date.UTC rolls invalid days over (Feb 30 -> Mar 2), so compare the parts back to reject them.
-    var asDate = new Date(Date.UTC(year, month - 1, day));
+    const asDate = new Date(Date.UTC(year, month - 1, day));
     if (asDate.getUTCFullYear() !== year
         || asDate.getUTCMonth() !== month - 1
         || asDate.getUTCDate() !== day)
         return undefined;
-    return "".concat(yyyy, "-").concat(mm, "-").concat(dd);
+    return `${yyyy}-${mm}-${dd}`;
 };
 exports.vitl_date_of_birth = vitl_date_of_birth;
 /**
@@ -2999,11 +2910,11 @@ exports.vitl_date_of_birth = vitl_date_of_birth;
  * has Other/Unknown, so map only what maps cleanly and return undefined otherwise — the caller omits
  * the field, which VITL stores as Unknown.
  */
-var vitl_gender = function (gender) { return (gender === 'Male' ? 'Male'
+const vitl_gender = (gender) => (gender === 'Male' ? 'Male'
     : gender === 'Female' ? 'Female'
-        : undefined); };
+        : undefined);
 exports.vitl_gender = vitl_gender;
-var validate_enduser_for_develop_health = function (enduser, insuranceType) {
+const validate_enduser_for_develop_health = (enduser, insuranceType) => {
     if (!enduser)
         return "Enduser is required";
     if (!enduser.fname)
@@ -3022,7 +2933,7 @@ var validate_enduser_for_develop_health = function (enduser, insuranceType) {
         return "Patient address is required (State)";
     if (!enduser.zipCode)
         return "Patient address is required (ZIP)";
-    var insurance = (insuranceType === 'Secondary'
+    const insurance = (insuranceType === 'Secondary'
         ? enduser.insuranceSecondary
         : enduser.insurance);
     if (!insurance)
@@ -3033,7 +2944,7 @@ var validate_enduser_for_develop_health = function (enduser, insuranceType) {
     }
 };
 exports.validate_enduser_for_develop_health = validate_enduser_for_develop_health;
-var validate_user_for_develop_health = function (user) {
+const validate_user_for_develop_health = (user) => {
     if (!user)
         return "Provider is required";
     if (!user.fname)
@@ -3044,7 +2955,7 @@ var validate_user_for_develop_health = function (user) {
         return "NPI is required";
 };
 exports.validate_user_for_develop_health = validate_user_for_develop_health;
-var validate_organization_for_develop_health = function (organization) {
+const validate_organization_for_develop_health = (organization) => {
     var _a, _b, _d, _e;
     if (!organization)
         return "Organization is required";
@@ -3063,7 +2974,7 @@ var validate_organization_for_develop_health = function (organization) {
 };
 exports.validate_organization_for_develop_health = validate_organization_for_develop_health;
 // https://stackoverflow.com/questions/38552003/how-to-decode-jwt-token-in-javascript-without-using-a-library
-var decodeJWT = function (jwt) {
+const decodeJWT = (jwt) => {
     try {
         var base64Url = jwt.split('.')[1];
         var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -3077,8 +2988,7 @@ var decodeJWT = function (jwt) {
     }
 };
 exports.decodeJWT = decodeJWT;
-var field_can_autoadvance = function (_a) {
-    var type = _a.type, options = _a.options;
+const field_can_autoadvance = ({ type, options }) => {
     if (type === 'multiple_choice' && (options === null || options === void 0 ? void 0 : options.radio))
         return true;
     if (type === 'Dropdown' && (options === null || options === void 0 ? void 0 : options.radio))
@@ -3092,8 +3002,7 @@ var field_can_autoadvance = function (_a) {
     return false;
 };
 exports.field_can_autoadvance = field_can_autoadvance;
-var field_can_autosubmit = function (_a) {
-    var type = _a.type, options = _a.options;
+const field_can_autosubmit = ({ type, options }) => {
     if (type === 'Appointment Booking')
         return true;
     if (type === 'Stripe')
@@ -3122,8 +3031,7 @@ exports.field_can_autosubmit = field_can_autosubmit;
  * grants nothing. Never promote it to a server-side trust signal -- re-run
  * chargebee_details({ verify: true }) instead.
  */
-var chargebee_answer_is_confirmed = function (_a, value) {
-    var type = _a.type, options = _a.options;
+const chargebee_answer_is_confirmed = ({ type, options }, value) => {
     if (type !== 'Chargebee')
         return true;
     if (!(options === null || options === void 0 ? void 0 : options.chargebeeCollectPaymentMethodOnly))
@@ -3131,7 +3039,7 @@ var chargebee_answer_is_confirmed = function (_a, value) {
     return (value === null || value === void 0 ? void 0 : value.url) === 'verified';
 };
 exports.chargebee_answer_is_confirmed = chargebee_answer_is_confirmed;
-var satisfies_vital_comparison = function (comparison, value) {
+const satisfies_vital_comparison = (comparison, value) => {
     if (comparison.type === 'Less Than') {
         return value < comparison.value;
     }
@@ -3145,43 +3053,39 @@ var satisfies_vital_comparison = function (comparison, value) {
 };
 exports.satisfies_vital_comparison = satisfies_vital_comparison;
 exports.SMS_UNSUBSCRIBE_KEYWORDS = ['stop', 'stopall', 'unsubscribe', 'end', 'quit', 'cancel'];
-var classification_for_vital = function (v, configurations) {
+const classification_for_vital = (v, configurations) => {
     var _a, _b, _d;
-    var classification = (((_a = v.classifications) === null || _a === void 0 ? void 0 : _a.length) === 1 ? v.classifications[0].classification
-        : ((_d = (_b = v.classifications) === null || _b === void 0 ? void 0 : _b.find(function (c) { return configurations.find(function (_c) { return _c.id === c.configurationId; }); })) === null || _d === void 0 ? void 0 : _d.classification));
+    const classification = (((_a = v.classifications) === null || _a === void 0 ? void 0 : _a.length) === 1 ? v.classifications[0].classification
+        : ((_d = (_b = v.classifications) === null || _b === void 0 ? void 0 : _b.find(c => configurations.find(_c => _c.id === c.configurationId))) === null || _d === void 0 ? void 0 : _d.classification));
     return classification || '';
 };
 exports.classification_for_vital = classification_for_vital;
 // ,'High','Low','Very High','Very Low','Critical High','Critical Low'
-var color_for_classification = function (c, ifNoMatch) { return (c === 'Target' ? '#44cc4466'
+const color_for_classification = (c, ifNoMatch) => (c === 'Target' ? '#44cc4466'
     : c === 'Low' ? '#cccc4466'
         : c === 'High' ? '#cccc4466'
             : c === 'Very High' ? '#cc444466'
                 : c === 'Very Low' ? '#cc444466'
                     : c === 'Critical High' ? 'violet'
                         : c === 'Critical Low' ? 'violet'
-                            : ifNoMatch); };
+                            : ifNoMatch);
 exports.color_for_classification = color_for_classification;
-var is_out_of_office = function (blocks, date, zone, outOfOfficeBlocks) {
+const is_out_of_office = (blocks, date = new Date(), zone = 'America/New_York', outOfOfficeBlocks = []) => {
     var _a, _b;
-    if (date === void 0) { date = new Date(); }
-    if (zone === void 0) { zone = 'America/New_York'; }
-    if (outOfOfficeBlocks === void 0) { outOfOfficeBlocks = []; }
-    var outOfOfficeBlock = outOfOfficeBlocks.find(function (b) { return (new Date(b.from).getTime() <= date.getTime()
-        && new Date(b.to).getTime() >= date.getTime()); });
+    const outOfOfficeBlock = outOfOfficeBlocks.find(b => (new Date(b.from).getTime() <= date.getTime()
+        && new Date(b.to).getTime() >= date.getTime()));
     if (outOfOfficeBlock) { // may have additional detail, like reply text
         return outOfOfficeBlock;
     }
     if (blocks.length === 0)
         return false;
-    var nowInTimezone = luxon_1.DateTime.fromJSDate(date, { zone: zone });
-    var nowMinutes = nowInTimezone.minute + 60 * nowInTimezone.hour;
-    var nowDay = ( // convert to zero indexing by Sunday
+    const nowInTimezone = luxon_1.DateTime.fromJSDate(date, { zone });
+    const nowMinutes = nowInTimezone.minute + 60 * nowInTimezone.hour;
+    const nowDay = ( // convert to zero indexing by Sunday
     nowInTimezone.weekday === 7 // Get the day of the week. 1 is Monday and 7 is Sunday
         ? 0
         : nowInTimezone.weekday);
-    for (var _i = 0, blocks_1 = blocks; _i < blocks_1.length; _i++) {
-        var block = blocks_1[_i];
+    for (const block of blocks) {
         if (((_a = block.active) === null || _a === void 0 ? void 0 : _a.to) && (new Date(block.active.to).getTime() < Date.now()))
             continue; // ends before now
         if (((_b = block.active) === null || _b === void 0 ? void 0 : _b.from) && (new Date(block.active.from).getTime() > Date.now()))
@@ -3201,39 +3105,39 @@ exports.is_out_of_office = is_out_of_office;
 // submission (stored as custom fields on a newly created patient) and carried across form redirects and
 // form chaining. Matched exactly, unlike the case-insensitive utm_ prefix.
 exports.TRACKED_URL_PARAMS = ['ours_user_id', 'curve_bridge_token'];
-var is_tracked_url_param = function (key) { return (key.toLowerCase().startsWith('utm_') || exports.TRACKED_URL_PARAMS.includes(key)); };
-var get_utm_params = function () {
-    var params = new URL(window.location.href).searchParams;
-    var utmParams = [];
-    params.forEach(function (value, field) {
+const is_tracked_url_param = (key) => (key.toLowerCase().startsWith('utm_') || exports.TRACKED_URL_PARAMS.includes(key));
+const get_utm_params = () => {
+    const params = new URL(window.location.href).searchParams;
+    const utmParams = [];
+    params.forEach((value, field) => {
         if (is_tracked_url_param(field)) {
-            utmParams.push({ field: field, value: value });
+            utmParams.push({ field, value });
         }
     });
     return utmParams;
 };
 exports.get_utm_params = get_utm_params;
-var append_current_utm_params = function (targetURL) {
+const append_current_utm_params = (targetURL) => {
     try {
-        var params = new URL(window.location.href).searchParams;
-        var utmParams_1 = {};
-        params.forEach(function (value, key) {
+        const params = new URL(window.location.href).searchParams;
+        const utmParams = {};
+        params.forEach((value, key) => {
             if (is_tracked_url_param(key)) {
-                utmParams_1[key] = value;
+                utmParams[key] = value;
             }
         });
-        if ((0, exports.object_is_empty)(utmParams_1)) {
+        if ((0, exports.object_is_empty)(utmParams)) {
             return targetURL;
         }
-        var modifiedURL = targetURL;
+        let modifiedURL = targetURL;
         if (!modifiedURL.includes('?')) {
             modifiedURL += '?';
         }
         else if (!modifiedURL.endsWith('&')) {
             modifiedURL += '&';
         }
-        for (var param in utmParams_1) {
-            modifiedURL += "".concat(param, "=").concat(utmParams_1[param], "&");
+        for (const param in utmParams) {
+            modifiedURL += `${param}=${utmParams[param]}&`;
         }
         return modifiedURL;
     }
@@ -3254,42 +3158,39 @@ exports.WEBAPP_URL_CREDENTIAL_RULES = [
     { params: ['resetToken'], paths: ['/reset-password'] },
     { params: ['token'], paths: ['/complete-sso'] },
 ];
-var url_credential_config = undefined;
+let url_credential_config = undefined;
 // the values removed, the address (path + query) the page was left on once they were removed, and the id stamped
 // on that history entry
-var captured_url_credentials = undefined;
+let captured_url_credentials = undefined;
 // Stamped into history.state of the entry the credentials were removed from. React Router's history keeps the
 // existing state when it initializes that entry, and every in-app navigation (push or replace) writes a fresh
 // state, so the stamp marks that one entry: Back returns to it, a link to the same address does not.
-var CAPTURED_URL_CREDENTIALS_STATE_KEY = 'tellescopeCapturedUrlCredentials';
-var captured_url_credentials_count = 0;
-var normalize_app_path = function (pathname, basePath) {
-    if (basePath === void 0) { basePath = ''; }
-    var base = basePath.replace(/\/+$/, '').toLowerCase();
-    var path = pathname.toLowerCase();
+const CAPTURED_URL_CREDENTIALS_STATE_KEY = 'tellescopeCapturedUrlCredentials';
+let captured_url_credentials_count = 0;
+const normalize_app_path = (pathname, basePath = '') => {
+    const base = basePath.replace(/\/+$/, '').toLowerCase();
+    let path = pathname.toLowerCase();
     if (base && (path === base || path.startsWith(base + '/'))) {
         path = path.substring(base.length);
     }
     path = path.replace(/\/+$/, '');
     return path || '/';
 };
-var credential_params_for = function (href, _a) {
-    var _b;
-    var rules = _a.rules, basePath = _a.basePath;
-    var url = new URL(href);
-    var path = normalize_app_path(url.pathname, basePath);
-    var params = new Set();
-    for (var _i = 0, rules_1 = rules; _i < rules_1.length; _i++) {
-        var rule = rules_1[_i];
-        if ((_b = rule.unlessHrefIncludes) === null || _b === void 0 ? void 0 : _b.find(function (s) { return href.includes(s); }))
+const credential_params_for = (href, { rules, basePath }) => {
+    var _a;
+    const url = new URL(href);
+    const path = normalize_app_path(url.pathname, basePath);
+    const params = new Set();
+    for (const rule of rules) {
+        if ((_a = rule.unlessHrefIncludes) === null || _a === void 0 ? void 0 : _a.find(s => href.includes(s)))
             continue;
-        if (rule.paths && !rule.paths.find(function (p) { return normalize_app_path(p) === path; }))
+        if (rule.paths && !rule.paths.find(p => normalize_app_path(p) === path))
             continue;
-        rule.params.forEach(function (p) { return params.add(p); });
+        rule.params.forEach(p => params.add(p));
     }
     return params;
 };
-var decode_query_component = function (s) {
+const decode_query_component = (s) => {
     try {
         return decodeURIComponent(s.replace(/\+/g, ' '));
     }
@@ -3301,20 +3202,19 @@ var decode_query_component = function (s) {
  * Removes the given parameters from a query string ('?a=1&b=2'), leaving every other parameter byte-for-byte as
  * it was (URLSearchParams would re-encode them). Keys are compared decoded, as URLSearchParams compares them.
  */
-var remove_query_params = function (search, keys) {
-    var pairs = search.replace(/^\?/, '').split('&');
-    var kept = pairs.filter(function (pair) { return pair && !keys.has(decode_query_component(pair.split('=')[0])); });
-    return kept.length ? "?".concat(kept.join('&')) : '';
+const remove_query_params = (search, keys) => {
+    const pairs = search.replace(/^\?/, '').split('&');
+    const kept = pairs.filter(pair => pair && !keys.has(decode_query_component(pair.split('=')[0])));
+    return kept.length ? `?${kept.join('&')}` : '';
 };
 exports.remove_query_params = remove_query_params;
-var current_landing = function () { return window.location.pathname + window.location.search; };
+const current_landing = () => window.location.pathname + window.location.search;
 /**
  * Removes the credential parameters the rules name for the current address with history.replaceState (the
  * path and hash are untouched) and keeps their values for get_captured_url_param. The first call registers the
  * rules; later calls without arguments re-apply them, and are a no-op when nothing is left to remove.
  */
-var scrub_url_credentials = function (config) {
-    var _a;
+const scrub_url_credentials = (config) => {
     if (config) {
         url_credential_config = config;
     }
@@ -3323,28 +3223,28 @@ var scrub_url_credentials = function (config) {
     if (typeof window === 'undefined')
         return;
     try {
-        var href = window.location.href;
-        var keys = credential_params_for(href, url_credential_config);
+        const href = window.location.href;
+        const keys = credential_params_for(href, url_credential_config);
         if (keys.size === 0)
             return;
-        var searchParams_1 = new URLSearchParams(window.location.search);
-        var values_1 = {};
-        keys.forEach(function (key) {
-            var value = searchParams_1.get(key);
+        const searchParams = new URLSearchParams(window.location.search);
+        const values = {};
+        keys.forEach(key => {
+            const value = searchParams.get(key);
             if (value !== null) {
-                values_1[key] = value;
+                values[key] = value;
             }
         });
-        if ((0, exports.object_is_empty)(values_1))
+        if ((0, exports.object_is_empty)(values))
             return;
-        var search = (0, exports.remove_query_params)(window.location.search, keys);
-        var entry = "".concat(Date.now(), "-").concat(++captured_url_credentials_count);
-        var state = window.history.state;
+        const search = (0, exports.remove_query_params)(window.location.search, keys);
+        const entry = `${Date.now()}-${++captured_url_credentials_count}`;
+        const state = window.history.state;
         // keep the router's history state (its idx/key) and add the entry stamp; only the address changes
-        window.history.replaceState(__assign(__assign({}, (state && typeof state === 'object' ? state : {})), (_a = {}, _a[CAPTURED_URL_CREDENTIALS_STATE_KEY] = entry, _a)), '', 
+        window.history.replaceState({ ...(state && typeof state === 'object' ? state : {}), [CAPTURED_URL_CREDENTIALS_STATE_KEY]: entry }, '', 
         // absolute, so a path starting with // is not read as a protocol-relative address (which would throw)
         window.location.origin + window.location.pathname + search + window.location.hash);
-        captured_url_credentials = { landing: current_landing(), entry: entry, values: values_1 };
+        captured_url_credentials = { landing: current_landing(), entry, values };
     }
     catch (err) {
         console.error(err);
@@ -3357,7 +3257,7 @@ exports.scrub_url_credentials = scrub_url_credentials;
  * after any in-app navigation, even to the same address, this reads the live address, as a URL that still
  * carried the parameter would have behaved.
  */
-var get_captured_url_param = function (key) {
+const get_captured_url_param = (key) => {
     var _a;
     if (typeof window === 'undefined')
         return null;
@@ -3371,7 +3271,7 @@ var get_captured_url_param = function (key) {
 };
 exports.get_captured_url_param = get_captured_url_param;
 /** Test support: forgets the registered rules and the captured values. */
-var reset_captured_url_credentials = function () {
+const reset_captured_url_credentials = () => {
     url_credential_config = undefined;
     captured_url_credentials = undefined;
 };
@@ -3380,18 +3280,17 @@ exports.reset_captured_url_credentials = reset_captured_url_credentials;
  * The page address reported to analytics: origin and path, plus the utm_* parameters (prefix matched
  * case-insensitively, as get_utm_params matches it). Every other parameter and the hash are left out.
  */
-var sanitized_page_location = function (href) {
-    if (href === void 0) { href = typeof window === 'undefined' ? '' : window.location.href; }
+const sanitized_page_location = (href = typeof window === 'undefined' ? '' : window.location.href) => {
     try {
-        var url = new URL(href);
-        var utm_1 = new URLSearchParams();
-        url.searchParams.forEach(function (value, key) {
+        const url = new URL(href);
+        const utm = new URLSearchParams();
+        url.searchParams.forEach((value, key) => {
             if (key.toLowerCase().startsWith('utm_')) {
-                utm_1.append(key, value);
+                utm.append(key, value);
             }
         });
-        var search = utm_1.toString();
-        return url.origin + url.pathname + (search ? "?".concat(search) : '');
+        const search = utm.toString();
+        return url.origin + url.pathname + (search ? `?${search}` : '');
     }
     catch (err) {
         return '';
@@ -3408,34 +3307,33 @@ exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = 'ts_form_url';
 // Matched by exact key: a text match on `state=` would also hit `utm_state=`.
 exports.PUBLIC_FORM_INTAKE_URL_PARAMS = ['fname', 'lname', 'dob', 'email', 'phone', 'state', 'gender'];
 /** The given address minus every intake parameter; other parameters are kept as they are. */
-var public_form_restart_url = function (href) {
+const public_form_restart_url = (href) => {
     try {
-        var url_1 = new URL(href);
+        const url = new URL(href);
         // untouched when there is nothing to remove: deleting re-serializes the whole query string
-        if (!exports.PUBLIC_FORM_INTAKE_URL_PARAMS.some(function (key) { return url_1.searchParams.has(key); })) {
+        if (!exports.PUBLIC_FORM_INTAKE_URL_PARAMS.some(key => url.searchParams.has(key))) {
             return href;
         }
-        for (var _i = 0, PUBLIC_FORM_INTAKE_URL_PARAMS_1 = exports.PUBLIC_FORM_INTAKE_URL_PARAMS; _i < PUBLIC_FORM_INTAKE_URL_PARAMS_1.length; _i++) {
-            var key = PUBLIC_FORM_INTAKE_URL_PARAMS_1[_i];
-            url_1.searchParams.delete(key);
+        for (const key of exports.PUBLIC_FORM_INTAKE_URL_PARAMS) {
+            url.searchParams.delete(key);
         }
-        return url_1.toString();
+        return url.toString();
     }
     catch (err) {
         return undefined; // not a parseable address: save nothing rather than something that may hold details
     }
 };
 exports.public_form_restart_url = public_form_restart_url;
-var remove_legacy_public_form_restart_url = function () {
+const remove_legacy_public_form_restart_url = () => {
     try {
         window.localStorage.removeItem(exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY);
     }
     catch (err) { }
 };
 exports.remove_legacy_public_form_restart_url = remove_legacy_public_form_restart_url;
-var save_public_form_restart_url = function (href) {
+const save_public_form_restart_url = (href) => {
     try {
-        var url = (0, exports.public_form_restart_url)(href);
+        const url = (0, exports.public_form_restart_url)(href);
         if (url) {
             window.localStorage.setItem(exports.PUBLIC_FORM_RESTART_URL_KEY, url);
         }
@@ -3447,7 +3345,7 @@ var save_public_form_restart_url = function (href) {
 };
 exports.save_public_form_restart_url = save_public_form_restart_url;
 /** The saved restart link, if any. Also deletes the legacy key, which is never read. */
-var read_public_form_restart_url = function () {
+const read_public_form_restart_url = () => {
     (0, exports.remove_legacy_public_form_restart_url)();
     try {
         return window.localStorage.getItem(exports.PUBLIC_FORM_RESTART_URL_KEY) || undefined;
@@ -3455,87 +3353,88 @@ var read_public_form_restart_url = function () {
     catch (err) { }
 };
 exports.read_public_form_restart_url = read_public_form_restart_url;
-var replace_tag_template_values_for_enduser = function (tags, enduser, options) {
-    if (options === void 0) { options = {}; }
-    return (tags.map(function (t) {
-        var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
-        if (t.startsWith('{{') && t.endsWith('}}')) {
-            var tagField = (t.split('{{enduser.').pop() || '').replace("}}", '');
-            if (tagField === 'hashedPassword')
-                return t;
-            if (tagField === 'Age' && enduser.dateOfBirth) {
-                return (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
-            }
-            if (tagField === 'BMI' && ((_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) && ((_b = enduser.weight) === null || _b === void 0 ? void 0 : _b.value)) {
-                return (0, exports.calculate_bmi)(enduser).toFixed(2);
-            }
-            if (tagField === 'height.value')
-                return (_f = (_e = (_d = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) !== null && _f !== void 0 ? _f : '';
-            if (tagField === 'height.unit')
-                return (_h = (_g = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _g === void 0 ? void 0 : _g.unit) !== null && _h !== void 0 ? _h : '';
-            if (tagField === 'weight.value')
-                return (_l = (_k = (_j = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _j === void 0 ? void 0 : _j.value) === null || _k === void 0 ? void 0 : _k.toString()) !== null && _l !== void 0 ? _l : '';
-            if (tagField === 'weight.unit')
-                return (_o = (_m = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _m === void 0 ? void 0 : _m.unit) !== null && _o !== void 0 ? _o : '';
-            var value = (((_p = enduser.fields) === null || _p === void 0 ? void 0 : _p[tagField])
-                || (0, exports.get_enduser_field_value_for_key)(enduser, tagField) // accounts for dotted fields like insurance.payerName
-                || t);
-            if (value && typeof value === 'object') {
-                if (options.objectToString === 'jsonEscaped') {
-                    return JSON.stringify(JSON.stringify(value)).slice(1, -1);
-                }
-                if (options.objectToString === 'json') {
-                    return JSON.stringify(value);
-                }
-            }
-            return value === null || value === void 0 ? void 0 : value.toString();
+const replace_tag_template_values_for_enduser = (tags, enduser, options = {}) => (tags.map(t => {
+    var _a, _b, _d, _e, _f, _g, _h, _j, _k;
+    var _l, _m, _o, _p;
+    if (t.startsWith('{{') && t.endsWith('}}')) {
+        const tagField = (t.split('{{enduser.').pop() || '').replace("}}", '');
+        if (tagField === 'hashedPassword')
+            return t;
+        if (tagField === 'Age' && enduser.dateOfBirth) {
+            return (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
         }
-        return t;
-    }));
-};
+        if (tagField === 'BMI' && ((_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) && ((_b = enduser.weight) === null || _b === void 0 ? void 0 : _b.value)) {
+            return (0, exports.calculate_bmi)(enduser).toFixed(2);
+        }
+        if (tagField === 'height.value')
+            return (_l = (_e = (_d = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) !== null && _l !== void 0 ? _l : '';
+        if (tagField === 'height.unit')
+            return (_m = (_f = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _f === void 0 ? void 0 : _f.unit) !== null && _m !== void 0 ? _m : '';
+        if (tagField === 'weight.value')
+            return (_o = (_h = (_g = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _g === void 0 ? void 0 : _g.value) === null || _h === void 0 ? void 0 : _h.toString()) !== null && _o !== void 0 ? _o : '';
+        if (tagField === 'weight.unit')
+            return (_p = (_j = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _j === void 0 ? void 0 : _j.unit) !== null && _p !== void 0 ? _p : '';
+        const value = (((_k = enduser.fields) === null || _k === void 0 ? void 0 : _k[tagField])
+            || (0, exports.get_enduser_field_value_for_key)(enduser, tagField) // accounts for dotted fields like insurance.payerName
+            || t);
+        if (value && typeof value === 'object') {
+            if (options.objectToString === 'jsonEscaped') {
+                return JSON.stringify(JSON.stringify(value)).slice(1, -1);
+            }
+            if (options.objectToString === 'json') {
+                return JSON.stringify(value);
+            }
+        }
+        return value === null || value === void 0 ? void 0 : value.toString();
+    }
+    return t;
+}));
 exports.replace_tag_template_values_for_enduser = replace_tag_template_values_for_enduser;
 // todo: refactor with replacer below, mirroring replace_sms_template_values
-var replace_purchase_template_values = function (s, purchase) {
+const replace_purchase_template_values = (s, purchase) => {
     var _a;
+    var _b, _d;
     if (!purchase)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var i = 0;
-    var start = 0;
-    var templates = [];
+    let i = 0;
+    let start = 0;
+    let templates = [];
     while (i < 100) {
         i++;
         start = s.indexOf('{{purchase.', start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}' 
+        const match = s.substring(start, end + 2); // +2 accounts for '}}' 
         templates.push({
-            match: match,
+            match,
             replacement: (match === '{{purchase.name}}' ? purchase.title
                 : match === '{{purchase.id}}' ? (((_a = purchase === null || purchase === void 0 ? void 0 : purchase._id) === null || _a === void 0 ? void 0 : _a.toString()) || (purchase === null || purchase === void 0 ? void 0 : purchase.id) || '')
                     : match === '{{purchase.externalId}}' ? (purchase.externalId || '')
                         : match === '{{purchase.source}}' ? (purchase.source || '')
                             : match === '{{purchase.cost.amount}}' ? purchase.cost.amount.toString()
-                                : '')
+                                // 0, not '', when never refunded: it is a number, and an empty value in an unquoted raw-JSON
+                                // slot ("refunded": {{purchase.refundedAmount}}) would break the whole webhook body
+                                : match === '{{purchase.refundedAmount}}' ? (Number.isFinite(Number((_b = purchase.refundedAmount) !== null && _b !== void 0 ? _b : 0)) ? String(Number((_d = purchase.refundedAmount) !== null && _d !== void 0 ? _d : 0)) : '0')
+                                    : '')
         });
         start = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_1 = templates; _i < templates_1.length; _i++) {
-        var _b = templates_1[_i], match = _b.match, replacement = _b.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
 exports.replace_purchase_template_values = replace_purchase_template_values;
 /** The existing object→string rule of this path, as a function so the fields branch reuses it. */
-var stringify_object_replacement = function (value, options) { return (options.objectToString === 'jsonEscaped'
+const stringify_object_replacement = (value, options) => (options.objectToString === 'jsonEscaped'
     ? JSON.stringify(JSON.stringify(value)).slice(1, -1)
-    : JSON.stringify(value)); };
+    : JSON.stringify(value));
 /**
  * Breaks a '{{' inside a substituted value so it cannot introduce a placeholder that a later pass
  * resolves: this replacer is chained with replace_sms_/replace_snippet_/replace_enduser_ ones, and
@@ -3548,10 +3447,10 @@ var stringify_object_replacement = function (value, options) { return (options.o
  * value, two adjacent placeholders, or a lone '{' before one would each otherwise leave a live token
  * for them to substitute into. Kept identical to its twin in the API's message_templating.ts.
  */
-var neutralize_template_braces = function (value, precededByOpenTemplate) {
+const neutralize_template_braces = (value, precededByOpenTemplate) => {
     // Every '{' followed by another one, NOT every non-overlapping '{{' pair: replacing the pairs
     // alone turns '{{{x}}' into '{<zwsp>{' + '{x}}', whose last two braces are a fresh '{{'.
-    var inner = value.replace(/\{(?=\{)/g, '{\u200B');
+    const inner = value.replace(/\{(?=\{)/g, '{\u200B');
     // The two braces that pair up need not both be inside the value, so the boundaries matter too:
     //  - a value ENDING in '{' pairs with whatever follows it, which may be a literal '{' or the
     //    first character of the next placeholder's value (two adjacent placeholders). Nothing can be
@@ -3580,8 +3479,8 @@ var neutralize_template_braces = function (value, precededByOpenTemplate) {
  *    between it and the value.
  *  - a lone trailing '{', which the value's own first character can turn into a '{{'.
  */
-var ends_inside_open_template = function (before) {
-    var open = before.lastIndexOf('{{');
+const ends_inside_open_template = (before) => {
+    const open = before.lastIndexOf('{{');
     if (open !== -1 && before.indexOf('}}', open + 2) === -1)
         return true;
     return before.endsWith('{');
@@ -3595,12 +3494,12 @@ var ends_inside_open_template = function (before) {
  * which the forger would already control. Unforgeability is a second line; the first is that the
  * value is simply not in the string while the passes run.
  */
-var random_sentinel_token = function () {
-    var crypto = globalThis.crypto;
-    var bytes = (crypto != null && typeof crypto.getRandomValues === 'function'
+const random_sentinel_token = () => {
+    const { crypto } = globalThis;
+    const bytes = (crypto != null && typeof crypto.getRandomValues === 'function'
         ? crypto.getRandomValues(new Uint8Array(16))
-        : Uint8Array.from({ length: 16 }, function () { return Math.floor(Math.random() * 256); }));
-    return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        : Uint8Array.from({ length: 16 }, () => Math.floor(Math.random() * 256)));
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
 };
 /**
  * Holds a substituted value out of the string until every chained pass has run, leaving a sentinel
@@ -3620,22 +3519,22 @@ var random_sentinel_token = function () {
  * html copies in step and entity-escapes on the way back in; a webhook payload has one copy and no
  * html, so this one is hold + expand and nothing else.
  */
-var field_value_sentinels = function () {
-    var values = [];
+const field_value_sentinels = () => {
+    const values = [];
     // Per holder, so a sentinel can only ever match one minted by THIS call: a NUL-wrapped number
     // alone could collide with a literal one carried by some other value in the same string. The token
     // is fixed-length hex deliberately — a bare Math.random().toString(36).slice(2) is '' when
     // Math.random() returns 0, and a zero-length token degenerates the sentinel into exactly the
     // ambiguous form this avoids. Not an ObjectId either: its bytes are inferable from any _id the API
     // has ever returned.
-    var token = random_sentinel_token();
-    var sentinelExp = new RegExp("\0".concat(token, "(\\d+)\0"), 'g');
+    const token = random_sentinel_token();
+    const sentinelExp = new RegExp(`\u0000${token}(\\d+)\u0000`, 'g');
     return {
         /** Records `value` and returns the sentinel that stands in for it until expand() runs. */
-        hold: function (value) {
+        hold: (value) => {
             // a NUL inside the value would make a sentinel ambiguous, and no held value needs one
             values.push(value.replace(/\u0000/g, ''));
-            return "\0".concat(token).concat(values.length - 1, "\0");
+            return `\u0000${token}${values.length - 1}\u0000`;
         },
         /**
          * Splices every held value back in. Call it once, after the LAST pass over the string and before
@@ -3643,10 +3542,10 @@ var field_value_sentinels = function () {
          * expanded after JSON.parse would never parse at all), and an unexpanded url would be validated
          * as a host nobody is ever going to be sent to.
          */
-        expand: function (s) {
-            var expanded = s.replace(sentinelExp, 
+        expand: (s) => {
+            const expanded = s.replace(sentinelExp, 
             // a replacer function, so a '$&' / '$`' / "$'" / '$$' inside a held value is never expanded
-            function (match, index) { var _a; return (_a = values[Number(index)]) !== null && _a !== void 0 ? _a : match; });
+            (match, index) => { var _a; return (_a = values[Number(index)]) !== null && _a !== void 0 ? _a : match; });
             // Anything NUL-delimited left over is not this holder's, so it is dropped rather than emitted:
             // a NUL reaching an http header makes Node throw ERR_INVALID_CHAR, failing the whole request
             // with nothing to show for it.
@@ -3673,40 +3572,39 @@ exports.field_value_sentinels = field_value_sentinels;
  * because it would also change what every existing payload renders, which is not this change's
  * business.)
  */
-var hold_or_neutralize = function (replacement, options, replaced) { return (options.hold
+const hold_or_neutralize = (replacement, options, replaced) => (options.hold
     ? options.hold(neutralize_template_braces(replacement, false))
-    : neutralize_template_braces(replacement, ends_inside_open_template(replaced))); };
-var replace_calendar_event_template_values = function (s, event, options) {
+    : neutralize_template_braces(replacement, ends_inside_open_template(replaced)));
+const replace_calendar_event_template_values = (s, event, options = {}) => {
     var _a, _b, _d;
-    if (options === void 0) { options = {}; }
     if (!event)
         return s;
     if (typeof s !== 'string')
         return s;
-    var i = 0;
-    var start = 0;
-    var cursor = 0; // how far into `s` has been copied into `replaced`
-    var replaced = '';
+    let i = 0;
+    let start = 0;
+    let cursor = 0; // how far into `s` has been copied into `replaced`
+    let replaced = '';
     while (i < 100) {
         i++;
         start = s.indexOf('{{calendar_event.', start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}'
-        var field = match.replace('{{calendar_event.', '').replace('}}', '');
+        const match = s.substring(start, end + 2); // +2 accounts for '}}'
+        const field = match.replace('{{calendar_event.', '').replace('}}', '');
         // Appended before the branches below, not with the replacement after them, because the brace
         // guard in the fields branch reads the last character of `replaced` and that character may be
         // the author's own text sitting between the previous placeholder and this one.
         replaced += s.substring(cursor, start);
         cursor = start;
-        var replacement = '';
+        let replacement = '';
         if (field === 'Healthie ID') {
             replacement = (event.source === constants_1.HEALTHIE_TITLE && event.externalId
                 ? event.externalId
-                : (_b = (_a = event.references) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.type === constants_1.HEALTHIE_TITLE; })) === null || _b === void 0 ? void 0 : _b.id) || '';
+                : (_b = (_a = event.references) === null || _a === void 0 ? void 0 : _a.find(r => r.type === constants_1.HEALTHIE_TITLE)) === null || _b === void 0 ? void 0 : _b.id) || '';
         }
         else if (field === 'id') {
             replacement = ((_d = event === null || event === void 0 ? void 0 : event._id) === null || _d === void 0 ? void 0 : _d.toString()) || '';
@@ -3723,13 +3621,13 @@ var replace_calendar_event_template_values = function (s, event, options) {
             // Everything after 'fields.' is the key, so it may contain dots as well as spaces:
             // {{calendar_event.fields.Reason.Detail}} reads event.fields['Reason.Detail']. Only
             // event.fields is indexed, so no document-root field is reachable by name through it.
-            var key = field.slice('fields.'.length);
-            var fields = event.fields;
+            const key = field.slice('fields.'.length);
+            const fields = event.fields;
             // own properties only — see the matching guard in the API's message_templating.ts
-            var rawValue = (key && fields && Object.prototype.hasOwnProperty.call(fields, key)
+            const rawValue = (key && fields && Object.prototype.hasOwnProperty.call(fields, key)
                 ? fields[key]
                 : undefined);
-            var value = (Array.isArray(rawValue) && rawValue.length === 1
+            const value = (Array.isArray(rawValue) && rawValue.length === 1
                 ? rawValue[0]
                 : rawValue);
             if (value === undefined || value === null) {
@@ -3737,7 +3635,11 @@ var replace_calendar_event_template_values = function (s, event, options) {
             }
             else if (value instanceof Date) {
                 try {
-                    replacement = luxon_1.DateTime.fromJSDate(value).toLocaleString(__assign(__assign({}, luxon_1.DateTime.DATETIME_SHORT), { timeZone: event.timezone || 'America/New_York', timeZoneName: 'short' }));
+                    replacement = luxon_1.DateTime.fromJSDate(value).toLocaleString({
+                        ...luxon_1.DateTime.DATETIME_SHORT,
+                        timeZone: event.timezone || 'America/New_York',
+                        timeZoneName: 'short',
+                    });
                 }
                 catch (_f) {
                     replacement = '';
@@ -3747,7 +3649,7 @@ var replace_calendar_event_template_values = function (s, event, options) {
                 // The same shapes the API's message templating unwraps, so a value reads the same in a
                 // webhook payload as it does in the email the journey sent alongside it. Anything else
                 // stringifies through the caller's existing objectToString option.
-                var unwrapped = (typeof value.text === 'string' ? value.text
+                const unwrapped = (typeof value.text === 'string' ? value.text
                     : 'value' in value ? value.value
                         : value);
                 replacement = (unwrapped === null || unwrapped === undefined ? ''
@@ -3769,7 +3671,7 @@ var replace_calendar_event_template_values = function (s, event, options) {
             replacement = hold_or_neutralize(replacement, options, replaced);
         }
         else {
-            var value = event[field];
+            const value = event[field];
             if (value == null) {
                 replacement = '';
             }
@@ -3805,25 +3707,25 @@ var replace_calendar_event_template_values = function (s, event, options) {
     return replaced + s.substring(cursor);
 };
 exports.replace_calendar_event_template_values = replace_calendar_event_template_values;
-var replace_medication_template_values = function (s, medication) {
+const replace_medication_template_values = (s, medication) => {
     if (!medication)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var i = 0;
-    var start = 0;
-    var templates = [];
+    let i = 0;
+    let start = 0;
+    let templates = [];
     while (i < 100) {
         i++;
         start = s.indexOf('{{medication.', start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}'
+        const match = s.substring(start, end + 2); // +2 accounts for '}}'
         templates.push({
-            match: match,
+            match,
             replacement: (match === '{{medication.name}}' ? medication.title
                 : match === '{{medication.category}}' ? (medication.category || '')
                     : match === '{{medication.notes}}' ? (medication.notes || '')
@@ -3831,34 +3733,33 @@ var replace_medication_template_values = function (s, medication) {
         });
         start = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_2 = templates; _i < templates_2.length; _i++) {
-        var _a = templates_2[_i], match = _a.match, replacement = _a.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
 exports.replace_medication_template_values = replace_medication_template_values;
-var replace_order_template_values = function (s, order) {
+const replace_order_template_values = (s, order) => {
     var _a;
     if (!order)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var i = 0;
-    var start = 0;
-    var templates = [];
+    let i = 0;
+    let start = 0;
+    let templates = [];
     while (i < 100) {
         i++;
         start = s.indexOf('{{order.', start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}'
+        const match = s.substring(start, end + 2); // +2 accounts for '}}'
         templates.push({
-            match: match,
+            match,
             replacement: (match === '{{order.id}}' ? (((_a = order === null || order === void 0 ? void 0 : order._id) === null || _a === void 0 ? void 0 : _a.toString()) || (order === null || order === void 0 ? void 0 : order.id) || '')
                 : match === '{{order.status}}' ? order.status
                     : match === '{{order.title}}' ? order.title
@@ -3884,27 +3785,31 @@ var replace_order_template_values = function (s, order) {
         });
         start = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_3 = templates; _i < templates_3.length; _i++) {
-        var _b = templates_3[_i], match = _b.match, replacement = _b.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
 exports.replace_order_template_values = replace_order_template_values;
 // Entity-escapes a value being spliced into an HTML string. `&` must be replaced first.
-var escape_html_text = function (s) { return s
+const escape_html_text = (s) => s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;'); };
+    .replace(/'/g, '&#39;');
 /**
  * The prefix of a form-score token, e.g. `{{form_response.score.PHQ-9 Total}}`. Exported so the form
  * editor offers exactly the string {@link replace_form_field_template_values} looks for.
  */
 exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = '{{form_response.score.';
-var form_response_score_template = function (title) { return ("".concat(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX).concat(title, "}}")); };
+/**
+ * Resolves to today's date (browser-local, MM-DD-YYYY) in form field text; see
+ * {@link replace_form_field_template_values}. Case-sensitive.
+ */
+exports.CURRENT_DATE_TEMPLATE = '{{CURRENT_DATE}}';
+const form_response_score_template = (title) => (`${exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX}${title}}}`);
 exports.form_response_score_template = form_response_score_template;
 /**
  * Undoes the HTML escaping a rich-text description applies to the *name* inside a score token.
@@ -3920,46 +3825,80 @@ exports.form_response_score_template = form_response_score_template;
  * row whose title literally contains an entity string (`A&amp;B`) cannot be matched from a plain-text
  * token. Accepted: a score named for an HTML entity is far less likely than one containing `&`.
  */
-var decode_html_entities_in_token_name = function (s) { return s
+const decode_html_entities_in_token_name = (s) => s
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&'); };
-var replace_form_field_template_values = function (s, options) {
-    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+    .replace(/&amp;/g, '&');
+const replace_form_field_template_values = (s, options) => {
+    var _a, _b, _d, _e, _f, _g, _h, _j, _k, _l;
+    var _m;
     if (!s)
         return s;
     if (typeof s !== 'string')
         return s;
-    var enduser = options.enduser, _o = options.responses, responses = _o === void 0 ? [] : _o, escapeNewlinesAsHTMLBreaks = options.escapeNewlinesAsHTMLBreaks, escapeHTMLValues = options.escapeHTMLValues, scoring = options.scoring;
-    var i = 0;
-    var start = 0;
-    var templates = [];
-    var _loop_4 = function () {
+    const { enduser, responses = [], escapeNewlinesAsHTMLBreaks, escapeHTMLValues, scoring } = options;
+    let i = 0;
+    let start = 0;
+    let templates = [];
+    // {{CURRENT_DATE}} — today's date in the browser's local timezone, as MM-DD-YYYY (the format the
+    // "prefill current date" option on date questions produces). The same token name message templates
+    // use, though those resolve server-side to a different format and timezone.
+    //
+    // Collected BEFORE the {{enduser.*}} pass on purpose: the final splice replaces first occurrences in
+    // list order, so these entries are applied while the string still holds only the author's text. Run
+    // after the substituted values, a patient-entered value containing the token would be resolved
+    // instead of the author's.
+    if (s.indexOf(exports.CURRENT_DATE_TEMPLATE) !== -1) {
+        // read per call, never at module scope, or a long-lived tab would show the day it was loaded
+        let replacement = (0, exports.mm_dd_yyyy)(new Date());
+        // no-ops for a date; applied so this path cannot drift from the {{enduser.*}} path below
+        if (escapeHTMLValues) {
+            replacement = escape_html_text(replacement);
+        }
+        if (escapeNewlinesAsHTMLBreaks) {
+            replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />');
+        }
+        let dateIterations = 0;
+        let dateStart = 0;
+        while (dateIterations < 100) {
+            dateIterations++;
+            dateStart = s.indexOf(exports.CURRENT_DATE_TEMPLATE, dateStart);
+            if (dateStart === -1)
+                break;
+            // one entry per occurrence: the splice below is String.replace with a string (first match only)
+            templates.push({
+                match: exports.CURRENT_DATE_TEMPLATE,
+                replacement,
+            });
+            dateStart += exports.CURRENT_DATE_TEMPLATE.length;
+        }
+    }
+    while (i < 100) {
         i++;
         start = s.indexOf('{{enduser.', start);
         if (start === -1)
-            return "break";
-        var end = s.indexOf('}}', start);
+            break;
+        const end = s.indexOf('}}', start);
         if (end === -1)
-            return "break";
-        var match = s.substring(start, end + 2); // +2 accounts for '}}'
-        var fieldPath = match.substring('{{enduser.'.length, match.length - 2); // extract field name
-        var replacement = '';
+            break;
+        const match = s.substring(start, end + 2); // +2 accounts for '}}'
+        const fieldPath = match.substring('{{enduser.'.length, match.length - 2); // extract field name
+        let replacement = '';
         // Special case: BMI calculation
         if (fieldPath === 'BMI') {
             // First try to calculate from responses (intake fields)
             if (responses.length > 0) {
-                var bmi = (0, exports.calculate_bmi_from_responses)(responses);
+                const bmi = (0, exports.calculate_bmi_from_responses)(responses);
                 if (bmi !== undefined) {
                     replacement = bmi.toFixed(1);
                 }
             }
             // Fall back to enduser fields if no BMI from responses
             if (!replacement && ((_a = enduser === null || enduser === void 0 ? void 0 : enduser.height) === null || _a === void 0 ? void 0 : _a.value) && ((_b = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _b === void 0 ? void 0 : _b.value)) {
-                var bmi = (0, exports.calculate_bmi)(enduser);
+                const bmi = (0, exports.calculate_bmi)(enduser);
                 if (bmi !== -1) {
                     replacement = bmi.toFixed(1);
                 }
@@ -3968,8 +3907,8 @@ var replace_form_field_template_values = function (s, options) {
         // Special case: Age calculation
         else if (fieldPath === 'Age') {
             // First try to get dateOfBirth from intake field responses
-            var dobResponse = responses.find(function (r) { return r.intakeField === 'dateOfBirth' || r.computedValueKey === 'Date of Birth'; });
-            var dob = void 0;
+            const dobResponse = responses.find(r => r.intakeField === 'dateOfBirth' || r.computedValueKey === 'Date of Birth');
+            let dob;
             if (((_d = dobResponse === null || dobResponse === void 0 ? void 0 : dobResponse.answer) === null || _d === void 0 ? void 0 : _d.value) && typeof dobResponse.answer.value === 'string') {
                 dob = dobResponse.answer.value;
             }
@@ -3985,7 +3924,7 @@ var replace_form_field_template_values = function (s, options) {
         else {
             // First try to get from intake field responses
             // Map common field names to their intake field equivalents
-            var intakeFieldMapping = {
+            const intakeFieldMapping = {
                 'fname': 'fname',
                 'firstName': 'fname',
                 'lname': 'lname',
@@ -3995,8 +3934,8 @@ var replace_form_field_template_values = function (s, options) {
                 'dateOfBirth': 'dateOfBirth',
                 'gender': 'gender',
             };
-            var intakeFieldName_1 = intakeFieldMapping[fieldPath] || fieldPath;
-            var intakeResponse = responses.find(function (r) { return r.intakeField === intakeFieldName_1; });
+            const intakeFieldName = intakeFieldMapping[fieldPath] || fieldPath;
+            const intakeResponse = responses.find(r => r.intakeField === intakeFieldName);
             if ((_e = intakeResponse === null || intakeResponse === void 0 ? void 0 : intakeResponse.answer) === null || _e === void 0 ? void 0 : _e.value) {
                 // Handle different answer types
                 if (typeof intakeResponse.answer.value === 'string' || typeof intakeResponse.answer.value === 'number') {
@@ -4009,7 +3948,7 @@ var replace_form_field_template_values = function (s, options) {
             }
             // Fall back to enduser object if not found in responses
             else if (enduser) {
-                var value = (((_g = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[fieldPath]) === null || _g === void 0 ? void 0 : _g.toString())
+                const value = (((_g = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[fieldPath]) === null || _g === void 0 ? void 0 : _g.toString())
                     || ((_h = (0, exports.get_enduser_field_value_for_key)(enduser, fieldPath)) === null || _h === void 0 ? void 0 : _h.toString())
                     || ((_j = enduser[fieldPath]) === null || _j === void 0 ? void 0 : _j.toString()) // Try direct property access
                     || '');
@@ -4025,56 +3964,47 @@ var replace_form_field_template_values = function (s, options) {
             replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />');
         }
         templates.push({
-            match: match,
-            replacement: replacement
+            match,
+            replacement
         });
         start = end + 2;
-    };
-    while (i < 100) {
-        var state_2 = _loop_4();
-        if (state_2 === "break")
-            break;
     }
     // {{form_response.score.<title>}} — the running value of a configured form score, resolved from the
     // answers given so far. Deliberately independent of form.realTimeScoring, which governs only the
     // running-score banner, and of the form version.
     if (s.indexOf(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX) !== -1) {
-        var calculated = ((scoring === null || scoring === void 0 ? void 0 : scoring.length)
-            ? (0, exports.calculate_form_scoring)({ response: { responses: responses }, form: { scoring: scoring } })
+        const calculated = ((scoring === null || scoring === void 0 ? void 0 : scoring.length)
+            ? (0, exports.calculate_form_scoring)({ response: { responses }, form: { scoring } })
             : undefined);
         // Seeded from form.scoring rather than from the calculated list: calculate_form_scoring returns
         // undefined until some rule matches, and a configured score nothing has contributed to must
         // render 0. Keys are trimmed and lowercased because the token is hand-typed; where two scoring
         // rows' titles differ only in case, the first row in form.scoring wins.
-        var valueForTitle = {};
-        var _loop_5 = function (rule) {
-            var key = (_k = rule.title) === null || _k === void 0 ? void 0 : _k.trim().toLowerCase();
+        const valueForTitle = {};
+        for (const rule of scoring !== null && scoring !== void 0 ? scoring : []) {
+            const key = (_k = rule.title) === null || _k === void 0 ? void 0 : _k.trim().toLowerCase();
             if (!key)
-                return "continue";
+                continue;
             if (valueForTitle[key] !== undefined)
-                return "continue"; // first match wins
-            valueForTitle[key] = (_m = (_l = calculated === null || calculated === void 0 ? void 0 : calculated.find(function (c) { return c.title === rule.title; })) === null || _l === void 0 ? void 0 : _l.value) !== null && _m !== void 0 ? _m : 0;
-        };
-        for (var _i = 0, _p = scoring !== null && scoring !== void 0 ? scoring : []; _i < _p.length; _i++) {
-            var rule = _p[_i];
-            _loop_5(rule);
+                continue; // first match wins
+            valueForTitle[key] = (_m = (_l = calculated === null || calculated === void 0 ? void 0 : calculated.find(c => c.title === rule.title)) === null || _l === void 0 ? void 0 : _l.value) !== null && _m !== void 0 ? _m : 0;
         }
-        var scoreIterations = 0;
-        var scoreStart = 0;
+        let scoreIterations = 0;
+        let scoreStart = 0;
         while (scoreIterations < 100) {
             scoreIterations++;
             scoreStart = s.indexOf(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX, scoreStart);
             if (scoreStart === -1)
                 break;
-            var scoreEnd = s.indexOf('}}', scoreStart);
+            const scoreEnd = s.indexOf('}}', scoreStart);
             if (scoreEnd === -1)
                 break;
-            var match = s.substring(scoreStart, scoreEnd + 2); // +2 accounts for '}}'
-            var title = match.substring(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX.length, match.length - 2);
-            var value = valueForTitle[decode_html_entities_in_token_name(title).trim().toLowerCase()];
+            const match = s.substring(scoreStart, scoreEnd + 2); // +2 accounts for '}}'
+            const title = match.substring(exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX.length, match.length - 2);
+            const value = valueForTitle[decode_html_entities_in_token_name(title).trim().toLowerCase()];
             // A title matching no scoring row renders as the empty string, as an unknown {{enduser.*}} does.
             // String(value), with no rounding — every other token substitutes the value as it stands.
-            var replacement = value === undefined ? '' : String(value);
+            let replacement = value === undefined ? '' : String(value);
             // Both are no-ops for a number, and are applied only so this path cannot drift from the
             // {{enduser.*}} path above if the substituted value type ever widens.
             if (escapeHTMLValues) {
@@ -4084,52 +4014,50 @@ var replace_form_field_template_values = function (s, options) {
                 replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />');
             }
             templates.push({
-                match: match,
-                replacement: replacement
+                match,
+                replacement
             });
             scoreStart = scoreEnd + 2;
         }
     }
-    var replaced = s.toString();
-    for (var _q = 0, templates_4 = templates; _q < templates_4.length; _q++) {
-        var _r = templates_4[_q], match = _r.match, replacement = _r.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
 exports.replace_form_field_template_values = replace_form_field_template_values;
-var replacer = function (prefix, s, handleMatch) {
-    var i = 0;
-    var start = 0;
-    var templates = [];
+const replacer = (prefix, s, handleMatch) => {
+    let i = 0;
+    let start = 0;
+    let templates = [];
     while (i < 100) {
         i++;
         start = s.indexOf(prefix, start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}' 
+        const match = s.substring(start, end + 2); // +2 accounts for '}}' 
         templates.push({
-            match: match,
+            match,
             replacement: handleMatch(match)
         });
         start = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_5 = templates; _i < templates_5.length; _i++) {
-        var _a = templates_5[_i], match = _a.match, replacement = _a.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
-var replace_sms_template_values = function (s, sms) {
+const replace_sms_template_values = (s, sms) => {
     if (!sms)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    return replacer('{{sms.', s, function (match) {
+    return replacer('{{sms.', s, (match) => {
         if (match === '{{sms.message}}') {
             return sms.message || '';
         }
@@ -4137,69 +4065,67 @@ var replace_sms_template_values = function (s, sms) {
     });
 };
 exports.replace_sms_template_values = replace_sms_template_values;
-var get_secret_names = function (s) {
-    var titles = [];
+const get_secret_names = (s) => {
+    const titles = [];
     if (typeof s !== 'string')
         return titles;
-    replacer('{{secrets.', s, function (match) {
-        var title = match.replace('{{secrets.', '').replace('}}', '');
+    replacer('{{secrets.', s, (match) => {
+        const title = match.replace('{{secrets.', '').replace('}}', '');
         titles.push(title);
         return match;
     });
     return titles;
 };
 exports.get_secret_names = get_secret_names;
-var replace_secret_values = function (s, integrations) {
+const replace_secret_values = (s, integrations) => {
     if (!integrations)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    return replacer('{{secrets.', s, function (match) {
+    return replacer('{{secrets.', s, (match) => {
         var _a, _b;
-        var integration = integrations.find(function (i) { return i.title === match.replace('{{secrets.', '').replace('}}', ''); });
+        const integration = integrations.find(i => i.title === match.replace('{{secrets.', '').replace('}}', ''));
         return ((_b = (_a = integration === null || integration === void 0 ? void 0 : integration.authentication) === null || _a === void 0 ? void 0 : _a.info) === null || _b === void 0 ? void 0 : _b.access_token) || '';
     });
 };
 exports.replace_secret_values = replace_secret_values;
-var replace_enduser_template_values = function (s, enduser, options) {
-    if (options === void 0) { options = {}; }
+const replace_enduser_template_values = (s, enduser, options = {}) => {
     if (!enduser)
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var i = 0;
-    var start = 0;
-    var templates = [];
+    let i = 0;
+    let start = 0;
+    let templates = [];
     while (i < 100) {
         i++;
         start = s.indexOf('{{enduser.', start);
         if (start === -1)
             break;
-        var end = s.indexOf('}}', start);
+        const end = s.indexOf('}}', start);
         if (end === -1)
             break;
-        var match = s.substring(start, end + 2); // +2 accounts for '}}' 
+        const match = s.substring(start, end + 2); // +2 accounts for '}}' 
         templates.push({
-            match: match,
+            match,
             replacement: (0, exports.replace_tag_template_values_for_enduser)([match], enduser, options)[0],
         });
         start = end + 2;
     }
-    var replaced = s.toString();
-    for (var _i = 0, templates_6 = templates; _i < templates_6.length; _i++) {
-        var _a = templates_6[_i], match = _a.match, replacement = _a.replacement;
+    let replaced = s.toString();
+    for (const { match, replacement } of templates) {
         replaced = replaced.replace(match, replacement);
     }
     return replaced;
 };
 exports.replace_enduser_template_values = replace_enduser_template_values;
-var display_time_for_seconds = function (seconds) { return (typeof seconds !== 'number'
+const display_time_for_seconds = (seconds) => (typeof seconds !== 'number'
     ? ''
     : seconds > 60
-        ? " (".concat(Math.floor(seconds / 60), " Minutes)")
-        : " (".concat(seconds, " Seconds)")); };
+        ? ` (${Math.floor(seconds / 60)} Minutes)`
+        : ` (${seconds} Seconds)`);
 exports.display_time_for_seconds = display_time_for_seconds;
-var is_full_iso_string_heuristic = function (d) {
+const is_full_iso_string_heuristic = (d) => {
     try {
         if (d.length < 12)
             return; // don't consider simple YYYY-MM-DD (10 characters) dates
@@ -4210,7 +4136,7 @@ var is_full_iso_string_heuristic = function (d) {
         if (!(/\d{4}-\d{2}-\d{2}.*/.test(d))) {
             return;
         }
-        var asDate = new Date(d);
+        const asDate = new Date(d);
         return !isNaN(asDate.getTime()) ? asDate : undefined;
     }
     catch (err) {
@@ -4218,13 +4144,13 @@ var is_full_iso_string_heuristic = function (d) {
     }
 };
 exports.is_full_iso_string_heuristic = is_full_iso_string_heuristic;
-var skip_due_date_as_needed = function (toSkip) { return function (dueDateInMS) {
+const skip_due_date_as_needed = (toSkip) => (dueDateInMS) => {
     if (!dueDateInMS)
         return dueDateInMS;
     if (!(toSkip === null || toSkip === void 0 ? void 0 : toSkip.length))
         return dueDateInMS;
-    var adjusted = dueDateInMS;
-    for (var i = 0; i < 7; i++) { // limit to 7 iterations
+    let adjusted = dueDateInMS;
+    for (let i = 0; i < 7; i++) { // limit to 7 iterations
         if (toSkip.includes(new Date(adjusted).getDay())) {
             adjusted += 1000 * 60 * 60 * 24;
         }
@@ -4233,27 +4159,26 @@ var skip_due_date_as_needed = function (toSkip) { return function (dueDateInMS) 
         }
     }
     return adjusted;
-}; };
+};
 exports.skip_due_date_as_needed = skip_due_date_as_needed;
-var get_flattened_fields = function (objects, options) {
-    var _a = options !== null && options !== void 0 ? options : {}, _b = _a.ignore, ignore = _b === void 0 ? [] : _b, _d = _a.maxDepth, maxDepth = _d === void 0 ? 5 : _d, _e = _a.depth, depth = _e === void 0 ? 0 : _e, includeObjectRoot = _a.includeObjectRoot;
-    var fields = [];
+const get_flattened_fields = (objects, options) => {
+    const { ignore = [], maxDepth = 5, depth = 0, includeObjectRoot } = options !== null && options !== void 0 ? options : {};
+    const fields = [];
     if (depth > maxDepth) {
         return fields;
     }
-    for (var _i = 0, objects_1 = objects; _i < objects_1.length; _i++) {
-        var o = objects_1[_i];
+    for (const o of objects) {
         if (!o || typeof o !== 'object' || Array.isArray(o))
             continue;
-        for (var rootField in o) {
+        for (const rootField in o) {
             if (ignore.includes(rootField))
                 continue;
-            var value = o[rootField];
+            const value = o[rootField];
             if (!value || typeof value !== 'object' || Array.isArray(value)) {
                 fields.push(rootField);
                 continue;
             }
-            var field = rootField;
+            const field = rootField;
             // captures root field of object fields
             if (includeObjectRoot) {
                 if (!fields.includes(field)) {
@@ -4261,10 +4186,9 @@ var get_flattened_fields = function (objects, options) {
                 }
             }
             // don't include root on nested fields
-            var nestedFields = (0, exports.get_flattened_fields)([value], __assign(__assign({}, options), { includeObjectRoot: false, ignore: [], depth: depth + 1 }));
-            for (var _f = 0, nestedFields_1 = nestedFields; _f < nestedFields_1.length; _f++) {
-                var nestedField = nestedFields_1[_f];
-                var toAdd = "".concat(field, ".").concat(nestedField);
+            const nestedFields = (0, exports.get_flattened_fields)([value], { ...options, includeObjectRoot: false, ignore: [], depth: depth + 1 });
+            for (const nestedField of nestedFields) {
+                const toAdd = `${field}.${nestedField}`;
                 if (fields.includes(toAdd))
                     continue;
                 fields.push(toAdd);
@@ -4274,28 +4198,27 @@ var get_flattened_fields = function (objects, options) {
     return fields;
 };
 exports.get_flattened_fields = get_flattened_fields;
-var value_for_dotted_key = function (v, key, o) {
-    var value = v;
-    var keys = key.split('.');
+const value_for_dotted_key = (v, key, o) => {
+    let value = v;
+    const keys = key.split('.');
     if ((o === null || o === void 0 ? void 0 : o.handleArray) && keys.length >= 2 && Array.isArray(value[keys[0]])) {
         return (0, exports.value_for_dotted_key)(value[keys[0]], keys.slice(1).join('.'), o);
     }
-    for (var _i = 0, keys_1 = keys; _i < keys_1.length; _i++) {
-        var k = keys_1[_i];
+    for (const k of keys) {
         value = value === null || value === void 0 ? void 0 : value[k];
     }
     return value;
 };
 exports.value_for_dotted_key = value_for_dotted_key;
-var PROTO_POLLUTION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-var add_value_for_dotted_key = function (_object, field, value) {
-    var keys = field.split('.');
+const PROTO_POLLUTION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const add_value_for_dotted_key = (_object, field, value) => {
+    const keys = field.split('.');
     // Never write through a path that could reach Object.prototype / a constructor.
-    if (keys.some(function (k) { return PROTO_POLLUTION_KEYS.has(k); }))
+    if (keys.some(k => PROTO_POLLUTION_KEYS.has(k)))
         return;
-    var object = _object;
-    for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
+    let object = _object;
+    for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
         if (i === keys.length - 1) {
             object[key] = value;
             continue;
@@ -4305,16 +4228,16 @@ var add_value_for_dotted_key = function (_object, field, value) {
 };
 exports.add_value_for_dotted_key = add_value_for_dotted_key;
 exports.INVALID_PREPOPULATION_TYPES = [
-    'file',
-    'files',
+    'file', // won't have file data for re-upload
+    'files', // won't have file data for re-upload
     'description',
-    'Question Group',
+    'Question Group', // unnecessary
     'Stripe', // can't prepopulate this
     // now supported
     // "Address", // split into different patient fields and non-trivial to pre-load  
 ];
-var get_prepopulated_responses = function (fields, enduser, existingResponses, options) { return (fields
-    .filter(function (v) {
+const get_prepopulated_responses = (fields, enduser, existingResponses, options) => (fields
+    .filter(v => {
     var _a, _b;
     return ((v.prepopulateFromFields
         || (!!v.intakeField && !!((_a = options === null || options === void 0 ? void 0 : options.alwaysPrepopulateIntakeFields) === null || _a === void 0 ? void 0 : _a.includes(v.intakeField))))
@@ -4325,7 +4248,7 @@ var get_prepopulated_responses = function (fields, enduser, existingResponses, o
             || (v.intakeField === 'insuranceSecondary.details' && enduser.insuranceSecondary)
             || ((enduser === null || enduser === void 0 ? void 0 : enduser[v.intakeField]) || ((_b = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _b === void 0 ? void 0 : _b[v.intakeField]))));
 })
-    .map(function (v) {
+    .map(v => {
     var _a, _b, _d, _e, _f, _g, _h, _j;
     return ({
         fieldId: v.id,
@@ -4379,17 +4302,17 @@ var get_prepopulated_responses = function (fields, enduser, existingResponses, o
                                         value: ((enduser === null || enduser === void 0 ? void 0 : enduser[v.intakeField]) || ((_j = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _j === void 0 ? void 0 : _j[v.intakeField]))
                                     }
     });
-})); };
+}));
 exports.get_prepopulated_responses = get_prepopulated_responses;
-var downloadFile = function (data, options) {
-    var name = options.name, type = options.type;
+const downloadFile = (data, options) => {
+    let { name, type } = options;
     name = name || "download.txt";
     type = type || "octet/stream";
-    var a = document.createElement("a");
+    let a = document.createElement("a");
     document.body.appendChild(a);
     a.style.display = "none";
-    var blob = new Blob([data], { type: type });
-    var url = ((options.dataIsURL && typeof data === 'string')
+    const blob = new Blob([data], { type });
+    const url = ((options.dataIsURL && typeof data === 'string')
         ? data
         : window.URL.createObjectURL(blob));
     a.href = url;
@@ -4398,20 +4321,20 @@ var downloadFile = function (data, options) {
     window.URL.revokeObjectURL(url);
 };
 exports.downloadFile = downloadFile;
-var is_timezone = function (value) { return (typeof value === 'string' && types_models_1.TIMEZONES.includes(value)); };
+const is_timezone = (value) => (typeof value === 'string' && types_models_1.TIMEZONES.includes(value));
 exports.is_timezone = is_timezone;
-var enduser_address_string = function (e) { return ("".concat(e.addressLineOne ? e.addressLineOne : '').concat(e.addressLineTwo ? " ".concat(e.addressLineTwo) : '').concat(e.addressLineOne || e.addressLineTwo ? ', ' : '').concat(e.city ? "".concat(e.city, ", ") : '').concat(e.state ? "".concat(e.state).concat(e.zipCode ? ', ' : '') : '').concat(e.zipCode ? e.zipCode : '').concat(e.zipPlusFour && e.zipCode ? "-".concat(e.zipPlusFour) : '')); };
+const enduser_address_string = (e) => (`${e.addressLineOne ? e.addressLineOne : ''}${e.addressLineTwo ? ` ${e.addressLineTwo}` : ''}${e.addressLineOne || e.addressLineTwo ? ', ' : ''}${e.city ? `${e.city}, ` : ''}${e.state ? `${e.state}${e.zipCode ? ', ' : ''}` : ''}${e.zipCode ? e.zipCode : ''}${e.zipPlusFour && e.zipCode ? `-${e.zipPlusFour}` : ''}`);
 exports.enduser_address_string = enduser_address_string;
-var enduser_insurance_string = function (i) { return !i ? '' : ("".concat(i.payerName).concat(i.memberId ? " (".concat(i.memberId, ")") : '')); };
+const enduser_insurance_string = (i) => !i ? '' : (`${i.payerName}${i.memberId ? ` (${i.memberId})` : ''}`);
 exports.enduser_insurance_string = enduser_insurance_string;
-var should_show_unsubmitted_form_response_for_interval = function (fr) {
+const should_show_unsubmitted_form_response_for_interval = (fr) => {
     if (!fr.createdAt)
         return false;
     // independent of (AND-ed with) the interval below; open-ended when only one side is set
     // submitted responses stay visible, since they were created by the same buggy form but completed anyway
-    var range = fr.hideUnsubmittedCreatedAtRange;
+    const range = fr.hideUnsubmittedCreatedAtRange;
     if (!fr.submittedAt && ((range === null || range === void 0 ? void 0 : range.from) || (range === null || range === void 0 ? void 0 : range.to))) {
-        var createdAt = new Date(fr.createdAt).getTime();
+        const createdAt = new Date(fr.createdAt).getTime();
         if ((!range.from || createdAt >= new Date(range.from).getTime())
             && (!range.to || createdAt <= new Date(range.to).getTime())) {
             return false;
@@ -4426,14 +4349,14 @@ var should_show_unsubmitted_form_response_for_interval = function (fr) {
     return false;
 };
 exports.should_show_unsubmitted_form_response_for_interval = should_show_unsubmitted_form_response_for_interval;
-var get_canvas_id = function (v) {
+const get_canvas_id = (v) => {
     var _a, _b;
     return ((v.source === constants_1.CANVAS_TITLE && v.externalId)
         ? v.externalId
-        : (_b = (_a = v.references) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.type === constants_1.CANVAS_TITLE; })) === null || _b === void 0 ? void 0 : _b.id);
+        : (_b = (_a = v.references) === null || _a === void 0 ? void 0 : _a.find(r => r.type === constants_1.CANVAS_TITLE)) === null || _b === void 0 ? void 0 : _b.id);
 };
 exports.get_canvas_id = get_canvas_id;
-var to_human_readable_phone_number = function (phone) {
+const to_human_readable_phone_number = (phone) => {
     if (!phone) {
         return '';
     }
@@ -4443,14 +4366,14 @@ var to_human_readable_phone_number = function (phone) {
         return phone;
     }
     if (phone.length === 10) {
-        return "(".concat(phone.substring(0, 3), ") ").concat(phone.substring(3, 6), "-").concat(phone.substring(6));
+        return `(${phone.substring(0, 3)}) ${phone.substring(3, 6)}-${phone.substring(6)}`;
     }
-    var countryCode = phone.substring(0, phone.length - 10);
-    var withoutCountryCode = phone.replace(countryCode, '');
-    return "".concat(countryCode.startsWith('+') ? '' : '+').concat(countryCode, " (").concat(withoutCountryCode.substring(0, 3), ") ").concat(withoutCountryCode.substring(3, 6), "-").concat(withoutCountryCode.substring(6));
+    const countryCode = phone.substring(0, phone.length - 10);
+    const withoutCountryCode = phone.replace(countryCode, '');
+    return `${countryCode.startsWith('+') ? '' : '+'}${countryCode} (${withoutCountryCode.substring(0, 3)}) ${withoutCountryCode.substring(3, 6)}-${withoutCountryCode.substring(6)}`;
 };
 exports.to_human_readable_phone_number = to_human_readable_phone_number;
-var enrich_doxy_url = function (url, e) {
+const enrich_doxy_url = (url, e) => {
     var _a, _b;
     if (!e)
         return url;
@@ -4458,10 +4381,10 @@ var enrich_doxy_url = function (url, e) {
         return url;
     if (url.includes('?'))
         return url; // already has query params
-    return ("".concat(url, "?username=").concat(e.fname || '').concat(e.fname && ' ').concat(e.lname || '', "&autocheckin=false&pid=").concat(((_b = (_a = e.references) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.type === constants_1.HEALTHIE_TITLE; })) === null || _b === void 0 ? void 0 : _b.id) || e.id));
+    return (`${url}?username=${e.fname || ''}${e.fname && ' '}${e.lname || ''}&autocheckin=false&pid=${((_b = (_a = e.references) === null || _a === void 0 ? void 0 : _a.find(r => r.type === constants_1.HEALTHIE_TITLE)) === null || _b === void 0 ? void 0 : _b.id) || e.id}`);
 };
 exports.enrich_doxy_url = enrich_doxy_url;
-var is_checkbox_custom_field_value = function (value) {
+const is_checkbox_custom_field_value = (value) => {
     var _a;
     if (!value)
         return false;
@@ -4473,7 +4396,7 @@ var is_checkbox_custom_field_value = function (value) {
     return false;
 };
 exports.is_checkbox_custom_field_value = is_checkbox_custom_field_value;
-var get_care_team_primary = function (e) {
+const get_care_team_primary = (e) => {
     var _a;
     if (!e)
         return;
@@ -4485,7 +4408,7 @@ var get_care_team_primary = function (e) {
     return e.assignedTo[0];
 };
 exports.get_care_team_primary = get_care_team_primary;
-var emit_gtm_event = function (event) {
+const emit_gtm_event = (event) => {
     try {
         if (typeof window === 'undefined' || !window.dataLayer)
             return;
@@ -4504,21 +4427,21 @@ var emit_gtm_event = function (event) {
 };
 exports.emit_gtm_event = emit_gtm_event;
 // Find snippet keys in text, supporting both {{snippet:key}} and {{snippet.key}} syntax
-var get_snippet_keys = function (s) {
-    var keys = [];
+const get_snippet_keys = (s) => {
+    const keys = [];
     if (typeof s !== 'string')
         return keys;
     // Support {{snippet:key}} syntax (original message template format)
-    replacer('{{snippet:', s, function (match) {
-        var key = match.replace('{{snippet:', '').replace('}}', '');
+    replacer('{{snippet:', s, (match) => {
+        const key = match.replace('{{snippet:', '').replace('}}', '');
         if (key && !keys.includes(key)) {
             keys.push(key);
         }
         return match;
     });
     // Support {{snippet.key}} syntax (for consistency with other template variables)
-    replacer('{{snippet.', s, function (match) {
-        var key = match.replace('{{snippet.', '').replace('}}', '');
+    replacer('{{snippet.', s, (match) => {
+        const key = match.replace('{{snippet.', '').replace('}}', '');
         if (key && !keys.includes(key)) {
             keys.push(key);
         }
@@ -4528,52 +4451,53 @@ var get_snippet_keys = function (s) {
 };
 exports.get_snippet_keys = get_snippet_keys;
 // Replace snippet templates with their values, supporting both {{snippet:key}} and {{snippet.key}} syntax
-var replace_snippet_template_values = function (s, snippets) {
+const replace_snippet_template_values = (s, snippets) => {
     if (!(snippets === null || snippets === void 0 ? void 0 : snippets.length))
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var result = s;
+    let result = s;
     // Replace {{snippet:key}} syntax (original message template format)
-    result = replacer('{{snippet:', result, function (match) {
-        var key = match.replace('{{snippet:', '').replace('}}', '');
-        var snippet = snippets.find(function (snippet) { return snippet.key === key; });
+    result = replacer('{{snippet:', result, (match) => {
+        const key = match.replace('{{snippet:', '').replace('}}', '');
+        const snippet = snippets.find(snippet => snippet.key === key);
         return (snippet === null || snippet === void 0 ? void 0 : snippet.value) || '';
     });
     // Replace {{snippet.key}} syntax (for consistency with other template variables)
-    result = replacer('{{snippet.', result, function (match) {
-        var key = match.replace('{{snippet.', '').replace('}}', '');
-        var snippet = snippets.find(function (snippet) { return snippet.key === key; });
+    result = replacer('{{snippet.', result, (match) => {
+        const key = match.replace('{{snippet.', '').replace('}}', '');
+        const snippet = snippets.find(snippet => snippet.key === key);
         return (snippet === null || snippet === void 0 ? void 0 : snippet.value) || '';
     });
     return result;
 };
 exports.replace_snippet_template_values = replace_snippet_template_values;
-var resolve_integration_id = function (e, integrationTitle) {
+const resolve_integration_id = (e, integrationTitle) => {
     var _a, _b;
-    return (((e === null || e === void 0 ? void 0 : e.source) === integrationTitle && e.externalId) ? e.externalId : (_b = (_a = e.references) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.type === integrationTitle; })) === null || _b === void 0 ? void 0 : _b.id);
+    return (((e === null || e === void 0 ? void 0 : e.source) === integrationTitle && e.externalId) ? e.externalId : (_b = (_a = e.references) === null || _a === void 0 ? void 0 : _a.find(r => r.type === integrationTitle)) === null || _b === void 0 ? void 0 : _b.id);
+    // Replace form_response template variables with their values from form responses
 };
 exports.resolve_integration_id = resolve_integration_id;
 // Replace form_response template variables with their values from form responses
-var replace_form_response_template_values = function (s, formResponse) {
+const replace_form_response_template_values = (s, formResponse) => {
     var _a;
     if (!((_a = formResponse === null || formResponse === void 0 ? void 0 : formResponse.responses) === null || _a === void 0 ? void 0 : _a.length))
         return s;
     if (typeof s !== 'string')
         return s; // e.g. Date value
-    var result = s;
+    let result = s;
     // Handle {{form_response.externalId}} template variables
-    result = replacer('{{form_response.', result, function (match) {
+    result = replacer('{{form_response.', result, (match) => {
         var _a;
-        var templateMatch = match.match(/\{\{form_response\.([^}]+)\}\}/);
+        const templateMatch = match.match(/\{\{form_response\.([^}]+)\}\}/);
         if (!templateMatch)
             return match;
-        var externalId = templateMatch[1];
-        var responseValue = (_a = formResponse.responses) === null || _a === void 0 ? void 0 : _a.find(function (r) { return r.externalId === externalId; });
+        const externalId = templateMatch[1];
+        const responseValue = (_a = formResponse.responses) === null || _a === void 0 ? void 0 : _a.find(r => r.externalId === externalId);
         if (!responseValue)
             return match;
         // Extract the string value from the response
-        var stringValue = '';
+        let stringValue = '';
         if (typeof responseValue.answer.value === 'string') {
             stringValue = responseValue.answer.value;
         }
@@ -4630,13 +4554,13 @@ exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = ['Cancelled', 'No-showed', 'Resched
  *
  * @returns the first conflicting event, or undefined when booking is allowed
  */
-var find_conflicting_upcoming_event = function (_a) {
-    var events = _a.events, enduserId = _a.enduserId, templateId = _a.templateId, nowInMS = _a.nowInMS, excludeEventId = _a.excludeEventId, excludeSlot = _a.excludeSlot;
+const find_conflicting_upcoming_event = ({ events, enduserId, templateId, nowInMS, excludeEventId, excludeSlot, }) => {
     if (!enduserId || !templateId)
         return undefined;
-    return events.find(function (e) {
-        var _a, _b, _d, _e, _f, _g;
-        if (((_a = e.templateId) !== null && _a !== void 0 ? _a : '') !== templateId)
+    return events.find(e => {
+        var _a, _b, _d, _e, _f;
+        var _g;
+        if (((_g = e.templateId) !== null && _g !== void 0 ? _g : '') !== templateId)
             return false;
         if (e.startTimeInMS <= nowInMS)
             return false;
@@ -4650,19 +4574,19 @@ var find_conflicting_upcoming_event = function (_a) {
         if (excludeSlot
             && e.wasSelfScheduled
             && e.startTimeInMS === excludeSlot.startTimeInMS
-            && ((_b = e.attendees) === null || _b === void 0 ? void 0 : _b.some(function (a) { return a.id === excludeSlot.hostUserId; })))
+            && ((_a = e.attendees) === null || _a === void 0 ? void 0 : _a.some(a => a.id === excludeSlot.hostUserId)))
             return false;
         if (e.cancelledAt || e.noShowedAt || e.rescheduledAt)
             return false;
-        if (!((_d = e.attendees) === null || _d === void 0 ? void 0 : _d.some(function (a) { return a.id === enduserId; })))
+        if (!((_b = e.attendees) === null || _b === void 0 ? void 0 : _b.some(a => a.id === enduserId)))
             return false;
-        var status = (_f = (_e = e.attendeeStatuses) === null || _e === void 0 ? void 0 : _e.find(function (s) { return s.id === enduserId; })) === null || _f === void 0 ? void 0 : _f.status;
+        const status = (_e = (_d = e.attendeeStatuses) === null || _d === void 0 ? void 0 : _d.find(s => s.id === enduserId)) === null || _e === void 0 ? void 0 : _e.status;
         if (status) {
             // an explicit per-attendee status is authoritative
             if (exports.BOOKING_RESOLVED_ATTENDEE_STATUSES.includes(status))
                 return false;
         }
-        else if ((_g = e.cancelledGroupAttendees) === null || _g === void 0 ? void 0 : _g.some(function (c) { return c.id === enduserId; })) {
+        else if ((_f = e.cancelledGroupAttendees) === null || _f === void 0 ? void 0 : _f.some(c => c.id === enduserId)) {
             return false; // legacy mirror, written by Healthie / the portal with no attendeeStatuses entry
         }
         return true;
@@ -4678,85 +4602,73 @@ exports.find_conflicting_upcoming_event = find_conflicting_upcoming_event;
  * For example, with a limit of "2 per 7 days", if there are already 2 events in the 7 days
  * BEFORE this slot, the slot is excluded.
  */
-var slot_violates_calendar_event_limits = function (_a) {
-    var slotStartTimeInMS = _a.slotStartTimeInMS, templateId = _a.templateId, userId = _a.userId, calendarEventLimits = _a.calendarEventLimits, existingEvents = _a.existingEvents, timezone = _a.timezone;
+const slot_violates_calendar_event_limits = ({ slotStartTimeInMS, templateId, userId, calendarEventLimits, existingEvents, timezone, }) => {
     // No limits configured - slot is allowed
     if (!calendarEventLimits || calendarEventLimits.length === 0) {
         return false;
     }
     // Find limits that apply to this template (matches templateId OR is in otherTemplateIds)
-    var relevantLimits = calendarEventLimits.filter(function (limit) {
-        return limit.templateId === templateId
-            || (limit.otherTemplateIds && limit.otherTemplateIds.includes(templateId));
-    });
+    const relevantLimits = calendarEventLimits.filter(limit => limit.templateId === templateId
+        || (limit.otherTemplateIds && limit.otherTemplateIds.includes(templateId)));
     if (relevantLimits.length === 0) {
         return false;
     }
-    var _loop_6 = function (limit) {
+    // Check each limit
+    for (const limit of relevantLimits) {
         // Collect all template IDs for this limit (OR logic)
-        var allTemplateIds = __spreadArray([limit.templateId], (limit.otherTemplateIds || []), true);
+        const allTemplateIds = [limit.templateId, ...(limit.otherTemplateIds || [])];
         // Filter events to those matching ANY of this limit's template IDs for this user
-        var userTemplateEvents = existingEvents.filter(function (e) {
+        const userTemplateEvents = existingEvents.filter(e => {
             var _a;
             return allTemplateIds.includes((_a = e.templateId) !== null && _a !== void 0 ? _a : '') &&
-                e.attendees.some(function (a) { return a.id === userId; });
+                e.attendees.some(a => a.id === userId);
         });
-        var eventsInPeriod = [];
+        let eventsInPeriod = [];
         if (limit.period === 1) {
             // For 1-day limit, use calendar day logic (midnight to midnight in user's timezone)
             // Include events on the same calendar day, regardless of time
-            var slotDate_1 = new Date(slotStartTimeInMS).toLocaleString('en-US', {
+            const slotDate = new Date(slotStartTimeInMS).toLocaleString('en-US', {
                 timeZone: timezone,
                 year: 'numeric',
                 month: '2-digit',
                 day: '2-digit'
             });
-            eventsInPeriod = userTemplateEvents.filter(function (e) {
-                var eventDate = new Date(e.startTimeInMS).toLocaleString('en-US', {
+            eventsInPeriod = userTemplateEvents.filter(e => {
+                const eventDate = new Date(e.startTimeInMS).toLocaleString('en-US', {
                     timeZone: timezone,
                     year: 'numeric',
                     month: '2-digit',
                     day: '2-digit'
                 });
-                return eventDate === slotDate_1;
+                return eventDate === slotDate;
             });
         }
         else {
             // For multi-day limits, use rolling window from start of calendar day
             // Get the start of the slot's calendar day in the user's timezone
-            var slotDateTime = new Date(slotStartTimeInMS);
-            var slotDateStr = slotDateTime.toLocaleString('en-US', {
+            const slotDateTime = new Date(slotStartTimeInMS);
+            const slotDateStr = slotDateTime.toLocaleString('en-US', {
                 timeZone: timezone,
                 year: 'numeric',
                 month: '2-digit',
                 day: '2-digit'
             });
-            var _b = slotDateStr.split('/'), month = _b[0], day = _b[1], year = _b[2];
+            const [month, day, year] = slotDateStr.split('/');
             // Create start of day in user's timezone, then convert to UTC
-            var startOfDayLocal = new Date("".concat(year, "-").concat(month, "-").concat(day, "T00:00:00"));
-            var startOfDayUTC = new Date(startOfDayLocal.toLocaleString('en-US', { timeZone: 'UTC' }));
-            var tzOffset = startOfDayLocal.getTime() - startOfDayUTC.getTime();
-            var startOfDayInMS = slotStartTimeInMS - (slotStartTimeInMS % (24 * 60 * 60 * 1000)) - tzOffset;
+            const startOfDayLocal = new Date(`${year}-${month}-${day}T00:00:00`);
+            const startOfDayUTC = new Date(startOfDayLocal.toLocaleString('en-US', { timeZone: 'UTC' }));
+            const tzOffset = startOfDayLocal.getTime() - startOfDayUTC.getTime();
+            const startOfDayInMS = slotStartTimeInMS - (slotStartTimeInMS % (24 * 60 * 60 * 1000)) - tzOffset;
             // Look back (N-1) days from the start of the current day, since we include the current day
             // Example: 7-day limit = current day + previous 6 days = 7 total days
-            var periodStart_1 = startOfDayInMS - ((limit.period - 1) * 24 * 60 * 60 * 1000);
-            var periodEnd_1 = startOfDayInMS + (24 * 60 * 60 * 1000); // end of current day
-            eventsInPeriod = userTemplateEvents.filter(function (e) {
-                return e.startTimeInMS >= periodStart_1 && e.startTimeInMS < periodEnd_1;
-            });
+            const periodStart = startOfDayInMS - ((limit.period - 1) * 24 * 60 * 60 * 1000);
+            const periodEnd = startOfDayInMS + (24 * 60 * 60 * 1000); // end of current day
+            eventsInPeriod = userTemplateEvents.filter(e => e.startTimeInMS >= periodStart && e.startTimeInMS < periodEnd);
         }
         // If we're at or over the limit, this slot violates the restriction
         if (eventsInPeriod.length >= limit.limit) {
-            return { value: true // Exclude this slot
-             };
+            return true; // Exclude this slot
         }
-    };
-    // Check each limit
-    for (var _i = 0, relevantLimits_1 = relevantLimits; _i < relevantLimits_1.length; _i++) {
-        var limit = relevantLimits_1[_i];
-        var state_3 = _loop_6(limit);
-        if (typeof state_3 === "object")
-            return state_3.value;
     }
     return false; // All limits satisfied, slot is allowed
 };
@@ -4775,40 +4687,46 @@ exports.slot_violates_calendar_event_limits = slot_violates_calendar_event_limit
  * const missing = validate_custom_field_references(conditions, validFields)
  * // Returns: ['customField3']
  */
-var validate_custom_field_references = function (conditions, validFields) {
+const validate_custom_field_references = (conditions, validFields) => {
     if (!conditions || (0, exports.object_is_empty)(conditions)) {
         return [];
     }
     // Built-in fields that should not be validated as custom fields
     // These are standard Enduser model fields or special derived fields
-    var BUILT_IN_FIELDS = new Set(__spreadArray(__spreadArray(__spreadArray([
+    const BUILT_IN_FIELDS = new Set([
         // Derived fields
         'Age',
         'BMI',
         'Journeys',
         'Programs',
-        'Tags',
-        'tags',
+        'Tags', // capitalized version
+        'tags', // lowercase version used in actual conditions
         'Healthie ID',
-        'insurance.payerName',
-        'insuranceSecondary.payerName',
-        exports.UPCOMING_EVENT_COUNT_KEY
-    ], Object.keys(constants_1.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME), true), Object.keys(constants_1.READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME), true), Object.keys(constants_1.ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME), true));
-    var missingFields = new Set();
-    var checkConditions = function (obj) {
+        'insurance.payerName', // Insurance Primary
+        'insuranceSecondary.payerName', // Insurance Secondary
+        exports.UPCOMING_EVENT_COUNT_KEY, // '__upcomingEvents__'
+        // All fields from ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME
+        ...Object.keys(constants_1.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME),
+        // All readonly fields
+        ...Object.keys(constants_1.READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME),
+        // All nested path fields (insurance fields, etc.)
+        ...Object.keys(constants_1.ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME),
+    ]);
+    const missingFields = new Set();
+    const checkConditions = (obj) => {
         if (!obj || typeof obj !== 'object') {
             return;
         }
         // Handle compound conditions ($and, $or)
         if (obj.$and && Array.isArray(obj.$and)) {
-            obj.$and.forEach(function (cond) { return checkConditions(cond); });
+            obj.$and.forEach((cond) => checkConditions(cond));
         }
         if (obj.$or && Array.isArray(obj.$or)) {
-            obj.$or.forEach(function (cond) { return checkConditions(cond); });
+            obj.$or.forEach((cond) => checkConditions(cond));
         }
         // Check the 'condition' object which contains the actual field references
         if (obj.condition && typeof obj.condition === 'object') {
-            for (var fieldName in obj.condition) {
+            for (const fieldName in obj.condition) {
                 // Skip if it's a built-in field
                 if (BUILT_IN_FIELDS.has(fieldName)) {
                     continue;
@@ -4825,15 +4743,14 @@ var validate_custom_field_references = function (conditions, validFields) {
 };
 exports.validate_custom_field_references = validate_custom_field_references;
 function calculateTimeTrackDuration(timestamps, closedAt) {
-    var totalMS = 0;
-    var lastStart = null;
-    for (var _i = 0, timestamps_1 = timestamps; _i < timestamps_1.length; _i++) {
-        var event_1 = timestamps_1[_i];
-        if (event_1.type === 'start' || event_1.type === 'resume') {
-            lastStart = event_1.timestamp;
+    let totalMS = 0;
+    let lastStart = null;
+    for (const event of timestamps) {
+        if (event.type === 'start' || event.type === 'resume') {
+            lastStart = event.timestamp;
         }
-        else if (event_1.type === 'pause' && lastStart) {
-            totalMS += new Date(event_1.timestamp).getTime() - new Date(lastStart).getTime();
+        else if (event.type === 'pause' && lastStart) {
+            totalMS += new Date(event.timestamp).getTime() - new Date(lastStart).getTime();
             lastStart = null;
         }
     }
@@ -4843,18 +4760,15 @@ function calculateTimeTrackDuration(timestamps, closedAt) {
     }
     return Math.round(totalMS);
 }
-exports.calculateTimeTrackDuration = calculateTimeTrackDuration;
 function formatDuration(ms) {
-    var totalSeconds = Math.floor(ms / 1000);
-    var hours = Math.floor(totalSeconds / 3600);
-    var minutes = Math.floor((totalSeconds % 3600) / 60);
-    var seconds = totalSeconds % 60;
-    var pad = function (num) { return num.toString().padStart(2, '0'); };
-    return "".concat(pad(hours), ":").concat(pad(minutes), ":").concat(pad(seconds));
+    const totalSeconds = Math.floor(ms / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = (num) => num.toString().padStart(2, '0');
+    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
-exports.formatDuration = formatDuration;
 function constructT2BaseURL(isStaging) {
-    return "https://".concat(isStaging ? 'staging-' : '', "app.tellescope.com");
+    return `https://${isStaging ? 'staging-' : ''}app.tellescope.com`;
 }
-exports.constructT2BaseURL = constructT2BaseURL;
 //# sourceMappingURL=utils.js.map

@@ -777,6 +777,231 @@
         }
       }
     },
+    "/v1/ai-conversations/cancel-run": {
+      "post": {
+        "summary": "Cancel Run",
+        "description": "Requests cancellation of a conversation's agent run; needs no lease. The lease holder sees cancelRequestedAt in its next save_run response, and the next claim_run clears it. When the conversation has no saved run there is nothing to cancel: nothing is recorded, and the idle default (seq 0, no cancelRequestedAt) is returned.",
+        "tags": [
+          "AiConversations"
+        ],
+        "operationId": "ai_conversations_cancel_run",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "type": "object",
+                      "properties": {
+                        "conversationId": {
+                          "type": "string"
+                        },
+                        "phase": {
+                          "type": "string"
+                        },
+                        "seq": {
+                          "type": "number"
+                        },
+                        "leaseId": {
+                          "type": "string"
+                        },
+                        "leaseExpiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "cancelRequestedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "pause": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "example": {
+                        "conversationId": "60398b0231a295e64f084fd9",
+                        "phase": "idle",
+                        "seq": 0,
+                        "leaseId": "example string",
+                        "leaseExpiresAt": "2024-01-01T00:00:00.000Z",
+                        "cancelRequestedAt": "2024-01-01T00:00:00.000Z",
+                        "pause": "example string",
+                        "state": "example string",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                      }
+                    }
+                  },
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversationId": {
+                    "type": "string",
+                    "example": "60398b0231a295e64f084fd9"
+                  }
+                },
+                "required": [
+                  "conversationId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai-conversations/claim-run": {
+      "post": {
+        "summary": "Claim Run",
+        "description": "Claims the renewable lease on a conversation's agent run and returns the run with its saved state and a new leaseId. Answers 409 while another lease is live. Clears any pending cancel request. Without conversationId, creates the conversation from type, model and orchestrationId (behind the same role check and credit gate as agent_message, which answer with agent_message's errors) and claims its run in the same request; run.conversationId is the new id. type, model and orchestrationId are refused alongside a conversationId.",
+        "tags": [
+          "AiConversations"
+        ],
+        "operationId": "ai_conversations_claim_run",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "type": "object",
+                      "properties": {
+                        "conversationId": {
+                          "type": "string"
+                        },
+                        "phase": {
+                          "type": "string"
+                        },
+                        "seq": {
+                          "type": "number"
+                        },
+                        "leaseId": {
+                          "type": "string"
+                        },
+                        "leaseExpiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "cancelRequestedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "pause": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "example": {
+                        "conversationId": "60398b0231a295e64f084fd9",
+                        "phase": "idle",
+                        "seq": 0,
+                        "leaseId": "example string",
+                        "leaseExpiresAt": "2024-01-01T00:00:00.000Z",
+                        "cancelRequestedAt": "2024-01-01T00:00:00.000Z",
+                        "pause": "example string",
+                        "state": "example string",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                      }
+                    }
+                  },
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversationId": {
+                    "type": "string",
+                    "example": "60398b0231a295e64f084fd9"
+                  },
+                  "leaseSeconds": {
+                    "type": "number",
+                    "example": 30
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "example": "Claude Sonnet 5.5"
+                  },
+                  "orchestrationId": {
+                    "type": "string",
+                    "example": "example string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/ai-conversations/generate-ai-decision": {
       "post": {
         "summary": "Generate AI Decision",
@@ -1035,6 +1260,254 @@
                   "enduserId",
                   "automationStepId",
                   "outcomes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai-conversations/run": {
+      "get": {
+        "summary": "Get Run",
+        "description": "Reads a conversation's agent run (phase 'idle', seq 0 when none was saved). Returns { unchanged: true } instead when sinceSeq equals the run's seq. state is included only with includeState.",
+        "tags": [
+          "AiConversations"
+        ],
+        "operationId": "ai_conversations_get_run",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "type": "object",
+                      "properties": {
+                        "conversationId": {
+                          "type": "string"
+                        },
+                        "phase": {
+                          "type": "string"
+                        },
+                        "seq": {
+                          "type": "number"
+                        },
+                        "leaseId": {
+                          "type": "string"
+                        },
+                        "leaseExpiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "cancelRequestedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "pause": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "example": {
+                        "conversationId": "60398b0231a295e64f084fd9",
+                        "phase": "idle",
+                        "seq": 0,
+                        "leaseId": "example string",
+                        "leaseExpiresAt": "2024-01-01T00:00:00.000Z",
+                        "cancelRequestedAt": "2024-01-01T00:00:00.000Z",
+                        "pause": "example string",
+                        "state": "example string",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                      }
+                    },
+                    "unchanged": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "60398b0231a295e64f084fd9"
+            }
+          },
+          {
+            "name": "sinceSeq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 0
+            }
+          },
+          {
+            "name": "includeState",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          }
+        ]
+      }
+    },
+    "/v1/ai-conversations/save-run": {
+      "post": {
+        "summary": "Save Run",
+        "description": "Saves a conversation's agent run as the lease holder and renews the lease (or releases it). Saving phase 'idle' clears pause, and clears state unless state is sent. Answers 409 when leaseId is no longer the current lease. The response shows cancelRequestedAt when a cancel is pending.",
+        "tags": [
+          "AiConversations"
+        ],
+        "operationId": "ai_conversations_save_run",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "type": "object",
+                      "properties": {
+                        "conversationId": {
+                          "type": "string"
+                        },
+                        "phase": {
+                          "type": "string"
+                        },
+                        "seq": {
+                          "type": "number"
+                        },
+                        "leaseId": {
+                          "type": "string"
+                        },
+                        "leaseExpiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "cancelRequestedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "pause": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "example": {
+                        "conversationId": "60398b0231a295e64f084fd9",
+                        "phase": "idle",
+                        "seq": 0,
+                        "leaseId": "example string",
+                        "leaseExpiresAt": "2024-01-01T00:00:00.000Z",
+                        "cancelRequestedAt": "2024-01-01T00:00:00.000Z",
+                        "pause": "example string",
+                        "state": "example string",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                      }
+                    }
+                  },
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversationId": {
+                    "type": "string",
+                    "example": "60398b0231a295e64f084fd9"
+                  },
+                  "leaseId": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "phase": {
+                    "type": "string",
+                    "example": "idle"
+                  },
+                  "pause": {
+                    "type": "string",
+                    "example": "{\"format\":\"tellescope-ai-app\",\"version\":1}"
+                  },
+                  "state": {
+                    "type": "string",
+                    "example": "{\"format\":\"tellescope-ai-app\",\"version\":1}"
+                  },
+                  "leaseSeconds": {
+                    "type": "number",
+                    "example": 30
+                  },
+                  "release": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                },
+                "required": [
+                  "conversationId",
+                  "leaseId"
                 ]
               }
             }
@@ -30740,7 +31213,7 @@
     "/v1/inbox-thread": {
       "post": {
         "summary": "Create inbox-thread",
-        "description": "Creates a new inbox-thread. InboxThreads resource",
+        "description": "**Admin only.** Creates a new inbox-thread. InboxThreads resource",
         "tags": [
           "InboxThreads"
         ],
@@ -30903,7 +31376,7 @@
     "/v1/inbox-threads": {
       "post": {
         "summary": "Create multiple inbox-threads",
-        "description": "Creates multiple inbox-threads in a single request",
+        "description": "**Admin only.** Creates multiple inbox-threads in a single request",
         "tags": [
           "InboxThreads"
         ],
@@ -52909,7 +53382,7 @@
     "/v1/tickets/bulk-assign": {
       "patch": {
         "summary": "Bulk Assign Tickets",
-        "description": "Assigns a list of tickets by id (does not send webhooks). When addToCareTeam is true, the new owner is also added to the care team of each ticket's enduser. When queueId is provided, only tickets still in that queue are assigned, and they are removed from the queue (as with assign-from-queue) rather than left in it.",
+        "description": "Assigns a list of tickets by id (does not send webhooks). When addToCareTeam is true, the new owner is also added to the care team of each ticket's enduser. When queueId is provided, only tickets still in that queue are assigned, and they are removed from the queue (as with assign-from-queue) rather than left in it. A non-admin caller assigning tickets to itself is added only to the care team of endusers it can already read. Exactly one of userId or toQueueId is required. When toQueueId is provided (requires queueId, and must differ from it), tickets still in queueId are moved into toQueueId instead of being assigned: they stay unowned, and owner, dequeue fields and care teams are unchanged (addToCareTeam is ignored). In that case assigned is the number of tickets moved.",
         "tags": [
           "Tickets"
         ],
@@ -52977,11 +53450,14 @@
                   "queueId": {
                     "type": "string",
                     "example": "60398b0231a295e64f084fd9"
+                  },
+                  "toQueueId": {
+                    "type": "string",
+                    "example": "60398b0231a295e64f084fd9"
                   }
                 },
                 "required": [
-                  "ids",
-                  "userId"
+                  "ids"
                 ]
               }
             }
@@ -91026,6 +91502,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -94089,6 +94571,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -97152,6 +97640,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -100612,6 +101106,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -104126,6 +104626,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -107640,6 +108146,12 @@
                       "properties": {
                         "onlySubmitWhenDue": {
                           "type": "boolean"
+                        },
+                        "offeringIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     }
@@ -112410,6 +112922,21 @@
             "type": "number",
             "example": -10000000000000
           },
+          "aiCreditAlertThreshold": {
+            "type": "number",
+            "example": 0,
+            "description": "Not visible to endusers"
+          },
+          "aiCreditAlertEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example@tellescope.com"
+            ],
+            "description": "Not visible to endusers"
+          },
           "stripeKeyDetails": {
             "type": "array",
             "items": {
@@ -113271,6 +113798,9 @@
                   "disableAdhocFields": {
                     "type": "boolean"
                   },
+                  "disableAdhocTags": {
+                    "type": "boolean"
+                  },
                   "autoReplyEnabled": {
                     "type": "boolean"
                   },
@@ -113732,6 +114262,7 @@
                 "disableMultipleChatRooms": true,
                 "disableCalendarEventAutoAssignment": true,
                 "disableAdhocFields": true,
+                "disableAdhocTags": true,
                 "autoReplyEnabled": true,
                 "recordCalls": true,
                 "transcribeCalls": true,
@@ -114772,6 +115303,19 @@
             "type": "object",
             "additionalProperties": true
           },
+          "aiCreditAlertThreshold": {
+            "type": "number",
+            "example": 0
+          },
+          "aiCreditAlertEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example@tellescope.com"
+            ]
+          },
           "stripeKeyDetails": {
             "type": "array",
             "items": {
@@ -115078,6 +115622,9 @@
                     "type": "boolean"
                   },
                   "disableAdhocFields": {
+                    "type": "boolean"
+                  },
+                  "disableAdhocTags": {
                     "type": "boolean"
                   },
                   "autoReplyEnabled": {
@@ -115541,6 +116088,7 @@
                 "disableMultipleChatRooms": true,
                 "disableCalendarEventAutoAssignment": true,
                 "disableAdhocFields": true,
+                "disableAdhocTags": true,
                 "autoReplyEnabled": true,
                 "recordCalls": true,
                 "transcribeCalls": true,
@@ -116579,6 +117127,19 @@
             "type": "object",
             "additionalProperties": true
           },
+          "aiCreditAlertThreshold": {
+            "type": "number",
+            "example": 0
+          },
+          "aiCreditAlertEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example@tellescope.com"
+            ]
+          },
           "stripeKeyDetails": {
             "type": "array",
             "items": {
@@ -116885,6 +117446,9 @@
                     "type": "boolean"
                   },
                   "disableAdhocFields": {
+                    "type": "boolean"
+                  },
+                  "disableAdhocTags": {
                     "type": "boolean"
                   },
                   "autoReplyEnabled": {
@@ -117348,6 +117912,7 @@
                 "disableMultipleChatRooms": true,
                 "disableCalendarEventAutoAssignment": true,
                 "disableAdhocFields": true,
+                "disableAdhocTags": true,
                 "autoReplyEnabled": true,
                 "recordCalls": true,
                 "transcribeCalls": true,
@@ -139338,6 +139903,12 @@
                         },
                         "periodInMS": {
                           "type": "number"
+                        },
+                        "programs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     },
@@ -141318,6 +141889,12 @@
                         },
                         "periodInMS": {
                           "type": "number"
+                        },
+                        "programs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     },
@@ -143298,6 +143875,12 @@
                         },
                         "periodInMS": {
                           "type": "number"
+                        },
+                        "programs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     },

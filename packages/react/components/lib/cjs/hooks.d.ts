@@ -1,6 +1,6 @@
 import React from "react";
 import { LoadedData } from "@tellescope/types-utilities";
-export declare const useLoadedState: <T, D = {}>(fetch?: ((d: Partial<D>) => Promise<void | T>) | undefined, dependencies?: D | undefined) => [LoadedData<T>, React.SetStateAction<LoadedData<T>>];
+export declare const useLoadedState: <T, D = {}>(fetch?: (d: Partial<D>) => Promise<T | void>, dependencies?: D) => [LoadedData<T>, React.SetStateAction<LoadedData<T>>];
 export interface SearchAPIProps<T> {
     searchAPI?: (args: {
         search: {

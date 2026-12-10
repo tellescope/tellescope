@@ -2,7 +2,7 @@ import { ServerModelForName, DatabaseModel, DatabaseRecord, ObjectId, ModelName,
 import { ErrorInfo, Indexable, Operation, JSONType, CRUD, HTTPMethod, UserIdentity, SessionType } from "@tellescope/types-utilities";
 import * as Utilities from "@tellescope/utilities";
 import type { Filter } from "mongodb";
-import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, Report, ListOfStringsWithQualifier, GoGoMedsPet, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem } from "@tellescope/types-models";
+import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, Report, ListOfStringsWithQualifier, GoGoMedsPet, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AIConversationRun, AIConversationRunPhase, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem } from "@tellescope/types-models";
 import { AppointmentBookingPage as AppointmentBookingPageClient, UserDisplayInfo, Enduser, Journey, FormResponse, FormField, Form, Meeting, Email, File, CalendarEvent, Organization, User as UserClient, EnduserObservation as EnduserObservationClient, AppointmentLocation, CalendarEventTemplate, Product, ManagedContentRecord, DatabaseRecord as DatabaseRecordClient, Ticket, GroupMMSConversation, EnduserOrder, EnduserEncounter, Purchase, Integration, TicketQueue, SMSMessage, EnduserEligibilityResult, Waitlist, PhoneCall, TicketThreadComment, ChatRoom as ChatRoomClient, AIConversation, AIDocument, AIDocumentVersion } from "@tellescope/types-client";
 import { ValidatorDefinition, LoginFlowResult, IntegrationsTitleType } from "@tellescope/validation";
 import { MDIFileType } from "@tellescope/constants";
@@ -39,7 +39,7 @@ export type UniqueArrayConstraint<T> = {
     compareToOtherRecords?: boolean;
 };
 export type AndConstraint<T> = (keyof T)[];
-export type UniqueConstraint<T> = (keyof T & string | AndConstraint<T> | UniqueArrayConstraint<T>);
+export type UniqueConstraint<T> = ((keyof T & string) | AndConstraint<T> | UniqueArrayConstraint<T>);
 export type Constraint<T> = {
     unique: UniqueConstraint<T>[];
     globalUnique?: (keyof T)[];
@@ -224,8 +224,8 @@ declare const BuiltInFields: {
         dependencies: {
             dependsOn: (keyof import("@tellescope/types-models").ModelForName)[];
             dependencyField: string;
-            relationship: "foreignKey";
-            onDependencyDelete: "delete";
+            relationship: 'foreignKey';
+            onDependencyDelete: 'delete';
         }[];
     };
     sharedWithOrganizations: {
@@ -1495,9 +1495,10 @@ export type CustomActions = {
         }, {}>;
         bulk_assign: CustomAction<{
             ids: string[];
-            userId: string;
+            userId?: string;
             addToCareTeam?: boolean;
             queueId?: string;
+            toQueueId?: string;
         }, {
             assigned: number;
             skipped: number;
@@ -1777,6 +1778,39 @@ export type CustomActions = {
         }, {
             conversationId: string;
             reply: AgentReply;
+        }>;
+        claim_run: CustomAction<{
+            conversationId?: string;
+            leaseSeconds?: number;
+            type?: string;
+            model?: string;
+            orchestrationId?: string;
+        }, {
+            run: AIConversationRun;
+        }>;
+        save_run: CustomAction<{
+            conversationId: string;
+            leaseId: string;
+            phase?: AIConversationRunPhase;
+            pause?: string;
+            state?: string;
+            leaseSeconds?: number;
+            release?: boolean;
+        }, {
+            run: AIConversationRun;
+        }>;
+        get_run: CustomAction<{
+            conversationId: string;
+            sinceSeq?: number;
+            includeState?: boolean;
+        }, {
+            run?: AIConversationRun;
+            unchanged?: boolean;
+        }>;
+        cancel_run: CustomAction<{
+            conversationId: string;
+        }, {
+            run: AIConversationRun;
         }>;
     };
     ai_documents: {

@@ -2,7 +2,7 @@ type ArrayBufferViewWithTag = ArrayBufferView & {
     [Symbol.toStringTag]?: string;
 };
 /** @internal */
-export declare function webMathRandomBytes(byteLength: number): Uint8Array;
+export declare function webMathRandomBytes(byteLength: number): Uint8Array<ArrayBufferLike>;
 /** @internal */
 export declare const webByteUtils: {
     toLocalBufferType(potentialUint8array: Uint8Array | ArrayBufferViewWithTag | ArrayBuffer): Uint8Array;

@@ -1,35 +1,4 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __rest = (this && this.__rest) || function (s, e) {
-    var t = {};
-    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-        t[p] = s[p];
-    if (s != null && typeof Object.getOwnPropertySymbols === "function")
-        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-                t[p[i]] = s[p[i]];
-        }
-    return t;
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
@@ -44,32 +13,31 @@ exports.enduserFormResponsesForEventValidator = exports.enduserFormResponseForEv
 exports.LOGIN_FLOW_RESULTS = exports.organizationLimitsValidator = exports.accessPermissionsValidator = exports.accessPermissionValidator = exports.ticketSnoozesValidator = exports.superbillLineItemsValidator = exports.billingCodeValidatorOptional = exports.billingCodeValidator = exports.superbillProviderInfoValidator = exports.superbillPatientInfoValidator = exports.embeddingTypeValidator = exports.EMBEDDING_TYPES = exports.automatioNTriggerStatusValidator = exports.AUTOMATION_TRIGGER_STATUSES = exports.automationTriggerActionValidator = exports.AUTOMATION_TRIGGER_ACTION_EVENT_RESTRICTIONS = exports.AUTOMATION_TRIGGER_ACTION_TYPES = exports.automationTriggerEventValidator = exports.ACTIVE_AUTOMATION_TRIGGER_EVENT_TYPES = exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES = exports.AUTOMATION_TRIGGER_EVENT_TYPES = exports.vitalConfigurationRangesValidator = exports.vitalConfigurationRangeValidator = exports.vitalComparisonValidator = exports.calendarEventPortalSettingsValidator = exports.organizationSettingsValidator = exports.customDashboardViewValidator = exports.buildInFieldsValidator = exports.customEnduserFieldsValidatorOptionalOrEmpty = exports.customEnduserFieldValidator = exports.indexUpdatesValidator = exports.indexUpdateValidator = exports.availabilityEntitiesValidator = exports.AVAILABILITY_BLOCK_ENTITIES = exports.customEnduserFieldTypeValidator = exports.CUSTOM_ENDUSER_FIELD_TYPES = exports.accessValidator = exports.timezoneValidatorOptional = exports.timezoneValidator = exports.calendarEventLimitsValidator = exports.calendarEventLimitValidator = exports.weeklyAvailabilitiesValidator = exports.weeklyAvailabilityValidator = exports.monthlyRestrictionOptionalValidator = exports.monthlyRestrictionValidator = exports.baseAvailabilityBlocksValidator = exports.baseAvailabilityBlockValidator = exports.stateCredentialsValidator = exports.stateCredentialValidator = exports.genericUnitWithQuantityValidator = void 0;
 exports.is_valid_mm_dd_yyyy = exports.isDateString = exports.phoneCallsReportQueriesValidator = exports.formResponsesReportQueriesValidator = exports.endusersReportQueriesValidator = exports.formFieldCalloutConditionsValidator = exports.tableViewColumnsValidator = exports.languageValidator = exports.formCustomizationValidator = exports.phoneTreeEnduserConditionValidator = exports.PHONE_TREE_ENDUSER_CONDITIONS = exports.phoneTreeNodesValidator = exports.phoneTreeNodeValidator = exports.phoneTreeActionValidator = exports.phonePlaybackValidatorOptional = exports.phonePlaybackValidator = exports.phoneTreeEventsValidator = exports.phoneTreeEventValidator = exports.insurancesValidator = exports.customDashboardBlocksValidator = exports.customDashboardBlockValidator = exports.enduserProfileViewBlocksValidator = exports.enduserProfileViewBlockValidator = exports.sharedEnduserProfileViewBlockFields = exports.externalChatGPTMessagesValidator = exports.portalSchemaRestrictionsValidator = exports.userUIRestrictionsValidator = exports.userFieldRedactionsValidator = exports.userCallRoutingBehaviorValidator = exports.USER_CALL_ROUTING_BEHAVIORS = exports.analyticsQueryTypeValidator = exports.ANALYTICS_QUERY_TYPES = exports.analyticsFrameTypeValidator = exports.ANALYTICS_FRAME_TYPES = exports.analyticsQueriesValidatorOptional = exports.analyticsQueryValidator = exports.formScoringValidator = exports.scheduledJourneysValidator = exports.analyticsQueryResultsValidator = exports.videoIntegrationTypesValidator = exports.VIDEO_INTEGRATION_TYPES = exports.integrationTitleValidator = exports.purchaseCreditValueValidator = exports.costValidator = exports.paymentProcessorValidator = exports.PAYMENT_PROCESSORS = exports.currencyValidator = exports.CURRENCIES = exports.appointmentTermsValidator = exports.loginFlowResultValidator = void 0;
 exports.listOfEmailCCsValidator = exports.emailCCValidator = exports.userOutOfOfficesValidator = exports.userOutOfOfficeValidator = exports.outOfOfficeBlocksValidator = exports.outOfOfficeBlockValidator = exports.recentViewersValidator = exports.recentViewerValidator = exports.enduserProgramsValidator = exports.organizationProgramsValidator = exports.recordProgramsValidator = exports.enduserDiagnosisValidator = exports.bookingRestrictionsByTemplateValidator = exports.analyticsFrameGroupingCategoriesValidator = exports.analyticsFrameGroupingCategoryValidator = exports.fieldMappingsValidator = exports.fieldMappingValidator = exports.athenaSubscriptionsValidator = exports.athenaSubscriptionValidator = exports.athenaSubscriptionTypeValidator = exports.fieldsSyncValidator = exports.fieldSyncValidator = exports.syncDirectionValidator = exports.enduserProfileWebhooksValidator = exports.diagnosesValidator = exports.diagnosisValidator = exports.candidProcedureCodeValidator = exports.diagnosisTypeValidator = exports.DIAGNOSIS_TYPES = exports.sortingFieldsValidator = exports.groupMMSUserStatesValidator = exports.groupMMSUserStateValidator = exports.mmsMessagesValidator = exports.mmsMessageValidator = exports.imageAttachmentValidator = void 0;
-var utilities_1 = require("@tellescope/utilities");
-var types_models_1 = require("@tellescope/types-models");
+const utilities_1 = require("@tellescope/utilities");
+const types_models_1 = require("@tellescope/types-models");
 Object.defineProperty(exports, "VALID_STATES", { enumerable: true, get: function () { return types_models_1.VALID_STATES; } });
-var validator_1 = __importDefault(require("validator"));
-exports.isDate = validator_1.default.isDate, exports.isEmail = validator_1.default.isEmail, exports.isMobilePhone = validator_1.default.isMobilePhone, exports.isSlug = validator_1.default.isSlug, exports.isMongoId = validator_1.default.isMongoId, exports.isMimeType = validator_1.default.isMimeType, exports.isURL = validator_1.default.isURL;
+const validator_1 = __importDefault(require("validator"));
+({ isDate: exports.isDate, isEmail: exports.isEmail, isMobilePhone: exports.isMobilePhone, isSlug: exports.isSlug, isMongoId: exports.isMongoId, isMimeType: exports.isMimeType, isURL: exports.isURL } = validator_1.default);
 // import {
 //   BUSINESS_TYPE,
 // } from "@tellescope/constants"
-var utilities_2 = require("@tellescope/utilities");
-var constants_1 = require("@tellescope/constants");
-var EXAMPLE_OBJECT_ID = '60398b0231a295e64f084fd9';
-var getTypeString = function () { return "string"; };
-var getTypeNumber = function () { return "number"; };
-var getExampleString = function () { return 'example string'; };
-var getExampleObjectId = function () { return EXAMPLE_OBJECT_ID; };
-var escape_fieldValue = function (f) { return (typeof f === 'string'
+const utilities_2 = require("@tellescope/utilities");
+const constants_1 = require("@tellescope/constants");
+const EXAMPLE_OBJECT_ID = '60398b0231a295e64f084fd9';
+const getTypeString = () => "string";
+const getTypeNumber = () => "number";
+const getExampleString = () => 'example string';
+const getExampleObjectId = () => EXAMPLE_OBJECT_ID;
+const escape_fieldValue = (f) => (typeof f === 'string'
     ? (0, utilities_1.remove_script_tags)(f)
-    : f); };
+    : f);
 exports.MAX_FILE_SIZE = 1000000000; // 1gb megabytes in bytes
-var DEFAULT_MAX_LENGTH = 50000;
-var build_validator = function (escapeFunction, options) {
-    if (options === void 0) { options = {}; }
-    var shouldTruncate = options.shouldTruncate, isOptional = options.isOptional, toLower = options.toLower, emptyStringOk = options.emptyStringOk, emptyListOk = options.emptyListOk, nullOk = options.nullOk, isObject = options.isObject, isNumber = options.isNumber, listOf = options.listOf, isBoolean = options.isBoolean, unique = options.unique, _a = options.field, field = _a === void 0 ? '' : _a, escapeHTML = options.escapeHTML, sanitizeUserHTML = options.sanitizeUserHTML;
-    var minLength = options.minLength || 0;
-    var maxLength = options.maxLength || DEFAULT_MAX_LENGTH;
-    return function (fieldValue) {
+const DEFAULT_MAX_LENGTH = 50000;
+const build_validator = (escapeFunction, options = {}) => {
+    const { shouldTruncate, isOptional, toLower, emptyStringOk, emptyListOk, nullOk, isObject, isNumber, listOf, isBoolean, unique, field = '', escapeHTML, sanitizeUserHTML, } = options;
+    const minLength = options.minLength || 0;
+    const maxLength = options.maxLength || DEFAULT_MAX_LENGTH;
+    return (fieldValue) => {
         if (isOptional && fieldValue === undefined)
             return undefined;
         if (isOptional && fieldValue === null && !nullOk)
@@ -86,7 +54,7 @@ var build_validator = function (escapeFunction, options) {
         if ((emptyStringOk || isOptional) && fieldValue === '')
             return '';
         if (!emptyStringOk && fieldValue === '')
-            throw "Expecting non-empty string but got ".concat(escape_fieldValue(fieldValue));
+            throw `Expecting non-empty string but got ${escape_fieldValue(fieldValue)}`;
         if (isObject && typeof fieldValue !== 'object') {
             try {
                 if (typeof fieldValue !== 'string')
@@ -100,34 +68,33 @@ var build_validator = function (escapeFunction, options) {
                 }
             }
             catch (err) {
-                throw "Expecting an object but got ".concat(escape_fieldValue(fieldValue));
+                throw `Expecting an object but got ${escape_fieldValue(fieldValue)}`;
             }
         }
         if (isNumber && fieldValue === 0)
             return 0; // avoid falsey issues later
         if (!isOptional && !fieldValue && !(isBoolean && fieldValue === false)) {
-            throw { message: 'missing value', field: field };
+            throw { message: 'missing value', field };
         }
         // asserts for listOf === true, that fieldValue typed as array
         if (listOf && !Array.isArray(fieldValue))
-            throw "Expecting a list of values but got ".concat(escape_fieldValue(fieldValue));
+            throw `Expecting a list of values but got ${escape_fieldValue(fieldValue)}`;
         if (toLower && typeof fieldValue === 'string') {
             fieldValue = fieldValue.toLowerCase();
         }
-        var values = listOf && Array.isArray(fieldValue) ? fieldValue.filter(function (a) { return !!a || (a === 0 && isNumber); }) : [fieldValue];
+        let values = listOf && Array.isArray(fieldValue) ? fieldValue.filter(a => !!a || (a === 0 && isNumber)) : [fieldValue];
         if (listOf && unique && Array.isArray(values)) {
             values = Array.from(new Set(values));
         }
-        var escapedValues = [];
+        let escapedValues = [];
         if (values.length > 1000)
             throw new Error("Arrays should not contain more than 1000 elements");
-        for (var _i = 0, values_1 = values; _i < values_1.length; _i++) {
-            var value = values_1[_i];
+        for (let value of values) {
             if (emptyStringOk && value === '') {
                 escapedValues.push('');
                 continue;
             }
-            var escapedValue = escapeFunction(value); // may throw exception, this is fine
+            let escapedValue = escapeFunction(value); // may throw exception, this is fine
             if (typeof escapedValue === 'string' && escapeHTML) {
                 escapedValue = (0, utilities_1.sanitize_html)(escapedValue);
             }
@@ -142,20 +109,20 @@ var build_validator = function (escapeFunction, options) {
                         escapedValue = escapedValue.substring(0, maxLength);
                     }
                     else {
-                        throw "Length of escapedValue ".concat(escapedValue, " exceeds maxLength ").concat(maxLength);
+                        throw `Length of escapedValue ${escapedValue} exceeds maxLength ${maxLength}`;
                     }
                 }
                 if (escapedValue.length < minLength) {
-                    throw new Error("Length of escapedValue ".concat(escapedValue, " shorter than minLength ").concat(minLength));
+                    throw new Error(`Length of escapedValue ${escapedValue} shorter than minLength ${minLength}`);
                 }
                 if (!isOptional && escapedValue.length === 0) {
-                    throw "Value has 0 length after escaping but field is required";
+                    throw `Value has 0 length after escaping but field is required`;
                 }
             }
             else if (isObject && (0, utilities_2.is_object)(escapedValue)) { // is parsed JSON
-                var parsed = JSON.stringify(escapedValue);
+                let parsed = JSON.stringify(escapedValue);
                 if (parsed.length > maxLength) {
-                    throw "Length of JSON ".concat(parsed, " exceeds maxLength ").concat(maxLength);
+                    throw `Length of JSON ${parsed} exceeds maxLength ${maxLength}`;
                 }
             }
             escapedValues.push(escapedValue);
@@ -164,17 +131,16 @@ var build_validator = function (escapeFunction, options) {
     };
 };
 exports.build_validator = build_validator;
-var fieldsToValidationOld = function (fs) {
-    var validation = {};
-    for (var f in fs) {
+const fieldsToValidationOld = (fs) => {
+    const validation = {};
+    for (const f in fs) {
         validation[f] = fs[f].validator.validate({ isOptional: !fs[f].required });
     }
     return validation;
 };
 exports.fieldsToValidationOld = fieldsToValidationOld;
 /********************************* VALIDATORS *********************************/
-var optionsWithDefaults = function (options) {
-    if (options === void 0) { options = {}; }
+const optionsWithDefaults = (options = {}) => {
     return {
         maxLength: options.maxLength || 1000,
         minLength: options.minLength || 0,
@@ -189,64 +155,55 @@ var optionsWithDefaults = function (options) {
         emptyListOk: options.emptyListOk || false,
     };
 };
-var binaryOrValidator = function (f1, f2) { return function (o) {
-    if (o === void 0) { o = {}; }
-    return (0, exports.build_validator)(function (value) {
-        try {
-            return f1(value);
-        }
-        catch (err) {
-            return f2(value);
-        }
-    }, __assign(__assign({}, o), { listOf: false }));
-}; };
+const binaryOrValidator = (f1, f2) => (o = {}) => (0, exports.build_validator)(value => {
+    try {
+        return f1(value);
+    }
+    catch (err) {
+        return f2(value);
+    }
+}, { ...o, listOf: false });
 exports.binaryOrValidator = binaryOrValidator;
-var orValidator = function (validators, _o) { return ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            for (var field in validators) {
-                var escape_1 = validators[field];
-                try {
-                    // console.log(field, value)
-                    return escape_1.validate()(value);
-                }
-                catch (err) {
-                    // console.error(err)
-                    continue;
-                }
+const orValidator = (validators, _o) => ({
+    validate: (o = {}) => (0, exports.build_validator)(value => {
+        for (const field in validators) {
+            const escape = validators[field];
+            try {
+                // console.log(field, value)
+                return escape.validate()(value);
             }
-            throw "Value does not match any of the expected options: ".concat(typeof value === 'object' ? JSON.stringify(value, null, 2) : '');
-        }, __assign(__assign(__assign({}, _o), o), { listOf: false }));
-    },
-    getExample: function () { return Object.values(validators)[0].getExample(); },
-    getType: function () { return [Object.values(validators).map(function (v) { return v.getType(); })]; }
-}); };
+            catch (err) {
+                // console.error(err)
+                continue;
+            }
+        }
+        throw `Value does not match any of the expected options: ${typeof value === 'object' ? JSON.stringify(value, null, 2) : ''}`;
+    }, { ..._o, ...o, listOf: false }),
+    getExample: () => Object.values(validators)[0].getExample(),
+    getType: () => [Object.values(validators).map(v => v.getType())]
+});
 exports.orValidator = orValidator;
-var filterCommandsValidator = function (o) {
-    if (o === void 0) { o = {}; }
-    return (0, exports.build_validator)(function (value) {
-        if (!(0, utilities_2.is_object)(value)) {
-            throw new Error("Expecting object value for FilterType");
-        }
-        // this incorrectly prevents multiple combinations (e.g. gt and lt)
-        // if (value._exists && typeof value._exists === 'boolean' ) return { _exists: value._exists }
-        // if (value._gt && typeof value._gt === 'number' ) return { _gt: value._gt }
-        // if (value._gte && typeof value._gte === 'number' ) return { _gte: value._gte }
-        // if (value._lt && typeof value._lt === 'number' ) return { _lt: value._lt }
-        // if (value._lte && typeof value._gt === 'number' ) return { _lte: value._lte }
-        // if (value._all && Array.isArray(value._all)) return { _all: value._all }
-        // if (value._in && Array.isArray(value._in)) return { _in: value._in }
-        // if (value._nin && Array.isArray(value._nin)) return { _nin: value._nin }
-        // if (value._ne) return { _ne: value._ne }
-        if (Object.keys(value).find(function (k) { return k.startsWith('$'); })) { // ignore any $ injections
-            throw new Error("Unknown filter value ".concat(JSON.stringify(value)));
-        }
-        return value;
-    }, __assign(__assign({}, o), { isObject: true, listOf: false }));
-};
+const filterCommandsValidator = (o = {}) => (0, exports.build_validator)((value) => {
+    if (!(0, utilities_2.is_object)(value)) {
+        throw new Error("Expecting object value for FilterType");
+    }
+    // this incorrectly prevents multiple combinations (e.g. gt and lt)
+    // if (value._exists && typeof value._exists === 'boolean' ) return { _exists: value._exists }
+    // if (value._gt && typeof value._gt === 'number' ) return { _gt: value._gt }
+    // if (value._gte && typeof value._gte === 'number' ) return { _gte: value._gte }
+    // if (value._lt && typeof value._lt === 'number' ) return { _lt: value._lt }
+    // if (value._lte && typeof value._gt === 'number' ) return { _lte: value._lte }
+    // if (value._all && Array.isArray(value._all)) return { _all: value._all }
+    // if (value._in && Array.isArray(value._in)) return { _in: value._in }
+    // if (value._nin && Array.isArray(value._nin)) return { _nin: value._nin }
+    // if (value._ne) return { _ne: value._ne }
+    if (Object.keys(value).find(k => k.startsWith('$'))) { // ignore any $ injections
+        throw new Error(`Unknown filter value ${JSON.stringify(value)}`);
+    }
+    return value;
+}, { ...o, isObject: true, listOf: false });
 exports.filterCommandsValidator = filterCommandsValidator;
-var convertCommand = function (key, value) {
+const convertCommand = (key, value) => {
     if (key === '_exists') {
         return { $exists: value };
     }
@@ -277,204 +234,182 @@ var convertCommand = function (key, value) {
     return null;
 };
 exports.convertCommand = convertCommand;
-var convertCommands = function (operators) {
-    var filterOperators = {};
-    for (var field in operators) {
-        var value = operators[field];
-        var keys = Object.keys(value);
-        for (var _i = 0, keys_1 = keys; _i < keys_1.length; _i++) {
-            var key = keys_1[_i];
-            var converted = (0, exports.convertCommand)(key, value[key]);
+const convertCommands = (operators) => {
+    const filterOperators = {};
+    for (const field in operators) {
+        const value = operators[field];
+        const keys = Object.keys(value);
+        for (const key of keys) {
+            const converted = (0, exports.convertCommand)(key, value[key]);
             if (converted) {
-                filterOperators[field] = __assign(__assign({}, filterOperators[field]), converted);
+                filterOperators[field] = { ...filterOperators[field], ...converted };
             }
         }
     }
     return filterOperators;
 };
 exports.convertCommands = convertCommands;
-var objectValidatorOld = function (i, objectOptions) {
-    if (objectOptions === void 0) { objectOptions = { emptyOk: true }; }
-    return function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (object) {
-            var _a;
-            var emptyOk = (_a = objectOptions.emptyOk) !== null && _a !== void 0 ? _a : true;
-            var validated = {};
-            if (!(0, utilities_2.is_object)(object)) {
-                throw new Error("Expected a non-null object by got ".concat(object));
+const objectValidatorOld = (i, objectOptions = { emptyOk: true }) => (o = {}) => (0, exports.build_validator)((object) => {
+    var _a;
+    const emptyOk = (_a = objectOptions.emptyOk) !== null && _a !== void 0 ? _a : true;
+    const validated = {};
+    if (!(0, utilities_2.is_object)(object)) {
+        throw new Error(`Expected a non-null object by got ${object}`);
+    }
+    if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
+        throw new Error(`Expected a non-empty object`);
+    }
+    // don't throw on unrecognized fields, just ignore/don't validate them
+    if (objectOptions.throwOnUnrecognizedField) {
+        const unrecognizedFields = [];
+        for (const field in object) {
+            if (!i[field]) {
+                unrecognizedFields.push(field);
             }
-            if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
-                throw new Error("Expected a non-empty object");
-            }
-            // don't throw on unrecognized fields, just ignore/don't validate them
-            if (objectOptions.throwOnUnrecognizedField) {
-                var unrecognizedFields = [];
-                for (var field in object) {
-                    if (!i[field]) {
-                        unrecognizedFields.push(field);
-                    }
-                }
-                if (unrecognizedFields.length > 0) {
-                    throw new Error("Got unexpected field(s) [".concat(unrecognizedFields.join(', '), "]"));
-                }
-            }
-            for (var field in i) {
-                var value = object[field];
-                var escaped = i[field](value); // may be required
-                if (escaped === undefined)
-                    continue;
-                validated[field] = escaped;
-            }
-            return validated;
-        }, __assign(__assign({}, o), { isObject: true, listOf: false }));
-    };
-};
+        }
+        if (unrecognizedFields.length > 0) {
+            throw new Error(`Got unexpected field(s) [${unrecognizedFields.join(', ')}]`);
+        }
+    }
+    for (const field in i) {
+        const value = object[field];
+        const escaped = i[field](value); // may be required
+        if (escaped === undefined)
+            continue;
+        validated[field] = escaped;
+    }
+    return validated;
+}, { ...o, isObject: true, listOf: false });
 exports.objectValidatorOld = objectValidatorOld;
-var listValidatorOld = function (b) { return function (o) { return (0, exports.build_validator)(b, __assign(__assign({}, o), { listOf: true })); }; };
+const listValidatorOld = (b) => o => (0, exports.build_validator)(b, { ...o, listOf: true });
 exports.listValidatorOld = listValidatorOld;
-var exampleObject = function (fields) {
-    var examples = {};
-    for (var field in fields) {
+const exampleObject = (fields) => {
+    const examples = {};
+    for (const field in fields) {
         examples[field] = fields[field].getExample();
     }
     return examples;
 };
-var typeObject = function (fields) {
-    var types = {};
-    for (var field in fields) {
+const typeObject = (fields) => {
+    const types = {};
+    for (const field in fields) {
         types[field] = fields[field].getType();
     }
     return types;
 };
-var objectValidator = function (i, objectOptions) {
-    if (objectOptions === void 0) { objectOptions = { emptyOk: true }; }
-    return ({
-        validate: function (o) {
-            if (o === void 0) { o = {}; }
-            return (0, exports.build_validator)(function (_object) {
-                var _a, _b;
-                var object = ((_a = objectOptions.inputModifier) === null || _a === void 0 ? void 0 : _a.call(objectOptions, _object)) || _object;
-                var emptyOk = (_b = objectOptions.emptyOk) !== null && _b !== void 0 ? _b : true;
-                // const isOptional = !!objectOptions.isOptional || o.isOptional
-                var validated = {};
-                if (!(0, utilities_2.is_object)(object)) {
-                    throw new Error("Expected a non-null object by got ".concat(object));
+const objectValidator = (i, objectOptions = { emptyOk: true }) => ({
+    validate: (o = {}) => (0, exports.build_validator)((_object) => {
+        var _a;
+        var _b;
+        const object = ((_a = objectOptions.inputModifier) === null || _a === void 0 ? void 0 : _a.call(objectOptions, _object)) || _object;
+        const emptyOk = (_b = objectOptions.emptyOk) !== null && _b !== void 0 ? _b : true;
+        // const isOptional = !!objectOptions.isOptional || o.isOptional
+        const validated = {};
+        if (!(0, utilities_2.is_object)(object)) {
+            throw new Error(`Expected a non-null object by got ${object}`);
+        }
+        if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
+            throw new Error(`Expected a non-empty object`);
+        }
+        // don't throw on unrecognized fields, just ignore/don't validate them
+        if (objectOptions.throwOnUnrecognizedField) {
+            const unrecognizedFields = [];
+            for (const field in object) {
+                if (!i[field]) {
+                    unrecognizedFields.push(field);
                 }
-                if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
-                    throw new Error("Expected a non-empty object");
+            }
+            if (unrecognizedFields.length > 0) {
+                throw new Error(`Got unexpected field(s) [${unrecognizedFields.join(', ')}]`);
+            }
+        }
+        for (const field in i) {
+            // console.log('validating field of object', field)
+            const value = object[field];
+            try {
+                const escaped = i[field].validate({ field })(value); // may be required
+                // console.log('escaped', escaped)
+                if (escaped === undefined)
+                    continue;
+                validated[field] = escaped;
+            }
+            catch (err) {
+                if (err.message === 'missing value') {
+                    throw { ...err, field: o.field || field };
                 }
-                // don't throw on unrecognized fields, just ignore/don't validate them
-                if (objectOptions.throwOnUnrecognizedField) {
-                    var unrecognizedFields = [];
-                    for (var field in object) {
-                        if (!i[field]) {
-                            unrecognizedFields.push(field);
-                        }
-                    }
-                    if (unrecognizedFields.length > 0) {
-                        throw new Error("Got unexpected field(s) [".concat(unrecognizedFields.join(', '), "]"));
-                    }
-                }
-                for (var field in i) {
-                    // console.log('validating field of object', field)
-                    var value = object[field];
-                    try {
-                        var escaped = i[field].validate({ field: field })(value); // may be required
-                        // console.log('escaped', escaped)
-                        if (escaped === undefined)
-                            continue;
-                        validated[field] = escaped;
-                    }
-                    catch (err) {
-                        if (err.message === 'missing value') {
-                            throw __assign(__assign({}, err), { field: o.field || field });
-                        }
-                        throw err;
-                    }
-                }
-                return validated;
-            }, __assign(__assign({}, o), { maxLength: 100000, isObject: true, listOf: false, isOptional: !!objectOptions.isOptional || o.isOptional }));
-        },
-        getExample: function () { return exampleObject(i); },
-        getType: function () { return typeObject(i); },
-    });
-};
+                throw err;
+            }
+        }
+        return validated;
+    }, { ...o, maxLength: 100000, isObject: true, listOf: false, isOptional: !!objectOptions.isOptional || o.isOptional }),
+    getExample: () => exampleObject(i),
+    getType: () => typeObject(i),
+});
 exports.objectValidator = objectValidator;
-var listOfObjectsValidator = function (i, objectOptions) {
-    if (objectOptions === void 0) { objectOptions = { emptyOk: true }; }
-    return ({
-        validate: function (o) {
-            if (o === void 0) { o = {}; }
-            return (0, exports.build_validator)(function (object) {
-                var emptyOk = !!objectOptions.emptyOk || o.emptyListOk;
-                var validated = {};
-                if (!(0, utilities_2.is_object)(object)) {
-                    throw new Error("Expected a non-null object by got ".concat(object));
-                }
-                if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
-                    throw new Error("Expected a non-empty object");
-                }
-                // don't throw on unrecognized fields, just ignore/don't validate them
-                // const unrecognizedFields = []
-                // for (const field in object) {
-                //   if (!(i as Indexable)[field]) {
-                //     unrecognizedFields.push(field)
-                //   } 
-                // }
-                // if (unrecognizedFields.length > 0) {
-                //   throw new Error(`Got unexpected field(s) [${unrecognizedFields.join(', ')}]`)
-                // }
-                for (var field in i) {
-                    var value = object[field];
-                    var escaped = i[field].validate()(value); // may be required
-                    if (escaped === undefined)
-                        continue;
-                    validated[field] = escaped;
-                }
-                return validated;
-            }, __assign(__assign({}, o), { isObject: true, listOf: true, emptyListOk: !!objectOptions.emptyOk || o.emptyListOk }));
-        },
-        getExample: function () { return [exampleObject(i)]; },
-        getType: function () { return [typeObject(i)]; } // don't forget list
-    });
-};
+const listOfObjectsValidator = (i, objectOptions = { emptyOk: true }) => ({
+    validate: (o = {}) => (0, exports.build_validator)((object) => {
+        const emptyOk = !!objectOptions.emptyOk || o.emptyListOk;
+        const validated = {};
+        if (!(0, utilities_2.is_object)(object)) {
+            throw new Error(`Expected a non-null object by got ${object}`);
+        }
+        if (!emptyOk && (0, utilities_2.object_is_empty)(object)) {
+            throw new Error(`Expected a non-empty object`);
+        }
+        // don't throw on unrecognized fields, just ignore/don't validate them
+        // const unrecognizedFields = []
+        // for (const field in object) {
+        //   if (!(i as Indexable)[field]) {
+        //     unrecognizedFields.push(field)
+        //   } 
+        // }
+        // if (unrecognizedFields.length > 0) {
+        //   throw new Error(`Got unexpected field(s) [${unrecognizedFields.join(', ')}]`)
+        // }
+        for (const field in i) {
+            const value = object[field];
+            const escaped = i[field].validate()(value); // may be required
+            if (escaped === undefined)
+                continue;
+            validated[field] = escaped;
+        }
+        return validated;
+    }, { ...o, isObject: true, listOf: true, emptyListOk: !!objectOptions.emptyOk || o.emptyListOk }),
+    getExample: () => [exampleObject(i)], // don't forget list
+    getType: () => [typeObject(i)] // don't forget list
+});
 exports.listOfObjectsValidator = listOfObjectsValidator;
-var objectAnyFieldsValidator = function (valueValidator) { return ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (object) {
-            if (object === void 0) { object = {}; }
-            if (!(0, utilities_2.is_object)(object)) {
-                throw new Error("Expected a non-null object by got ${object}");
+const objectAnyFieldsValidator = (valueValidator) => ({
+    validate: (o = {}) => (0, exports.build_validator)((object = {}) => {
+        if (!(0, utilities_2.is_object)(object)) {
+            throw new Error("Expected a non-null object by got ${object}");
+        }
+        const validated = {};
+        for (const field in object) {
+            if (valueValidator) {
+                validated[field] = valueValidator.validate()(object[field]);
             }
-            var validated = {};
-            for (var field in object) {
+            else if (typeof object[field] === 'number') {
+                validated[field] = exports.numberValidator.validate()(object[field]);
+            }
+            else if (typeof object[field] === 'string') {
+                validated[field] = exports.stringValidator.validate({ emptyStringOk: true })(object[field]);
+            }
+            else if (object[field] === null) {
+                validated[field] = null;
+            }
+            else {
                 if (valueValidator) {
-                    validated[field] = valueValidator.validate()(object[field]);
+                    throw new Error(`Field ${field} is not a string or number`);
                 }
-                else if (typeof object[field] === 'number') {
-                    validated[field] = exports.numberValidator.validate()(object[field]);
-                }
-                else if (typeof object[field] === 'string') {
-                    validated[field] = exports.stringValidator.validate({ emptyStringOk: true })(object[field]);
-                }
-                else if (object[field] === null) {
-                    validated[field] = null;
-                }
-                else {
-                    if (valueValidator) {
-                        throw new Error("Field ".concat(field, " is not a string or number"));
-                    }
-                    validated[field] = object[field];
-                }
+                validated[field] = object[field];
             }
-            return validated;
-        }, __assign(__assign({}, o), { isObject: true, listOf: false, isOptional: true }));
-    },
-    getExample: function () { var _a, _b; return "{ \"key\": ".concat((_b = (_a = valueValidator === null || valueValidator === void 0 ? void 0 : valueValidator.getExample) === null || _a === void 0 ? void 0 : _a.call(valueValidator)) !== null && _b !== void 0 ? _b : '"value"', " }"); },
-    getType: function () { var _a, _b; return "{ \"key\": ".concat((_b = (_a = valueValidator === null || valueValidator === void 0 ? void 0 : valueValidator.getType) === null || _a === void 0 ? void 0 : _a.call(valueValidator)) !== null && _b !== void 0 ? _b : 'string', " }"); },
-}); };
+        }
+        return validated;
+    }, { ...o, isObject: true, listOf: false, isOptional: true }),
+    getExample: () => { var _a; var _b; return `{ "key": ${(_b = (_a = valueValidator === null || valueValidator === void 0 ? void 0 : valueValidator.getExample) === null || _a === void 0 ? void 0 : _a.call(valueValidator)) !== null && _b !== void 0 ? _b : '"value"'} }`; },
+    getType: () => { var _a; var _b; return `{ "key": ${(_b = (_a = valueValidator === null || valueValidator === void 0 ? void 0 : valueValidator.getType) === null || _a === void 0 ? void 0 : _a.call(valueValidator)) !== null && _b !== void 0 ? _b : 'string'} }`; },
+});
 exports.objectAnyFieldsValidator = objectAnyFieldsValidator;
 exports.objectAnyFieldsAnyValuesValidator = (0, exports.objectAnyFieldsValidator)();
 // Values inside conditional logic were previously compiled and executed with new Function()
@@ -484,257 +419,190 @@ exports.objectAnyFieldsAnyValuesValidator = (0, exports.objectAnyFieldsValidator
 // The check recurses because a CompoundFilter nests arbitrarily —
 // { $and: [{ condition: { <fieldId>: { $gt: "..." } } }] } — while objectAnyFieldsValidator only
 // inspects top-level values, so the string was never previously examined at all.
-var JS_EXPRESSION_PREFIX = '$JS(';
-var MAX_FILTER_DEPTH = 200; // far beyond any real form logic; guards against stack overflow on hostile input
-var throw_on_js_expression = function (value, depth) {
-    if (depth === void 0) { depth = 0; }
+const JS_EXPRESSION_PREFIX = '$JS(';
+const MAX_FILTER_DEPTH = 200; // far beyond any real form logic; guards against stack overflow on hostile input
+const throw_on_js_expression = (value, depth = 0) => {
     if (depth > MAX_FILTER_DEPTH) {
         throw new Error("Conditional logic is nested too deeply");
     }
     if (typeof value === 'string') {
         if (value.trimStart().startsWith(JS_EXPRESSION_PREFIX)) {
-            throw new Error("Conditional logic values may not contain ".concat(JS_EXPRESSION_PREFIX, "...) expressions"));
+            throw new Error(`Conditional logic values may not contain ${JS_EXPRESSION_PREFIX}...) expressions`);
         }
         return;
     }
     if (Array.isArray(value)) {
-        for (var _i = 0, value_1 = value; _i < value_1.length; _i++) {
-            var entry = value_1[_i];
+        for (const entry of value) {
             throw_on_js_expression(entry, depth + 1);
         }
         return;
     }
     if ((0, utilities_2.is_object)(value)) {
-        for (var key in value) {
+        for (const key in value) {
             throw_on_js_expression(value[key], depth + 1);
         }
     }
 };
-var with_js_expression_check = function (validator) { return (__assign(__assign({}, validator), { validate: (function (o) {
-        if (o === void 0) { o = {}; }
-        var escape = validator.validate(o);
-        return function (value) {
-            var validated = escape(value);
+const with_js_expression_check = (validator) => ({
+    ...validator,
+    validate: ((o = {}) => {
+        const escape = validator.validate(o);
+        return (value) => {
+            const validated = escape(value);
             throw_on_js_expression(validated);
             return validated;
         };
-    }) })); };
+    }),
+});
 exports.basicFilterValidator = with_js_expression_check(exports.objectAnyFieldsAnyValuesValidator);
 exports.compoundFilterValidator = with_js_expression_check(exports.objectAnyFieldsAnyValuesValidator);
 exports.optionalEmptyObjectValidator = ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (object) {
-            return {};
-        }, __assign(__assign({}, o), { isOptional: true, isObject: true, listOf: false }));
-    },
-    getExample: function () { return "{ }"; },
-    getType: function () { return "{ }"; },
+    validate: (o = {}) => (0, exports.build_validator)((object) => {
+        return {};
+    }, { ...o, isOptional: true, isObject: true, listOf: false }),
+    getExample: () => `{ }`,
+    getType: () => `{ }`,
 });
 exports.optionalAnyObjectValidator = ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (object) {
-            if (typeof object !== 'object')
-                throw "Must be an object value";
-            return object;
-        }, __assign(__assign({}, o), { isOptional: true, isObject: true, listOf: false }));
-    },
-    getExample: function () { return "{ }"; },
-    getType: function () { return "{ }"; },
+    validate: (o = {}) => (0, exports.build_validator)((object) => {
+        if (typeof object !== 'object')
+            throw "Must be an object value";
+        return object;
+    }, { ...o, isOptional: true, isObject: true, listOf: false }),
+    getExample: () => `{ }`,
+    getType: () => `{ }`,
 });
-var escapeString = function (o) {
-    if (o === void 0) { o = {}; }
-    return function (string) {
-        if (typeof string !== "string")
-            throw new Error('Expecting string value');
-        if (o.trim) {
-            string = string.trim();
-            if (o.isOptional && string === '') {
-                throw new Error(o.errorMessage || "String is only whitespace");
-            }
+const escapeString = (o = {}) => string => {
+    if (typeof string !== "string")
+        throw new Error('Expecting string value');
+    if (o.trim) {
+        string = string.trim();
+        if (o.isOptional && string === '') {
+            throw new Error(o.errorMessage || "String is only whitespace");
         }
-        return string;
-    };
+    }
+    return string;
 };
 exports.escapeString = escapeString;
 exports.stringValidator = {
-    validate: function (o) {
+    validate: (o = {}) => {
         var _a;
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false }));
+        return (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false });
     },
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidatorOptional = {
-    validate: function (o) {
+    validate: (o = {}) => {
         var _a;
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false, isOptional: true, emptyStringOk: true }));
+        return (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false, isOptional: true, emptyStringOk: true });
     },
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidatorOptionalEmptyOkay = {
-    validate: function (o) {
+    validate: (o = {}) => {
         var _a;
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false, isOptional: true }));
+        return (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 1000, listOf: false, isOptional: true });
     },
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator5000OptionalEmptyOkay = {
-    validate: function (o) {
+    validate: (o = {}) => {
         var _a;
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 5000, listOf: false, isOptional: true }));
+        return (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: (_a = o.maxLength) !== null && _a !== void 0 ? _a : 5000, listOf: false, isOptional: true });
     },
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator100 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString
 };
 exports.stringValidator100Optional = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100, listOf: false, isOptional: true, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString
 };
 exports.stringValidator100EscapeHTML = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100, listOf: false, escapeHTML: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100, listOf: false, escapeHTML: true }),
     getExample: getExampleString,
     getType: getTypeString
 };
 exports.stringValidator105 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 105, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 105, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator210 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 210, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 210, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator250 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 250, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 250, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator1000 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 1000, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 1000, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator1000Optional = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 1000, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 1000, listOf: false, isOptional: true, emptyStringOk: true, }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator5000 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 5000, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 5000, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator20000ptional = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 20000, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 20000, listOf: false, isOptional: true, emptyStringOk: true, }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator5000EmptyOkay = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 5000, listOf: false, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 5000, listOf: false, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator5000Optional = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator25000 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 25000, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 25000, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator100000 = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100000, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100000, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator100000EmptyOkay = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100000, listOf: false, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100000, listOf: false, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator100000OptionalEmptyOkay = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100000, isOptional: true, listOf: false, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100000, isOptional: true, listOf: false, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator100000OptionalEmptyOkayEscapeHTML = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 100000, isOptional: true, listOf: false, emptyStringOk: true, escapeHTML: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 100000, isOptional: true, listOf: false, emptyStringOk: true, escapeHTML: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator25000OptionalEmptyOkay = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 25000, isOptional: true, listOf: false, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 25000, isOptional: true, listOf: false, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
@@ -744,26 +612,17 @@ exports.stringValidator25000OptionalEmptyOkay = {
 // link), so an answer that was accepted once is still accepted when the client re-submits the stored,
 // slightly longer version of it.
 exports.stringValidator30000RichTextHTML = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 30000, isOptional: true, listOf: false, emptyStringOk: true, sanitizeUserHTML: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 30000, isOptional: true, listOf: false, emptyStringOk: true, sanitizeUserHTML: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.stringValidator25000EmptyOkay = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 25000, listOf: false, emptyStringOk: true }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 25000, listOf: false, emptyStringOk: true }),
     getExample: getExampleString,
     getType: getTypeString,
 };
 exports.SMSMessageValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)((0, exports.escapeString)(o), __assign(__assign({}, o), { maxLength: 1200, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)((0, exports.escapeString)(o), { ...o, maxLength: 1200, listOf: false }),
     getExample: getExampleString,
     getType: getTypeString,
 };
@@ -787,90 +646,81 @@ exports.SMSMessageValidator = {
  *     interpolates the entire value into its error message — a 2 MB definition would come back as
  *     a 2 MB error body and be written to the logs.
  */
-var jsonStringValidator = function (_a) {
-    var maxLength = _a.maxLength, _b = _a.label, label = _b === void 0 ? 'value' : _b;
-    return ({
-        validate: function (o) {
-            if (o === void 0) { o = {}; }
-            return (0, exports.build_validator)(function (value) {
-                if (typeof value !== 'string')
-                    throw new Error("".concat(label, " must be a JSON string"));
-                // length first: never interpolate the value itself into an error
-                if (value.length > maxLength) {
-                    throw new Error("".concat(label, " exceeds the ").concat(maxLength, " character limit (received ").concat(value.length, ")"));
-                }
-                var parsed;
-                try {
-                    parsed = JSON.parse(value);
-                }
-                catch (err) {
-                    throw new Error("".concat(label, " must be a JSON string, but it is not valid JSON"));
-                }
-                // is_object is true for arrays and false for null, so both are screened explicitly
-                if (!(0, utilities_2.is_object)(parsed) || Array.isArray(parsed)) {
-                    throw new Error("".concat(label, " must be a JSON string encoding an object"));
-                }
-                return value; // the parse is a check, not a transform — the original string is what is stored
-            }, __assign(__assign({}, o), { isObject: false, listOf: false, maxLength: maxLength }));
-        },
-        getExample: function () { return '{"format":"tellescope-ai-app","version":1}'; },
-        getType: getTypeString,
-    });
-};
+const jsonStringValidator = ({ maxLength, label = 'value' }) => ({
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        if (typeof value !== 'string')
+            throw new Error(`${label} must be a JSON string`);
+        // length first: never interpolate the value itself into an error
+        if (value.length > maxLength) {
+            throw new Error(`${label} exceeds the ${maxLength} character limit (received ${value.length})`);
+        }
+        let parsed;
+        try {
+            parsed = JSON.parse(value);
+        }
+        catch (err) {
+            throw new Error(`${label} must be a JSON string, but it is not valid JSON`);
+        }
+        // is_object is true for arrays and false for null, so both are screened explicitly
+        if (!(0, utilities_2.is_object)(parsed) || Array.isArray(parsed)) {
+            throw new Error(`${label} must be a JSON string encoding an object`);
+        }
+        return value; // the parse is a check, not a transform — the original string is what is stored
+    }, { ...o, isObject: false, listOf: false, maxLength }),
+    getExample: () => '{"format":"tellescope-ai-app","version":1}',
+    getType: getTypeString,
+});
 exports.jsonStringValidator = jsonStringValidator;
 /** `^[a-z][a-z0-9-]{0,49}$` — a free slug, NOT an enum, so the front end can introduce a new kind
  *  of ai_document without a backend deploy. The server branches on exactly one value, 'agent'. */
 exports.AI_DOCUMENT_KIND_REGEX = /^[a-z][a-z0-9-]{0,49}$/;
 exports.aiDocumentKindValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            if (typeof value !== 'string')
-                throw new Error('kind must be a string');
-            if (!exports.AI_DOCUMENT_KIND_REGEX.test(value)) {
-                throw new Error("kind must be a lowercase slug of 1-50 characters matching ^[a-z][a-z0-9-]{0,49}$ (e.g. 'app', 'agent')");
-            }
-            return value;
-        }, __assign(__assign({}, o), { listOf: false, maxLength: 50 }));
-    },
-    getExample: function () { return 'app'; },
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        if (typeof value !== 'string')
+            throw new Error('kind must be a string');
+        if (!exports.AI_DOCUMENT_KIND_REGEX.test(value)) {
+            throw new Error("kind must be a lowercase slug of 1-50 characters matching ^[a-z][a-z0-9-]{0,49}$ (e.g. 'app', 'agent')");
+        }
+        return value;
+    }, { ...o, listOf: false, maxLength: 50 }),
+    getExample: () => 'app',
     getType: getTypeString,
 };
-var listValidator = function (b, _o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign(__assign({}, _o), o), { listOf: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidator = (b, _o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ..._o, ...o, listOf: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidator = listValidator;
-var listValidatorEmptyOk = function (b, o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign({}, o), { listOf: true, emptyListOk: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidatorEmptyOk = (b, o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ...o, listOf: true, emptyListOk: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidatorEmptyOk = listValidatorEmptyOk;
-var listValidatorOptionalOrEmptyOk = function (b, o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign({}, o), { listOf: true, emptyListOk: true, isOptional: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidatorOptionalOrEmptyOk = (b, o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ...o, listOf: true, emptyListOk: true, isOptional: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidatorOptionalOrEmptyOk = listValidatorOptionalOrEmptyOk;
-var listValidatorUnique = function (b, _o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign(__assign({}, _o), o), { listOf: true, unique: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidatorUnique = (b, _o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ..._o, ...o, listOf: true, unique: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidatorUnique = listValidatorUnique;
-var listValidatorUniqueEmptyOkay = function (b, _o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign(__assign({}, _o), o), { listOf: true, unique: true, emptyListOk: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidatorUniqueEmptyOkay = (b, _o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ..._o, ...o, listOf: true, unique: true, emptyListOk: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidatorUniqueEmptyOkay = listValidatorUniqueEmptyOkay;
-var listValidatorUniqueOptionalEmptyOkay = function (b, _o) { return ({
-    validate: function (o) { return (0, exports.build_validator)(b.validate(o), __assign(__assign(__assign({}, _o), o), { listOf: true, unique: true, emptyListOk: true, isOptional: true })); },
-    getExample: function () { return [b.getExample()]; },
-    getType: function () { return [b.getExample()]; },
-}); };
+const listValidatorUniqueOptionalEmptyOkay = (b, _o) => ({
+    validate: o => (0, exports.build_validator)(b.validate(o), { ..._o, ...o, listOf: true, unique: true, emptyListOk: true, isOptional: true }),
+    getExample: () => [b.getExample()],
+    getType: () => [b.getExample()],
+});
 exports.listValidatorUniqueOptionalEmptyOkay = listValidatorUniqueOptionalEmptyOkay;
 exports.listOfStringsValidator = (0, exports.listValidator)(exports.stringValidator);
 exports.listOfStringsValidatorOptionalOrEmptyOk = (0, exports.listValidatorOptionalOrEmptyOk)(exports.stringValidator);
@@ -878,27 +728,24 @@ exports.listOfStringsValidatorEmptyOk = (0, exports.listValidatorEmptyOk)(export
 exports.listOfStringsValidatorUniqueOptionalOrEmptyOkay = (0, exports.listValidatorUniqueOptionalEmptyOkay)(exports.stringValidator);
 exports.listOfObjectAnyFieldsAnyValuesValidator = (0, exports.listValidator)(exports.objectAnyFieldsAnyValuesValidator);
 exports.listOfUniqueStringsValidatorEmptyOk = (0, exports.listValidatorUniqueEmptyOkay)(exports.stringValidator);
-var booleanValidatorBuilder = function (defaults) { return ({
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (boolean) {
-            if (boolean === 'true')
-                return true;
-            if (boolean === 'false')
-                return false;
-            if (typeof boolean !== 'boolean') {
-                throw new Error(options.errorMessage || "Invalid boolean");
-            }
-            return boolean;
-        }, __assign(__assign(__assign({}, defaults), options), { isBoolean: true, listOf: false }));
-    },
-    getExample: function () { return true; },
-    getType: function () { return "boolean"; },
-}); };
+const booleanValidatorBuilder = (defaults) => ({
+    validate: (options = {}) => (0, exports.build_validator)(boolean => {
+        if (boolean === 'true')
+            return true;
+        if (boolean === 'false')
+            return false;
+        if (typeof boolean !== 'boolean') {
+            throw new Error(options.errorMessage || "Invalid boolean");
+        }
+        return boolean;
+    }, { ...defaults, ...options, isBoolean: true, listOf: false }),
+    getExample: () => true,
+    getType: () => "boolean",
+});
 exports.booleanValidatorBuilder = booleanValidatorBuilder;
 exports.booleanValidator = (0, exports.booleanValidatorBuilder)({});
 exports.booleanValidatorOptional = (0, exports.booleanValidatorBuilder)({ isOptional: true });
-var escapeMongoId = function (mongoId) {
+const escapeMongoId = (mongoId) => {
     if (typeof mongoId !== 'string')
         throw new Error('Expecting string id');
     if (!(0, exports.isMongoId)(mongoId)) {
@@ -908,38 +755,26 @@ var escapeMongoId = function (mongoId) {
 };
 exports.escapeMongoId = escapeMongoId;
 exports.mongoIdValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (s) { return (0, utilities_2.to_object_id)((0, exports.escapeMongoId)(s)); }, __assign(__assign({}, optionsWithDefaults(o)), { maxLength: 100, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)(s => (0, utilities_2.to_object_id)((0, exports.escapeMongoId)(s)), { ...optionsWithDefaults(o), maxLength: 100, listOf: false }),
     getType: getTypeString,
     getExample: getExampleObjectId,
 };
-var buildMongoIdStringValidator = function (options) { return ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(exports.escapeMongoId, __assign(__assign({}, optionsWithDefaults(__assign(__assign({}, options), o))), { maxLength: 100, listOf: false }));
-    },
+const buildMongoIdStringValidator = (options) => ({
+    validate: (o = {}) => (0, exports.build_validator)(exports.escapeMongoId, { ...optionsWithDefaults({ ...options, ...o }), maxLength: 100, listOf: false }),
     getType: getTypeString,
     getExample: getExampleObjectId,
-}); };
+});
 exports.buildMongoIdStringValidator = buildMongoIdStringValidator;
-var nullValidator = function (o) {
-    if (o === void 0) { o = {}; }
-    return (0, exports.build_validator)(function (v) {
-        if (v !== null)
-            throw Error('Expecting null');
-        return v;
-    }, __assign(__assign({}, o), { listOf: false }));
-};
+const nullValidator = (o = {}) => (0, exports.build_validator)(v => {
+    if (v !== null)
+        throw Error('Expecting null');
+    return v;
+}, { ...o, listOf: false });
 exports.nullValidator = nullValidator;
 exports.stringReadonlyValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (s) { throw new Error("This field cannot be updated"); }, __assign(__assign({}, o), { isOptional: true, emptyStringOk: true, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)(s => { throw new Error("This field cannot be updated"); }, { ...o, isOptional: true, emptyStringOk: true, listOf: false }),
     getType: getTypeString,
-    getExample: function () { return "string (readonly)"; },
+    getExample: () => "string (readonly)",
 };
 exports.mongoIdRequired = exports.mongoIdValidator.validate();
 exports.mongoIdOptional = exports.mongoIdValidator.validate({ isOptional: true });
@@ -975,114 +810,92 @@ exports.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk = (0, exports.list
  */
 exports.SUBDOMAIN_SLUG_REGEX = /^[^\s-_](?!.*?[-_]{2,})[a-z0-9-\\][^\s]*[^-_\s]$/;
 exports.slugValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (s) {
-            if (typeof s !== 'string')
-                throw new Error("Expecting a string");
-            if (!exports.SUBDOMAIN_SLUG_REGEX.test(s))
-                throw new Error("Invalid format for ".concat(s));
-            return s;
-        }, __assign(__assign({}, optionsWithDefaults(o)), { maxLength: 10000, listOf: false }));
-    },
+    validate: (o = {}) => (0, exports.build_validator)(s => {
+        if (typeof s !== 'string')
+            throw new Error("Expecting a string");
+        if (!exports.SUBDOMAIN_SLUG_REGEX.test(s))
+            throw new Error(`Invalid format for ${s}`);
+        return s;
+    }, { ...optionsWithDefaults(o), maxLength: 10000, listOf: false }),
     getType: getTypeString,
-    getExample: function () { return 'this-is-a-slug'; },
+    getExample: () => 'this-is-a-slug',
 };
-var first_letter_capitalized = function (s) {
-    if (s === void 0) { s = ''; }
-    return s.charAt(0).toUpperCase() + s.slice(1);
-};
+const first_letter_capitalized = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
 exports.first_letter_capitalized = first_letter_capitalized;
-var escape_name = function (namestring) { return namestring.replaceAll(/[^a-zA-Z0-9-_ /.]/g, '').substring(0, 100); };
+const escape_name = (namestring) => namestring.replaceAll(/[^a-zA-Z0-9-_ /.]/g, '').substring(0, 100);
 exports.escape_name = escape_name;
 // enforces first-letter capitalization
 exports.nameValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (name) {
-            if (typeof name !== 'string')
-                throw new Error('Expecting string value');
-            // need to explicitly trim here, trim: true not currently working (mar 7, 2024)
-            name = name.trim().substring(0, 100); // escape_name(name)  
-            if (!name)
-                throw new Error("Invalid name");
-            return (0, exports.first_letter_capitalized)(name);
-        }, __assign(__assign({}, options), { maxLength: 100, trim: true, listOf: false }));
-    },
-    getExample: function () { return 'John'; },
+    validate: (options = {}) => (0, exports.build_validator)(name => {
+        if (typeof name !== 'string')
+            throw new Error('Expecting string value');
+        // need to explicitly trim here, trim: true not currently working (mar 7, 2024)
+        name = name.trim().substring(0, 100); // escape_name(name)  
+        if (!name)
+            throw new Error("Invalid name");
+        return (0, exports.first_letter_capitalized)(name);
+    }, { ...options, maxLength: 100, trim: true, listOf: false }),
+    getExample: () => 'John',
     getType: getTypeString,
 };
 exports.emailValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (email) {
-            if (typeof email !== 'string')
-                throw new Error('Expecting string value');
-            if (!(0, exports.isEmail)(email)) {
-                throw new Error(options.errorMessage || "Invalid email: ".concat(escape_fieldValue(email)));
-            }
-            return email.toLowerCase();
-        }, __assign(__assign({}, options), { maxLength: 250, listOf: false }));
-    },
-    getExample: function () { return "example@tellescope.com"; },
+    validate: (options = {}) => (0, exports.build_validator)((email) => {
+        if (typeof email !== 'string')
+            throw new Error('Expecting string value');
+        if (!(0, exports.isEmail)(email)) {
+            throw new Error(options.errorMessage || `Invalid email: ${escape_fieldValue(email)}`);
+        }
+        return email.toLowerCase();
+    }, { ...options, maxLength: 250, listOf: false }),
+    getExample: () => "example@tellescope.com",
     getType: getTypeString,
 };
 exports.emailValidatorOptional = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (email) {
-            if (typeof email !== 'string')
-                throw new Error('Expecting string value');
-            if (!(0, exports.isEmail)(email)) {
-                throw new Error(options.errorMessage || "Invalid email: ".concat(escape_fieldValue(email)));
-            }
-            return email.toLowerCase();
-        }, __assign(__assign({}, options), { maxLength: 250, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
-    getExample: function () { return "example@tellescope.com"; },
+    validate: (options = {}) => (0, exports.build_validator)((email) => {
+        if (typeof email !== 'string')
+            throw new Error('Expecting string value');
+        if (!(0, exports.isEmail)(email)) {
+            throw new Error(options.errorMessage || `Invalid email: ${escape_fieldValue(email)}`);
+        }
+        return email.toLowerCase();
+    }, { ...options, maxLength: 250, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => "example@tellescope.com",
     getType: getTypeString,
 };
 // Unique, optional list of emails (empty list accepted). Each entry runs the same isEmail
 // check and lowercasing as emailValidator, so callers get normalized addresses.
 exports.listOfEmailsValidatorUniqueOptionalOrEmptyOkay = (0, exports.listValidatorUniqueOptionalEmptyOkay)(exports.emailValidator);
 exports.emailValidatorEmptyOkay = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (email) {
-            if (typeof email !== 'string')
-                throw new Error('Expecting string value');
-            if (!(0, exports.isEmail)(email)) {
-                throw new Error(options.errorMessage || "Invalid email: ".concat(escape_fieldValue(email)));
-            }
-            return email.toLowerCase();
-        }, __assign(__assign({}, options), { maxLength: 250, emptyStringOk: true, listOf: false }));
-    },
-    getExample: function () { return "example@tellescope.com"; },
+    validate: (options = {}) => (0, exports.build_validator)((email) => {
+        if (typeof email !== 'string')
+            throw new Error('Expecting string value');
+        if (!(0, exports.isEmail)(email)) {
+            throw new Error(options.errorMessage || `Invalid email: ${escape_fieldValue(email)}`);
+        }
+        return email.toLowerCase();
+    }, { ...options, maxLength: 250, emptyStringOk: true, listOf: false }),
+    getExample: () => "example@tellescope.com",
     getType: getTypeString,
 };
-var numberValidatorBuilder = function (_a) {
-    var lower = _a.lower, upper = _a.upper, higherOptions = __rest(_a, ["lower", "upper"]);
-    return ({
-        validate: function (options) {
-            if (options === void 0) { options = {}; }
-            options.isNumber = true;
-            return (0, exports.build_validator)(function (number) {
-                number = Number(number); // ok to throw error!
-                if (typeof number !== "number" || isNaN(number)) {
-                    throw new Error(options.errorMessage || "Not a valid number");
-                }
-                if (!(lower || upper))
-                    return number;
-                if (!(number >= lower && number <= upper)) {
-                    throw new Error(options.errorMessage || "Not a valid number for [".concat(lower, "-").concat(upper, "]"));
-                }
+const numberValidatorBuilder = ({ lower, upper, ...higherOptions }) => ({
+    validate: (options = {}) => {
+        options.isNumber = true;
+        return (0, exports.build_validator)((number) => {
+            number = Number(number); // ok to throw error!
+            if (typeof number !== "number" || isNaN(number)) {
+                throw new Error(options.errorMessage || `Not a valid number`);
+            }
+            if (!(lower || upper))
                 return number;
-            }, __assign(__assign({}, optionsWithDefaults(__assign(__assign({}, higherOptions), options))), { listOf: false }));
-        },
-        getExample: function () { return lower; },
-        getType: getTypeNumber,
-    });
-};
+            if (!(number >= lower && number <= upper)) {
+                throw new Error(options.errorMessage || `Not a valid number for [${lower}-${upper}]`);
+            }
+            return number;
+        }, { ...optionsWithDefaults({ ...higherOptions, ...options }), listOf: false, });
+    },
+    getExample: () => lower, // `a number from ${lower} to ${upper}`,
+    getType: getTypeNumber,
+});
 exports.numberValidatorBuilder = numberValidatorBuilder;
 exports.nonNegNumberValidator = (0, exports.numberValidatorBuilder)({ lower: 0, upper: 10000000000000 }); // max is 2286 in UTC MS
 exports.nonNegNumberValidatorOptional = (0, exports.numberValidatorBuilder)({ lower: 0, upper: 10000000000000, isOptional: true }); // max is 2286 in UTC MS
@@ -1113,7 +926,7 @@ exports.numberOrStringValidatorOptional = (0, exports.orValidator)({
 // Fixed rather than `new Date()`: getExample is evaluated once per date field when the OpenAPI
 // spec is generated, producing ~512 timestamps. A live clock made every regeneration of
 // packages/public/schema/openapi.json emit a ~1900-line diff of nothing but changed examples.
-var EXAMPLE_DATE_ISO = new Date('2024-01-01T00:00:00.000Z').toISOString();
+const EXAMPLE_DATE_ISO = new Date('2024-01-01T00:00:00.000Z').toISOString();
 // NOTE on `isDate` below, which reads backwards and is deliberately left that way.
 //
 // A true return REJECTS. That is not what it looks like, but it IS what production has always done:
@@ -1131,43 +944,34 @@ var EXAMPLE_DATE_ISO = new Date('2024-01-01T00:00:00.000Z').toISOString();
 //
 // Known, deliberately NOT fixed here: an unparseable string persists as an `Invalid Date`.
 exports.dateValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (date) {
-            if ((0, exports.isDate)(date))
-                throw new Error(options.errorMessage || "Invalid date");
-            return new Date(date);
-        }, __assign(__assign({}, options), { maxLength: 250, listOf: false }));
-    },
-    getExample: function () { return EXAMPLE_DATE_ISO; },
-    getType: function () { return "Date"; },
+    validate: (options = {}) => (0, exports.build_validator)((date) => {
+        if ((0, exports.isDate)(date))
+            throw new Error(options.errorMessage || "Invalid date");
+        return new Date(date);
+    }, { ...options, maxLength: 250, listOf: false }),
+    getExample: () => EXAMPLE_DATE_ISO,
+    getType: () => "Date",
 };
 exports.dateOptionalOrEmptyStringValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (date) {
-            if (date === '')
-                return date;
-            // coerce to string in case date is an actual Date object
-            if ((0, exports.isDate)(date === null || date === void 0 ? void 0 : date.toString()))
-                throw new Error(options.errorMessage || "Invalid date");
-            return new Date(date);
-        }, __assign(__assign({}, options), { maxLength: 250, emptyStringOk: true, isOptional: true, listOf: false }));
-    },
-    getExample: function () { return EXAMPLE_DATE_ISO; },
-    getType: function () { return "Date"; },
+    validate: (options = {}) => (0, exports.build_validator)((date) => {
+        if (date === '')
+            return date;
+        // coerce to string in case date is an actual Date object
+        if ((0, exports.isDate)(date === null || date === void 0 ? void 0 : date.toString()))
+            throw new Error(options.errorMessage || "Invalid date");
+        return new Date(date);
+    }, { ...options, maxLength: 250, emptyStringOk: true, isOptional: true, listOf: false }),
+    getExample: () => EXAMPLE_DATE_ISO,
+    getType: () => "Date",
 };
 exports.dateValidatorOptional = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (date) {
-            if ((0, exports.isDate)(date))
-                throw new Error(options.errorMessage || "Invalid date");
-            return new Date(date);
-        }, __assign(__assign({}, options), { maxLength: 250, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
-    getExample: function () { return EXAMPLE_DATE_ISO; },
-    getType: function () { return "Date"; },
+    validate: (options = {}) => (0, exports.build_validator)((date) => {
+        if ((0, exports.isDate)(date))
+            throw new Error(options.errorMessage || "Invalid date");
+        return new Date(date);
+    }, { ...options, maxLength: 250, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => EXAMPLE_DATE_ISO,
+    getType: () => "Date",
 };
 exports.dateRangeValidator = (0, exports.objectValidator)({
     from: exports.dateOptionalOrEmptyStringValidator,
@@ -1177,125 +981,104 @@ exports.dateRangeOptionalValidator = (0, exports.objectValidator)({
     from: exports.dateOptionalOrEmptyStringValidator,
     to: exports.dateOptionalOrEmptyStringValidator,
 }, { isOptional: true, emptyOk: true });
-var exactMatchValidator = function (matches, options) { return ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (match) {
-            if (matches.filter(function (m) { return m === match; }).length === 0) {
-                throw new Error("Value must match one of ".concat(matches));
-            }
-            return match;
-        }, __assign(__assign({}, o), { nullOk: matches.includes(null), listOf: false }));
-    },
-    getExample: function () { var _a; return (_a = matches[0]) !== null && _a !== void 0 ? _a : 'null'; },
+const exactMatchValidator = (matches, options) => ({
+    validate: (o = {}) => (0, exports.build_validator)((match) => {
+        if (matches.filter(m => m === match).length === 0) {
+            throw new Error(`Value must match one of ${matches}`);
+        }
+        return match;
+    }, { ...o, nullOk: matches.includes(null), listOf: false }),
+    getExample: () => { var _a; return (_a = matches[0]) !== null && _a !== void 0 ? _a : 'null'; },
     getType: getTypeString,
-}); };
+});
 exports.exactMatchValidator = exactMatchValidator;
-var exactMatchValidatorOptional = function (matches) { return ({
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (match) {
-            if (matches.filter(function (m) { return m === match; }).length === 0) {
-                throw new Error("Value must match one of ".concat(matches));
-            }
-            return match;
-        }, __assign(__assign({}, o), { nullOk: matches.includes(null), listOf: false, isOptional: true }));
-    },
-    getExample: function () { var _a; return (_a = matches[0]) !== null && _a !== void 0 ? _a : 'null'; },
+const exactMatchValidatorOptional = (matches) => ({
+    validate: (o = {}) => (0, exports.build_validator)((match) => {
+        if (matches.filter(m => m === match).length === 0) {
+            throw new Error(`Value must match one of ${matches}`);
+        }
+        return match;
+    }, { ...o, nullOk: matches.includes(null), listOf: false, isOptional: true }),
+    getExample: () => { var _a; return (_a = matches[0]) !== null && _a !== void 0 ? _a : 'null'; },
     getType: getTypeString,
-}); };
+});
 exports.exactMatchValidatorOptional = exactMatchValidatorOptional;
-var exactMatchListValidator = function (matches) { return (0, exports.listValidator)((0, exports.exactMatchValidator)(matches)); };
+const exactMatchListValidator = (matches) => (0, exports.listValidator)((0, exports.exactMatchValidator)(matches));
 exports.exactMatchListValidator = exactMatchListValidator;
 exports.stateValidator = (0, exports.exactMatchValidator)(types_models_1.VALID_STATES);
 exports.stateValidatorOptional = (0, exports.exactMatchValidatorOptional)(types_models_1.VALID_STATES);
 exports.journeysValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (journeys) {
-            if (typeof journeys !== 'object') {
-                throw new Error('Expecting an object');
-            }
-            var mIdValidator = exports.mongoIdValidator.validate();
-            var stateValidator = exports.stringValidator.validate({ isOptional: true, maxLength: 75, errorMessage: "Journey state names may not exceed 75 characters" });
-            for (var j in journeys) {
-                mIdValidator(j);
-                journeys[j] = stateValidator(journeys[j]);
-            }
-            return journeys;
-        }, __assign(__assign({}, options), { isObject: true, listOf: false }));
-    },
-    getExample: function () {
-        var _a;
-        return (_a = {}, _a[EXAMPLE_OBJECT_ID] = "status", _a);
-    },
-    getType: function () { return ({ string: "string" }); },
+    validate: (options = {}) => (0, exports.build_validator)((journeys) => {
+        if (typeof journeys !== 'object') {
+            throw new Error('Expecting an object');
+        }
+        const mIdValidator = exports.mongoIdValidator.validate();
+        const stateValidator = exports.stringValidator.validate({ isOptional: true, maxLength: 75, errorMessage: "Journey state names may not exceed 75 characters" });
+        for (const j in journeys) {
+            mIdValidator(j);
+            journeys[j] = stateValidator(journeys[j]);
+        }
+        return journeys;
+    }, { ...options, isObject: true, listOf: false }),
+    getExample: () => ({ [EXAMPLE_OBJECT_ID]: "status" }),
+    getType: () => ({ string: "string" }),
 };
-var escape_phone_number = function (p) {
-    if (p === void 0) { p = ''; }
-    return p.replace(/[^\d+]/g, '');
-};
+const escape_phone_number = (p = '') => p.replace(/[^\d+]/g, '');
 exports.escape_phone_number = escape_phone_number;
 // SMS short codes are valid message endpoints but not E.164: no country code and no leading '+'.
 // escape_phone_number preserves '+', so '+1894546' fails this and falls through to the strict
 // path below — which is what keeps short codes stored in the bare form inbound matching expects.
-var SHORT_CODE_REGEX = /^\d{5,6}$/;
+const SHORT_CODE_REGEX = /^\d{5,6}$/;
 exports.phoneValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (phone) {
-            if (typeof phone !== "string")
-                throw new Error("Expecting phone to be string but got ".concat(phone));
-            var escaped = (0, exports.escape_phone_number)(phone);
-            if (escaped === '311')
-                return escaped;
-            if (SHORT_CODE_REGEX.test(escaped))
-                return escaped;
-            if (escaped.length < 10)
-                throw new Error("Phone number must be at least 10 digits");
-            escaped = escaped.startsWith('+') ? escaped
-                : escaped.length === 10 ? '+1' + escaped // assume US country code for now
-                    : "+" + escaped; // assume country code provided, but missing leading +
-            // phone numbers from Gambia, which is not supported by isMobilePhone
-            if (escaped.length === 11 && escaped.startsWith('+220') && /[0-9]$/.test(escaped.substring(1))) {
-                return escaped;
-            }
-            if (!(0, exports.isMobilePhone)(escaped, 'any', { strictMode: true })) {
-                throw "Invalid phone number: ".concat(phone);
-            }
+    validate: (options = {}) => (0, exports.build_validator)(phone => {
+        if (typeof phone !== "string")
+            throw new Error(`Expecting phone to be string but got ${phone}`);
+        let escaped = (0, exports.escape_phone_number)(phone);
+        if (escaped === '311')
             return escaped;
-        }, __assign(__assign({}, options), { maxLength: 25, listOf: false }));
-    },
-    getExample: function () { return "+15555555555"; },
+        if (SHORT_CODE_REGEX.test(escaped))
+            return escaped;
+        if (escaped.length < 10)
+            throw new Error(`Phone number must be at least 10 digits`);
+        escaped = escaped.startsWith('+') ? escaped
+            : escaped.length === 10 ? '+1' + escaped // assume US country code for now
+                : "+" + escaped; // assume country code provided, but missing leading +
+        // phone numbers from Gambia, which is not supported by isMobilePhone
+        if (escaped.length === 11 && escaped.startsWith('+220') && /[0-9]$/.test(escaped.substring(1))) {
+            return escaped;
+        }
+        if (!(0, exports.isMobilePhone)(escaped, 'any', { strictMode: true })) {
+            throw `Invalid phone number: ${phone}`;
+        }
+        return escaped;
+    }, { ...options, maxLength: 25, listOf: false }),
+    getExample: () => "+15555555555",
     getType: getTypeString,
 };
 exports.phoneValidatorOptional = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (phone) {
-            if (typeof phone !== "string")
-                throw new Error("Expecting phone to be string but got ".concat(phone));
-            var escaped = (0, exports.escape_phone_number)(phone);
-            if (escaped === '311')
-                return escaped;
-            if (SHORT_CODE_REGEX.test(escaped))
-                return escaped;
-            if (escaped.length < 10)
-                throw new Error("Phone number must be at least 10 digits");
-            escaped = escaped.startsWith('+') ? escaped
-                : escaped.length === 10 ? '+1' + escaped // assume US country code for now
-                    : "+" + escaped; // assume country code provided, but missing leading +
-            // phone numbers from Gambia, which is not supported by isMobilePhone
-            if (escaped.length === 11 && escaped.startsWith('+220') && /[0-9]$/.test(escaped.substring(1))) {
-                return escaped;
-            }
-            if (!(0, exports.isMobilePhone)(escaped, 'any', { strictMode: true })) {
-                throw "Invalid phone number: ".concat(phone);
-            }
+    validate: (options = {}) => (0, exports.build_validator)(phone => {
+        if (typeof phone !== "string")
+            throw new Error(`Expecting phone to be string but got ${phone}`);
+        let escaped = (0, exports.escape_phone_number)(phone);
+        if (escaped === '311')
             return escaped;
-        }, __assign(__assign({}, options), { maxLength: 25, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
-    getExample: function () { return "+15555555555"; },
+        if (SHORT_CODE_REGEX.test(escaped))
+            return escaped;
+        if (escaped.length < 10)
+            throw new Error(`Phone number must be at least 10 digits`);
+        escaped = escaped.startsWith('+') ? escaped
+            : escaped.length === 10 ? '+1' + escaped // assume US country code for now
+                : "+" + escaped; // assume country code provided, but missing leading +
+        // phone numbers from Gambia, which is not supported by isMobilePhone
+        if (escaped.length === 11 && escaped.startsWith('+220') && /[0-9]$/.test(escaped.substring(1))) {
+            return escaped;
+        }
+        if (!(0, exports.isMobilePhone)(escaped, 'any', { strictMode: true })) {
+            throw `Invalid phone number: ${phone}`;
+        }
+        return escaped;
+    }, { ...options, maxLength: 25, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => "+15555555555",
     getType: getTypeString,
 };
 // phoneValidator throws on anything unparseable, which is right for API input and wrong for
@@ -1303,7 +1086,7 @@ exports.phoneValidatorOptional = {
 // Returns the normalized +1XXXXXXXXXX form, or undefined when the value is missing or unusable.
 // Callers that need a string can use `|| ''`; callers that should leave a field unset can test
 // for undefined.
-var parse_phone_number = function (phone) {
+const parse_phone_number = (phone) => {
     if (!phone)
         return undefined;
     try {
@@ -1315,125 +1098,105 @@ var parse_phone_number = function (phone) {
 };
 exports.parse_phone_number = parse_phone_number;
 exports.fileTypeValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (s) {
-            if (typeof s !== 'string')
-                throw new Error("fileType must be a string");
-            if (!(0, exports.isMimeType)(s))
-                throw new Error("".concat(s, " is not a valid file type"));
-            return s;
-        }, __assign(__assign({}, options), { emptyStringOk: true, listOf: false }));
-    },
-    getExample: function () { return 'text/plain'; },
+    validate: (options = {}) => (0, exports.build_validator)((s) => {
+        if (typeof s !== 'string')
+            throw new Error("fileType must be a string");
+        if (!(0, exports.isMimeType)(s))
+            throw new Error(`${s} is not a valid file type`);
+        return s;
+    }, {
+        ...options,
+        emptyStringOk: true, // allow empty string for unknown file types
+        listOf: false,
+    }),
+    getExample: () => 'text/plain',
     getType: getTypeString,
 };
 exports.urlValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (s) {
-            if (typeof s !== 'string')
-                throw new Error("URL must be a string");
-            if (!(0, exports.isURL)(s))
-                throw new Error("".concat(s, " is not a valid URL"));
-            return s;
-        }, __assign(__assign({}, options), { listOf: false }));
-    },
-    getExample: function () { return '"https://www.tellescope.com"'; },
+    validate: (options = {}) => (0, exports.build_validator)((s) => {
+        if (typeof s !== 'string')
+            throw new Error("URL must be a string");
+        if (!(0, exports.isURL)(s))
+            throw new Error(`${s} is not a valid URL`);
+        return s;
+    }, { ...options, listOf: false }),
+    getExample: () => '"https://www.tellescope.com"',
     getType: getTypeString,
 };
 exports.HTTPS_LINK_ERROR_MESSAGE = 'Link must be an https:// URL';
 // The address of an embedded frame or document link: trimmed and stored trimmed, then it must be an
 // absolute https:// URL (is_https_embed_url). An empty value is allowed.
-var validate_https_embed_link = function (s) {
+const validate_https_embed_link = (s) => {
     if (typeof s !== 'string')
         throw new Error(exports.HTTPS_LINK_ERROR_MESSAGE);
-    var trimmed = s.trim();
+    const trimmed = s.trim();
     if (!(0, utilities_1.is_https_embed_url)(trimmed))
         throw new Error(exports.HTTPS_LINK_ERROR_MESSAGE);
     return trimmed;
 };
 exports.httpsEmbedLinkValidatorEmptyOkay = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(validate_https_embed_link, __assign(__assign({}, options), { maxLength: 5000, listOf: false, emptyStringOk: true }));
-    },
-    getExample: function () { return 'https://www.tellescope.com'; },
+    validate: (options = {}) => (0, exports.build_validator)(validate_https_embed_link, { ...options, maxLength: 5000, listOf: false, emptyStringOk: true }),
+    getExample: () => 'https://www.tellescope.com',
     getType: getTypeString,
 };
 exports.httpsEmbedLinkValidatorOptional = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(validate_https_embed_link, __assign(__assign({}, options), { maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
-    getExample: function () { return 'https://www.tellescope.com'; },
+    validate: (options = {}) => (0, exports.build_validator)(validate_https_embed_link, { ...options, maxLength: 5000, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => 'https://www.tellescope.com',
     getType: getTypeString,
 };
 // requires a SIP URI like sip:agent@pbx.example.com (or sips:), with a user@host portion
-var validate_sip_url = function (s) {
+const validate_sip_url = (s) => {
     if (typeof s !== 'string')
         throw new Error("SIP URL must be a string");
-    var match = /^sips?:(.+)$/i.exec(s.trim());
+    const match = /^sips?:(.+)$/i.exec(s.trim());
     if (!match)
-        throw new Error("".concat(s, " is not a valid SIP URL (must start with sip: or sips:)"));
-    var remainder = match[1];
-    var atIndex = remainder.indexOf('@');
+        throw new Error(`${s} is not a valid SIP URL (must start with sip: or sips:)`);
+    const remainder = match[1];
+    const atIndex = remainder.indexOf('@');
     if (atIndex <= 0 || atIndex >= remainder.length - 1) {
-        throw new Error("".concat(s, " is not a valid SIP URL (must contain a user@host portion)"));
+        throw new Error(`${s} is not a valid SIP URL (must contain a user@host portion)`);
     }
     return s.trim();
 };
 exports.sipUrlValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(validate_sip_url, __assign(__assign({}, options), { maxLength: 256, listOf: false }));
-    },
-    getExample: function () { return "sip:agent@pbx.example.com"; },
+    validate: (options = {}) => (0, exports.build_validator)(validate_sip_url, { ...options, maxLength: 256, listOf: false }),
+    getExample: () => "sip:agent@pbx.example.com",
     getType: getTypeString,
 };
 exports.sipUrlValidatorOptional = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(validate_sip_url, __assign(__assign({}, options), { maxLength: 256, listOf: false, isOptional: true, emptyStringOk: true }));
-    },
-    getExample: function () { return "sip:agent@pbx.example.com"; },
+    validate: (options = {}) => (0, exports.build_validator)(validate_sip_url, { ...options, maxLength: 256, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => "sip:agent@pbx.example.com",
     getType: getTypeString,
 };
 exports.safeBase64Validator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (sb64) {
-            if (typeof sb64 !== 'string')
-                throw new Error("Expecting string");
-            // https://stackoverflow.com/questions/12930007/how-to-validate-base64-string-using-regex-in-javascript
-            // regex with = + and / replaced as get_random_base64_URL_safe 
-            if (!/^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}..|[A-Za-z0-9_-]{3}.)?$/.test(sb64)) {
-                throw "Invalid safe base64";
-            }
-            return sb64;
-        }, __assign(__assign({}, options), { listOf: false }));
-    },
-    getExample: function () { return '129vjas0fkj1234jgfmnaef'; },
+    validate: (options = {}) => (0, exports.build_validator)((sb64) => {
+        if (typeof sb64 !== 'string')
+            throw new Error("Expecting string");
+        // https://stackoverflow.com/questions/12930007/how-to-validate-base64-string-using-regex-in-javascript
+        // regex with = + and / replaced as get_random_base64_URL_safe 
+        if (!/^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}..|[A-Za-z0-9_-]{3}.)?$/.test(sb64)) {
+            throw `Invalid safe base64`;
+        }
+        return sb64;
+    }, { ...options, listOf: false }),
+    getExample: () => '129vjas0fkj1234jgfmnaef',
     getType: getTypeString,
 };
 exports.subdomainValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (subdomain) {
-            if (typeof subdomain !== 'string')
-                throw new Error("Expecting string value");
-            subdomain = subdomain.toLowerCase();
-            if (subdomain.startsWith('-')) {
-                subdomain = subdomain.substring(1);
-            }
-            while (subdomain.endsWith('-')) {
-                subdomain = subdomain.substring(0, subdomain.length - 1);
-            }
-            subdomain = subdomain.replace(/[^a-zA-Z\d-]/g, '');
-            return subdomain;
-        }, __assign(__assign({}, options), { maxLength: 50, listOf: false }));
-    },
-    getExample: function () { return 'example'; },
+    validate: (options = {}) => (0, exports.build_validator)(subdomain => {
+        if (typeof subdomain !== 'string')
+            throw new Error("Expecting string value");
+        subdomain = subdomain.toLowerCase();
+        if (subdomain.startsWith('-')) {
+            subdomain = subdomain.substring(1);
+        }
+        while (subdomain.endsWith('-')) {
+            subdomain = subdomain.substring(0, subdomain.length - 1);
+        }
+        subdomain = subdomain.replace(/[^a-zA-Z\d-]/g, '');
+        return subdomain;
+    }, { ...options, maxLength: 50, listOf: false }),
+    getExample: () => 'example',
     getType: getTypeString,
 };
 // export const fileResponseValidator: EscapeBuilder<FileResponse> = (options={}) => build_validator(
@@ -1486,7 +1249,10 @@ exports.linkedAccountAccessValidator = (0, exports.listValidatorOptionalOrEmptyO
 // The wide bounds are a sanity limit only - they are not the quantity rules. getExample is
 // overridden because numberValidatorBuilder examples with its lower bound, which would document
 // the quantity of a checkout line as -1000000.
-exports.stripeCheckoutQuantityValidator = __assign(__assign({}, (0, exports.numberValidatorBuilder)({ lower: -1000000, upper: 1000000 })), { getExample: function () { return 1; } });
+exports.stripeCheckoutQuantityValidator = {
+    ...(0, exports.numberValidatorBuilder)({ lower: -1000000, upper: 1000000 }),
+    getExample: () => 1,
+};
 // The "exactly one of productId / stripePriceId / subscriptionPriceId" rule is NOT enforced here:
 // it is enforced in resolve_checkout_items alongside the other cart guards, so every rejection on
 // this endpoint carries a { code: 400, message } the caller can act on.
@@ -1497,7 +1263,7 @@ exports.stripeCheckoutItemValidator = (0, exports.objectValidator)({
     quantity: exports.stripeCheckoutQuantityValidator,
 });
 exports.listOfStripeCheckoutItemsValidatorOptional = (0, exports.listValidator)(exports.stripeCheckoutItemValidator, { isOptional: true });
-var DEFAULT_ENDUSER_FIELDS = [
+const DEFAULT_ENDUSER_FIELDS = [
     '_id', 'email', 'phone', 'fname', 'lname', 'journeys', 'tags', 'preference'
 ];
 // todo: move preference to FIELD_TYPES with drop-down option in user-facing forms
@@ -1510,7 +1276,7 @@ var DEFAULT_ENDUSER_FIELDS = [
 //     REQUIRED: ['choices', 'radio'],
 //   }
 // }
-var _FORM_FIELD_TYPES = {
+const _FORM_FIELD_TYPES = {
     "Appointment Booking": '',
     email: '',
     file: '',
@@ -1576,9 +1342,9 @@ exports.FORM_FIELD_VALIDATORS_BY_TYPE = {
     'Stripe': exports.stringValidator.validate({ maxLength: 100 }),
     'Medications': (0, exports.listValidator)(exports.objectAnyFieldsAnyValuesValidator).validate(),
     Dropdown: exports.listOfStringsValidator.validate({ emptyListOk: true }),
-    'description': function (g) { return ''; },
-    'Table Input': function (g) { return Array.isArray(g) ? g : []; },
-    'Question Group': function (g) { return Array.isArray(g) ? g : []; },
+    'description': g => '',
+    'Table Input': (g) => Array.isArray(g) ? g : [],
+    'Question Group': (g) => Array.isArray(g) ? g : [],
     // need to keep consistent with other validation
     'string': exports.stringValidator.validate({ maxLength: 5000, emptyStringOk: true, errorMessage: "Response must not exceed 5000 characters" }),
     'stringLong': exports.stringValidator.validate({ maxLength: 20000, emptyStringOk: true, errorMessage: "Response must not exceed 20000 characters" }),
@@ -1587,113 +1353,109 @@ exports.FORM_FIELD_VALIDATORS_BY_TYPE = {
     'email': exports.emailValidator.validate(),
     'userEmail': exports.emailValidator.validate(),
     'phone': exports.phoneValidator.validate(),
-    'phoneNumber': exports.phoneValidator.validate(),
+    'phoneNumber': exports.phoneValidator.validate(), // backwards compatibility with old field name for phone
     "date": exports.dateValidator.validate(),
     "dateString": exports.stringValidator100.validate(),
     "ranking": exports.listOfStringsValidator.validate(),
     "rating": exports.numberValidator.validate(),
     // fileInfo: FileResponse
-    'file': function (fileInfo, _, isOptional) {
+    'file': (fileInfo, _, isOptional) => {
         if (isOptional && (!fileInfo || (0, utilities_2.object_is_empty)(fileInfo))) {
             return { type: 'file', secureName: null };
         }
         return exports.fileResponseValidator.validate()(fileInfo);
     },
-    'files': function (fs) { return fs; },
-    'signature': function (sigInfo, _, isOptional) {
+    'files': fs => fs,
+    'signature': (sigInfo, _, isOptional) => {
         if (isOptional && (!sigInfo || (0, utilities_2.object_is_empty)(sigInfo))) {
             return { type: 'signature', signed: null };
         }
         return exports.signatureResponseValidator.validate()(sigInfo);
     },
     // choiceInfo: { indexes: [], otherText?: string }  
-    'multiple_choice': function (choiceInfo, fieldOptions, isOptional) {
+    'multiple_choice': (choiceInfo, fieldOptions, isOptional) => {
         if (isOptional && !choiceInfo)
             return [];
-        var indexes = choiceInfo.indexes, otherText = choiceInfo.otherText;
+        const { indexes, otherText } = choiceInfo;
         if (!indexes || indexes.length === undefined) { // no indexes (or empty array) provided
             throw new Error('At least 1 choice is required');
         }
-        var parsed = [];
-        var choices = fieldOptions.choices || [];
-        for (var _i = 0, indexes_1 = indexes; _i < indexes_1.length; _i++) {
-            var i = indexes_1[_i];
+        const parsed = [];
+        const choices = fieldOptions.choices || [];
+        for (const i of indexes) {
             if (typeof i !== 'number')
-                throw new Error("Choice ".concat(i, " is not a valid index"));
+                throw new Error(`Choice ${i} is not a valid index`);
             if (i < 0 || i >= choices.length)
-                throw new Error("Choice ".concat(i, " is not a valid index"));
+                throw new Error(`Choice ${i} is not a valid index`);
             parsed.push(choices[i]);
         }
         if (otherText && fieldOptions.other === true)
             parsed.push(otherText);
         // todo: add length limit to otherText?
         if (parsed.length === 0)
-            throw new Error("No options provided");
+            throw new Error(`No options provided`);
         if (parsed.length > 1 && fieldOptions.radio === true)
-            throw new Error("Only 1 choice is allowed");
+            throw new Error(`Only 1 choice is allowed`);
         return parsed;
     },
 };
 exports.fieldsValidator = {
-    validate: function (options) {
-        if (options === void 0) { options = {}; }
-        return (0, exports.build_validator)(function (fields) {
-            if (!(0, utilities_2.is_object)(fields))
-                throw new Error("Expecting an object");
-            for (var k in fields) {
-                if (DEFAULT_ENDUSER_FIELDS.includes(k))
-                    throw new Error("key ".concat(k, " conflicts with a built-in field."));
-                if (k.startsWith('_'))
-                    throw new Error("Fields that start with '_' are not allowed");
-                if ((0, utilities_2.is_whitespace)(k)) {
-                    delete fields[k];
-                    continue;
-                }
-                if (k.length > 256)
-                    throw new Error("key ".concat(k, " is greater than 256 characters"));
-                var val = fields[k];
-                if (typeof val === 'string') {
-                    if (val.length > 2000)
-                        fields[k] = val.substring(0, 2000);
-                    continue;
-                }
-                else if (typeof val === 'number' || val === null || typeof val === 'boolean') {
-                    continue; // nothing to restrict on number type yet
-                }
-                else if (typeof val === 'object') {
-                    if (JSON.stringify(val).length > 25000)
-                        throw new Error("object value for key ".concat(k, " exceeds the maximum length of 25000 characters in string representation"));
-                    // previous restricted structure for fields object
-                    // try {
-                    //   if (val.type && typeof val.type === 'string') { // form responses can be stored as custom fields (form responses is simple array)
-                    //     FORM_FIELD_VALIDATORS_BY_TYPE[val.type as keyof typeof FORM_FIELD_VALIDATORS_BY_TYPE](val, undefined as never, undefined as never)
-                    //     continue
-                    //   }
-                    //   if (val.length && typeof val.length === 'number') { // array of strings is ok too, (inclusive of multiple-choice responses)
-                    //     if (val.find((s: any) => typeof s !== 'string') !== undefined) {
-                    //       throw new Error('List must contain only strings')
-                    //     }
-                    //     continue 
-                    //   }
-                    //   if (val.value === undefined) throw new Error(`value field is undefined for key ${k}`)
-                    //   if (JSON.stringify(val).length > 1024) throw new Error(`object value for key ${k} exceeds the maximum length of 1024 characters in string representation`)
-                    //   const escaped = { value: val.value } as Indexable // create new object to omit unrecognized fields
-                    //   escaped.title = val.title // optional
-                    //   escaped.description = val.description // optional
-                    //   fields[k] = escaped
-                    // } catch(err) {
-                    //   throw new Error(`object value is invalid JSON for key ${k}`)
-                    // }
-                }
-                else {
-                    throw new Error("Expecting value to be a string or object but got ".concat(typeof val, " for key ").concat(k));
-                }
+    validate: (options = {}) => (0, exports.build_validator)((fields) => {
+        if (!(0, utilities_2.is_object)(fields))
+            throw new Error("Expecting an object");
+        for (const k in fields) {
+            if (DEFAULT_ENDUSER_FIELDS.includes(k))
+                throw new Error(`key ${k} conflicts with a built-in field.`);
+            if (k.startsWith('_'))
+                throw new Error("Fields that start with '_' are not allowed");
+            if ((0, utilities_2.is_whitespace)(k)) {
+                delete fields[k];
+                continue;
             }
-            return fields;
-        }, __assign(__assign({}, options), { maxLength: 100000, isObject: true, listOf: false }));
-    },
-    getExample: function () { return "{}"; },
-    getType: function () { return "{}"; },
+            if (k.length > 256)
+                throw new Error(`key ${k} is greater than 256 characters`);
+            const val = fields[k];
+            if (typeof val === 'string') {
+                if (val.length > 2000)
+                    fields[k] = val.substring(0, 2000);
+                continue;
+            }
+            else if (typeof val === 'number' || val === null || typeof val === 'boolean') {
+                continue; // nothing to restrict on number type yet
+            }
+            else if (typeof val === 'object') {
+                if (JSON.stringify(val).length > 25000)
+                    throw new Error(`object value for key ${k} exceeds the maximum length of 25000 characters in string representation`);
+                // previous restricted structure for fields object
+                // try {
+                //   if (val.type && typeof val.type === 'string') { // form responses can be stored as custom fields (form responses is simple array)
+                //     FORM_FIELD_VALIDATORS_BY_TYPE[val.type as keyof typeof FORM_FIELD_VALIDATORS_BY_TYPE](val, undefined as never, undefined as never)
+                //     continue
+                //   }
+                //   if (val.length && typeof val.length === 'number') { // array of strings is ok too, (inclusive of multiple-choice responses)
+                //     if (val.find((s: any) => typeof s !== 'string') !== undefined) {
+                //       throw new Error('List must contain only strings')
+                //     }
+                //     continue 
+                //   }
+                //   if (val.value === undefined) throw new Error(`value field is undefined for key ${k}`)
+                //   if (JSON.stringify(val).length > 1024) throw new Error(`object value for key ${k} exceeds the maximum length of 1024 characters in string representation`)
+                //   const escaped = { value: val.value } as Indexable // create new object to omit unrecognized fields
+                //   escaped.title = val.title // optional
+                //   escaped.description = val.description // optional
+                //   fields[k] = escaped
+                // } catch(err) {
+                //   throw new Error(`object value is invalid JSON for key ${k}`)
+                // }
+            }
+            else {
+                throw new Error(`Expecting value to be a string or object but got ${typeof val} for key ${k}`);
+            }
+        }
+        return fields;
+    }, { ...options, maxLength: 100000, isObject: true, listOf: false }),
+    getExample: () => `{}`,
+    getType: () => `{}`,
 };
 exports.preferenceValidator = (0, exports.exactMatchValidator)(['email', 'sms', 'call', 'chat']);
 exports.updateOptionsValidator = (0, exports.objectValidator)({
@@ -1703,8 +1465,8 @@ exports.updateOptionsValidator = (0, exports.objectValidator)({
 exports.journeyStatePriorityValidator = (0, exports.exactMatchValidator)(["Disengaged", "N/A", "Engaged"]);
 exports.journeyStateValidator = (0, exports.objectValidator)({
     name: exports.stringValidator100,
-    priority: exports.journeyStatePriorityValidator,
-    description: exports.stringValidatorOptional,
+    priority: exports.journeyStatePriorityValidator, // deprecated
+    description: exports.stringValidatorOptional, // deprecated
     requiresFollowup: exports.booleanValidatorOptional, // deprecated
 });
 // deprecated
@@ -1716,29 +1478,29 @@ exports.journeyStateValidator = (0, exports.objectValidator)({
 // })
 exports.journeyStatesValidator = (0, exports.listValidator)(exports.journeyStateValidator);
 exports.emailEncodingValidator = (0, exports.exactMatchValidator)(['', 'base64']);
-var validateIndexable = function (keyValidator, valueValidator) { return function (o) { return (0, exports.build_validator)(function (v) {
+const validateIndexable = (keyValidator, valueValidator) => o => (0, exports.build_validator)(v => {
     if (!(0, utilities_2.is_object)(v))
         throw new Error("Expecting an object");
-    var validated = {};
-    for (var k in v) {
+    const validated = {};
+    for (const k in v) {
         validated[keyValidator(k)] = valueValidator(v[k]);
     }
     return validated;
-}, __assign(__assign({}, o), { isObject: true, listOf: false })); }; };
+}, { ...o, isObject: true, listOf: false });
 exports.validateIndexable = validateIndexable;
-var indexableValidator = function (keyValidator, valueValidator) { return ({
+const indexableValidator = (keyValidator, valueValidator) => ({
     validate: (0, exports.validateIndexable)(keyValidator.validate(), valueValidator.validate()),
-    getExample: function () { return "{ ".concat(keyValidator.getExample(), ": ").concat(valueValidator.getExample(), " }"); },
-    getType: function () { return "{ ".concat(keyValidator.getType(), ": ").concat(valueValidator.getType(), " }"); },
-}); };
+    getExample: () => `{ ${keyValidator.getExample()}: ${valueValidator.getExample()} }`,
+    getType: () => `{ ${keyValidator.getType()}: ${valueValidator.getType()} }`,
+});
 exports.indexableValidator = indexableValidator;
-var indexableNumberValidator = function (keyValidator, valueValidator) { return ({
+const indexableNumberValidator = (keyValidator, valueValidator) => ({
     validate: (0, exports.validateIndexable)(keyValidator.validate(), valueValidator.validate()),
-    getExample: function () { return "{ ".concat(keyValidator.getExample(), ": ").concat(valueValidator.getExample(), " }"); },
-    getType: function () { return "{ ".concat(keyValidator.getType(), ": ").concat(valueValidator.getType(), " }"); },
-}); };
+    getExample: () => `{ ${keyValidator.getExample()}: ${valueValidator.getExample()} }`,
+    getType: () => `{ ${keyValidator.getType()}: ${valueValidator.getType()} }`,
+});
 exports.indexableNumberValidator = indexableNumberValidator;
-var rejectionWithMessage = function (o) { return (0, exports.build_validator)(function (v) { throw new Error((o === null || o === void 0 ? void 0 : o.errorMessage) || 'This field is not valid'); }, __assign(__assign({}, o), { isOptional: true, listOf: false })); };
+const rejectionWithMessage = o => (0, exports.build_validator)(v => { throw new Error((o === null || o === void 0 ? void 0 : o.errorMessage) || 'This field is not valid'); }, { ...o, isOptional: true, listOf: false, });
 exports.rejectionWithMessage = rejectionWithMessage;
 exports.numberToDateValidator = (0, exports.indexableNumberValidator)(exports.numberValidator, exports.dateValidator);
 exports.idStringToDateValidator = (0, exports.indexableValidator)(exports.mongoIdStringRequired, exports.dateOptionalOrEmptyStringValidator);
@@ -1748,8 +1510,8 @@ exports.idStringToDateValidator = (0, exports.indexableValidator)(exports.mongoI
 exports.fieldTranslationsValidator = (0, exports.indexableValidator)(exports.stringValidator100, exports.stringValidator25000);
 exports.translationsValidator = (0, exports.indexableValidator)(exports.stringValidator100, exports.fieldTranslationsValidator);
 // todo: move preference to FIELD_TYPES with drop-down option in user-facing forms
-var FIELD_TYPES = ['string', 'number', 'email', 'phone', 'multiple_choice', 'file', 'signature'];
-var VALIDATE_OPTIONS_FOR_FIELD_TYPES = {
+const FIELD_TYPES = ['string', 'number', 'email', 'phone', 'multiple_choice', 'file', 'signature'];
+const VALIDATE_OPTIONS_FOR_FIELD_TYPES = {
     'multiple_choice': {
         choices: exports.listOfStringsValidator,
         radio: exports.booleanValidator,
@@ -1772,33 +1534,27 @@ exports.INTERNAL_NAME_TO_DISPLAY_FIELD = {
     multiple_choice: "Multiple Choice",
     "signature": "Signature",
 };
-var isFormField = function (f, fieldOptions) {
-    if (fieldOptions === void 0) { fieldOptions = { forUpdate: false }; }
+const isFormField = (f, fieldOptions = { forUpdate: false }) => {
     if (!(0, utilities_2.is_object)(f))
         throw new Error("Expecting an object");
-    var field = f;
-    var forUpdate = fieldOptions.forUpdate;
+    const field = f;
+    const { forUpdate } = fieldOptions;
     if (forUpdate) {
-        var isOptional = field.isOptional, type = field.type, title = field.title, description = field.description, intakeField = field.intakeField, options = field.options;
+        const { isOptional, type, title, description, intakeField, options } = field;
         if ((0, utilities_2.object_is_empty)((0, utilities_2.filter_object)({
-            isOptional: isOptional,
-            type: type,
-            title: title,
-            description: description,
-            intakeField: intakeField,
-            options: options
+            isOptional, type, title, description, intakeField, options
         }, utilities_2.is_defined))) {
-            throw "No update provided";
+            throw `No update provided`;
         }
     }
     if (forUpdate === false || field.isOptional !== undefined)
         field.isOptional = !!field.isOptional; // coerce to bool, defaulting to false (required)
     if (!forUpdate && !field.type)
-        throw "field.type is required"; // fieldName otherwise given as 'field' in validation for every subfield
+        throw `field.type is required`; // fieldName otherwise given as 'field' in validation for every subfield
     if (field.type)
         (0, exports.exactMatchValidator)(FIELD_TYPES).validate(field.type);
     if (!forUpdate && !field.title)
-        throw "field.title is required"; // fieldName otherwise given as 'field' in validation for every subfield
+        throw `field.title is required`; // fieldName otherwise given as 'field' in validation for every subfield
     if (field.title) {
         field.title = exports.stringValidator.validate({
             maxLength: 100,
@@ -1815,31 +1571,30 @@ var isFormField = function (f, fieldOptions) {
     field.options = field.options || {}; // ensure at least an empty object is provided
     if (VALIDATE_OPTIONS_FOR_FIELD_TYPES[field.type] !== undefined) {
         if (typeof field.options !== 'object')
-            throw new Error("Expected options to be an object but got ".concat(typeof field.options));
-        var validators = VALIDATE_OPTIONS_FOR_FIELD_TYPES[field.type];
-        var requiredOptions = validators.REQUIRED;
+            throw new Error(`Expected options to be an object but got ${typeof field.options}`);
+        const validators = VALIDATE_OPTIONS_FOR_FIELD_TYPES[field.type];
+        const requiredOptions = validators.REQUIRED;
         if (requiredOptions.length > Object.keys(field.options).length) {
-            for (var _i = 0, requiredOptions_1 = requiredOptions; _i < requiredOptions_1.length; _i++) {
-                var k = requiredOptions_1[_i];
+            for (const k of requiredOptions) {
                 if (field.options[k] === undefined) {
-                    throw new Error("Missing required field ".concat(k));
+                    throw new Error(`Missing required field ${k}`);
                 }
             }
         }
-        for (var k in field.options) {
+        for (const k in field.options) {
             if (validators[k] === undefined) {
-                throw new Error("Got unexpected option ".concat(k, " for field of type ").concat(exports.INTERNAL_NAME_TO_DISPLAY_FIELD[field.type] || 'Text'));
+                throw new Error(`Got unexpected option ${k} for field of type ${exports.INTERNAL_NAME_TO_DISPLAY_FIELD[field.type] || 'Text'}`);
             }
             field.options[k] = validators[k].validate(field.options[k]);
         }
     }
     if (field.intakeField !== undefined) { // allow null to unset intake
         if (exports.RESERVED_INTAKE_FIELDS.includes(field.intakeField)) {
-            throw new Error("".concat(field.intakeField, " is reserved for internal use only and cannot be used as an intake field"));
+            throw new Error(`${field.intakeField} is reserved for internal use only and cannot be used as an intake field`);
         }
-        var intakeTypes = constants_1.ENDUSER_FIELD_TYPES[field.intakeField];
+        const intakeTypes = constants_1.ENDUSER_FIELD_TYPES[field.intakeField];
         if (intakeTypes && !intakeTypes.includes(field.type)) {
-            throw new Error("Intake field ".concat(field.intakeField, " requires a form field type of ").concat(intakeTypes.join(', ') || 'Text'));
+            throw new Error(`Intake field ${field.intakeField} requires a form field type of ${intakeTypes.join(', ') || 'Text'}`);
         }
     }
     return field;
@@ -1862,7 +1617,7 @@ exports.addressOptionalValidator = (0, exports.objectValidator)({
     zipPlusFour: exports.stringValidator1000Optional,
     title: exports.stringValidator1000Optional,
 }, { isOptional: true, emptyOk: true });
-var _TELLESCOPE_GENDER = {
+const _TELLESCOPE_GENDER = {
     Female: '',
     Male: '',
     Other: '',
@@ -1870,10 +1625,10 @@ var _TELLESCOPE_GENDER = {
 };
 exports.TELLESCOPE_GENDER = Object.keys(_TELLESCOPE_GENDER);
 exports.tellescopeGenderValidator = (0, exports.exactMatchValidator)(exports.TELLESCOPE_GENDER);
-exports.tellescopeGenderOptionalValidator = (0, exports.exactMatchValidatorOptional)(__spreadArray(__spreadArray([], exports.TELLESCOPE_GENDER, true), [''], false));
+exports.tellescopeGenderOptionalValidator = (0, exports.exactMatchValidatorOptional)([...exports.TELLESCOPE_GENDER, '']);
 exports.insuranceOptionalValidator = (0, exports.objectValidator)({
     memberId: exports.stringValidatorOptional,
-    payerId: exports.stringValidatorOptional,
+    payerId: exports.stringValidatorOptional, // required for Candid encounter
     payerName: exports.stringValidatorOptional,
     cardFront: exports.stringValidatorOptional,
     cardBack: exports.stringValidatorOptional,
@@ -1886,9 +1641,9 @@ exports.insuranceOptionalValidator = (0, exports.objectValidator)({
     status: exports.stringValidatorOptional,
     relationshipDetails: (0, exports.objectValidator)({
         // address: addressOptionalValidator, // optional for Candid
-        fname: exports.stringValidatorOptional,
-        lname: exports.stringValidatorOptional,
-        gender: exports.tellescopeGenderOptionalValidator,
+        fname: exports.stringValidatorOptional, // required for Canvas/Candid
+        lname: exports.stringValidatorOptional, // required for Canvas/Candid
+        gender: exports.tellescopeGenderOptionalValidator, // required for Canvas/Candid
         dateOfBirth: exports.stringValidatorOptional, // required for Canvas, optional for Candid
     }, { isOptional: true, emptyOk: true }),
     payerType: exports.stringValidatorOptional,
@@ -1943,28 +1698,28 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
     "Bridge Eligibility": (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['Bridge Eligibility']),
         value: (0, exports.objectValidator)({
-            payerId: exports.stringValidatorOptional,
-            status: exports.stringValidatorOptional,
+            payerId: exports.stringValidatorOptional, // Payer ID used for this eligibility check (for caching)
+            status: exports.stringValidatorOptional, // Aggregated eligibility status
             userIds: (0, exports.listValidatorOptionalOrEmptyOk)(exports.mongoIdStringOptional), // Aggregated user IDs who cover the patient
         }, { isOptional: true, emptyOk: true }),
     }),
     "Candid Eligibility": (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['Candid Eligibility']),
         value: (0, exports.objectValidator)({
-            payerId: exports.stringValidatorOptional,
-            status: exports.stringValidatorOptional,
-            eligibilityStatus: exports.stringValidatorOptional,
-            benefits: exports.optionalEmptyObjectValidator,
+            payerId: exports.stringValidatorOptional, // Payer ID used for this eligibility check
+            status: exports.stringValidatorOptional, // Candid eligibility_status: ACTIVE | INACTIVE | UNKNOWN
+            eligibilityStatus: exports.stringValidatorOptional, // explicit alias for status
+            benefits: exports.optionalEmptyObjectValidator, // Benefits data from eligibility check
             planMetadata: exports.optionalEmptyObjectValidator, // Plan metadata from eligibility check
         }, { isOptional: true, emptyOk: true }),
     }),
     "Stedi Eligibility": (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['Stedi Eligibility']),
         value: (0, exports.objectValidator)({
-            payerId: exports.stringValidatorOptional,
-            status: exports.stringValidatorOptional,
-            eligibilityStatus: exports.stringValidatorOptional,
-            benefits: exports.optionalEmptyObjectValidator,
+            payerId: exports.stringValidatorOptional, // tradingPartnerServiceId used for this eligibility check
+            status: exports.stringValidatorOptional, // derived eligibility status: ACTIVE | INACTIVE | UNKNOWN
+            eligibilityStatus: exports.stringValidatorOptional, // explicit alias for status
+            benefits: exports.optionalEmptyObjectValidator, // benefitsInformation data from eligibility check
             planMetadata: exports.optionalEmptyObjectValidator, // Plan metadata from eligibility check
         }, { isOptional: true, emptyOk: true }),
     }),
@@ -2017,12 +1772,12 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
         type: (0, exports.exactMatchValidator)(['string']),
         value: exports.stringValidator5000Optional,
     }, {
-        inputModifier: (function (o) {
+        inputModifier: (o => {
             if (typeof (o === null || o === void 0 ? void 0 : o.value) === 'number') {
-                return __assign(__assign({}, o), { value: o.value.toString() });
+                return { ...o, value: o.value.toString() };
             }
             if (Array.isArray(o === null || o === void 0 ? void 0 : o.value) && o.value.length === 1 && typeof (o === null || o === void 0 ? void 0 : o.value[0]) === 'string') {
-                return __assign(__assign({}, o), { value: o.value[0] });
+                return { ...o, value: o.value[0] };
             }
             return o;
         })
@@ -2090,9 +1845,9 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
         type: (0, exports.exactMatchValidator)(['multiple_choice']),
         value: exports.listOfStringsValidatorOptionalOrEmptyOk,
     }, {
-        inputModifier: (function (o) {
+        inputModifier: (o => {
             if (typeof (o === null || o === void 0 ? void 0 : o.value) === 'string') {
-                return __assign(__assign({}, o), { value: [o.value] });
+                return { ...o, value: [o.value] };
             }
             return o;
         })
@@ -2101,9 +1856,9 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
         type: (0, exports.exactMatchValidator)(['Dropdown']),
         value: exports.listOfStringsValidatorOptionalOrEmptyOk,
     }, {
-        inputModifier: (function (o) {
+        inputModifier: (o => {
             if (typeof (o === null || o === void 0 ? void 0 : o.value) === 'string') {
-                return __assign(__assign({}, o), { value: [o.value] });
+                return { ...o, value: [o.value] };
             }
             return o;
         })
@@ -2125,18 +1880,18 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
     "Database Select": (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['Database Select']),
         value: (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
-            recordId: exports.stringValidatorOptional,
+            recordId: exports.stringValidatorOptional, // for radio, may not be objectId
             databaseId: exports.mongoIdStringOptional,
             text: exports.stringValidator25000,
         }, { emptyOk: false, isOptional: true })),
     }, {
-        inputModifier: (function (o) {
+        inputModifier: (o => {
             var _a;
             if (typeof (o === null || o === void 0 ? void 0 : o.value) === 'string') {
-                return __assign(__assign({}, o), { value: [{ text: o.value }] });
+                return { ...o, value: [{ text: o.value }] };
             }
             if (Array.isArray(o === null || o === void 0 ? void 0 : o.value) && typeof ((_a = o === null || o === void 0 ? void 0 : o.value) === null || _a === void 0 ? void 0 : _a[0]) === 'string') {
-                return __assign(__assign({}, o), { value: o.value.map(function (text) { return ({ text: text }); }) });
+                return { ...o, value: o.value.map((text) => ({ text })) };
             }
             return o;
         })
@@ -2196,10 +1951,10 @@ exports.formResponseAnswerValidator = (0, exports.orValidator)({
     })
 });
 exports.mmddyyyyRegex = /^\d{2}-\d{2}-\d{4}$/;
-var photonDisabledForEnduser = function (enduser) { return !(enduser.fname && enduser.lname && enduser.gender && enduser.phone
-    && enduser.dateOfBirth && exports.mmddyyyyRegex.test(enduser.dateOfBirth)); };
+const photonDisabledForEnduser = (enduser) => !(enduser.fname && enduser.lname && enduser.gender && enduser.phone
+    && enduser.dateOfBirth && exports.mmddyyyyRegex.test(enduser.dateOfBirth));
 exports.photonDisabledForEnduser = photonDisabledForEnduser;
-var fullscriptDisabledForEnduser = function (enduser) { return !(enduser.fname && enduser.lname && enduser.email); };
+const fullscriptDisabledForEnduser = (enduser) => !(enduser.fname && enduser.lname && enduser.email);
 exports.fullscriptDisabledForEnduser = fullscriptDisabledForEnduser;
 exports.canvasCodingValidator = (0, exports.objectValidator)({
     code: exports.stringValidator,
@@ -2235,17 +1990,9 @@ exports.formResponseValidator = (0, exports.objectValidator)({
 exports.formResponsesValidator = (0, exports.listValidator)(exports.formResponseValidator);
 exports.intakePhoneValidator = (0, exports.exactMatchValidator)(['optional', 'required', 'hidden']);
 exports.intakeDateOfBirthValidator = (0, exports.exactMatchValidator)(['optional', 'required', 'hidden']);
-var formFieldValidator = function (options, fieldOptions) {
-    if (options === void 0) { options = {}; }
-    if (fieldOptions === void 0) { fieldOptions = { forUpdate: false }; }
-    return (0, exports.build_validator)(function (v) { return isFormField(v, fieldOptions); }, __assign(__assign({}, options), { isObject: true, listOf: false }));
-};
+const formFieldValidator = (options = {}, fieldOptions = { forUpdate: false }) => (0, exports.build_validator)(v => isFormField(v, fieldOptions), { ...options, isObject: true, listOf: false });
 exports.formFieldValidator = formFieldValidator;
-var listOfFormFieldsValidator = function (options, fieldOptions) {
-    if (options === void 0) { options = {}; }
-    if (fieldOptions === void 0) { fieldOptions = { forUpdate: false }; }
-    return (0, exports.build_validator)(function (v) { return isFormField(v, fieldOptions); }, __assign(__assign({}, options), { isObject: true, listOf: true, emptyListOk: true }));
-};
+const listOfFormFieldsValidator = (options = {}, fieldOptions = { forUpdate: false }) => (0, exports.build_validator)(v => isFormField(v, fieldOptions), { ...options, isObject: true, listOf: true, emptyListOk: true });
 exports.listOfFormFieldsValidator = listOfFormFieldsValidator;
 // // to ensure all topics in type have coverage at compile-time
 // const _CHAT_ROOM_TOPICS: { [K in ChatRoomTopic]: any } = {
@@ -2255,33 +2002,33 @@ exports.listOfFormFieldsValidator = listOfFormFieldsValidator;
 // export const CHAT_ROOM_TOPICS = Object.keys(_CHAT_ROOM_TOPICS) as ChatRoomTopic[]
 // export const chatRoomTopicValidator = exactMatchValidator<ChatRoomTopic>(CHAT_ROOM_TOPICS)
 // to ensure all topics in type have coverage at compile-time
-var _CHAT_ROOM_TYPES = {
+const _CHAT_ROOM_TYPES = {
     internal: '',
     external: '',
     'Group Chat': '',
 };
 exports.CHAT_ROOM_TYPES = Object.keys(_CHAT_ROOM_TYPES);
 exports.chatRoomTypeValidator = (0, exports.exactMatchValidator)(exports.CHAT_ROOM_TYPES);
-var _ACCOUNT_TYPES = {
+const _ACCOUNT_TYPES = {
     Business: '',
 };
 exports.ACCOUNT_TYPES = Object.keys(_ACCOUNT_TYPES);
 exports.accountTypeValidator = (0, exports.exactMatchValidator)(exports.ACCOUNT_TYPES);
-var _MESSAGE_TEMPLATE_TYPES = {
+const _MESSAGE_TEMPLATE_TYPES = {
     enduser: '',
     team: '',
     Reply: '',
 };
 exports.MESSAGE_TEMPLATE_TYPES = Object.keys(_MESSAGE_TEMPLATE_TYPES);
 exports.messageTemplateTypeValidator = (0, exports.exactMatchValidator)(exports.MESSAGE_TEMPLATE_TYPES);
-var _MEETING_STATUSES = {
+const _MEETING_STATUSES = {
     ended: '',
     live: '',
     scheduled: '',
 };
 exports.MEETING_STATUSES = Object.keys(_MEETING_STATUSES);
 exports.meetingStatusValidator = (0, exports.exactMatchValidator)(exports.MEETING_STATUSES);
-var _CUD = {
+const _CUD = {
     create: '',
     update: '',
     delete: '',
@@ -2293,7 +2040,7 @@ exports.CUDValidator = (0, exports.objectValidator)({
     update: exports.booleanValidatorOptional,
     delete: exports.booleanValidatorOptional,
 }, { isOptional: true });
-var _UNIT_OF_TIME = {
+const _UNIT_OF_TIME = {
     Days: '',
     Hours: '',
     Minutes: '',
@@ -2301,8 +2048,8 @@ var _UNIT_OF_TIME = {
 };
 exports.UNITS_OF_TIME = Object.keys(_UNIT_OF_TIME);
 exports.UnitOfTimeValidator = (0, exports.exactMatchValidator)(exports.UNITS_OF_TIME);
-var WebhookSubscriptionValidatorObject = {};
-for (var model in types_models_1.WEBHOOK_MODELS) {
+const WebhookSubscriptionValidatorObject = {};
+for (const model in types_models_1.WEBHOOK_MODELS) {
     WebhookSubscriptionValidatorObject[model] = exports.CUDValidator;
 }
 exports.WebhookSubscriptionValidator = (0, exports.objectValidator)(WebhookSubscriptionValidatorObject, { throwOnUnrecognizedField: true });
@@ -2380,7 +2127,7 @@ exports.chatRoomUserInfoValidator = (0, exports.objectAnyFieldsValidator)((0, ex
     unreadCount: exports.nonNegNumberValidator,
     markedUnread: exports.booleanValidatorOptional,
 }));
-var _LIST_QUERY_QUALIFIERS = {
+const _LIST_QUERY_QUALIFIERS = {
     "One Of": '',
     "All Of": "",
 };
@@ -2398,7 +2145,7 @@ exports.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay = (0, exports
     qualifier: exports.listQueryQualifiersValidator,
     values: exports.listOfStringsValidatorEmptyOk,
 }, { isOptional: true });
-var _AUTOMATION_ENDUSER_STATUS = {
+const _AUTOMATION_ENDUSER_STATUS = {
     active: '',
     finished: '',
     cancelled: '',
@@ -2406,7 +2153,7 @@ var _AUTOMATION_ENDUSER_STATUS = {
 };
 exports.AUTOMATION_ENDUSER_STATUS = Object.keys(_AUTOMATION_ENDUSER_STATUS);
 exports.automatedActionStatusValidator = (0, exports.exactMatchValidator)(exports.AUTOMATION_ENDUSER_STATUS);
-var _AUTOMATION_EVENTS = {
+const _AUTOMATION_EVENTS = {
     formResponse: '',
     formResponses: '',
     afterAction: '',
@@ -2422,7 +2169,7 @@ var _AUTOMATION_EVENTS = {
 };
 exports.AUTOMATION_EVENTS = Object.keys(_AUTOMATION_EVENTS);
 exports.automationEventTypeValidator = (0, exports.exactMatchValidator)(exports.AUTOMATION_EVENTS);
-var _AUTOMATION_ACTIONS = {
+const _AUTOMATION_ACTIONS = {
     createTicket: '',
     createCarePlan: '',
     completeCarePlan: '',
@@ -2498,7 +2245,7 @@ var _AUTOMATION_ACTIONS = {
 };
 exports.AUTOMATION_ACTIONS = Object.keys(_AUTOMATION_ACTIONS);
 exports.automationActionTypeValidator = (0, exports.exactMatchValidator)(exports.AUTOMATION_ACTIONS);
-var _COMMUNICATIONS_CHANNELS = {
+const _COMMUNICATIONS_CHANNELS = {
     Email: '',
     SMS: '',
     Chat: '',
@@ -2506,13 +2253,13 @@ var _COMMUNICATIONS_CHANNELS = {
 exports.COMMUNICATIONS_CHANNELS = Object.keys(_COMMUNICATIONS_CHANNELS);
 exports.communicationsChannelValidator = (0, exports.exactMatchValidator)(exports.COMMUNICATIONS_CHANNELS);
 exports.communicationsChannelValidatorOptional = (0, exports.exactMatchValidatorOptional)(exports.COMMUNICATIONS_CHANNELS);
-var _MESSAGE_TEMPLATE_MODES = {
+const _MESSAGE_TEMPLATE_MODES = {
     richtext: '',
     html: '',
 };
 exports.MESSAGE_TEMPLATE_MODES = Object.keys(_MESSAGE_TEMPLATE_MODES);
 exports.messageTemplateModeValidator = (0, exports.exactMatchValidator)(exports.MESSAGE_TEMPLATE_MODES);
-var sharedReminderValidators = {
+const sharedReminderValidators = {
     msBeforeStartTime: exports.numberValidator,
     didRemind: exports.booleanValidatorOptional,
     dontSendIfPassed: exports.booleanValidatorOptional,
@@ -2520,27 +2267,51 @@ var sharedReminderValidators = {
     skipEnduserIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
 };
 exports.calendarEventReminderValidator = (0, exports.orValidator)({
-    webhook: (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }), type: (0, exports.exactMatchValidator)(['webhook']) }, sharedReminderValidators)),
-    'add-to-journey': (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({
+    webhook: (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }),
+        type: (0, exports.exactMatchValidator)(['webhook']),
+        ...sharedReminderValidators,
+    }),
+    'add-to-journey': (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
             journeyId: exports.mongoIdStringRequired,
             firstAttendeeOnly: exports.booleanValidatorOptional,
-        }), type: (0, exports.exactMatchValidator)(['add-to-journey']) }, sharedReminderValidators)),
-    'Remove From Journey': (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({
+        }),
+        type: (0, exports.exactMatchValidator)(['add-to-journey']),
+        ...sharedReminderValidators,
+    }),
+    'Remove From Journey': (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
             journeyId: exports.mongoIdStringRequired,
-        }), type: (0, exports.exactMatchValidator)(['Remove From Journey']) }, sharedReminderValidators)),
-    "enduser-notification": (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({
+        }),
+        type: (0, exports.exactMatchValidator)(['Remove From Journey']),
+        ...sharedReminderValidators,
+    }),
+    "enduser-notification": (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringOptional,
             channel: exports.communicationsChannelValidatorOptional,
             useTemplateForSMS: exports.booleanValidatorOptional,
-        }, { emptyOk: true }), type: (0, exports.exactMatchValidator)(['enduser-notification']) }, sharedReminderValidators)),
-    "user-notification": (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({
+        }, { emptyOk: true }),
+        type: (0, exports.exactMatchValidator)(['enduser-notification']),
+        ...sharedReminderValidators,
+    }),
+    "user-notification": (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringOptional,
             channel: exports.communicationsChannelValidatorOptional,
             useTemplateForSMS: exports.booleanValidatorOptional,
-        }, { emptyOk: true }), type: (0, exports.exactMatchValidator)(['user-notification']) }, sharedReminderValidators)),
-    "create-ticket": (0, exports.objectValidator)(__assign({ info: (0, exports.objectValidator)({
+        }, { emptyOk: true }),
+        type: (0, exports.exactMatchValidator)(['user-notification']),
+        ...sharedReminderValidators,
+    }),
+    "create-ticket": (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator1000Optional,
-        }, { emptyOk: true }), type: (0, exports.exactMatchValidator)(['create-ticket']) }, sharedReminderValidators)),
+        }, { emptyOk: true }),
+        type: (0, exports.exactMatchValidator)(['create-ticket']),
+        ...sharedReminderValidators,
+    }),
 });
 exports.listOfCalendarEventRemindersValidator = (0, exports.listValidatorEmptyOk)(exports.calendarEventReminderValidator);
 exports.cancelConditionValidator = (0, exports.orValidator)({
@@ -2574,11 +2345,11 @@ exports.coldTransfersValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0,
     transferredAt: exports.dateValidator,
     userId: exports.mongoIdStringRequired,
 }, { emptyOk: false }));
-var delayValidation = {
+const delayValidation = {
     automationStepId: exports.mongoIdStringRequired,
-    delayInMS: exports.nonNegNumberValidator,
-    delay: exports.nonNegNumberValidator,
-    unit: exports.UnitOfTimeValidator,
+    delayInMS: exports.nonNegNumberValidator, // use 0 when no delay
+    delay: exports.nonNegNumberValidator, // for UI only
+    unit: exports.UnitOfTimeValidator, // for UI only
     cancelConditions: exports.cancelConditionsValidatorOptional,
     officeHoursOnly: exports.booleanValidatorOptional,
     useEnduserTimezone: exports.booleanValidatorOptional,
@@ -2599,28 +2370,41 @@ exports.automationEventValidator = (0, exports.orValidator)({
     }),
     afterAction: (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['afterAction']),
-        info: (0, exports.objectValidator)(__assign(__assign({}, delayValidation), { formCondition: (0, exports.objectValidator)({
+        info: (0, exports.objectValidator)({
+            ...delayValidation,
+            formCondition: (0, exports.objectValidator)({
                 formId: exports.mongoIdStringRequired,
                 formFieldId: exports.mongoIdStringRequired,
                 before: exports.booleanValidatorOptional,
-            }, { isOptional: true, emptyOk: true, }), fieldCondition: (0, exports.objectValidator)({
+            }, { isOptional: true, emptyOk: true, }),
+            fieldCondition: (0, exports.objectValidator)({
                 field: exports.stringValidator,
                 before: exports.booleanValidatorOptional,
-            }, { isOptional: true, emptyOk: true, }), eventCondition: (0, exports.objectValidator)({
+            }, { isOptional: true, emptyOk: true, }),
+            eventCondition: (0, exports.objectValidator)({
                 before: exports.booleanValidatorOptional,
-            }, { isOptional: true, emptyOk: true }), dayOfMonthCondition: (0, exports.objectValidator)({
+            }, { isOptional: true, emptyOk: true }),
+            dayOfMonthCondition: (0, exports.objectValidator)({
                 dayOfMonth: exports.numberValidatorMin1Max31,
                 hour: exports.numberValidatorMin0Max23Optional,
                 minute: exports.numberValidatorMin0Max59Optional,
-            }, { isOptional: true, emptyOk: true }), skipIfDelayPassed: exports.booleanValidatorOptional }), { emptyOk: false }),
+            }, { isOptional: true, emptyOk: true }),
+            skipIfDelayPassed: exports.booleanValidatorOptional,
+        }, { emptyOk: false }),
     }),
     formUnsubmitted: (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['formUnsubmitted']),
-        info: (0, exports.objectValidator)(__assign(__assign({}, delayValidation), { automationStepId: exports.mongoIdStringRequired }), { emptyOk: false }),
+        info: (0, exports.objectValidator)({
+            ...delayValidation,
+            automationStepId: exports.mongoIdStringRequired,
+        }, { emptyOk: false }),
     }),
     formsUnsubmitted: (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['formsUnsubmitted']),
-        info: (0, exports.objectValidator)(__assign(__assign({}, delayValidation), { automationStepId: exports.mongoIdStringRequired }), { emptyOk: false }),
+        info: (0, exports.objectValidator)({
+            ...delayValidation,
+            automationStepId: exports.mongoIdStringRequired,
+        }, { emptyOk: false }),
     }),
     onJourneyStart: (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['onJourneyStart']),
@@ -2769,12 +2553,12 @@ exports.developHealthMockResultValidator = (0, exports.objectValidator)({
     status: exports.stringValidator,
     case: exports.stringValidator,
 }, { emptyOk: true, isOptional: true });
-var sharedAutomationActionValidators = {
+const sharedAutomationActionValidators = {
     continueOnError: exports.booleanValidatorOptional,
     isBrandedWebhook: exports.booleanValidatorOptional,
 };
-var sendWebhookInfoValidator = (0, exports.objectValidator)({
-    message: exports.stringValidator5000Optional,
+const sendWebhookInfoValidator = (0, exports.objectValidator)({
+    message: exports.stringValidator5000Optional, // optional when custom url is provided
     url: exports.stringValidator20000ptional,
     fields: exports.labeledFieldsValidator,
     secret: exports.stringValidatorOptional,
@@ -2797,7 +2581,7 @@ exports.aiSummaryDataSourceConfigValidator = (0, exports.objectValidator)({
     ids: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
     label: exports.stringValidator100Optional,
 });
-exports.selectableAIModelValidator = (0, exports.exactMatchValidatorOptional)(__spreadArray([], constants_1.SELECTABLE_AI_MODELS, true));
+exports.selectableAIModelValidator = (0, exports.exactMatchValidatorOptional)([...constants_1.SELECTABLE_AI_MODELS]);
 exports.aiSummaryConfigurationValidator = (0, exports.objectValidator)({
     enabled: exports.booleanValidatorOptional,
     prompt: exports.stringValidator5000OptionalEmptyOkay,
@@ -2871,31 +2655,30 @@ exports.AGENT_IMAGE_MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'imag
 exports.ATTACHMENT_TOKENS_PER_PDF_PAGE = 3000;
 exports.ATTACHMENT_TOKENS_PER_IMAGE = 2000;
 /** Keys that must never reach a Mongo document (operator/path syntax, prototype pollution). */
-var UNSAFE_JSON_KEYS = ['__proto__', 'constructor', 'prototype'];
+const UNSAFE_JSON_KEYS = ['__proto__', 'constructor', 'prototype'];
 /** Nesting ceiling for a tool's JSON Schema and for the arguments a model produces. */
-var AGENT_MAX_JSON_DEPTH = 20;
-var agent_plain_object = function (value, label) {
+const AGENT_MAX_JSON_DEPTH = 20;
+const agent_plain_object = (value, label) => {
     if (!(0, utilities_2.is_object)(value) || Array.isArray(value))
-        throw new Error("".concat(label, " must be an object"));
+        throw new Error(`${label} must be an object`);
     return value;
 };
-var agent_string = function (value, label, max) {
-    if (max === void 0) { max = exports.AGENT_MAX_BLOCK_CHARS; }
+const agent_string = (value, label, max = exports.AGENT_MAX_BLOCK_CHARS) => {
     if (typeof value !== 'string')
-        throw new Error("".concat(label, " must be a string"));
+        throw new Error(`${label} must be a string`);
     if (value.length > max)
-        throw new Error("".concat(label, " exceeds the ").concat(max, " character limit"));
+        throw new Error(`${label} exceeds the ${max} character limit`);
     return value;
 };
-var agent_boolean = function (value, label) {
+const agent_boolean = (value, label) => {
     if (typeof value !== 'boolean')
-        throw new Error("".concat(label, " must be a boolean"));
+        throw new Error(`${label} must be a boolean`);
     return value;
 };
-var agent_no_unrecognized_fields = function (value, allowed, label) {
-    var unrecognized = Object.keys(value).filter(function (k) { return !allowed.includes(k); });
+const agent_no_unrecognized_fields = (value, allowed, label) => {
+    const unrecognized = Object.keys(value).filter(k => !allowed.includes(k));
     if (unrecognized.length) {
-        throw new Error("".concat(label, " has unsupported field(s) [").concat(unrecognized.join(', '), "]"));
+        throw new Error(`${label} has unsupported field(s) [${unrecognized.join(', ')}]`);
     }
 };
 /**
@@ -2905,19 +2688,18 @@ var agent_no_unrecognized_fields = function (value, allowed, label) {
  * A tool's `input_schema` is never persisted and legitimately uses `$schema` / `$ref` / `$defs`,
  * so it is checked for depth alone.
  */
-var agent_json_value = function (value, label, restrictKeys, depth) {
-    if (depth === void 0) { depth = 0; }
+const agent_json_value = (value, label, restrictKeys, depth = 0) => {
     if (depth > AGENT_MAX_JSON_DEPTH)
-        throw new Error("".concat(label, " is nested more than ").concat(AGENT_MAX_JSON_DEPTH, " levels deep"));
+        throw new Error(`${label} is nested more than ${AGENT_MAX_JSON_DEPTH} levels deep`);
     if (value === null)
         return null;
     if (Array.isArray(value))
-        return value.map(function (v) { return agent_json_value(v, label, restrictKeys, depth + 1); });
+        return value.map(v => agent_json_value(v, label, restrictKeys, depth + 1));
     if ((0, utilities_2.is_object)(value)) {
-        var validated = {};
-        for (var key in value) {
+        const validated = {};
+        for (const key in value) {
             if (restrictKeys && (key.startsWith('$') || key.includes('.') || UNSAFE_JSON_KEYS.includes(key))) {
-                throw new Error("".concat(label, " has an unsupported key \"").concat(key, "\""));
+                throw new Error(`${label} has an unsupported key "${key}"`);
             }
             validated[key] = agent_json_value(value[key], label, restrictKeys, depth + 1);
         }
@@ -2925,33 +2707,37 @@ var agent_json_value = function (value, label, restrictKeys, depth) {
     }
     if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean')
         return value;
-    throw new Error("".concat(label, " contains a value that is not valid JSON"));
+    throw new Error(`${label} contains a value that is not valid JSON`);
 };
-var agent_cache_control = function (value, label) {
+const agent_cache_control = (value, label) => {
     if (value === undefined)
         return undefined;
-    var object = agent_plain_object(value, label);
+    const object = agent_plain_object(value, label);
     agent_no_unrecognized_fields(object, ['type'], label);
     // `ttl` is deliberately NOT accepted: the 1h cache is billed at a different write rate than the
     // 1.25x the credit ledger charges (CACHE_WRITE_PRICE_MULTIPLIER), so accepting it would
     // under-charge. Adding it needs a pricing decision, not a validator change.
     if (object.type !== 'ephemeral')
-        throw new Error("".concat(label, ".type must be \"ephemeral\""));
+        throw new Error(`${label}.type must be "ephemeral"`);
     return { type: 'ephemeral' };
 };
-var agent_text_block = function (value, label) {
-    var object = agent_plain_object(value, label);
+const agent_text_block = (value, label) => {
+    const object = agent_plain_object(value, label);
     agent_no_unrecognized_fields(object, ['type', 'text', 'cache_control'], label);
-    var cache_control = agent_cache_control(object.cache_control, "".concat(label, ".cache_control"));
-    return __assign({ type: 'text', text: agent_string(object.text, "".concat(label, ".text")) }, (cache_control ? { cache_control: cache_control } : {}));
+    const cache_control = agent_cache_control(object.cache_control, `${label}.cache_control`);
+    return {
+        type: 'text',
+        text: agent_string(object.text, `${label}.text`),
+        ...(cache_control ? { cache_control } : {}),
+    };
 };
 /** The content blocks this proxy forwards. Anything else (server_tool_use, web_search_tool_result,
  *  …) is rejected rather than passed through — an unknown block is a shape we neither bill nor
  *  audit. `document` / `image` are accepted as a FILE REFERENCE only (agent_attachment_block); an
  *  inline `source` is not accepted, so file bytes never travel in a request body. */
-exports.AGENT_SUPPORTED_BLOCK_TYPES = __spreadArray([
-    'text', 'thinking', 'redacted_thinking', 'tool_use', 'tool_result'
-], exports.AGENT_ATTACHMENT_BLOCK_TYPES, true);
+exports.AGENT_SUPPORTED_BLOCK_TYPES = [
+    'text', 'thinking', 'redacted_thinking', 'tool_use', 'tool_result', ...exports.AGENT_ATTACHMENT_BLOCK_TYPES,
+];
 /**
  * `{ type: 'document' | 'image', fileId, cache_control? }` and nothing else.
  *
@@ -2960,32 +2746,36 @@ exports.AGENT_SUPPORTED_BLOCK_TYPES = __spreadArray([
  * referencing by id avoids. Rejecting it by the unrecognised-field rule also means a client that
  * copied an Anthropic example gets a message naming the field rather than a silent strip.
  */
-var agent_attachment_block = function (value, label) {
+const agent_attachment_block = (value, label) => {
     agent_no_unrecognized_fields(value, ['type', 'fileId', 'cache_control'], label);
-    var cache_control = agent_cache_control(value.cache_control, "".concat(label, ".cache_control"));
+    const cache_control = agent_cache_control(value.cache_control, `${label}.cache_control`);
     if (typeof value.fileId !== 'string' || !(0, exports.isMongoId)(value.fileId)) {
-        throw new Error("".concat(label, ".fileId must be the id of a Tellescope file"));
+        throw new Error(`${label}.fileId must be the id of a Tellescope file`);
     }
-    return __assign({ type: value.type, fileId: value.fileId }, (cache_control ? { cache_control: cache_control } : {}));
+    return {
+        type: value.type,
+        fileId: value.fileId,
+        ...(cache_control ? { cache_control } : {}),
+    };
 };
 /**
  * A block inside a `tool_result`'s content list. Text only — an attachment is answered for by the
  * client, so it belongs in the user's own message, not inside a tool's result. Named explicitly
  * rather than falling through agent_text_block's unrecognised-field rule so the 400 says why.
  */
-var agent_tool_result_block = function (value, label) {
+const agent_tool_result_block = (value, label) => {
     if ((0, utilities_2.is_object)(value) && exports.AGENT_ATTACHMENT_BLOCK_TYPES.includes(value.type)) {
-        throw new Error("".concat(label, " is a ").concat(value.type, " attachment;")
-            + " attachments are only allowed as blocks of a user message, not inside a tool_result");
+        throw new Error(`${label} is a ${value.type} attachment;`
+            + ` attachments are only allowed as blocks of a user message, not inside a tool_result`);
     }
     return agent_text_block(value, label);
 };
-var agent_content_block = function (value, label) {
-    var object = agent_plain_object(value, label);
-    var type = object.type;
+const agent_content_block = (value, label) => {
+    const object = agent_plain_object(value, label);
+    const type = object.type;
     if (typeof type !== 'string' || !exports.AGENT_SUPPORTED_BLOCK_TYPES.includes(type)) {
-        throw new Error("".concat(label, ".type ").concat(typeof type === 'string' ? "\"".concat(type, "\" is not supported") : 'is missing')
-            + " (supported: ".concat(exports.AGENT_SUPPORTED_BLOCK_TYPES.join(', '), ")"));
+        throw new Error(`${label}.type ${typeof type === 'string' ? `"${type}" is not supported` : 'is missing'}`
+            + ` (supported: ${exports.AGENT_SUPPORTED_BLOCK_TYPES.join(', ')})`);
     }
     if (type === 'text')
         return agent_text_block(object, label);
@@ -2995,128 +2785,141 @@ var agent_content_block = function (value, label) {
         agent_no_unrecognized_fields(object, ['type', 'thinking', 'signature'], label);
         return {
             type: 'thinking',
-            thinking: agent_string(object.thinking, "".concat(label, ".thinking")),
+            thinking: agent_string(object.thinking, `${label}.thinking`),
             // round-tripped verbatim: the model rejects the next turn if the signature is altered/absent
-            signature: agent_string(object.signature, "".concat(label, ".signature")),
+            signature: agent_string(object.signature, `${label}.signature`),
         };
     }
     if (type === 'redacted_thinking') {
         agent_no_unrecognized_fields(object, ['type', 'data'], label);
-        return { type: 'redacted_thinking', data: agent_string(object.data, "".concat(label, ".data")) };
+        return { type: 'redacted_thinking', data: agent_string(object.data, `${label}.data`) };
     }
     if (type === 'tool_use') {
         agent_no_unrecognized_fields(object, ['type', 'id', 'name', 'input', 'cache_control'], label);
-        var cache_control_1 = agent_cache_control(object.cache_control, "".concat(label, ".cache_control"));
-        return __assign({ type: 'tool_use', id: agent_string(object.id, "".concat(label, ".id"), 200), name: agent_string(object.name, "".concat(label, ".name"), 200), input: agent_json_value(agent_plain_object(object.input, "".concat(label, ".input")), "".concat(label, ".input"), true) }, (cache_control_1 ? { cache_control: cache_control_1 } : {}));
+        const cache_control = agent_cache_control(object.cache_control, `${label}.cache_control`);
+        return {
+            type: 'tool_use',
+            id: agent_string(object.id, `${label}.id`, 200),
+            name: agent_string(object.name, `${label}.name`, 200),
+            input: agent_json_value(agent_plain_object(object.input, `${label}.input`), `${label}.input`, true),
+            ...(cache_control ? { cache_control } : {}),
+        };
     }
     // tool_result
     agent_no_unrecognized_fields(object, ['type', 'tool_use_id', 'content', 'is_error', 'cache_control'], label);
-    var cache_control = agent_cache_control(object.cache_control, "".concat(label, ".cache_control"));
-    var content = (object.content === undefined ? undefined
-        : typeof object.content === 'string' ? agent_string(object.content, "".concat(label, ".content"))
+    const cache_control = agent_cache_control(object.cache_control, `${label}.cache_control`);
+    const content = (object.content === undefined ? undefined
+        : typeof object.content === 'string' ? agent_string(object.content, `${label}.content`)
             : Array.isArray(object.content)
-                ? object.content.map(function (block, i) { return agent_tool_result_block(block, "".concat(label, ".content[").concat(i, "]")); })
-                : (function () { throw new Error("".concat(label, ".content must be a string or a list of text blocks")); })());
-    return __assign(__assign(__assign({ type: 'tool_result', tool_use_id: agent_string(object.tool_use_id, "".concat(label, ".tool_use_id"), 200) }, (content !== undefined ? { content: content } : {})), (object.is_error !== undefined ? { is_error: agent_boolean(object.is_error, "".concat(label, ".is_error")) } : {})), (cache_control ? { cache_control: cache_control } : {}));
+                ? object.content.map((block, i) => agent_tool_result_block(block, `${label}.content[${i}]`))
+                : (() => { throw new Error(`${label}.content must be a string or a list of text blocks`); })());
+    return {
+        type: 'tool_result',
+        tool_use_id: agent_string(object.tool_use_id, `${label}.tool_use_id`, 200),
+        ...(content !== undefined ? { content } : {}),
+        ...(object.is_error !== undefined ? { is_error: agent_boolean(object.is_error, `${label}.is_error`) } : {}),
+        ...(cache_control ? { cache_control } : {}),
+    };
 };
-var agent_messages = function (value) {
+const agent_messages = (value) => {
     if (!Array.isArray(value))
         throw new Error('messages must be a list of { role, content } objects');
     if (value.length > exports.AGENT_MAX_MESSAGES) {
-        throw new Error("messages has ".concat(value.length, " entries, more than the ").concat(exports.AGENT_MAX_MESSAGES, " allowed in one request"));
+        throw new Error(`messages has ${value.length} entries, more than the ${exports.AGENT_MAX_MESSAGES} allowed in one request`);
     }
     // Cheap guard taken BEFORE the per-block walk so a hostile body is not walked at all, and so
     // build_validator's own length check (which would dump the JSON into the error) is unreachable.
     if (JSON.stringify(value).length > exports.AGENT_MAX_REQUEST_CHARS) {
-        throw new Error("messages exceeds the ".concat(exports.AGENT_MAX_REQUEST_CHARS, " character limit"));
+        throw new Error(`messages exceeds the ${exports.AGENT_MAX_REQUEST_CHARS} character limit`);
     }
-    return value.map(function (message, i) {
-        var label = "messages[".concat(i, "]");
-        var object = agent_plain_object(message, label);
+    return value.map((message, i) => {
+        const label = `messages[${i}]`;
+        const object = agent_plain_object(message, label);
         agent_no_unrecognized_fields(object, ['role', 'content'], label);
         if (object.role !== 'user' && object.role !== 'assistant') {
-            throw new Error("".concat(label, ".role must be \"user\" or \"assistant\""));
+            throw new Error(`${label}.role must be "user" or "assistant"`);
         }
         if (!Array.isArray(object.content))
-            throw new Error("".concat(label, ".content must be a list of content blocks"));
+            throw new Error(`${label}.content must be a list of content blocks`);
         return {
             role: object.role,
-            content: object.content.map(function (block, j) { return agent_content_block(block, "".concat(label, ".content[").concat(j, "]")); }),
+            content: object.content.map((block, j) => agent_content_block(block, `${label}.content[${j}]`)),
         };
     });
 };
 exports.agentMessagesValidator = {
     // listOf stays false: build_validator's list handling drops falsy entries and reports index-less
     // errors, and an EMPTY transcript must reach validateAgentRequest, which names it in the 400.
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(agent_messages, __assign(__assign({}, o), { isObject: true, listOf: false, maxLength: exports.AGENT_MAX_REQUEST_CHARS }));
-    },
-    getExample: function () { return [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }]; },
-    getType: function () { return [{ role: 'user | assistant', content: [{ type: 'text', text: 'string' }] }]; },
+    validate: (o = {}) => (0, exports.build_validator)(agent_messages, { ...o, isObject: true, listOf: false, maxLength: exports.AGENT_MAX_REQUEST_CHARS }),
+    getExample: () => [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }],
+    getType: () => [{ role: 'user | assistant', content: [{ type: 'text', text: 'string' }] }],
 };
 /** `system` is a plain string or a list of text blocks (the list form is what carries cache_control). */
 exports.agentSystemValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            if (typeof value === 'string')
-                return agent_string(value, 'system', exports.AGENT_MAX_REQUEST_CHARS);
-            if (!Array.isArray(value))
-                throw new Error('system must be a string or a list of text blocks');
-            if (JSON.stringify(value).length > exports.AGENT_MAX_REQUEST_CHARS) {
-                throw new Error("system exceeds the ".concat(exports.AGENT_MAX_REQUEST_CHARS, " character limit"));
-            }
-            return value.map(function (block, i) { return agent_text_block(block, "system[".concat(i, "]")); });
-        }, __assign(__assign({}, o), { isObject: false, listOf: false, isOptional: true, maxLength: exports.AGENT_MAX_REQUEST_CHARS }));
-    },
-    getExample: function () { return [{ type: 'text', text: 'You are a helpful assistant' }]; },
-    getType: function () { return 'string | [{ type: "text", text: string }]'; },
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        if (typeof value === 'string')
+            return agent_string(value, 'system', exports.AGENT_MAX_REQUEST_CHARS);
+        if (!Array.isArray(value))
+            throw new Error('system must be a string or a list of text blocks');
+        if (JSON.stringify(value).length > exports.AGENT_MAX_REQUEST_CHARS) {
+            throw new Error(`system exceeds the ${exports.AGENT_MAX_REQUEST_CHARS} character limit`);
+        }
+        return value.map((block, i) => agent_text_block(block, `system[${i}]`));
+    }, 
+    // isObject stays FALSE: build_validator's isObject branch JSON.parses any non-object value,
+    // which turns a plain-string system prompt — the form most callers send — into
+    // "Expecting an object but got ...". A JSON body delivers the list form as a real array, so
+    // nothing needs parsing here.
+    { ...o, isObject: false, listOf: false, isOptional: true, maxLength: exports.AGENT_MAX_REQUEST_CHARS }),
+    getExample: () => [{ type: 'text', text: 'You are a helpful assistant' }],
+    getType: () => 'string | [{ type: "text", text: string }]',
 };
 exports.agentToolsValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            if (!Array.isArray(value))
-                throw new Error('tools must be a list of tool definitions');
-            if (JSON.stringify(value).length > exports.AGENT_MAX_REQUEST_CHARS) {
-                throw new Error("tools exceeds the ".concat(exports.AGENT_MAX_REQUEST_CHARS, " character limit"));
-            }
-            return value.map(function (tool, i) {
-                var label = "tools[".concat(i, "]");
-                var object = agent_plain_object(tool, label);
-                agent_no_unrecognized_fields(object, ['name', 'description', 'input_schema', 'cache_control'], label);
-                var cache_control = agent_cache_control(object.cache_control, "".concat(label, ".cache_control"));
-                return __assign(__assign(__assign({ name: agent_string(object.name, "".concat(label, ".name"), 200) }, (object.description !== undefined
-                    ? { description: agent_string(object.description, "".concat(label, ".description")) }
-                    : {})), { 
-                    // not persisted, so `$schema` / `$ref` / `$defs` stay legal — depth-checked only
-                    input_schema: agent_json_value(agent_plain_object(object.input_schema, "".concat(label, ".input_schema")), "".concat(label, ".input_schema"), false) }), (cache_control ? { cache_control: cache_control } : {}));
-            });
-        }, __assign(__assign({}, o), { isObject: true, listOf: false, isOptional: true, maxLength: exports.AGENT_MAX_REQUEST_CHARS }));
-    },
-    getExample: function () { return [{ name: 'get_patient', description: 'Look up a patient', input_schema: { type: 'object' } }]; },
-    getType: function () { return [{ name: 'string', description: 'string', input_schema: '{ ... }' }]; },
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        if (!Array.isArray(value))
+            throw new Error('tools must be a list of tool definitions');
+        if (JSON.stringify(value).length > exports.AGENT_MAX_REQUEST_CHARS) {
+            throw new Error(`tools exceeds the ${exports.AGENT_MAX_REQUEST_CHARS} character limit`);
+        }
+        return value.map((tool, i) => {
+            const label = `tools[${i}]`;
+            const object = agent_plain_object(tool, label);
+            agent_no_unrecognized_fields(object, ['name', 'description', 'input_schema', 'cache_control'], label);
+            const cache_control = agent_cache_control(object.cache_control, `${label}.cache_control`);
+            return {
+                name: agent_string(object.name, `${label}.name`, 200),
+                ...(object.description !== undefined
+                    ? { description: agent_string(object.description, `${label}.description`) }
+                    : {}),
+                // not persisted, so `$schema` / `$ref` / `$defs` stay legal — depth-checked only
+                input_schema: agent_json_value(agent_plain_object(object.input_schema, `${label}.input_schema`), `${label}.input_schema`, false),
+                ...(cache_control ? { cache_control } : {}),
+            };
+        });
+    }, { ...o, isObject: true, listOf: false, isOptional: true, maxLength: exports.AGENT_MAX_REQUEST_CHARS }),
+    getExample: () => [{ name: 'get_patient', description: 'Look up a patient', input_schema: { type: 'object' } }],
+    getType: () => [{ name: 'string', description: 'string', input_schema: '{ ... }' }],
 };
 exports.agentToolChoiceValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            var object = agent_plain_object(value, 'tool_choice');
-            agent_no_unrecognized_fields(object, ['type', 'name', 'disable_parallel_tool_use'], 'tool_choice');
-            if (!['auto', 'any', 'tool', 'none'].includes(object.type)) {
-                throw new Error('tool_choice.type must be one of auto, any, tool, none');
-            }
-            if (object.type === 'tool' && typeof object.name !== 'string') {
-                throw new Error('tool_choice.name is required when tool_choice.type is "tool"');
-            }
-            return __assign(__assign({ type: object.type }, (object.name !== undefined ? { name: agent_string(object.name, 'tool_choice.name', 200) } : {})), (object.disable_parallel_tool_use !== undefined
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        const object = agent_plain_object(value, 'tool_choice');
+        agent_no_unrecognized_fields(object, ['type', 'name', 'disable_parallel_tool_use'], 'tool_choice');
+        if (!['auto', 'any', 'tool', 'none'].includes(object.type)) {
+            throw new Error('tool_choice.type must be one of auto, any, tool, none');
+        }
+        if (object.type === 'tool' && typeof object.name !== 'string') {
+            throw new Error('tool_choice.name is required when tool_choice.type is "tool"');
+        }
+        return {
+            type: object.type,
+            ...(object.name !== undefined ? { name: agent_string(object.name, 'tool_choice.name', 200) } : {}),
+            ...(object.disable_parallel_tool_use !== undefined
                 ? { disable_parallel_tool_use: agent_boolean(object.disable_parallel_tool_use, 'tool_choice.disable_parallel_tool_use') }
-                : {}));
-        }, __assign(__assign({}, o), { isObject: true, listOf: false, isOptional: true }));
-    },
-    getExample: function () { return ({ type: 'auto' }); },
-    getType: function () { return ({ type: 'auto | any | tool | none', name: 'string' }); },
+                : {}),
+        };
+    }, { ...o, isObject: true, listOf: false, isOptional: true }),
+    getExample: () => ({ type: 'auto' }),
+    getType: () => ({ type: 'auto | any | tool | none', name: 'string' }),
 };
 // capabilities granted to an AI agent (phone tree 'AI Agent' node or 'startAIConversation' journey
 // action) — extensible like phoneTreeActionValidator (one branch per tool type). Defined ABOVE
@@ -3194,7 +2997,7 @@ exports.LIST_MUTATION_ACTION_KINDS = {
     removeListItem: 'remove',
     updateListItem: 'update',
 };
-var is_list_mutation_action = function (action) { return (exports.LIST_MUTATION_ACTION_TYPES.includes(action === null || action === void 0 ? void 0 : action.type)); };
+const is_list_mutation_action = (action) => (exports.LIST_MUTATION_ACTION_TYPES.includes(action === null || action === void 0 ? void 0 : action.type));
 exports.is_list_mutation_action = is_list_mutation_action;
 /**
  * The blocking error for a list-item mutation action, or '' when it is saveable.
@@ -3207,69 +3010,80 @@ exports.is_list_mutation_action = is_list_mutation_action;
  * Keeping unrecognized keys out here is also what keeps `$`-prefixed and dotted keys out of the Mongo
  * paths that handle_actions_for_triggers_inner builds from them.
  */
-var list_item_mutation_error = function (action) {
-    var _a, _b, _c, _d;
+const list_item_mutation_error = (action) => {
+    var _a, _b, _c;
+    var _d;
     if (!(0, exports.is_list_mutation_action)(action))
         return '';
     // the action is named to the person as the editor's dropdown names it, never by its raw `type`:
     // a journey step's type is the camelCase `addListItem`, which means nothing to whoever is reading
-    var type = exports.LIST_MUTATION_ACTION_DISPLAY_NAMES[action.type];
-    var kind = exports.LIST_MUTATION_ACTION_KINDS[action.type];
-    var field = (_a = action.info) === null || _a === void 0 ? void 0 : _a.field;
+    const type = exports.LIST_MUTATION_ACTION_DISPLAY_NAMES[action.type];
+    const kind = exports.LIST_MUTATION_ACTION_KINDS[action.type];
+    const field = (_a = action.info) === null || _a === void 0 ? void 0 : _a.field;
     // hasOwnProperty: a field of "constructor" or "toString" finds a function on the prototype, which a
     // truthiness check would accept as a configured list field
-    var config = Object.prototype.hasOwnProperty.call(exports.ENDUSER_LIST_FIELD_CONFIG, field)
+    const config = Object.prototype.hasOwnProperty.call(exports.ENDUSER_LIST_FIELD_CONFIG, field)
         ? exports.ENDUSER_LIST_FIELD_CONFIG[field]
         : undefined;
     if (!config) {
-        return "The \"".concat(type, "\" action does not support the field \"").concat(field !== null && field !== void 0 ? field : '', "\"");
+        return `The "${type}" action does not support the field "${field !== null && field !== void 0 ? field : ''}"`;
     }
-    var match = (_b = action.info) === null || _b === void 0 ? void 0 : _b.match;
+    const match = (_b = action.info) === null || _b === void 0 ? void 0 : _b.match;
     if (!match || typeof match !== 'object' || Object.keys(match).length === 0) {
-        return "The \"".concat(type, "\" action must match on ").concat(config.matchKeys.join(' and '));
+        return `The "${type}" action must match on ${config.matchKeys.join(' and ')}`;
     }
-    for (var key in match) {
+    for (const key in match) {
         if (!config.matchKeys.includes(key)) {
-            return "The \"".concat(type, "\" action cannot match \"").concat(field, "\" on \"").concat(key, "\"");
+            return `The "${type}" action cannot match "${field}" on "${key}"`;
         }
         // deliberately not trimmed: a value of only spaces is a real (if unwise) one elsewhere in the
         // product, and matching is exact, so trimming here would match something other than what was saved
         if (typeof match[key] !== 'string' || match[key] === '') {
-            return "Select a ".concat(field, " ").concat(key, " for the \"").concat(type, "\" action");
+            return `Select a ${field} ${key} for the "${type}" action`;
         }
     }
     // Remove List Item matches on `match` alone and removes every entry carrying it, whatever else
     // those entries hold — its type carries no `values` at all
     if (kind === 'remove')
         return '';
-    var values = (_d = (_c = action.info) === null || _c === void 0 ? void 0 : _c.values) !== null && _d !== void 0 ? _d : {};
+    const values = (_d = (_c = action.info) === null || _c === void 0 ? void 0 : _c.values) !== null && _d !== void 0 ? _d : {};
     if (typeof values !== 'object') {
-        return "The \"".concat(type, "\" action has an invalid value to set");
+        return `The "${type}" action has an invalid value to set`;
     }
-    for (var key in values) {
+    for (const key in values) {
         if (!config.valueKeys.includes(key)) {
-            return "The \"".concat(type, "\" action cannot set \"").concat(key, "\" on \"").concat(field, "\"");
+            return `The "${type}" action cannot set "${key}" on "${field}"`;
         }
     }
     // an Update that sets nothing would match entries and write nothing, every time it fires
     if (kind === 'update' && Object.keys(values).length === 0) {
-        return "The \"".concat(type, "\" action must set at least one of ").concat(config.valueKeys.join(', '));
+        return `The "${type}" action must set at least one of ${config.valueKeys.join(', ')}`;
     }
     return '';
 };
 exports.list_item_mutation_error = list_item_mutation_error;
 // a match value is required and matched exactly; a value may be '' , which CLEARS that sub-field
-var listItemMutationMatchValidator = (0, exports.objectAnyFieldsValidator)(exports.stringValidator100);
-var listItemMutationValuesValidator = (0, exports.objectAnyFieldsValidator)(exports.stringValidator100Optional);
+const listItemMutationMatchValidator = (0, exports.objectAnyFieldsValidator)(exports.stringValidator100);
+const listItemMutationValuesValidator = (0, exports.objectAnyFieldsValidator)(exports.stringValidator100Optional);
 exports.automationActionValidator = (0, exports.orValidator)({
-    developHealthMedEligibility: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['developHealthMedEligibility']), info: (0, exports.objectValidator)({
+    developHealthMedEligibility: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['developHealthMedEligibility']),
+        info: (0, exports.objectValidator)({
             drugs: exports.developHealthDrugsValidator,
             diagnoses: exports.developHealthDiagnosesValidator,
             mock_result: exports.developHealthMockResultValidator,
             providerUserId: exports.mongoIdStringRequired,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    setEnduserStatus: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['setEnduserStatus']), info: (0, exports.objectValidator)({ status: exports.stringValidator250 }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    sendEmail: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['sendEmail']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    setEnduserStatus: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['setEnduserStatus']),
+        info: (0, exports.objectValidator)({ status: exports.stringValidator250 }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    sendEmail: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['sendEmail']),
+        info: (0, exports.objectValidator)({
             senderId: exports.mongoIdStringRequired,
             templateId: exports.mongoIdStringRequired,
             assignment: exports.senderAssignmentStrategyValidatorOptional,
@@ -3278,16 +3092,24 @@ exports.automationActionValidator = (0, exports.orValidator)({
             ccRelatedContactTypes: exports.listOfStringsValidatorOptionalOrEmptyOk,
             hiddenFromTimeline: exports.booleanValidatorOptional,
             customEmailField: exports.stringValidatorOptional,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    sendSMS: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['sendSMS']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    sendSMS: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['sendSMS']),
+        info: (0, exports.objectValidator)({
             senderId: exports.mongoIdStringRequired,
             templateId: exports.mongoIdStringRequired,
             assignment: exports.senderAssignmentStrategyValidatorOptional,
             phoneNumberOverride: exports.phoneValidatorOptional,
             sendToDestinationOfRelatedContactTypes: exports.listOfStringsValidatorOptionalOrEmptyOk,
             hiddenFromTimeline: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    notifyTeam: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['notifyTeam']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    notifyTeam: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['notifyTeam']),
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringRequired,
             forAssigned: exports.booleanValidatorOptional,
             roles: exports.listOfStringsValidatorOptionalOrEmptyOk,
@@ -3295,17 +3117,30 @@ exports.automationActionValidator = (0, exports.orValidator)({
             dontSendEmail: exports.booleanValidatorOptional,
             sendSMS: exports.booleanValidatorOptional,
             smsTemplateId: exports.mongoIdStringOptional,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    sendForm: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['sendForm']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    sendForm: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['sendForm']),
+        info: (0, exports.objectValidator)({
             senderId: exports.mongoIdStringRequired,
             formId: exports.mongoIdStringRequired,
             channel: exports.communicationsChannelValidatorOptional,
             assignment: exports.senderAssignmentStrategyValidatorOptional,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    shareContent: (0, exports.objectValidator)(__assign({ type: (0, exports.exactMatchValidator)(['shareContent']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    shareContent: (0, exports.objectValidator)({
+        type: (0, exports.exactMatchValidator)(['shareContent']),
+        info: (0, exports.objectValidator)({
             managedContentRecordIds: exports.listOfMongoIdStringValidator,
-        }, { emptyOk: false }) }, sharedAutomationActionValidators)),
-    createTicket: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['createTicket']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+        ...sharedAutomationActionValidators,
+    }),
+    createTicket: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['createTicket']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator1000,
             description: exports.stringValidatorOptionalEmptyOkay,
             assignmentStrategy: (0, exports.orValidator)({
@@ -3351,7 +3186,7 @@ exports.automationActionValidator = (0, exports.orValidator)({
             defaultAssignee: exports.mongoIdStringRequired,
             forCarePlan: exports.booleanValidatorOptional,
             hiddenFromTickets: exports.booleanValidatorOptional,
-            htmlDescription: exports.stringValidator100000OptionalEmptyOkay,
+            htmlDescription: exports.stringValidator100000OptionalEmptyOkay, // keep consistent with validator on Tickets model
             actions: exports.ticketActionsValidator,
             dueDateOffsetInMS: exports.numberValidatorOptional,
             skipDaysOfWeekForDueDate: exports.listOfNumbersValidatorUniqueOptionalOrEmptyOkay,
@@ -3366,9 +3201,17 @@ exports.automationActionValidator = (0, exports.orValidator)({
             contextContentIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
             disableEditTitle: exports.booleanValidatorOptional,
             skipCareTeamAssignment: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    sendWebhook: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['sendWebhook']), info: sendWebhookInfoValidator })),
-    setEnduserFields: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['setEnduserFields']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    sendWebhook: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['sendWebhook']),
+        info: sendWebhookInfoValidator,
+    }),
+    setEnduserFields: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['setEnduserFields']),
+        info: (0, exports.objectValidator)({
             fields: (0, exports.listValidator)((0, exports.objectValidator)({
                 name: exports.stringValidator,
                 type: exports.stringValidator,
@@ -3379,51 +3222,99 @@ exports.automationActionValidator = (0, exports.orValidator)({
                     date2: exports.stringValidator,
                 }, { isOptional: true }),
             }))
-        }, { emptyOk: false }) })),
-    addEnduserTags: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['addEnduserTags']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    addEnduserTags: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['addEnduserTags']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsValidator,
             replaceExisting: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    removeEnduserTags: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeEnduserTags']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    removeEnduserTags: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeEnduserTags']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsValidator,
-        }, { emptyOk: false }) })),
+        }, { emptyOk: false }),
+    }),
     // The journey-step twins of the Add / Remove / Update List Item TRIGGER actions: same info shape,
     // same save-time check (list_item_mutation_error, applied as an automation_steps relationship
     // constraint), same Mongo work (apply_list_item_mutation). Unlike the trigger validators these
     // spread sharedAutomationActionValidators, which every journey action carries.
-    addListItem: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['addListItem']), info: (0, exports.objectValidator)({
+    addListItem: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['addListItem']),
+        info: (0, exports.objectValidator)({
             field: (0, exports.exactMatchValidator)(exports.ENDUSER_LIST_FIELDS),
             match: listItemMutationMatchValidator,
             values: listItemMutationValuesValidator,
-        }, { emptyOk: false }) })),
+        }, { emptyOk: false }),
+    }),
     // no `values`: the action removes EVERY entry matching, whatever else those entries hold
-    removeListItem: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeListItem']), info: (0, exports.objectValidator)({
+    removeListItem: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeListItem']),
+        info: (0, exports.objectValidator)({
             field: (0, exports.exactMatchValidator)(exports.ENDUSER_LIST_FIELDS),
             match: listItemMutationMatchValidator,
-        }, { emptyOk: false }) })),
-    updateListItem: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['updateListItem']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    updateListItem: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['updateListItem']),
+        info: (0, exports.objectValidator)({
             field: (0, exports.exactMatchValidator)(exports.ENDUSER_LIST_FIELDS),
             match: listItemMutationMatchValidator,
             values: listItemMutationValuesValidator,
-        }, { emptyOk: false }) })),
-    addAccessTags: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['addAccessTags']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    addAccessTags: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['addAccessTags']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsValidator,
             replaceExisting: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    removeAccessTags: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeAccessTags']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    removeAccessTags: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeAccessTags']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsValidator,
-        }, { emptyOk: false }) })),
-    addToJourney: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['addToJourney']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    addToJourney: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['addToJourney']),
+        info: (0, exports.objectValidator)({
             journeyId: exports.mongoIdStringRequired,
-        }, { emptyOk: false }) })),
-    removeFromJourney: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeFromJourney']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    removeFromJourney: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeFromJourney']),
+        info: (0, exports.objectValidator)({
             journeyId: exports.mongoIdStringRequired,
-        }, { emptyOk: false }) })),
-    removeFromAllJourneys: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeFromAllJourneys']), info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }) })),
-    iterableSendEmail: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['iterableSendEmail']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    removeFromAllJourneys: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeFromAllJourneys']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }),
+    }),
+    iterableSendEmail: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['iterableSendEmail']),
+        info: (0, exports.objectValidator)({
             campaignId: exports.stringValidator,
-        }, { emptyOk: false }) })),
-    iterableCustomEvent: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['iterableCustomEvent']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    iterableCustomEvent: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['iterableCustomEvent']),
+        info: (0, exports.objectValidator)({
             eventName: exports.stringValidator,
             description: exports.stringValidator,
             dataFieldsMapping: (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
@@ -3432,44 +3323,88 @@ exports.automationActionValidator = (0, exports.orValidator)({
             })),
             environment: exports.stringValidatorOptional,
             customEmailField: exports.stringValidatorOptional,
-        }, { emptyOk: false }) })),
-    zendeskCreateTicket: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['zendeskCreateTicket']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    zendeskCreateTicket: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['zendeskCreateTicket']),
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringRequired,
             defaultSenderId: exports.mongoIdStringRequired,
             isInternalNote: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    createCarePlan: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['createCarePlan']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    createCarePlan: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['createCarePlan']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator1000,
             htmlDescription: exports.stringValidator100000EmptyOkay,
             hideRemainingTicketsProgress: exports.booleanValidatorOptional,
             highlightedEnduserFields: exports.listOfStringsValidatorOptionalOrEmptyOk,
             closeAutomaticallyByTicket: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    completeCarePlan: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['completeCarePlan']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    metriportSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['metriportSync']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    completeCarePlan: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['completeCarePlan']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    metriportSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['metriportSync']),
+        info: (0, exports.objectValidator)({
             facilityId: exports.stringValidator1000,
             integrationTitle: exports.stringValidatorOptionalEmptyOkay,
-        }, { emptyOk: true }) })),
-    metriportPushFormResponse: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['metriportPushFormResponse']), info: (0, exports.objectValidator)({
+        }, { emptyOk: true }),
+    }),
+    metriportPushFormResponse: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['metriportPushFormResponse']),
+        info: (0, exports.objectValidator)({
             formId: exports.mongoIdStringOptional,
             integrationTitle: exports.stringValidatorOptionalEmptyOkay,
-        }, { emptyOk: true }) })),
-    zusSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['zusSync']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    zusPull: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['zusPull']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    zusSubscribe: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['zusSubscribe']), info: (0, exports.objectValidator)({
+        }, { emptyOk: true }),
+    }),
+    zusSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['zusSync']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    zusPull: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['zusPull']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    zusSubscribe: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['zusSubscribe']),
+        info: (0, exports.objectValidator)({
             practitionerId: exports.stringValidator,
             packageIds: exports.listOfStringsValidator,
-        }) })),
-    pagerDutyCreateIncident: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['pagerDutyCreateIncident']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    pagerDutyCreateIncident: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['pagerDutyCreateIncident']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator,
             type: exports.stringValidator,
             serviceId: exports.stringValidator,
-        }) })),
-    smartMeterPlaceOrder: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['smartMeterPlaceOrder']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    smartMeterPlaceOrder: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['smartMeterPlaceOrder']),
+        info: (0, exports.objectValidator)({
             lines: exports.smartMeterLinesValidator,
             shipping: exports.stringValidator100,
-        }) })),
-    belugaAutoRx: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['belugaAutoRx']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    belugaAutoRx: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['belugaAutoRx']),
+        info: (0, exports.objectValidator)({
             formId: exports.mongoIdStringRequired,
             patientPreference: (0, exports.objectValidator)({
                 name: exports.stringValidatorOptional,
@@ -3481,8 +3416,12 @@ exports.automationActionValidator = (0, exports.orValidator)({
             pharmacyId: exports.stringValidatorOptional,
             useOrganizationMapping: exports.booleanValidatorOptional,
             customFieldName: exports.stringValidatorOptional,
-        }) })),
-    belugaUpdateVisit: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['belugaUpdateVisit']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    belugaUpdateVisit: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['belugaUpdateVisit']),
+        info: (0, exports.objectValidator)({
             formId: exports.mongoIdStringRequired,
             patientPreferences: (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
                 name: exports.stringValidatorOptional,
@@ -3495,143 +3434,278 @@ exports.automationActionValidator = (0, exports.orValidator)({
             pharmacyId: exports.stringValidatorOptional,
             useOrganizationMapping: exports.booleanValidatorOptional,
             customFieldName: exports.stringValidatorOptional,
-        }) })),
-    belugaTriggerRefill: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['belugaTriggerRefill']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    belugaTriggerRefill: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['belugaTriggerRefill']),
+        info: (0, exports.objectValidator)({
             formId: exports.mongoIdStringRequired,
             patientPreferences: (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
                 medId: exports.stringValidatorOptional,
             })),
             useOrganizationMapping: exports.booleanValidatorOptional,
             customFieldName: exports.stringValidatorOptional,
-        }) })),
-    mdiTriggerRefill: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['mdiTriggerRefill']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    mdiTriggerRefill: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['mdiTriggerRefill']),
+        info: (0, exports.objectValidator)({
             onlySubmitWhenDue: exports.booleanValidatorOptional,
-        }) })),
-    sendChat: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['sendChat']), info: (0, exports.objectValidator)({
+            // the list validator drops blank entries (the editor adds one per "Add"); the handler trims the rest
+            offeringIds: (0, exports.listValidatorOptionalOrEmptyOk)(exports.stringValidator100),
+        }),
+    }),
+    sendChat: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['sendChat']),
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringRequired,
             identifier: exports.stringValidator100,
             includeCareTeam: exports.booleanValidatorOptional,
             careTeamTags: exports.listOfStringsWithQualifierValidatorOptional,
             userIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
             sendToDestinationOfRelatedContactTypes: exports.listOfStringsValidatorOptionalOrEmptyOk,
-        }) })),
-    healthieSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['healthieSync']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    elationSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['elationSync']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    athenaSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['athenaSync']), info: (0, exports.objectValidator)({ departmentid: exports.stringValidator100 }, { emptyOk: true }) })),
-    canvasSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['canvasSync']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    canvasCreateNote: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['canvasCreateNote']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    healthieSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['healthieSync']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    elationSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['elationSync']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    athenaSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['athenaSync']),
+        info: (0, exports.objectValidator)({ departmentid: exports.stringValidator100 }, { emptyOk: true }),
+    }),
+    canvasSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['canvasSync']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    canvasCreateNote: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['canvasCreateNote']),
+        info: (0, exports.objectValidator)({
             formIds: exports.listOfMongoIdStringValidator,
             matchCareTeamTagsForCanvasPractitionerResolution: exports.listOfStringsWithQualifierValidator,
             noteCoding: exports.canvasCodingValidator,
             syncAllFormResponses: exports.booleanValidatorOptional,
-        }) })),
-    canvasAddToGroup: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['canvasAddToGroup']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    canvasAddToGroup: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['canvasAddToGroup']),
+        info: (0, exports.objectValidator)({
             groupId: exports.stringValidator100,
-        }) })),
-    healthieAddToCourse: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['healthieAddToCourse']), info: (0, exports.objectValidator)({ courseId: exports.stringValidator100 }) })),
-    healthieSendChat: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['healthieSendChat']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    healthieAddToCourse: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['healthieAddToCourse']),
+        info: (0, exports.objectValidator)({ courseId: exports.stringValidator100 }),
+    }),
+    healthieSendChat: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['healthieSendChat']),
+        info: (0, exports.objectValidator)({
             templateId: exports.mongoIdStringRequired,
             identifier: exports.stringValidator100,
             includeCareTeam: exports.booleanValidatorOptional,
-        }) })),
-    healthiePushForms: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['healthiePushForms']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    healthiePushForms: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['healthiePushForms']),
+        info: (0, exports.objectValidator)({
             formIds: exports.listOfMongoIdStringValidator,
-        }) })),
-    completeTickets: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['completeTickets']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    completeTickets: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['completeTickets']),
+        info: (0, exports.objectValidator)({
             journeyIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
-        }) })),
-    changeContactType: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['changeContactType']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    changeContactType: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['changeContactType']),
+        info: (0, exports.objectValidator)({
             type: exports.stringValidatorOptional, // can be empty string for default contact type or id for others
-        }) })),
-    activeCampaignSync: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['activeCampaignSync']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    activeCampaignAddToLists: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['activeCampaignAddToLists']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    activeCampaignSync: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['activeCampaignSync']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    activeCampaignAddToLists: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['activeCampaignAddToLists']),
+        info: (0, exports.objectValidator)({
             listIds: exports.listOfStringsValidator,
-        }) })),
-    switchToRelatedContact: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['switchToRelatedContact']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    switchToRelatedContact: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['switchToRelatedContact']),
+        info: (0, exports.objectValidator)({
             type: exports.stringValidator100,
             otherTypes: exports.listOfStringsValidatorUniqueOptionalOrEmptyOkay,
-        }, {}) })),
-    pushFormsToPortal: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['pushFormsToPortal']), info: (0, exports.objectValidator)({
+        }, {}),
+    }),
+    pushFormsToPortal: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['pushFormsToPortal']),
+        info: (0, exports.objectValidator)({
             formIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
             formGroupIds: exports.listOfMongoIdStringValidatorOptionalOrEmptyOk,
-        }, { emptyOk: false }) })),
-    cancelFutureAppointments: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['cancelFutureAppointments']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    customerIOIdentify: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['customerIOIdentify']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    customerIOTrack: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['customerIOTrack']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    cancelFutureAppointments: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['cancelFutureAppointments']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    customerIOIdentify: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['customerIOIdentify']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    customerIOTrack: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['customerIOTrack']),
+        info: (0, exports.objectValidator)({
             event: exports.stringValidator,
             trackProperties: exports.listOfStringsValidatorOptionalOrEmptyOk,
-        }, { emptyOk: false }) })),
-    cancelCurrentEvent: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['cancelCurrentEvent']), info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }) })),
-    confirmCurrentEvent: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['confirmCurrentEvent']), info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }) })),
-    outboundCall: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['outboundCall']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    cancelCurrentEvent: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['cancelCurrentEvent']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }),
+    }),
+    confirmCurrentEvent: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['confirmCurrentEvent']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true, isOptional: true }),
+    }),
+    outboundCall: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['outboundCall']),
+        info: (0, exports.objectValidator)({
             treeId: exports.mongoIdStringRequired,
-        }, { emptyOk: false }) })),
-    assignCareTeam: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['assignCareTeam']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    assignCareTeam: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['assignCareTeam']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsWithQualifierValidator,
             limitToOneUser: exports.booleanValidatorOptional,
             setAsPrimary: exports.booleanValidatorOptional,
             restrictByState: exports.booleanValidatorOptional,
         }, { emptyOk: false }) // at least tags is required
-     })),
-    removeCareTeam: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['removeCareTeam']), info: (0, exports.objectValidator)({
+    }),
+    removeCareTeam: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['removeCareTeam']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsWithQualifierValidator,
         }, { emptyOk: false }) // at least tags is required
-     })),
-    callUser: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['callUser']), info: (0, exports.objectValidator)({
+    }),
+    callUser: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['callUser']),
+        info: (0, exports.objectValidator)({
             message: exports.stringValidator25000,
             routeBy: (0, exports.exactMatchValidator)(['Appointment Host', 'Match Users']),
             restrictToCareTeam: exports.booleanValidatorOptional,
             tags: exports.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay,
             limit: exports.numberValidatorOptional,
-        }, { emptyOk: false }) })),
-    stripeChargeCardOnFile: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['stripeChargeCardOnFile']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false })
+    }),
+    stripeChargeCardOnFile: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['stripeChargeCardOnFile']),
+        info: (0, exports.objectValidator)({
             stripeKey: exports.stringValidatorOptionalEmptyOkay,
             priceIds: exports.listOfStringsValidatorEmptyOk,
             productIds: exports.listOfStringsValidatorOptionalOrEmptyOk,
             subscriptionPriceId: exports.stringValidatorOptionalEmptyOkay,
         }, { emptyOk: false }) // at least tags is required
-     })),
-    stripeCancelSubscription: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['stripeCancelSubscription']), info: (0, exports.objectValidator)({
+    }),
+    stripeCancelSubscription: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['stripeCancelSubscription']),
+        info: (0, exports.objectValidator)({
             stripeKey: exports.stringValidatorOptionalEmptyOkay,
             metadataKey: exports.stringValidator100,
             metadataValue: exports.stringValidator100,
             cancelImmediately: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    chargebeeChargeCardOnFile: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['chargebeeChargeCardOnFile']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false })
+    }),
+    chargebeeChargeCardOnFile: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['chargebeeChargeCardOnFile']),
+        info: (0, exports.objectValidator)({
             chargebeeEnvironment: exports.stringValidator,
             chargeType: (0, exports.exactMatchValidator)(['One-Time', 'Subscription']),
             itemPriceId: exports.stringValidator,
             quantity: exports.numberValidatorMin1Max100Optional,
             couponIds: exports.listOfStringsValidatorOptionalOrEmptyOk,
-        }, { emptyOk: false }) })),
-    aiDecision: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['aiDecision']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false })
+    }),
+    aiDecision: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['aiDecision']),
+        info: (0, exports.objectValidator)({
             outcomes: exports.listOfStringsValidator,
-            prompt: exports.stringValidator5000OptionalEmptyOkay,
-            sources: (0, exports.listValidatorOptionalOrEmptyOk)(exports.AIDecisionSourceValidator),
+            prompt: exports.stringValidator5000OptionalEmptyOkay, // legacy, now optional
+            sources: (0, exports.listValidatorOptionalOrEmptyOk)(exports.AIDecisionSourceValidator), // legacy, now optional
             aiSummaryConfiguration: exports.aiSummaryConfigurationValidator, // new shared config (optional)
         }, { emptyOk: false }) // at least outcomes is required
-     })),
-    generateEnduserSummary: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['generateEnduserSummary']), info: (0, exports.objectValidator)({
+    }),
+    generateEnduserSummary: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['generateEnduserSummary']),
+        info: (0, exports.objectValidator)({
             aiSummaryConfiguration: exports.aiSummaryConfigurationValidator, // optional shared config
         }, { emptyOk: true }) // config is optional; an empty info is valid
-     })),
-    generateSuggestedReply: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['generateSuggestedReply']), info: (0, exports.objectValidator)({
+    }),
+    generateSuggestedReply: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['generateSuggestedReply']),
+        info: (0, exports.objectValidator)({
             aiSummaryConfiguration: exports.aiSummaryConfigurationValidator, // optional shared config
         }, { emptyOk: true }) // config is optional; an empty info is valid
-     })),
-    createNote: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['createNote']), info: (0, exports.objectValidator)({
+    }),
+    createNote: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['createNote']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator250,
             text: exports.stringValidator5000OptionalEmptyOkay,
             tags: exports.listOfStringsValidatorOptionalOrEmptyOk,
             hiddenFromTimeline: exports.booleanValidatorOptional,
             aiSummaryConfiguration: exports.aiSummaryConfigurationValidator, // when enabled, text is AI-generated
         }, { emptyOk: false }) // title is required
-     })),
-    startAIConversation: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['startAIConversation']), info: (0, exports.objectValidator)({
+    }),
+    startAIConversation: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['startAIConversation']),
+        info: (0, exports.objectValidator)({
             channel: (0, exports.exactMatchValidator)(['SMS']),
             senderId: exports.mongoIdStringRequired,
             fromNumber: exports.phoneValidatorOptional,
-            initialMessage: exports.SMSMessageValidator,
+            initialMessage: exports.SMSMessageValidator, // required, ≤1200 chars (SMS cap)
             prompt: exports.stringValidator5000,
             outcomes: (0, exports.listValidator)((0, exports.objectValidator)({
                 value: exports.stringValidator250,
@@ -3643,19 +3717,35 @@ exports.automationActionValidator = (0, exports.orValidator)({
             maxTurns: exports.numberValidatorOptional,
             maxCreditsPerCall: exports.numberValidatorOptional,
             inactivityTimeoutHours: exports.numberValidatorOptional,
-        }, { emptyOk: false }) })),
-    assignInboxItem: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['assignInboxItem']), info: (0, exports.objectValidator)({
+        }, { emptyOk: false }),
+    }),
+    assignInboxItem: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['assignInboxItem']),
+        info: (0, exports.objectValidator)({
             tags: exports.listOfStringsWithQualifierValidator,
             limit: exports.nonNegNumberValidator,
         }, { emptyOk: false }) // at least tags is required
-     })),
-    createScriptSureDraft: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['createScriptSureDraft']), info: (0, exports.objectValidator)({
+    }),
+    createScriptSureDraft: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['createScriptSureDraft']),
+        info: (0, exports.objectValidator)({
             prescriptionRouteId: exports.mongoIdStringOptional,
             matchMedicationTitle: exports.stringValidatorOptional,
             matchEnduserState: exports.booleanValidatorOptional,
-        }, { emptyOk: false }) })),
-    pushVITLPatient: (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(['pushVITLPatient']), info: (0, exports.objectValidator)({}, { emptyOk: true }) })),
-    "Puppeteer: Start Agent": (0, exports.objectValidator)(__assign(__assign({}, sharedAutomationActionValidators), { type: (0, exports.exactMatchValidator)(["Puppeteer: Start Agent"]), info: sendWebhookInfoValidator })),
+        }, { emptyOk: false }),
+    }),
+    pushVITLPatient: (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(['pushVITLPatient']),
+        info: (0, exports.objectValidator)({}, { emptyOk: true }),
+    }),
+    "Puppeteer: Start Agent": (0, exports.objectValidator)({
+        ...sharedAutomationActionValidators,
+        type: (0, exports.exactMatchValidator)(["Puppeteer: Start Agent"]),
+        info: sendWebhookInfoValidator,
+    }),
 });
 exports.journeyContextValidator = (0, exports.objectValidator)({
     calendarEventId: exports.mongoIdStringOptional,
@@ -3695,18 +3785,17 @@ exports.relatedRecordValidator = (0, exports.objectValidator)({
 exports.listOfRelatedRecordsValidator = (0, exports.listValidatorEmptyOk)(exports.relatedRecordValidator);
 exports.relatedRecordsValidatorOptional = (0, exports.listValidatorOptionalOrEmptyOk)(exports.relatedRecordValidator);
 exports.minimumShouldMatchValidatorOptional = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
+    validate: (o = {}) => {
         o.isNumber = true;
-        return (0, exports.build_validator)(function (value) {
-            var number = Number(value);
+        return (0, exports.build_validator)((value) => {
+            const number = Number(value);
             if (!Number.isInteger(number) || number < 0 || number > 100) {
-                throw new Error(o.errorMessage || "Expecting an integer from 0 to 100");
+                throw new Error(o.errorMessage || `Expecting an integer from 0 to 100`);
             }
             return number;
-        }, __assign(__assign({}, optionsWithDefaults(__assign({ isOptional: true }, o))), { listOf: false }));
+        }, { ...optionsWithDefaults({ isOptional: true, ...o }), listOf: false });
     },
-    getExample: function () { return 1; },
+    getExample: () => 1,
     getType: getTypeNumber,
 };
 exports.searchOptionsValidator = (0, exports.objectValidator)({
@@ -3737,35 +3826,36 @@ exports.userPreferencesValidator = exports.userPortalSettingsValidator;
 // this guard `[0]` stored `[]` and `['a', 0, 'b']` stored `['a', 'b']`.
 // (An empty-string element is still dropped by the same filter — `['a', '']` stores `['a']` — which
 // is what every other list validator in this file does and is harmless for a settings list.)
-var strictStringListValidator = function (elementValidator) { return ({
-    validate: (function (o) {
-        if (o === void 0) { o = {}; }
-        var escape = (0, exports.listValidatorOptionalOrEmptyOk)(elementValidator).validate(o);
-        return function (value) {
+const strictStringListValidator = (elementValidator) => ({
+    validate: ((o = {}) => {
+        const escape = (0, exports.listValidatorOptionalOrEmptyOk)(elementValidator).validate(o);
+        return (value) => {
             if (!Array.isArray(value))
                 throw new Error("Expecting a list of strings");
-            if (value.some(function (v) { return typeof v !== 'string'; }))
+            if (value.some(v => typeof v !== 'string'))
                 throw new Error("Expecting a list of strings");
             return escape(value);
         };
     }),
-    getExample: function () { return [elementValidator.getExample()]; },
-    getType: function () { return [elementValidator.getExample()]; },
-}); };
+    getExample: () => [elementValidator.getExample()],
+    getType: () => [elementValidator.getExample()],
+});
 // numberValidator coerces with Number(), so as the last branch of an orValidator it claims whatever
 // no earlier branch wanted and invents a value for it: `Number([1])` is 1, `Number(['x'.repeat(251)])`
 // is NaN but `Number(['0'.repeat(251)])` is 0. Requiring an actual number keeps the coercion from
 // rescuing a value that every other branch rejected. Numeric strings are unaffected: the string
 // branch runs first and stores them as strings.
-var strictNumberValidator = __assign(__assign({}, exports.numberValidator), { validate: (function (o) {
-        if (o === void 0) { o = {}; }
-        var escape = exports.numberValidator.validate(o);
-        return function (value) {
+const strictNumberValidator = {
+    ...exports.numberValidator,
+    validate: ((o = {}) => {
+        const escape = exports.numberValidator.validate(o);
+        return (value) => {
             if (typeof value !== 'number')
                 throw new Error("Expecting a number");
             return escape(value);
         };
-    }) });
+    }),
+};
 // FormField.settings: open, string-keyed bag of per-field settings. Key-generic by design — no
 // per-key rules — so a form frontend can add keys without a schema release. Same shape as
 // userPortalSettingsValidator, widened to numbers and string lists.
@@ -3796,7 +3886,7 @@ exports.formFieldSettingsValidator = (0, exports.indexableValidator)(exports.str
     number: strictNumberValidator,
 }, { isOptional: true }));
 exports.FHIRObservationCategoryValidator = (0, exports.exactMatchValidator)(['vital-signs', 'laboratory']);
-var _FHIR_OBSERVATION_STATUS_CODES = {
+const _FHIR_OBSERVATION_STATUS_CODES = {
     "entered-in-error": '',
     amended: '',
     cancelled: '',
@@ -3891,9 +3981,9 @@ exports.customPoliciesValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0
     url: exports.stringValidator1000,
 }));
 exports.organizationThemeValidator = (0, exports.objectValidator)({
-    logoURL: exports.stringValidatorOptional,
-    themeColor: exports.stringValidatorOptional,
-    themeColorSecondary: exports.stringValidatorOptional,
+    logoURL: exports.stringValidatorOptional, // these don't really need to be optional
+    themeColor: exports.stringValidatorOptional, // these don't really need to be optional
+    themeColorSecondary: exports.stringValidatorOptional, // these don't really need to be optional
     name: exports.stringValidator250,
     subdomain: exports.stringValidator250,
     businessId: exports.mongoIdStringRequired,
@@ -3912,14 +4002,14 @@ exports.organizationThemeValidator = (0, exports.objectValidator)({
     disablePublicRegistration: exports.booleanValidatorOptional,
     disablePhoneLogin: exports.booleanValidatorOptional,
 });
-var _MANAGED_CONTENT_RECORD_TYPES = {
+const _MANAGED_CONTENT_RECORD_TYPES = {
     Article: '',
     PDF: '',
     Video: '',
 };
 exports.MANAGED_CONTENT_RECORD_TYPES = Object.keys(_MANAGED_CONTENT_RECORD_TYPES);
 exports.managedContentRecordTypeValidator = (0, exports.exactMatchValidator)(exports.MANAGED_CONTENT_RECORD_TYPES);
-var _MANAGED_CONTENT_RECORD_ASSIGNMENT_TYPES = {
+const _MANAGED_CONTENT_RECORD_ASSIGNMENT_TYPES = {
     'All': '',
     'By Tags': '',
     Manual: '',
@@ -3930,24 +4020,25 @@ exports.managedContentRecordAssignmentTypeValidator = (0, exports.exactMatchVali
 exports.passwordValidator = {
     getExample: getExampleString,
     getType: getTypeString,
-    validate: (function (o) { return (0, exports.build_validator)(function (password) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+    validate: ((o) => (0, exports.build_validator)((password) => {
+        var _a, _b, _c, _d;
+        var _e, _f, _g, _h;
         if (typeof password !== 'string') {
             throw new Error("Password must be a string");
         }
         if (password.length < 8) {
             throw new Error("Password must be at least 8 characters long");
         }
-        if (((_b = (_a = password.match(/[a-z]/g)) === null || _a === void 0 ? void 0 : _a.length) !== null && _b !== void 0 ? _b : 0) < 1 // 1 lowercase
-            || (((_d = (_c = password.match(/[A-Z]/g)) === null || _c === void 0 ? void 0 : _c.length) !== null && _d !== void 0 ? _d : 0) < 1 // 1 uppercase
-                && ((_f = (_e = password.match(/[0-9]/g)) === null || _e === void 0 ? void 0 : _e.length) !== null && _f !== void 0 ? _f : 0) < 1 // 1 number
-                && ((_h = (_g = password.match(/[^a-zA-Z0-9]/g)) === null || _g === void 0 ? void 0 : _g.length) !== null && _h !== void 0 ? _h : 0) < 1 // 1 special character
+        if (((_e = (_a = password.match(/[a-z]/g)) === null || _a === void 0 ? void 0 : _a.length) !== null && _e !== void 0 ? _e : 0) < 1 // 1 lowercase
+            || (((_f = (_b = password.match(/[A-Z]/g)) === null || _b === void 0 ? void 0 : _b.length) !== null && _f !== void 0 ? _f : 0) < 1 // 1 uppercase
+                && ((_g = (_c = password.match(/[0-9]/g)) === null || _c === void 0 ? void 0 : _c.length) !== null && _g !== void 0 ? _g : 0) < 1 // 1 number
+                && ((_h = (_d = password.match(/[^a-zA-Z0-9]/g)) === null || _d === void 0 ? void 0 : _d.length) !== null && _h !== void 0 ? _h : 0) < 1 // 1 special character
             )) {
             console.error('bad password regex');
             throw new Error('Password must included 1 uppercase letter, 1 number, or 1 symbol');
         }
         return password;
-    }, __assign(__assign({}, o), { listOf: false, emptyStringOk: false })); }),
+    }, { ...o, listOf: false, emptyStringOk: false, })),
 };
 exports.flowchartUIValidator = (0, exports.objectValidator)({
     x: exports.numberValidator,
@@ -3966,7 +4057,7 @@ exports.integrationAuthenticationsValidator = (0, exports.objectValidator)({
         email: exports.emailValidatorOptional,
     }),
 });
-var _TABLE_INPUT_TYPES = {
+const _TABLE_INPUT_TYPES = {
     Date: '',
     Text: '',
     Select: '',
@@ -4140,7 +4231,7 @@ exports.blockStyleValidator = (0, exports.objectValidator)({
     borderWidth: exports.numberValidatorOptional,
     textColor: exports.stringValidatorOptional,
 }, { isOptional: true, emptyOk: true });
-var blockUnionValidator = (0, exports.orValidator)({
+const blockUnionValidator = (0, exports.orValidator)({
     h1: (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['h1']),
         info: (0, exports.objectValidator)({
@@ -4230,21 +4321,24 @@ var blockUnionValidator = (0, exports.orValidator)({
     }),
 });
 // Block types whose `info.link` is the address of an embedded frame or document
-var HTTPS_LINK_BLOCK_TYPES = ['image', 'pdf', 'youtube', 'iframe'];
+const HTTPS_LINK_BLOCK_TYPES = ['image', 'pdf', 'youtube', 'iframe'];
 // blockUnionValidator tries each block shape and reports only a generic mismatch, so the link rule is
 // checked first here, where its own message can reach the caller.
-exports.blockValidator = __assign(__assign({}, blockUnionValidator), { validate: (function (o) {
-        var validate_block = blockUnionValidator.validate(o);
-        return function (value) {
-            var block = value;
+exports.blockValidator = {
+    ...blockUnionValidator,
+    validate: ((o) => {
+        const validate_block = blockUnionValidator.validate(o);
+        return (value) => {
+            const block = value;
             if ((0, utilities_2.is_object)(block) && HTTPS_LINK_BLOCK_TYPES.includes(block.type)
                 && (0, utilities_2.is_object)(block.info) && typeof block.info.link === 'string') {
                 exports.httpsEmbedLinkValidatorEmptyOkay.validate()(block.info.link);
             }
             return validate_block(value);
         };
-    }) });
-var _BLOCK_TYPES = {
+    }),
+};
+const _BLOCK_TYPES = {
     h1: '',
     h2: '',
     html: '',
@@ -4257,10 +4351,10 @@ var _BLOCK_TYPES = {
 };
 exports.BLOCK_TYPES = Object.keys(_BLOCK_TYPES);
 exports.blockTypeValidator = (0, exports.exactMatchValidator)(exports.BLOCK_TYPES);
-var is_block_type = function (type) { return exports.BLOCK_TYPES.includes(type); };
+const is_block_type = (type) => exports.BLOCK_TYPES.includes(type);
 exports.is_block_type = is_block_type;
 exports.blocksValidator = (0, exports.listValidatorEmptyOk)(exports.blockValidator);
-var _DATABASE_RECORD_FIELD_TYPES = {
+const _DATABASE_RECORD_FIELD_TYPES = {
     Text: '',
     "Text Long": '',
     "Text List": '',
@@ -4275,7 +4369,7 @@ var _DATABASE_RECORD_FIELD_TYPES = {
 };
 exports.DATABASE_RECORD_FIELD_TYPES = Object.keys(_DATABASE_RECORD_FIELD_TYPES);
 exports.databaseRecordFieldTypeValidator = (0, exports.exactMatchValidator)(exports.DATABASE_RECORD_FIELD_TYPES);
-var is_database_record_field_type = function (type) { return exports.DATABASE_RECORD_FIELD_TYPES.includes(type); };
+const is_database_record_field_type = (type) => exports.DATABASE_RECORD_FIELD_TYPES.includes(type);
 exports.is_database_record_field_type = is_database_record_field_type;
 exports.databaseFieldValidator = (0, exports.orValidator)({
     Text: (0, exports.objectValidator)({
@@ -4478,7 +4572,7 @@ exports.organizationAccessValidator = (0, exports.objectValidator)({
     read: exports.booleanValidatorOptional,
     delete: exports.booleanValidatorOptional,
 });
-var _PORTAL_PAGES = {
+const _PORTAL_PAGES = {
     "Care Plan": true,
     "Appointment Booking": true,
     Documents: true,
@@ -4492,7 +4586,7 @@ var _PORTAL_PAGES = {
 };
 exports.PORTAL_PAGES = Object.keys(_PORTAL_PAGES);
 exports.portalPageValidator = (0, exports.exactMatchValidator)(exports.PORTAL_PAGES);
-var _FORM_TYPES = {
+const _FORM_TYPES = {
     note: true,
     enduserFacing: true,
 };
@@ -4563,7 +4657,7 @@ exports.portalBlockValidator = (0, exports.orValidator)({
     }),
 });
 exports.portalBlocksValidator = (0, exports.listValidatorEmptyOk)(exports.portalBlockValidator);
-var _PORTAL_BLOCK_TYPES = {
+const _PORTAL_BLOCK_TYPES = {
     carePlan: '',
     careTeam: '',
     education: '',
@@ -4607,17 +4701,14 @@ exports.baseAvailabilityBlockValidator = (0, exports.objectValidator)({
     priority: exports.numberValidatorOptional,
 });
 exports.baseAvailabilityBlocksValidator = (0, exports.listValidatorEmptyOk)(exports.baseAvailabilityBlockValidator);
-var monthlyOccurrenceValidator = {
-    validate: function (o) {
-        if (o === void 0) { o = {}; }
-        return (0, exports.build_validator)(function (value) {
-            if (![1, 2, 3, 4, 5].includes(value)) {
-                throw new Error("Value must be one of 1, 2, 3, 4, 5");
-            }
-            return value;
-        }, __assign(__assign({}, o), { listOf: false }));
-    },
-    getExample: function () { return 1; },
+const monthlyOccurrenceValidator = {
+    validate: (o = {}) => (0, exports.build_validator)((value) => {
+        if (![1, 2, 3, 4, 5].includes(value)) {
+            throw new Error(`Value must be one of 1, 2, 3, 4, 5`);
+        }
+        return value;
+    }, { ...o, listOf: false }),
+    getExample: () => 1,
     getType: getTypeString,
 };
 exports.monthlyRestrictionValidator = (0, exports.objectValidator)({
@@ -4650,9 +4741,12 @@ exports.calendarEventLimitsValidator = (0, exports.listValidatorEmptyOk)(exports
 exports.timezoneValidator = (0, exports.exactMatchValidator)(Object.keys(types_models_1.TIMEZONE_MAP));
 exports.timezoneValidatorOptional = (0, exports.exactMatchValidator)(Object.keys(types_models_1.TIMEZONE_MAP), { isOptional: true });
 exports.accessValidator = (0, exports.exactMatchValidator)([
-    constants_1.ALL_ACCESS, constants_1.DEFAULT_ACCESS, constants_1.ASSIGNED_ACCESS, constants_1.NO_ACCESS,
+    constants_1.ALL_ACCESS,
+    constants_1.DEFAULT_ACCESS,
+    constants_1.ASSIGNED_ACCESS,
+    constants_1.NO_ACCESS,
 ]);
-var _CUSTOM_ENDUSER_FIELD_TYPES = {
+const _CUSTOM_ENDUSER_FIELD_TYPES = {
     "Select": true,
     "Multiple Select": true,
     "Text": true,
@@ -4667,7 +4761,7 @@ var _CUSTOM_ENDUSER_FIELD_TYPES = {
 };
 exports.CUSTOM_ENDUSER_FIELD_TYPES = Object.keys(_CUSTOM_ENDUSER_FIELD_TYPES);
 exports.customEnduserFieldTypeValidator = (0, exports.exactMatchValidator)(exports.CUSTOM_ENDUSER_FIELD_TYPES);
-var _AVAILABILITY_BLOCK_ENTITIES = {
+const _AVAILABILITY_BLOCK_ENTITIES = {
     organization: true,
     user: true,
 };
@@ -4810,6 +4904,7 @@ exports.organizationSettingsValidator = (0, exports.objectValidator)({
         disableMultipleChatRooms: exports.booleanValidatorOptional,
         disableCalendarEventAutoAssignment: exports.booleanValidatorOptional,
         disableAdhocFields: exports.booleanValidatorOptional,
+        disableAdhocTags: exports.booleanValidatorOptional,
         autoReplyEnabled: exports.booleanValidatorOptional,
         recordCalls: exports.booleanValidatorOptional,
         transcribeCalls: exports.booleanValidatorOptional,
@@ -4967,7 +5062,7 @@ exports.vitalConfigurationRangeValidator = (0, exports.objectValidator)({
     autoReviewConditions: exports.optionalAnyObjectValidator,
 });
 exports.vitalConfigurationRangesValidator = (0, exports.listValidator)(exports.vitalConfigurationRangeValidator);
-var _AUTOMATION_TRIGGER_EVENT_TYPES = {
+const _AUTOMATION_TRIGGER_EVENT_TYPES = {
     "Form Submitted": true,
     "Form Unsubmitted": true,
     "Form Started": true,
@@ -5022,7 +5117,7 @@ exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES = [
     'Form Unsubmitted'
 ];
 // Active event types for UI when creating new triggers
-exports.ACTIVE_AUTOMATION_TRIGGER_EVENT_TYPES = exports.AUTOMATION_TRIGGER_EVENT_TYPES.filter(function (t) { return !exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES.includes(t); });
+exports.ACTIVE_AUTOMATION_TRIGGER_EVENT_TYPES = exports.AUTOMATION_TRIGGER_EVENT_TYPES.filter(t => !exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES.includes(t));
 exports.automationTriggerEventValidator = (0, exports.orValidator)({
     "Form Submitted": (0, exports.objectValidator)({
         type: (0, exports.exactMatchValidator)(['Form Submitted']),
@@ -5244,6 +5339,7 @@ exports.automationTriggerEventValidator = (0, exports.orValidator)({
             units: exports.listOfStringsValidatorEmptyOk,
             comparison: exports.vitalComparisonValidator,
             periodInMS: exports.numberValidator,
+            programs: exports.listOfStringsValidatorOptionalOrEmptyOk,
         }),
         conditions: exports.optionalEmptyObjectValidator,
     }),
@@ -5412,7 +5508,7 @@ exports.automationTriggerEventValidator = (0, exports.orValidator)({
         conditions: exports.optionalEmptyObjectValidator,
     }),
 });
-var _AUTOMATION_TRIGGER_ACTION_TYPES = {
+const _AUTOMATION_TRIGGER_ACTION_TYPES = {
     "Add To Journey": true,
     "Remove From Journey": true,
     "Move To Step": true,
@@ -5609,13 +5705,13 @@ exports.automationTriggerActionValidator = (0, exports.orValidator)({
         info: exports.optionalEmptyObjectValidator,
     }),
 });
-var _AUTOMATION_TRIGGER_STATUSES = {
+const _AUTOMATION_TRIGGER_STATUSES = {
     Active: true,
     Inactive: true,
 };
 exports.AUTOMATION_TRIGGER_STATUSES = Object.keys(_AUTOMATION_TRIGGER_STATUSES);
 exports.automatioNTriggerStatusValidator = (0, exports.exactMatchValidator)(exports.AUTOMATION_TRIGGER_STATUSES);
-var _EMBEDDING_TYPES = {
+const _EMBEDDING_TYPES = {
     "text-embedding-ada-002": true,
 };
 exports.EMBEDDING_TYPES = Object.keys(_EMBEDDING_TYPES);
@@ -5644,7 +5740,7 @@ exports.billingCodeValidatorOptional = (0, exports.objectValidator)({
     code: exports.numberValidatorOptional,
     label: exports.stringValidatorOptional,
 }, { emptyOk: true, isOptional: true });
-var superbillLineItemValidator = (0, exports.objectValidator)({
+const superbillLineItemValidator = (0, exports.objectValidator)({
     billingCode: exports.billingCodeValidator,
     quantity: exports.numberValidator,
     cost: (0, exports.objectValidator)({
@@ -5655,7 +5751,7 @@ var superbillLineItemValidator = (0, exports.objectValidator)({
     diagnosisCodes: exports.listOfStringsValidatorOptionalOrEmptyOk,
 });
 exports.superbillLineItemsValidator = (0, exports.listValidator)(superbillLineItemValidator);
-var ticketSnoozeValidator = (0, exports.objectValidator)({
+const ticketSnoozeValidator = (0, exports.objectValidator)({
     at: exports.dateValidator,
     until: exports.dateValidator,
     reason: exports.stringValidatorOptional,
@@ -5862,7 +5958,7 @@ exports.organizationLimitsValidator = (0, exports.objectValidator)({
     ai_documents: exports.numberValidatorOptional,
     ai_document_versions: exports.numberValidatorOptional,
 }, { emptyOk: true });
-var _LOGIN_FLOW_RESULTS = {
+const _LOGIN_FLOW_RESULTS = {
     // "continue-set-password": true, // something we may turn on later / as requested
     "continue-with-password": true,
     "sent-email": true,
@@ -5875,12 +5971,12 @@ exports.appointmentTermsValidator = (0, exports.listValidatorEmptyOk)((0, export
     link: exports.stringValidator5000,
     title: exports.stringValidator1000,
 }));
-var _CURRENCIES = {
+const _CURRENCIES = {
     USD: '',
 };
 exports.CURRENCIES = Object.keys(_CURRENCIES);
 exports.currencyValidator = (0, exports.exactMatchValidator)(exports.CURRENCIES);
-var _PAYMENT_PROCESSORS = {
+const _PAYMENT_PROCESSORS = {
     Stripe: '',
     Square: '',
 };
@@ -5926,7 +6022,7 @@ exports.integrationTitleValidator = (0, exports.exactMatchValidator)([
     constants_1.DEVELOP_HEALTH_TITLE,
     constants_1.BRIDGE_TITLE,
 ]);
-var _VIDEO_INTEGRATION_TYPES = {
+const _VIDEO_INTEGRATION_TYPES = {
     Zoom: '',
     Twilio: '',
     "No Integration": '',
@@ -5951,7 +6047,7 @@ exports.formScoringValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, e
     fieldId: exports.mongoIdStringRequired,
     response: exports.stringValidatorOptional,
     score: (0, exports.orValidator)({
-        responseValue: exports.stringValidator,
+        responseValue: exports.stringValidator, // use the numerical response as the score
         number: exports.numberValidator, // use the pre-defined number as the score for this response
     }, { isNumber: true }) // set to allow 0
 }));
@@ -5967,7 +6063,7 @@ exports.formScoringValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, e
 //   if (typeof v !== 'object') throw new Error('Expecting an object')
 //   return v
 // }, { ...o, listOf: false })
-var enduserFieldsAnalyticsValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
+const enduserFieldsAnalyticsValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
     key: exports.stringValidator1000,
     value: exports.stringValidator5000EmptyOkay,
     range: exports.dateRangeOptionalValidator,
@@ -6473,12 +6569,12 @@ exports.analyticsQueryValidator = (0, exports.orValidator)({
     }),
 });
 exports.analyticsQueriesValidatorOptional = (0, exports.listValidatorOptionalOrEmptyOk)(exports.analyticsQueryValidator);
-var _ANALYTICS_FRAME_TYPES = {
+const _ANALYTICS_FRAME_TYPES = {
     Percentage: '',
 };
 exports.ANALYTICS_FRAME_TYPES = Object.keys(_ANALYTICS_FRAME_TYPES);
 exports.analyticsFrameTypeValidator = (0, exports.exactMatchValidator)(exports.ANALYTICS_FRAME_TYPES);
-var _ANALYTICS_QUERY_TYPES = {
+const _ANALYTICS_QUERY_TYPES = {
     Endusers: true,
     "Calendar Events": true,
     "Form Responses": true,
@@ -6498,7 +6594,7 @@ var _ANALYTICS_QUERY_TYPES = {
 };
 exports.ANALYTICS_QUERY_TYPES = Object.keys(_ANALYTICS_QUERY_TYPES);
 exports.analyticsQueryTypeValidator = (0, exports.exactMatchValidator)(exports.ANALYTICS_QUERY_TYPES);
-var _USER_CALL_ROUTING_BEHAVIORS = {
+const _USER_CALL_ROUTING_BEHAVIORS = {
     "": '',
     All: '',
     Assigned: '',
@@ -6542,7 +6638,7 @@ exports.portalSchemaRestrictionsValidator = (0, exports.objectValidator)({
     disableEditTheming: exports.booleanValidatorOptional,
     disableEditSnippets: exports.booleanValidatorOptional,
 }, { emptyOk: true });
-var externalChatGPTMessageValidator = (0, exports.objectValidator)({
+const externalChatGPTMessageValidator = (0, exports.objectValidator)({
     role: (0, exports.exactMatchValidator)(['assistant', 'user']),
     content: exports.stringValidator5000,
 });
@@ -6552,54 +6648,102 @@ exports.sharedEnduserProfileViewBlockFields = {
     maxHeight: exports.numberValidatorOptional,
 };
 exports.enduserProfileViewBlockValidator = (0, exports.orValidator)({
-    "Field Group": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Field Group']), info: (0, exports.objectValidator)({
+    "Field Group": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Field Group']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
             fields: exports.listOfStringsValidator,
             displayFields: (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
                 field: exports.stringValidator,
                 display: exports.stringValidator,
             }))
-        }) })),
-    "Form Responses": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Form Responses']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Form Responses": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Form Responses']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
             formId: exports.mongoIdStringOptional,
             fieldIds: exports.listOfMongoIdStringValidatorEmptyOk,
             showAllForms: exports.booleanValidatorOptional,
             expandable: exports.booleanValidatorOptional,
-        }) })),
-    "Zus Encounters": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Zus Encounters']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Zus Encounters": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Zus Encounters']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Files": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Files']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Files": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Files']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Tickets": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Tickets']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Tickets": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Tickets']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Events": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Events']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Events": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Events']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Labs": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Labs']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Labs": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Labs']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Medications": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Medications']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Medications": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Medications']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Diagnoses": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Diagnoses']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Diagnoses": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Diagnoses']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "Timeline": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Timeline']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Timeline": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Timeline']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
             filterTo: exports.listOfStringsValidatorOptionalOrEmptyOk,
-        }) })),
-    "Shared Content": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['Shared Content']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "Shared Content": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['Shared Content']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
-        }) })),
-    "iFrame": (0, exports.objectValidator)(__assign(__assign({}, exports.sharedEnduserProfileViewBlockFields), { type: (0, exports.exactMatchValidator)(['iFrame']), info: (0, exports.objectValidator)({
+        }),
+    }),
+    "iFrame": (0, exports.objectValidator)({
+        ...exports.sharedEnduserProfileViewBlockFields,
+        type: (0, exports.exactMatchValidator)(['iFrame']),
+        info: (0, exports.objectValidator)({
             title: exports.stringValidator100,
             url: exports.stringValidator5000,
             height: exports.positiveNumberValidator,
-        }) })),
+        }),
+    }),
 });
 exports.enduserProfileViewBlocksValidator = (0, exports.listValidator)(exports.enduserProfileViewBlockValidator);
 exports.customDashboardBlockValidator = (0, exports.objectValidator)({
@@ -6611,7 +6755,7 @@ exports.customDashboardBlockValidator = (0, exports.objectValidator)({
     style: exports.objectAnyFieldsAnyValuesValidator,
 }, { emptyOk: true });
 exports.customDashboardBlocksValidator = (0, exports.listValidatorEmptyOk)(exports.customDashboardBlockValidator);
-var insuranceValidator = (0, exports.objectValidator)({
+const insuranceValidator = (0, exports.objectValidator)({
     name: exports.stringValidator100,
 });
 exports.insurancesValidator = (0, exports.listValidator)(insuranceValidator);
@@ -6768,7 +6912,7 @@ exports.phoneTreeActionValidator = (0, exports.orValidator)({
             sipPassword: exports.stringValidatorOptional,
             playback: exports.phonePlaybackValidatorOptional,
         }, {
-            inputModifier: function (o) {
+            inputModifier: (o) => {
                 if (!(o === null || o === void 0 ? void 0 : o.to) && !(o === null || o === void 0 ? void 0 : o.sipUrl)) {
                     throw new Error('Forward Call requires either a phone number (to) or a SIP URL (sipUrl)');
                 }
@@ -6854,16 +6998,16 @@ exports.phoneTreeNodeValidator = (0, exports.objectValidator)({
     flowchartUI: exports.flowchartUIValidator,
 });
 exports.phoneTreeNodesValidator = (0, exports.listValidatorEmptyOk)(exports.phoneTreeNodeValidator);
-var _PHONE_TREE_ENDUSER_CONDITIONS = {
+const _PHONE_TREE_ENDUSER_CONDITIONS = {
     All: '',
     Unassigned: '',
 };
 exports.PHONE_TREE_ENDUSER_CONDITIONS = Object.keys(_PHONE_TREE_ENDUSER_CONDITIONS);
 exports.phoneTreeEnduserConditionValidator = (0, exports.exactMatchValidator)(exports.PHONE_TREE_ENDUSER_CONDITIONS);
 exports.formCustomizationValidator = (0, exports.objectValidator)({
-    publicFormHTMLDescription: exports.stringValidator5000OptionalEmptyOkay,
-    publicFormSubmitHTMLDescription: exports.stringValidator5000OptionalEmptyOkay,
-    publicLabelPrefix: exports.stringValidator5000OptionalEmptyOkay,
+    publicFormHTMLDescription: exports.stringValidator5000OptionalEmptyOkay, // all strings should be optional or empty ok!
+    publicFormSubmitHTMLDescription: exports.stringValidator5000OptionalEmptyOkay, // all strings should be optional or empty ok!
+    publicLabelPrefix: exports.stringValidator5000OptionalEmptyOkay, // all strings should be optional or empty ok!
     hideProgressBar: exports.booleanValidatorOptional,
     hideLogo: exports.booleanValidatorOptional,
     showRestartAtEnd: exports.booleanValidatorOptional,
@@ -6880,8 +7024,8 @@ exports.formCustomizationValidator = (0, exports.objectValidator)({
     publicGenderLabel: exports.stringValidatorOptionalEmptyOkay,
     publicPhoneLabel: exports.stringValidatorOptionalEmptyOkay,
     publicStateLabel: exports.stringValidatorOptionalEmptyOkay,
-    primaryColor: exports.stringValidatorOptionalEmptyOkay,
-    secondaryColor: exports.stringValidatorOptionalEmptyOkay,
+    primaryColor: exports.stringValidatorOptionalEmptyOkay, // Custom primary/accent color
+    secondaryColor: exports.stringValidatorOptionalEmptyOkay, // Custom secondary color
     showLogoOnIntakePage: exports.booleanValidatorOptional,
     logoAlignment: (0, exports.exactMatchValidatorOptional)(['left', 'center', 'right']),
 });
@@ -6953,9 +7097,8 @@ exports.phoneCallsReportQueriesValidator = (0, exports.objectAnyFieldsValidator)
 }));
 /** @deprecated Use is_valid_mm_dd_yyyy instead — it validates days-in-month and leap years */
 // duped in react components, forms, hooks
-var isDateString = function (_s) {
-    if (_s === void 0) { _s = ''; }
-    var s = _s.trim();
+const isDateString = (_s = '') => {
+    const s = _s.trim();
     if (!/^\d{2}-\d{2}-\d{4}$/.test(s)) {
         return false;
     }
@@ -6967,18 +7110,17 @@ var isDateString = function (_s) {
     return true;
 };
 exports.isDateString = isDateString;
-var is_valid_mm_dd_yyyy = function (_s) {
-    if (_s === void 0) { _s = ''; }
-    var s = _s.trim();
+const is_valid_mm_dd_yyyy = (_s = '') => {
+    const s = _s.trim();
     if (!/^\d{2}-\d{2}-\d{4}$/.test(s)) {
         return false;
     }
-    var _a = s.split('-').map(function (v) { return parseInt(v); }), mm = _a[0], dd = _a[1], yyyy = _a[2];
+    const [mm, dd, yyyy] = s.split('-').map(v => parseInt(v));
     if (mm === 0 || mm > 12)
         return false;
     if (dd === 0 || dd > 31)
         return false;
-    var daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     if (mm === 2 && (yyyy % 4 === 0 && (yyyy % 100 !== 0 || yyyy % 400 === 0))) {
         daysInMonth[1] = 29;
     }
@@ -7005,13 +7147,13 @@ exports.groupMMSUserStateValidator = (0, exports.objectValidator)({
     markedUnread: exports.booleanValidatorOptional,
 });
 exports.groupMMSUserStatesValidator = (0, exports.listValidatorOptionalOrEmptyOk)(exports.groupMMSUserStateValidator);
-var sortingFieldValidator = (0, exports.objectValidator)({
+const sortingFieldValidator = (0, exports.objectValidator)({
     ascending: exports.booleanValidator,
     field: exports.stringValidator1000,
     type: (0, exports.exactMatchValidator)(['date', 'number', 'string'])
 });
 exports.sortingFieldsValidator = (0, exports.listValidatorEmptyOk)(sortingFieldValidator);
-var _DIAGNOSIS_TYPES = {
+const _DIAGNOSIS_TYPES = {
     ABF: '',
     ABJ: '',
     ABK: '',
@@ -7037,7 +7179,7 @@ exports.diagnosisValidator = (0, exports.objectValidator)({
     modifiers: exports.listOfStringsValidatorOptionalOrEmptyOk,
 });
 exports.diagnosesValidator = (0, exports.listValidator)(exports.diagnosisValidator);
-var enduserProfileWebhookValidator = (0, exports.objectValidator)({
+const enduserProfileWebhookValidator = (0, exports.objectValidator)({
     label: exports.stringValidator,
     url: exports.stringValidator,
     method: (0, exports.exactMatchValidator)(['Link', 'POST'], { isOptional: true })

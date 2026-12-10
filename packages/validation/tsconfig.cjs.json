@@ -11,6 +11,11 @@
     { "path": "../types-client/tsconfig.cjs.json" },
     { "path": "../types-utilities/tsconfig.cjs.json" },
     { "path": "../types-models/tsconfig.cjs.json" },
-    { "path": "../utilities/tsconfig.cjs.json" }
+    { "path": "../utilities/tsconfig.cjs.json" },
+    { "path": "../constants" },
+    { "path": "../types-client" },
+    { "path": "../types-utilities" },
+    { "path": "../types-models" },
+    { "path": "../utilities" }
   ]
 }

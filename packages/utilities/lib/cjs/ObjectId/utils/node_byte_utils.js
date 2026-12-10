@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.nodeJsByteUtils = exports.nodejsMathRandomBytes = void 0;
-var error_1 = require("../error");
+exports.nodeJsByteUtils = void 0;
+exports.nodejsMathRandomBytes = nodejsMathRandomBytes;
+const error_1 = require("../error");
 /** @internal */
 function nodejsMathRandomBytes(byteLength) {
-    return exports.nodeJsByteUtils.fromNumberArray(Array.from({ length: byteLength }, function () { return Math.floor(Math.random() * 256); }));
+    return exports.nodeJsByteUtils.fromNumberArray(Array.from({ length: byteLength }, () => Math.floor(Math.random() * 256)));
 }
-exports.nodejsMathRandomBytes = nodejsMathRandomBytes;
 /**
  * @internal
  * WARNING: REQUIRE WILL BE REWRITTEN
@@ -22,7 +22,7 @@ exports.nodejsMathRandomBytes = nodejsMathRandomBytes;
  * and replace `require` with `await import` and the IIFE line (`nodejsRandomBytes = (() => { ... })()`) with `nodejsRandomBytes = await (async () => { ... })()`
  * when generating an es module bundle.
  */
-var nodejsRandomBytes = (function () {
+const nodejsRandomBytes = (() => {
     try {
         return require('crypto').randomBytes;
     }
@@ -32,7 +32,7 @@ var nodejsRandomBytes = (function () {
 })();
 /** @internal */
 exports.nodeJsByteUtils = {
-    toLocalBufferType: function (potentialBuffer) {
+    toLocalBufferType(potentialBuffer) {
         var _a;
         if (Buffer.isBuffer(potentialBuffer)) {
             return potentialBuffer;
@@ -40,54 +40,54 @@ exports.nodeJsByteUtils = {
         if (ArrayBuffer.isView(potentialBuffer)) {
             return Buffer.from(potentialBuffer.buffer, potentialBuffer.byteOffset, potentialBuffer.byteLength);
         }
-        var stringTag = (_a = potentialBuffer === null || potentialBuffer === void 0 ? void 0 : potentialBuffer[Symbol.toStringTag]) !== null && _a !== void 0 ? _a : Object.prototype.toString.call(potentialBuffer);
+        const stringTag = (_a = potentialBuffer === null || potentialBuffer === void 0 ? void 0 : potentialBuffer[Symbol.toStringTag]) !== null && _a !== void 0 ? _a : Object.prototype.toString.call(potentialBuffer);
         if (stringTag === 'ArrayBuffer' ||
             stringTag === 'SharedArrayBuffer' ||
             stringTag === '[object ArrayBuffer]' ||
             stringTag === '[object SharedArrayBuffer]') {
             return Buffer.from(potentialBuffer);
         }
-        throw new error_1.BSONError("Cannot create Buffer from ".concat(String(potentialBuffer)));
+        throw new error_1.BSONError(`Cannot create Buffer from ${String(potentialBuffer)}`);
     },
-    allocate: function (size) {
+    allocate(size) {
         return Buffer.alloc(size);
     },
-    equals: function (a, b) {
+    equals(a, b) {
         return exports.nodeJsByteUtils.toLocalBufferType(a).equals(b);
     },
-    fromNumberArray: function (array) {
+    fromNumberArray(array) {
         return Buffer.from(array);
     },
-    fromBase64: function (base64) {
+    fromBase64(base64) {
         return Buffer.from(base64, 'base64');
     },
-    toBase64: function (buffer) {
+    toBase64(buffer) {
         return exports.nodeJsByteUtils.toLocalBufferType(buffer).toString('base64');
     },
     /** **Legacy** binary strings are an outdated method of data transfer. Do not add public API support for interpreting this format */
-    fromISO88591: function (codePoints) {
+    fromISO88591(codePoints) {
         return Buffer.from(codePoints, 'binary');
     },
     /** **Legacy** binary strings are an outdated method of data transfer. Do not add public API support for interpreting this format */
-    toISO88591: function (buffer) {
+    toISO88591(buffer) {
         return exports.nodeJsByteUtils.toLocalBufferType(buffer).toString('binary');
     },
-    fromHex: function (hex) {
+    fromHex(hex) {
         return Buffer.from(hex, 'hex');
     },
-    toHex: function (buffer) {
+    toHex(buffer) {
         return exports.nodeJsByteUtils.toLocalBufferType(buffer).toString('hex');
     },
-    fromUTF8: function (text) {
+    fromUTF8(text) {
         return Buffer.from(text, 'utf8');
     },
-    toUTF8: function (buffer, start, end) {
+    toUTF8(buffer, start, end) {
         return exports.nodeJsByteUtils.toLocalBufferType(buffer).toString('utf8', start, end);
     },
-    utf8ByteLength: function (input) {
+    utf8ByteLength(input) {
         return Buffer.byteLength(input, 'utf8');
     },
-    encodeUTF8Into: function (buffer, source, byteOffset) {
+    encodeUTF8Into(buffer, source, byteOffset) {
         return exports.nodeJsByteUtils.toLocalBufferType(buffer).write(source, byteOffset, undefined, 'utf8');
     },
     randomBytes: nodejsRandomBytes

@@ -17,8 +17,8 @@ export declare const list_of_strings_with_qualifier_to_mongodb_filter: (tags?: L
     $all: string[];
     $in?: undefined;
 } | {
-    $in: string[];
     $all?: undefined;
+    $in: string[];
 };
 export declare const mongo_db_filter_to_list_of_strings_with_qualifier: (filter?: FilterV2) => ListOfStringsWithQualifier;
 export interface FilterComponentWithDefaultKeyV2 {
@@ -34,12 +34,12 @@ export interface FilterComponentV2 extends FilterComponentWithDefaultKeyV2 {
 export declare const apply_mongodb_style_filter: <T>(data: T[], filter: FilterV2, options: FilterV2Options) => T[];
 export declare const remove_inactive_filters: (filters: Record<string, any>[]) => (Record<string, any> | null)[];
 export declare const useFiltersV2: <T>(args?: {
-    memoryId?: string | undefined;
-    initialFilters?: FiltersV2 | undefined;
-    reload?: boolean | undefined;
-    onFilterChange?: ((fs: FiltersV2) => void) | undefined;
-    showArchived?: boolean | undefined;
-} | undefined) => {
+    memoryId?: string;
+    initialFilters?: FiltersV2;
+    reload?: boolean;
+    onFilterChange?: (fs: FiltersV2) => void;
+    showArchived?: boolean;
+}) => {
     mdbFilter: {
         $and: (Record<string, any> | null)[];
     };
@@ -51,13 +51,13 @@ export declare const useFiltersV2: <T>(args?: {
 export declare const filter_setter_for_key: <T>(key: string, setFilters: React.Dispatch<React.SetStateAction<Filters<T>>>) => (f: ScoreFilter<T>) => void;
 export declare const apply_filters: <T>(fs: Filters<T>, data: T[]) => T[];
 export declare const useFilters: <T>(args?: {
-    memoryId?: string | undefined;
-    initialFilters?: Filters<T> | undefined;
-    reload?: boolean | undefined;
-    deserialize?: ((fs: Filters<T>) => Filters<T>) | undefined;
-    onFilterChange?: ((fs: Filters<T>) => void) | undefined;
-    showArchived?: boolean | undefined;
-} | undefined) => {
+    memoryId?: string;
+    initialFilters?: Filters<T>;
+    reload?: boolean;
+    deserialize?: (fs: Filters<T>) => Filters<T>;
+    onFilterChange?: (fs: Filters<T>) => void;
+    showArchived?: boolean;
+}) => {
     filters: Filters<T>;
     compoundApiFilter: LoadFunctionArguments<T> | null;
     setFilters: React.Dispatch<React.SetStateAction<Filters<T>>>;
@@ -66,20 +66,20 @@ export declare const useFilters: <T>(args?: {
 };
 export declare const record_field_matches_query: (value: any, query: string) => boolean;
 export declare const record_matches_for_query: <T>(records: T[], query: string) => T[];
-export declare const filter_for_query: <T>(query: string, getAdditionalFields?: ((v: T) => Indexable | undefined) | undefined) => FilterWithData<T>;
+export declare const filter_for_query: <T>(query: string, getAdditionalFields?: (v: T) => Indexable | undefined) => FilterWithData<T>;
 export declare const performBulkAction: <T extends {
     id: string;
 }, R>({ allSelected, applyFilters, selected, processBatch, onSuccess, fetchBatch, batchSize, dontAlert, }: BulkActionProps<T> & {
-    batchSize?: number | undefined;
+    batchSize?: number;
     fetchBatch: LoadFunction<T>;
     processBatch: (matches: T[]) => Promise<R & {
-        error?: string | undefined;
-        successCount?: number | undefined;
+        error?: string;
+        successCount?: number;
     }>;
-    dontAlert?: boolean | undefined;
+    dontAlert?: boolean;
 }) => Promise<Omit<R & {
-    error?: string | undefined;
-    successCount?: number | undefined;
+    error?: string;
+    successCount?: number;
 }, "error" | "successCount">[]>;
 export interface BulkActionProps<T> {
     allSelected?: boolean;
@@ -126,12 +126,9 @@ export interface GenericSearchProps<T> extends FilterComponent<T> {
 interface ModelSearchProps<T> extends GenericSearchProps<T>, SearchAPIProps<T> {
 }
 export declare const ModelSearchInput: <T>({ filterKey, setFilters, searchAPI, onLoad, attachSearchableFields, activeFilterCount, compoundApiFilter, value, onChange, ...props }: ModelSearchProps<T>) => JSX.Element;
-export declare const EnduserSearch: (props: Omit<GenericSearchProps<import("@tellescope/types-models").Enduser & {
-    id: string;
-    createdAt: Date;
-}>, "filterKey"> & {
-    filterKey?: string | undefined;
-    excludeCareTeamFromSearch?: boolean | undefined;
+export declare const EnduserSearch: (props: Omit<GenericSearchProps<Enduser>, 'filterKey'> & {
+    filterKey?: string;
+    excludeCareTeamFromSearch?: boolean;
 }) => JSX.Element | null;
 export declare const CHAT_ROOM_SEARCH = "chat-room-search";
 export declare const ChatRoomSearch: (props: Omit<GenericSearchProps<ChatRoom>, 'filterKey'> & {
@@ -220,13 +217,10 @@ export declare const AppointmentBookingPagesSearch: (props: Omit<GenericSearchPr
 export declare const DatabaseSearch: (props: Omit<GenericSearchProps<Database>, 'filterKey'> & {
     filterKey?: string;
 }) => JSX.Element;
-export declare const DatabaseRecordSearch: ({ databaseId, ...props }: Omit<GenericSearchProps<import("@tellescope/types-models").DatabaseRecord & {
-    id: string;
-    createdAt: Date;
-}> & {
+export declare const DatabaseRecordSearch: ({ databaseId, ...props }: Omit<GenericSearchProps<DatabaseRecord> & {
     databaseId: string;
-}, "filterKey"> & {
-    filterKey?: string | undefined;
+}, 'filterKey'> & {
+    filterKey?: string;
 }) => JSX.Element;
 export interface UserAndEnduserSelectorProps {
     excludeEndusers?: boolean;

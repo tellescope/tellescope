@@ -1,59 +1,3 @@
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (g && (g = 0, op[0] && (_ = 0)), _) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 import { jsx as _jsx } from "react/jsx-runtime";
 import React, { useCallback, useContext, useEffect, createContext, useRef, useState } from 'react';
 import { createDispatchHook, createSelectorHook, Provider } from 'react-redux';
@@ -62,227 +6,214 @@ import { LoadingStatus, UNLOADED, } from "@tellescope/types-utilities";
 import { useEnduserSession, useResolvedSession, useSession, } from "./index";
 import { value_is_loaded } from './loading';
 import { matches_organization, object_is_empty, objects_equivalent } from '@tellescope/utilities';
-var RESET_CACHE_TYPE = "cache/reset";
-export var resetStateAction = createAction(RESET_CACHE_TYPE);
-export var TellescopeStoreContext = React.createContext(null);
-export var createTellescopeSelector = function () { return createSelectorHook(TellescopeStoreContext); };
-var FetchContext = createContext({});
-export var WithFetchContext = function (_a) {
-    var children = _a.children;
-    var lookupRef = React.useRef({});
-    var lastIdRef = React.useRef({});
-    var lastDateRef = React.useRef({});
-    var reset = function () { return lookupRef.current = {}; };
-    return (_jsx(FetchContext.Provider, __assign({ value: {
-            didFetch: function (s, force, refetchInMS) {
+const RESET_CACHE_TYPE = "cache/reset";
+export const resetStateAction = createAction(RESET_CACHE_TYPE);
+export const TellescopeStoreContext = React.createContext(null);
+export const createTellescopeSelector = () => createSelectorHook(TellescopeStoreContext);
+const FetchContext = createContext({});
+export const WithFetchContext = ({ children }) => {
+    const lookupRef = React.useRef({});
+    const lastIdRef = React.useRef({});
+    const lastDateRef = React.useRef({});
+    const reset = () => lookupRef.current = {};
+    return (_jsx(FetchContext.Provider, { value: {
+            didFetch: (s, force, refetchInMS = 5000) => {
                 var _a;
-                if (refetchInMS === void 0) { refetchInMS = 5000; }
-                var _b = (_a = lookupRef.current[s]) !== null && _a !== void 0 ? _a : {}, status = _b.status, lastFetch = _b.lastFetch;
+                const { status, lastFetch } = (_a = lookupRef.current[s]) !== null && _a !== void 0 ? _a : {};
                 if (lastFetch + refetchInMS >= Date.now())
                     return true; // prevent more frequent reloads
                 if (force)
                     return false; // trigger fetch when forced
                 return status; // return true status
             },
-            setFetched: function (s, b, timestamp) {
+            setFetched: (s, b, timestamp = true) => {
                 var _a;
-                if (timestamp === void 0) { timestamp = true; }
                 lookupRef.current[s] = (_a = lookupRef.current[s]) !== null && _a !== void 0 ? _a : {};
                 lookupRef.current[s].status = b;
                 lookupRef.current[s].lastFetch = timestamp ? Date.now() : 0;
             },
-            reset: reset,
-            getLastId: function (m) { var _a; return (_a = lastIdRef.current) === null || _a === void 0 ? void 0 : _a[m]; },
-            setLastId: function (m, id) { return lastIdRef.current[m] = id; },
-            getLastDate: function (m) { var _a; return (_a = lastDateRef.current) === null || _a === void 0 ? void 0 : _a[m]; },
-            setLastDate: function (m, d) { return lastDateRef.current[m] = d; },
-        } }, { children: children })));
+            reset,
+            getLastId: (m) => { var _a; return (_a = lastIdRef.current) === null || _a === void 0 ? void 0 : _a[m]; },
+            setLastId: (m, id) => lastIdRef.current[m] = id,
+            getLastDate: (m) => { var _a; return (_a = lastDateRef.current) === null || _a === void 0 ? void 0 : _a[m]; },
+            setLastDate: (m, d) => lastDateRef.current[m] = d,
+        }, children: children }));
 };
 // doesn't throw
-export var toLoadedData = function (p, o) { return __awaiter(void 0, void 0, void 0, function () {
-    var err_1;
-    var _a;
-    return __generator(this, function (_b) {
-        switch (_b.label) {
-            case 0:
-                _b.trys.push([0, 2, , 3]);
-                _a = { status: LoadingStatus.Loaded };
-                return [4 /*yield*/, p()];
-            case 1: return [2 /*return*/, (_a.value = _b.sent(), _a)];
-            case 2:
-                err_1 = _b.sent();
-                if (o === null || o === void 0 ? void 0 : o.valueOnError) {
-                    return [2 /*return*/, { status: LoadingStatus.Loaded, value: o.valueOnError }];
-                }
-                return [2 /*return*/, { status: LoadingStatus.Error, value: err_1 }];
-            case 3: return [2 /*return*/];
+export const toLoadedData = async (p, o) => {
+    try {
+        return { status: LoadingStatus.Loaded, value: await p() };
+    }
+    catch (err) {
+        if (o === null || o === void 0 ? void 0 : o.valueOnError) {
+            return { status: LoadingStatus.Loaded, value: o.valueOnError };
         }
-    });
-}); };
+        return { status: LoadingStatus.Error, value: err };
+    }
+};
 // default add to start
-export var add_elements_to_array = function (a, elements, options) {
+export const add_elements_to_array = (a, elements, options) => {
     if (a.status !== LoadingStatus.Loaded)
         return { status: LoadingStatus.Loaded, value: elements };
     // original / default behavior
     if (!(options === null || options === void 0 ? void 0 : options.replaceIfMatch)) {
-        var newValues_1 = elements.filter(function (e) { return a.value.find(function (v) { return v.id === e.id; }) === undefined; });
+        const newValues = elements.filter(e => a.value.find(v => v.id === e.id) === undefined);
         return {
             status: LoadingStatus.Loaded,
-            value: (options === null || options === void 0 ? void 0 : options.addTo) === 'end' ? __spreadArray(__spreadArray([], a.value, true), newValues_1, true) : __spreadArray(__spreadArray([], newValues_1, true), a.value, true)
+            value: (options === null || options === void 0 ? void 0 : options.addTo) === 'end' ? [...a.value, ...newValues] : [...newValues, ...a.value]
         };
     }
-    var newValues = elements.filter(function (e) { return a.value.find(function (v) { return v.id === e.id; }) === undefined; });
-    var existingOrUpdatedValues = a.value.map(function (a) { var _a; return (_a = elements.find(function (e) { return e.id === a.id; })) !== null && _a !== void 0 ? _a : a; } // return a match, deferring to the new element, or keep existing when no match
+    const newValues = elements.filter(e => a.value.find(v => v.id === e.id) === undefined);
+    const existingOrUpdatedValues = a.value.map(a => { var _a; return (_a = elements.find(e => e.id === a.id)) !== null && _a !== void 0 ? _a : a; } // return a match, deferring to the new element, or keep existing when no match
     );
     return {
         status: LoadingStatus.Loaded,
-        value: (options === null || options === void 0 ? void 0 : options.addTo) === 'end' ? __spreadArray(__spreadArray([], existingOrUpdatedValues, true), newValues, true) : __spreadArray(__spreadArray([], newValues, true), existingOrUpdatedValues, true)
+        value: (options === null || options === void 0 ? void 0 : options.addTo) === 'end' ? [...existingOrUpdatedValues, ...newValues] : [...newValues, ...existingOrUpdatedValues]
     };
 };
-export var update_elements_in_array = function (a, updates) {
+export const update_elements_in_array = (a, updates) => {
     if (a.status !== LoadingStatus.Loaded)
         return a;
-    return { status: LoadingStatus.Loaded, value: a.value.map(function (e) { return !!updates[e.id] ? __assign(__assign({}, e), updates[e.id]) : e; }) };
+    return { status: LoadingStatus.Loaded, value: a.value.map(e => !!updates[e.id] ? { ...e, ...updates[e.id] } : e) };
 };
-export var replace_elements_in_array = function (a, updated) {
+export const replace_elements_in_array = (a, updated) => {
     if (a.status !== LoadingStatus.Loaded)
         return a;
-    return { status: LoadingStatus.Loaded, value: a.value.map(function (e) { return !!updated[e.id] ? updated[e.id] : e; }) };
+    return { status: LoadingStatus.Loaded, value: a.value.map(e => !!updated[e.id] ? updated[e.id] : e) };
 };
-export var remove_elements_in_array = function (a, ids) {
+export const remove_elements_in_array = (a, ids) => {
     if (a.status !== LoadingStatus.Loaded)
         return a;
-    return { status: LoadingStatus.Loaded, value: a.value.filter(function (v) { return !ids.includes(v.id); }) };
+    return { status: LoadingStatus.Loaded, value: a.value.filter(v => !ids.includes(v.id)) };
 };
-export var createSliceForList = function (name) { return createSlice({
-    name: name,
+export const createSliceForList = (name) => createSlice({
+    name,
     initialState: UNLOADED,
     reducers: {
-        set: function (_, action) { return action.payload.value; },
-        setFetching: function (s) { return s.status === LoadingStatus.Unloaded ? { status: LoadingStatus.Fetching, value: undefined } : s; },
-        add: function (state, action) { return add_elements_to_array(state, [action.payload.value], action.payload.options); },
-        addSome: function (state, action) { return add_elements_to_array(state, action.payload.value, action.payload.options); },
-        update: function (state, action) {
+        set: (_, action) => action.payload.value,
+        setFetching: (s) => s.status === LoadingStatus.Unloaded ? { status: LoadingStatus.Fetching, value: undefined } : s,
+        add: (state, action) => add_elements_to_array(state, [action.payload.value], action.payload.options),
+        addSome: (state, action) => add_elements_to_array(state, action.payload.value, action.payload.options),
+        update: (state, action) => {
             var _a;
-            var _b;
-            return update_elements_in_array(state, (_a = {},
-                _a[action.payload.value.id] = __assign(__assign({}, action.payload.value.updates), { updatedAt: (_b = action.payload.updatedAt) !== null && _b !== void 0 ? _b : new Date().toString() }),
-                _a));
+            return update_elements_in_array(state, {
+                [action.payload.value.id]: {
+                    ...action.payload.value.updates,
+                    updatedAt: (_a = action.payload.updatedAt) !== null && _a !== void 0 ? _a : new Date().toString()
+                }
+            });
         },
-        replace: function (state, action) {
-            var _a;
-            return replace_elements_in_array(state, (_a = {}, _a[action.payload.value.id] = action.payload.value.updated, _a));
-        },
-        updateSome: function (state, action) { return update_elements_in_array(state, action.payload.value); },
-        modifyElements: function (state, action) {
+        replace: (state, action) => replace_elements_in_array(state, { [action.payload.value.id]: action.payload.value.updated }),
+        updateSome: (state, action) => update_elements_in_array(state, action.payload.value),
+        modifyElements: (state, action) => {
             if (state.status !== LoadingStatus.Loaded)
                 return state;
-            for (var i = 0; i < state.value.length; i++) {
-                var element = state.value[i];
+            for (let i = 0; i < state.value.length; i++) {
+                const element = state.value[i];
                 if (action.payload.value.filter(element)) {
                     state.value[i] = action.payload.value.modifier(element);
                 }
             }
             return state;
         },
-        remove: function (s, a) { return remove_elements_in_array(s, [a.payload.value.id]); },
-        removeSome: function (s, a) { return remove_elements_in_array(s, a.payload.value.ids); },
+        remove: (s, a) => remove_elements_in_array(s, [a.payload.value.id]),
+        removeSome: (s, a) => remove_elements_in_array(s, a.payload.value.ids),
     },
-    extraReducers: function (builder) {
-        builder.addCase(resetStateAction, function () {
+    extraReducers: (builder) => {
+        builder.addCase(resetStateAction, () => {
             return UNLOADED;
         });
     },
-}); };
-var appointmentBookingPagesSlice = createSliceForList('appointment_booking_pages');
-var appointmentLocationsSlice = createSliceForList('appointment_locations');
-var chatRoomsSlice = createSliceForList('chat_rooms');
-var calendarEventsSlice = createSliceForList('calendar_events');
-var calendarEventTemplatesSlice = createSliceForList('calendar_event_templates');
-var chatsSlice = createSliceForList('chats');
-var chatRoomDisplayInfoslice = createSliceForList('chat-room-display-info');
-var engagementEventsSlice = createSliceForList('engagement_events');
-var emailsSlice = createSliceForList('email');
-var smsMessagesSlice = createSliceForList('sms_messages');
-var userNotifcationsSlice = createSliceForList('user_notifications');
-var endusersSlice = createSliceForList('endusers');
-var timeTracksSlice = createSliceForList('time_tracks');
-var ticketsSlice = createSliceForList('tickets');
-var meetingsSlice = createSliceForList('meetings');
-var filesSlice = createSliceForList('files');
-var notesSlice = createSliceForList('notes');
-var templatesSlice = createSliceForList('templates');
-var formsSlice = createSliceForList('forms');
-var formsFieldsSlice = createSliceForList('form_fields');
-var formResponsesSlice = createSliceForList('form_response');
-var journeysSlice = createSliceForList('journeys');
-var usersSlice = createSliceForList('users');
-var automationStepsSlice = createSliceForList('automations_steps');
-var usersDisplaySlice = createSliceForList('users');
-var integrationsSlice = createSliceForList('integrations');
-var databasesSlice = createSliceForList('databases');
-var databaseRecordsSlice = createSliceForList('database_records');
-var portalCustomizationsSlice = createSliceForList('portal_customizations');
-var carePlansSlice = createSliceForList('care_plans');
-var enduserTasksSlice = createSliceForList('enduser_tasks');
-var productsSlice = createSliceForList('products');
-var purchasesSlice = createSliceForList('purchases');
-var purchaseCreditsSlice = createSliceForList('purchase_credits');
-var phoneCallsSlice = createSliceForList('phone_calls');
-var analyticsFramesSlice = createSliceForList('analytics_frames');
-var enduserViewsSlice = createSliceForList('enduser_views');
-var backgroundErrorsSlice = createSliceForList('background_errors');
-var automationTriggersSlice = createSliceForList('automation_triggers');
-var superbillsSlice = createSliceForList('superbills');
-var superbillProvidersSlice = createSliceForList('superbill_providers');
-var enduserProfileViewsSlice = createSliceForList('enduser_profile_views');
-var phoneTreesSlice = createSliceForList('phone_trees');
-var tableViewsSlice = createSliceForList('table_views');
-var emailSyncDenialsSlice = createSliceForList('email_sync_denials');
-var automatedActionsSlice = createSliceForList('automated_actions');
-var groupMMSConversationsSlice = createSliceForList('group_mms_conversations');
-var blockedPhonesSlice = createSliceForList('blocked_phones');
-var prescriptionRoutesSlice = createSliceForList('prescription_routes');
-var enduserProblemsSlice = createSliceForList('enduser_problems');
-var enduserObservationsSlice = createSliceForList('enduser_observations');
-var forumsSlice = createSliceForList('forums');
-var forumPostsSlice = createSliceForList('forum_posts');
-var managedContentRecoredsSlice = createSliceForList('managed_content_records');
-var managedContentRecoredAssignmentsSlice = createSliceForList('managed_content_record_assignments');
-var postCommentsSlice = createSliceForList('post_comments');
-var postLikesSlice = createSliceForList('post_likes');
-var commentLikesSlice = createSliceForList('comment_likes');
-var organizationsSlice = createSliceForList('organizations');
-var availabilityBlocksSlice = createSliceForList('availability_blocks');
-var enduserMedicationsSlice = createSliceForList('enduser_medications');
-var enduserCustomTypesSlice = createSliceForList('enduser_custom_types');
-var ticketThreadsSlice = createSliceForList('ticket_threads');
-var ticketThreadCommentsSlice = createSliceForList('ticket_thread_comments');
-var configurationsSlice = createSliceForList('configurations');
-var ticketQueuesSlice = createSliceForList('ticket_queues');
-var ticketTemplatesSlice = createSliceForList('ticket_templates');
-var callHoldQueuesSlice = createSliceForList('call_hold_queues');
-var enduserOrdersSlice = createSliceForList('enduser_orders');
-var enduserEncountersSlice = createSliceForList('enduser_encounters');
-var vitalConfigurationsSlice = createSliceForList('vital_configurations');
-var flowchartNotesSlice = createSliceForList('flowchart_notes');
-var webhookLogsSlice = createSliceForList('webhook_logs');
-var formGroupsSlice = createSliceForList('form_groups');
-var portalBrandingsSlice = createSliceForList('portal_brandings');
-var messageTemplateSnippetsSlice = createSliceForList('message_template_snippets');
-var faxLogsSlice = createSliceForList('fax_logs');
-var suggestedContactsSlice = createSliceForList('suggested_contacts');
-var diagnosisCodesSlice = createSliceForList('diagnosis_codes');
-var allergyCodesSlice = createSliceForList('allergy_codes');
-var integrationLogsSlice = createSliceForList('integration_logs');
-var organizationPaymentsSlice = createSliceForList('organization_payments');
-var enduserEligibilityResultsSlice = createSliceForList('enduser_eligibility_results');
-var waitlistsSlice = createSliceForList('waitlists');
-var aiConversationsSlice = createSliceForList('ai_conversations');
-var roleBasedAccessPermissionsSlice = createSliceForList('role_based_access_permissions');
-var calendarEventRSVPsSlice = createSliceForList('calendar_event_rsvps');
-var userLogsSlice = createSliceForList('user_logs');
-export var sharedConfig = {
+});
+const appointmentBookingPagesSlice = createSliceForList('appointment_booking_pages');
+const appointmentLocationsSlice = createSliceForList('appointment_locations');
+const chatRoomsSlice = createSliceForList('chat_rooms');
+const calendarEventsSlice = createSliceForList('calendar_events');
+const calendarEventTemplatesSlice = createSliceForList('calendar_event_templates');
+const chatsSlice = createSliceForList('chats');
+const chatRoomDisplayInfoslice = createSliceForList('chat-room-display-info');
+const engagementEventsSlice = createSliceForList('engagement_events');
+const emailsSlice = createSliceForList('email');
+const smsMessagesSlice = createSliceForList('sms_messages');
+const userNotifcationsSlice = createSliceForList('user_notifications');
+const endusersSlice = createSliceForList('endusers');
+const timeTracksSlice = createSliceForList('time_tracks');
+const ticketsSlice = createSliceForList('tickets');
+const meetingsSlice = createSliceForList('meetings');
+const filesSlice = createSliceForList('files');
+const notesSlice = createSliceForList('notes');
+const templatesSlice = createSliceForList('templates');
+const formsSlice = createSliceForList('forms');
+const formsFieldsSlice = createSliceForList('form_fields');
+const formResponsesSlice = createSliceForList('form_response');
+const journeysSlice = createSliceForList('journeys');
+const usersSlice = createSliceForList('users');
+const automationStepsSlice = createSliceForList('automations_steps');
+const usersDisplaySlice = createSliceForList('users');
+const integrationsSlice = createSliceForList('integrations');
+const databasesSlice = createSliceForList('databases');
+const databaseRecordsSlice = createSliceForList('database_records');
+const portalCustomizationsSlice = createSliceForList('portal_customizations');
+const carePlansSlice = createSliceForList('care_plans');
+const enduserTasksSlice = createSliceForList('enduser_tasks');
+const productsSlice = createSliceForList('products');
+const purchasesSlice = createSliceForList('purchases');
+const purchaseCreditsSlice = createSliceForList('purchase_credits');
+const phoneCallsSlice = createSliceForList('phone_calls');
+const analyticsFramesSlice = createSliceForList('analytics_frames');
+const enduserViewsSlice = createSliceForList('enduser_views');
+const backgroundErrorsSlice = createSliceForList('background_errors');
+const automationTriggersSlice = createSliceForList('automation_triggers');
+const superbillsSlice = createSliceForList('superbills');
+const superbillProvidersSlice = createSliceForList('superbill_providers');
+const enduserProfileViewsSlice = createSliceForList('enduser_profile_views');
+const phoneTreesSlice = createSliceForList('phone_trees');
+const tableViewsSlice = createSliceForList('table_views');
+const emailSyncDenialsSlice = createSliceForList('email_sync_denials');
+const automatedActionsSlice = createSliceForList('automated_actions');
+const groupMMSConversationsSlice = createSliceForList('group_mms_conversations');
+const blockedPhonesSlice = createSliceForList('blocked_phones');
+const prescriptionRoutesSlice = createSliceForList('prescription_routes');
+const enduserProblemsSlice = createSliceForList('enduser_problems');
+const enduserObservationsSlice = createSliceForList('enduser_observations');
+const forumsSlice = createSliceForList('forums');
+const forumPostsSlice = createSliceForList('forum_posts');
+const managedContentRecoredsSlice = createSliceForList('managed_content_records');
+const managedContentRecoredAssignmentsSlice = createSliceForList('managed_content_record_assignments');
+const postCommentsSlice = createSliceForList('post_comments');
+const postLikesSlice = createSliceForList('post_likes');
+const commentLikesSlice = createSliceForList('comment_likes');
+const organizationsSlice = createSliceForList('organizations');
+const availabilityBlocksSlice = createSliceForList('availability_blocks');
+const enduserMedicationsSlice = createSliceForList('enduser_medications');
+const enduserCustomTypesSlice = createSliceForList('enduser_custom_types');
+const ticketThreadsSlice = createSliceForList('ticket_threads');
+const ticketThreadCommentsSlice = createSliceForList('ticket_thread_comments');
+const configurationsSlice = createSliceForList('configurations');
+const ticketQueuesSlice = createSliceForList('ticket_queues');
+const ticketTemplatesSlice = createSliceForList('ticket_templates');
+const callHoldQueuesSlice = createSliceForList('call_hold_queues');
+const enduserOrdersSlice = createSliceForList('enduser_orders');
+const enduserEncountersSlice = createSliceForList('enduser_encounters');
+const vitalConfigurationsSlice = createSliceForList('vital_configurations');
+const flowchartNotesSlice = createSliceForList('flowchart_notes');
+const webhookLogsSlice = createSliceForList('webhook_logs');
+const formGroupsSlice = createSliceForList('form_groups');
+const portalBrandingsSlice = createSliceForList('portal_brandings');
+const messageTemplateSnippetsSlice = createSliceForList('message_template_snippets');
+const faxLogsSlice = createSliceForList('fax_logs');
+const suggestedContactsSlice = createSliceForList('suggested_contacts');
+const diagnosisCodesSlice = createSliceForList('diagnosis_codes');
+const allergyCodesSlice = createSliceForList('allergy_codes');
+const integrationLogsSlice = createSliceForList('integration_logs');
+const organizationPaymentsSlice = createSliceForList('organization_payments');
+const enduserEligibilityResultsSlice = createSliceForList('enduser_eligibility_results');
+const waitlistsSlice = createSliceForList('waitlists');
+const aiConversationsSlice = createSliceForList('ai_conversations');
+const roleBasedAccessPermissionsSlice = createSliceForList('role_based_access_permissions');
+const calendarEventRSVPsSlice = createSliceForList('calendar_event_rsvps');
+const userLogsSlice = createSliceForList('user_logs');
+export const sharedConfig = {
     reducer: {
         ai_conversations: aiConversationsSlice.reducer,
         enduser_eligibility_results: enduserEligibilityResultsSlice.reducer,
@@ -374,37 +305,37 @@ export var sharedConfig = {
         waitlists: waitlistsSlice.reducer,
     },
 };
-var _store = configureStore(sharedConfig);
-export var useResetState = function () {
-    var dispatch = useTellescopeDispatch();
-    var resetContext = React.useContext(FetchContext).reset;
-    return function () {
+const _store = configureStore(sharedConfig);
+export const useResetState = () => {
+    const dispatch = useTellescopeDispatch();
+    const { reset: resetContext } = React.useContext(FetchContext);
+    return () => {
         resetContext(); // resets fetch cache context
         dispatch({ type: RESET_CACHE_TYPE }); // resets Redux state
     };
     // _store.dispatch({ type: RESET_CACHE_TYPE })
 };
-var useTypedSelector = createTellescopeSelector();
-var useTellescopeDispatch = createDispatchHook(TellescopeStoreContext);
-export var UserProvider = function (props) { return (_jsx(WithFetchContext, { children: _jsx(WithDataSync, { children: _jsx(Provider, __assign({ store: _store, context: TellescopeStoreContext }, { children: props.children })) }) })); };
-export var ExtendedUserProvider = function (props) { return (_jsx(WithFetchContext, { children: _jsx(Provider, __assign({ context: TellescopeStoreContext, store: props.store }, { children: props.children })) })); };
-export var EnduserProvider = function (props) { return (_jsx(WithFetchContext, { children: _jsx(Provider, __assign({ store: _store, context: TellescopeStoreContext }, { children: props.children })) })); };
-export var ExtendedEnduserProvider = function (props) { return (_jsx(WithFetchContext, { children: _jsx(Provider, __assign({ store: props.store, context: TellescopeStoreContext }, { children: props.children })) })); };
-export var INACTIVE_SYNC_INTERVAL_IN_MS = 30000;
-export var DEFAULT_SYNC_INTERVAL_IN_MS = 15000;
-export var MEDIUM_SYNC_INTERAVL = 10000;
-export var FAST_SYNC_INTERVAL = 5000;
-export var lastActiveForSync = { at: new Date(0), hasFocus: true };
-export var lastDataSync = { current: { numResults: 0, at: new Date(0), from: new Date(0), latency: 0, duration: 0 } };
-export var useDataSync____internal = function () {
-    var session = useSession();
-    var lastFetch = React.useRef(new Date());
-    var lastError = React.useRef(0);
-    var loadTimings = React.useRef({});
-    var loaded = React.useRef({});
-    var deleted = React.useRef({});
-    var handlers = React.useRef({});
-    useEffect(function () {
+const useTypedSelector = createTellescopeSelector();
+const useTellescopeDispatch = createDispatchHook(TellescopeStoreContext);
+export const UserProvider = (props) => (_jsx(WithFetchContext, { children: _jsx(WithDataSync, { children: _jsx(Provider, { store: _store, context: TellescopeStoreContext, children: props.children }) }) }));
+export const ExtendedUserProvider = (props) => (_jsx(WithFetchContext, { children: _jsx(Provider, { context: TellescopeStoreContext, store: props.store, children: props.children }) }));
+export const EnduserProvider = (props) => (_jsx(WithFetchContext, { children: _jsx(Provider, { store: _store, context: TellescopeStoreContext, children: props.children }) }));
+export const ExtendedEnduserProvider = (props) => (_jsx(WithFetchContext, { children: _jsx(Provider, { store: props.store, context: TellescopeStoreContext, children: props.children }) }));
+export const INACTIVE_SYNC_INTERVAL_IN_MS = 30000;
+export const DEFAULT_SYNC_INTERVAL_IN_MS = 15000;
+export const MEDIUM_SYNC_INTERAVL = 10000;
+export const FAST_SYNC_INTERVAL = 5000;
+export const lastActiveForSync = { at: new Date(0), hasFocus: true };
+export const lastDataSync = { current: { numResults: 0, at: new Date(0), from: new Date(0), latency: 0, duration: 0 } };
+export const useDataSync____internal = () => {
+    const session = useSession();
+    const lastFetch = React.useRef(new Date());
+    const lastError = React.useRef(0);
+    const loadTimings = React.useRef({});
+    const loaded = React.useRef({});
+    const deleted = React.useRef({});
+    const handlers = React.useRef({});
+    useEffect(() => {
         try {
             // not compatible with React Native
             if (typeof window === 'undefined') {
@@ -416,31 +347,30 @@ export var useDataSync____internal = function () {
             if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
                 return;
             }
-            var onMouseMove_1 = function () { lastActiveForSync.at = new Date(); };
-            window.addEventListener('mousemove', onMouseMove_1);
-            var onFocus_1 = function () { lastActiveForSync.hasFocus = true; };
-            window.addEventListener('focus', onFocus_1);
-            var onBlur_1 = function () { lastActiveForSync.hasFocus = false; };
-            window.addEventListener('blur', onBlur_1);
-            return function () {
-                window.removeEventListener('mousemove', onMouseMove_1);
-                window.removeEventListener('focus', onFocus_1);
-                window.removeEventListener('blur', onBlur_1);
+            const onMouseMove = () => { lastActiveForSync.at = new Date(); };
+            window.addEventListener('mousemove', onMouseMove);
+            const onFocus = () => { lastActiveForSync.hasFocus = true; };
+            window.addEventListener('focus', onFocus);
+            const onBlur = () => { lastActiveForSync.hasFocus = false; };
+            window.addEventListener('blur', onBlur);
+            return () => {
+                window.removeEventListener('mousemove', onMouseMove);
+                window.removeEventListener('focus', onFocus);
+                window.removeEventListener('blur', onBlur);
             };
         }
         catch (err) {
             console.error(err);
         }
     }, []);
-    useEffect(function () {
+    useEffect(() => {
         if (!session.authToken)
             return;
-        var i = setInterval(function () {
-            var isActive = lastActiveForSync.hasFocus && lastActiveForSync.at.getTime() > (Date.now() - 1000 * 15);
-            var pollDurationInMS = Math.min.apply(Math, __spreadArray([isActive ? DEFAULT_SYNC_INTERVAL_IN_MS : INACTIVE_SYNC_INTERVAL_IN_MS], Object.values(loadTimings.current).filter(function (v) { return v > 999; }), false));
-            var handleLoadedData = function () {
-                for (var _i = 0, _a = Object.values(handlers.current); _i < _a.length; _i++) {
-                    var handler = _a[_i];
+        const i = setInterval(() => {
+            const isActive = lastActiveForSync.hasFocus && lastActiveForSync.at.getTime() > (Date.now() - 1000 * 15);
+            const pollDurationInMS = Math.min(isActive ? DEFAULT_SYNC_INTERVAL_IN_MS : INACTIVE_SYNC_INTERVAL_IN_MS, ...Object.values(loadTimings.current).filter(v => v > 999));
+            const handleLoadedData = () => {
+                for (const handler of Object.values(handlers.current)) {
                     try {
                         handler === null || handler === void 0 ? void 0 : handler();
                     }
@@ -457,20 +387,17 @@ export var useDataSync____internal = function () {
                 return;
             }
             // ensure we don't miss updates due to latency
-            var from = new Date(lastFetch.current.getTime() - 3000); // large leeway could result in same data being fetched twice, but helps ensure nothing is dropped
+            const from = new Date(lastFetch.current.getTime() - 3000); // large leeway could result in same data being fetched twice, but helps ensure nothing is dropped
             lastFetch.current = new Date(); // update before syncing, not after it returns
             session
-                .sync({ from: from })
-                .then(function (_a) {
-                var results = _a.results;
+                .sync({ from })
+                .then(({ results }) => {
                 lastDataSync.current = {
-                    numResults: results.length, at: lastFetch.current,
-                    from: from,
+                    numResults: results.length, at: lastFetch.current, from,
                     latency: Date.now() - lastFetch.current.getTime(),
                     duration: pollDurationInMS,
                 };
-                for (var _i = 0, results_1 = results; _i < results_1.length; _i++) {
-                    var r = results_1[_i];
+                for (const r of results) {
                     if (r.data === 'deleted') {
                         if (!deleted.current[r.modelName]) {
                             deleted.current[r.modelName] = [];
@@ -491,30 +418,30 @@ export var useDataSync____internal = function () {
                 }
             })
                 .then(handleLoadedData)
-                .catch(function (err) {
+                .catch(err => {
                 console.error('Sync error', err);
                 lastFetch.current = from; // don't skip this interval yet
                 lastError.current = Date.now();
             });
         }, 1000);
-        return function () { clearInterval(i); };
+        return () => { clearInterval(i); };
     }, [session]);
-    var getLoaded = useCallback(function (modelName) { return loaded.current[modelName] || []; }, []);
-    var getDeleted = useCallback(function (modelName) { return deleted.current[modelName] || []; }, []);
-    var popLoaded = useCallback(function (modelName) {
-        var toReturn = loaded.current[modelName] || [];
+    const getLoaded = useCallback((modelName) => loaded.current[modelName] || [], []);
+    const getDeleted = useCallback((modelName) => deleted.current[modelName] || [], []);
+    const popLoaded = useCallback((modelName) => {
+        const toReturn = loaded.current[modelName] || [];
         loaded.current[modelName] = [];
         return toReturn;
     }, []);
-    var popDeleted = useCallback(function (modelName) {
-        var toReturn = deleted.current[modelName] || [];
+    const popDeleted = useCallback((modelName) => {
+        const toReturn = deleted.current[modelName] || [];
         deleted.current[modelName] = [];
         return toReturn;
     }, []);
-    var setLoadTiming = useCallback(function (key, loadTimeInMS) {
+    const setLoadTiming = useCallback((key, loadTimeInMS) => {
         loadTimings.current[key] = loadTimeInMS;
     }, []);
-    var setHandler = useCallback(function (key, handler) {
+    const setHandler = useCallback((key, handler) => {
         // call handler when initially set in case results were loaded when there was no handler
         if (!handlers.current[key] && handler) {
             try {
@@ -528,166 +455,128 @@ export var useDataSync____internal = function () {
         // console.log('setting handler', key)
         handlers.current[key] = handler;
     }, []);
-    var removeHandler = useCallback(function (key, handler) {
+    const removeHandler = useCallback((key, handler) => {
         if (handlers.current[key] !== handler)
             return; // if a handler was overwritten, don't remove it
         // console.log('removing handler', key)
         delete handlers.current[key];
     }, []);
     return {
-        setLoadTiming: setLoadTiming,
-        setHandler: setHandler,
-        removeHandler: removeHandler,
-        getLoaded: getLoaded,
-        getDeleted: getDeleted,
-        popLoaded: popLoaded,
-        popDeleted: popDeleted,
+        setLoadTiming,
+        setHandler, removeHandler,
+        getLoaded, getDeleted,
+        popLoaded, popDeleted,
     };
 };
-var SyncContext = React.createContext({});
-export var WithDataSync = function (_a) {
-    var children = _a.children;
-    return (_jsx(SyncContext.Provider, __assign({ value: useDataSync____internal() }, { children: children })));
-};
-export var useSyncContext = function () { return useContext(SyncContext); };
-var DEFAULT_FETCH_LIMIT = 500;
-var BULK_READ_DEFAULT_LIMIT = 1000; // 1000 is max
-var DONE_LOADING_TOKEN = 'doneLoading';
-export var useListStateHook = function (modelName, state, session, slice, apiCalls, options) {
-    var _a, _b, _c, _d;
-    var _e = (_a = useSyncContext()) !== null && _a !== void 0 ? _a : {}, setHandler = _e.setHandler, popDeleted = _e.popDeleted, popLoaded = _e.popLoaded, removeHandler = _e.removeHandler;
-    var loadQuery = apiCalls.loadQuery, findOne = apiCalls.findOne, findByIds = apiCalls.findByIds, addOne = apiCalls.addOne, addSome = apiCalls.addSome, updateOne = apiCalls.updateOne, deleteOne = apiCalls.deleteOne;
+const SyncContext = React.createContext({});
+export const WithDataSync = ({ children }) => (_jsx(SyncContext.Provider, { value: useDataSync____internal(), children: children }));
+export const useSyncContext = () => useContext(SyncContext);
+const DEFAULT_FETCH_LIMIT = 500;
+const BULK_READ_DEFAULT_LIMIT = 1000; // 1000 is max
+const DONE_LOADING_TOKEN = 'doneLoading';
+export const useListStateHook = (modelName, state, session, slice, apiCalls, options) => {
+    var _a, _b, _c;
+    var _d;
+    const { setHandler, popDeleted, popLoaded, removeHandler } = (_d = useSyncContext()) !== null && _d !== void 0 ? _d : {};
+    const { loadQuery, findOne, findByIds, addOne, addSome, updateOne, deleteOne } = apiCalls;
     if ((options === null || options === void 0 ? void 0 : options.refetchInMS) !== undefined && options.refetchInMS < 5000) {
         throw new Error("refetchInMS must be greater than 5000");
     }
-    var batchRef = useRef({
+    const batchRef = useRef({
         fetching: false,
         ids: [],
         nextBatch: [],
     });
-    var dispatch = useTellescopeDispatch();
-    var _f = useContext(FetchContext), didFetch = _f.didFetch, setFetched = _f.setFetched, getLastId = _f.getLastId, setLastId = _f.setLastId, getLastDate = _f.getLastDate, setLastDate = _f.setLastDate;
-    var now = new Date();
-    var recentlyCreatedFetch = useRef(getLastDate("".concat(modelName, "-recentlyCreatedFetch")) || now);
+    const dispatch = useTellescopeDispatch();
+    const { didFetch, setFetched, getLastId, setLastId, getLastDate, setLastDate } = useContext(FetchContext);
+    const now = new Date();
+    const recentlyCreatedFetch = useRef(getLastDate(`${modelName}-recentlyCreatedFetch`) || now);
     if (now.getTime() === recentlyCreatedFetch.current.getTime()) {
-        setLastDate("".concat(modelName, "-recentlyCreatedFetch"), now);
+        setLastDate(`${modelName}-recentlyCreatedFetch`, now);
     }
-    var recentlyUpdatedFetch = useRef(getLastDate("".concat(modelName, "-recentlyUpdatedFetch")) || now);
+    const recentlyUpdatedFetch = useRef(getLastDate(`${modelName}-recentlyUpdatedFetch`) || now);
     if (now.getTime() === recentlyUpdatedFetch.current.getTime()) {
-        setLastDate("".concat(modelName, "-recentlyUpdatedFetch"), now);
+        setLastDate(`${modelName}-recentlyUpdatedFetch`, now);
     }
-    var addLocalElement = useCallback(function (e, o) {
+    const addLocalElement = useCallback((e, o) => {
         var _a;
         dispatch(slice.actions.add({ value: e, options: o }));
         (_a = options === null || options === void 0 ? void 0 : options.onAdd) === null || _a === void 0 ? void 0 : _a.call(options, [e]);
         return e;
     }, [dispatch, options, slice]);
-    var addLocalElements = useCallback(function (es, o) {
+    const addLocalElements = useCallback((es, o) => {
         var _a;
         dispatch(slice.actions.addSome({ value: es, options: o }));
         (_a = options === null || options === void 0 ? void 0 : options.onAdd) === null || _a === void 0 ? void 0 : _a.call(options, es);
         return es;
     }, [dispatch, options, slice]);
-    var createElement = useCallback(function (e, options) { return __awaiter(void 0, void 0, void 0, function () {
+    const createElement = useCallback(async (e, options) => {
+        if (!addOne)
+            throw new Error(`Add element by API is not supported`);
+        return addLocalElement(await addOne(e), options);
+    }, [addLocalElement, addOne]);
+    const createElements = useCallback(async (es, options) => {
+        if (!addSome)
+            throw new Error(`Add elements by API is not supported`);
+        const { created, errors } = await addSome(es);
+        if (errors.length) {
+            console.error(errors);
+        }
+        return addLocalElements(created, options);
+    }, [addLocalElements, addSome]);
+    const updateLocalElement = useCallback((id, updates) => {
         var _a;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0:
-                    if (!addOne)
-                        throw new Error("Add element by API is not supported");
-                    _a = addLocalElement;
-                    return [4 /*yield*/, addOne(e)];
-                case 1: return [2 /*return*/, _a.apply(void 0, [_b.sent(), options])];
-            }
-        });
-    }); }, [addLocalElement, addOne]);
-    var createElements = useCallback(function (es, options) { return __awaiter(void 0, void 0, void 0, function () {
-        var _a, created, errors;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0:
-                    if (!addSome)
-                        throw new Error("Add elements by API is not supported");
-                    return [4 /*yield*/, addSome(es)];
-                case 1:
-                    _a = _b.sent(), created = _a.created, errors = _a.errors;
-                    if (errors.length) {
-                        console.error(errors);
-                    }
-                    return [2 /*return*/, addLocalElements(created, options)];
-            }
-        });
-    }); }, [addLocalElements, addSome]);
-    var updateLocalElement = useCallback(function (id, updates) {
-        var _a;
-        dispatch(slice.actions.update({ value: { id: id, updates: updates } }));
-        (_a = options === null || options === void 0 ? void 0 : options.onUpdate) === null || _a === void 0 ? void 0 : _a.call(options, [__assign({ id: id }, updates)]);
+        dispatch(slice.actions.update({ value: { id, updates } }));
+        (_a = options === null || options === void 0 ? void 0 : options.onUpdate) === null || _a === void 0 ? void 0 : _a.call(options, [{ id, ...updates }]);
     }, [dispatch, options, slice]);
-    var updateLocalElements = useCallback(function (updates) {
+    const updateLocalElements = useCallback((updates) => {
         var _a;
         dispatch(slice.actions.updateSome({ value: updates }));
-        var updated = [];
-        for (var id in updates) {
-            updated.push(__assign({ id: id }, updates[id]));
+        const updated = [];
+        for (const id in updates) {
+            updated.push({ id, ...updates[id] });
         }
         (_a = options === null || options === void 0 ? void 0 : options.onUpdate) === null || _a === void 0 ? void 0 : _a.call(options, updated);
     }, [dispatch, options, slice]);
-    var modifyLocalElements = useCallback(function (filter, modifier) {
-        dispatch(slice.actions.modifyElements({ value: { filter: filter, modifier: modifier } }));
+    const modifyLocalElements = useCallback((filter, modifier) => {
+        dispatch(slice.actions.modifyElements({ value: { filter, modifier } }));
     }, [dispatch, options, slice]);
-    var replaceLocalElement = useCallback(function (id, updated) {
+    const replaceLocalElement = useCallback((id, updated) => {
         var _a;
-        dispatch(slice.actions.replace({ value: { id: id, updated: updated } }));
-        (_a = options === null || options === void 0 ? void 0 : options.onUpdate) === null || _a === void 0 ? void 0 : _a.call(options, [__assign(__assign({}, updated), { id: id })]);
+        dispatch(slice.actions.replace({ value: { id, updated } }));
+        (_a = options === null || options === void 0 ? void 0 : options.onUpdate) === null || _a === void 0 ? void 0 : _a.call(options, [{ ...updated, id }]);
         return updated;
     }, [dispatch, options, slice]);
-    var updateElement = useCallback(function (id, e, o, _overrideUnique) { return __awaiter(void 0, void 0, void 0, function () {
-        var _a, _b;
-        return __generator(this, function (_c) {
-            switch (_c.label) {
-                case 0:
-                    if (!updateOne)
-                        throw new Error("Update element by API is not supported");
-                    _a = replaceLocalElement;
-                    _b = [id];
-                    return [4 /*yield*/, updateOne(id, e, o, _overrideUnique)];
-                case 1: return [2 /*return*/, _a.apply(void 0, _b.concat([_c.sent()]))]; // API returns updated model, avoids needing to merge object fields client-side, so just replace
-            }
-        });
-    }); }, [replaceLocalElement, updateOne]);
-    var removeLocalElement = useCallback(function (id) {
+    const updateElement = useCallback(async (id, e, o, _overrideUnique) => {
+        if (!updateOne)
+            throw new Error(`Update element by API is not supported`);
+        return replaceLocalElement(id, await updateOne(id, e, o, _overrideUnique)); // API returns updated model, avoids needing to merge object fields client-side, so just replace
+    }, [replaceLocalElement, updateOne]);
+    const removeLocalElement = useCallback(id => {
         var _a;
-        dispatch(slice.actions.remove({ value: { id: id } }));
+        dispatch(slice.actions.remove({ value: { id } }));
         (_a = options === null || options === void 0 ? void 0 : options.onDelete) === null || _a === void 0 ? void 0 : _a.call(options, [id]);
     }, [dispatch, options, slice]);
-    var removeLocalElements = useCallback(function (ids) {
+    const removeLocalElements = useCallback(ids => {
         var _a;
-        dispatch(slice.actions.removeSome({ value: { ids: ids } }));
+        dispatch(slice.actions.removeSome({ value: { ids } }));
         (_a = options === null || options === void 0 ? void 0 : options.onDelete) === null || _a === void 0 ? void 0 : _a.call(options, ids);
     }, [dispatch, options, slice]);
-    var removeElement = useCallback(function (id) { return __awaiter(void 0, void 0, void 0, function () {
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    if (!deleteOne)
-                        throw new Error("Add element by API is not supported");
-                    return [4 /*yield*/, deleteOne(id)];
-                case 1:
-                    _a.sent();
-                    removeLocalElement(id);
-                    return [2 /*return*/];
-            }
-        });
-    }); }, [removeLocalElement, deleteOne]);
-    useEffect(function () {
+    const removeElement = useCallback(async (id) => {
+        if (!deleteOne)
+            throw new Error(`Add element by API is not supported`);
+        await deleteOne(id);
+        removeLocalElement(id);
+    }, [removeLocalElement, deleteOne]);
+    useEffect(() => {
         // context not provided
         if (!setHandler)
             return;
-        var handler = function () {
+        const handler = () => {
             if (state.status !== LoadingStatus.Loaded)
                 return;
-            var deleted = popDeleted(modelName);
-            var loaded = popLoaded(modelName);
+            const deleted = popDeleted(modelName);
+            const loaded = popLoaded(modelName);
             if (deleted === null || deleted === void 0 ? void 0 : deleted.length) {
                 removeLocalElements(deleted);
             }
@@ -696,13 +585,13 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
             }
         };
         setHandler(modelName, handler);
-        return function () { removeHandler(modelName, handler); };
+        return () => { removeHandler(modelName, handler); };
     }, [modelName, state.status, setHandler, removeHandler, addLocalElements, removeLocalElements, popDeleted, popLoaded]);
-    var findById = useCallback(function (id, options) {
+    const findById = useCallback((id, options) => {
         if (!id)
             return undefined;
-        var value = (state.status === LoadingStatus.Loaded
-            ? state.value.find(function (v) { return v.id.toString() === id.toString(); })
+        const value = (state.status === LoadingStatus.Loaded
+            ? state.value.find(v => v.id.toString() === id.toString())
             : undefined);
         if (didFetch('recordNotFound' + modelName + id)
             && !value // if value is added after an initial failure to find, or an error happened on refresh, make sure we don't return null
@@ -725,44 +614,43 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
         }
         else if ((options === null || options === void 0 ? void 0 : options.reload) || (value === undefined && !didFetch('findById' + modelName + id))) {
             setFetched('findById' + modelName + id, true); // prevent multiple API calls
-            findOne === null || findOne === void 0 ? void 0 : findOne(id.toString()).then(function (found) {
+            findOne === null || findOne === void 0 ? void 0 : findOne(id.toString()).then(found => {
                 // prevent unnecessary re-renders by calling addLocalElement, when the exact value already exists
-                var existingUnchanged = value_is_loaded(state) && state.value.find(function (v) { return v.id === id && objects_equivalent(v, found); });
+                const existingUnchanged = value_is_loaded(state) && state.value.find(v => v.id === id && objects_equivalent(v, found));
                 if (existingUnchanged)
                     return;
                 addLocalElement(found, { replaceIfMatch: true });
-            }).catch(function (e) {
+            }).catch(e => {
                 setFetched('recordNotFound' + modelName + id, true); // mark record not found for id
                 console.error(e);
             });
         }
         return value;
     }, [addLocalElement, findOne, state, modelName, setFetched, didFetch]);
-    useEffect(function () {
+    useEffect(() => {
         if (!findByIds)
             return;
-        var i = window.setInterval(function () {
-            var _a;
+        const i = window.setInterval(() => {
             if (batchRef.current.fetching)
                 return; // already fetching
             if (batchRef.current.ids.length === 0)
                 return;
             // can only load max of 1000, ensure other ids are included in nextBatch
             if (batchRef.current.ids.length > BULK_READ_DEFAULT_LIMIT) {
-                (_a = batchRef.current.nextBatch).unshift.apply(_a, batchRef.current.ids.slice(BULK_READ_DEFAULT_LIMIT));
+                batchRef.current.nextBatch.unshift(...batchRef.current.ids.slice(BULK_READ_DEFAULT_LIMIT));
             }
             batchRef.current.fetching = true;
-            var currentBatchIds = batchRef.current.ids.slice(0, BULK_READ_DEFAULT_LIMIT);
+            const currentBatchIds = batchRef.current.ids.slice(0, BULK_READ_DEFAULT_LIMIT);
             // Filter out IDs that are already loaded to prevent unnecessary fetching
-            var idsToFetch = currentBatchIds.filter(function (id) {
-                var alreadyLoaded = state.status === LoadingStatus.Loaded &&
-                    state.value.find(function (v) { return v.id.toString() === id.toString(); });
+            const idsToFetch = currentBatchIds.filter(id => {
+                const alreadyLoaded = state.status === LoadingStatus.Loaded &&
+                    state.value.find(v => v.id.toString() === id.toString());
                 return !alreadyLoaded;
             });
             // Only make API call if there are actually IDs to fetch
             if (idsToFetch.length === 0) {
                 // Mark all IDs as processed even though they were already loaded
-                currentBatchIds.forEach(function (id) {
+                currentBatchIds.forEach(id => {
                     setFetched('findById' + modelName + id, true);
                 });
                 // Continue to next batch
@@ -774,26 +662,25 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
             findByIds({
                 ids: idsToFetch,
             })
-                .then(function (_a) {
-                var _b;
-                var matches = _a.matches;
+                .then(({ matches }) => {
+                var _a;
                 if (matches.length) {
                     addLocalElements(matches, { replaceIfMatch: true });
-                    (_b = options === null || options === void 0 ? void 0 : options.onBulkRead) === null || _b === void 0 ? void 0 : _b.call(options, matches);
+                    (_a = options === null || options === void 0 ? void 0 : options.onBulkRead) === null || _a === void 0 ? void 0 : _a.call(options, matches);
                 }
                 // Mark all fetched IDs as complete (both successful and failed)
-                currentBatchIds.forEach(function (id) {
+                currentBatchIds.forEach(id => {
                     setFetched('findById' + modelName + id, true);
                 });
             })
-                .catch(function (err) {
+                .catch(err => {
                 console.error(err);
                 // Mark failed IDs as not found
-                currentBatchIds.forEach(function (id) {
+                currentBatchIds.forEach(id => {
                     setFetched('recordNotFound' + modelName + id, true);
                 });
             })
-                .finally(function () {
+                .finally(() => {
                 // ensure we make progress to prevent looping on an error
                 batchRef.current.ids = batchRef.current.nextBatch;
                 batchRef.current.nextBatch = [];
@@ -801,13 +688,13 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
                 batchRef.current.fetching = false;
             });
         }, 333);
-        return function () { clearInterval(i); };
+        return () => { clearInterval(i); };
     }, [findByIds, addLocalElements, options === null || options === void 0 ? void 0 : options.onBulkRead, setFetched, modelName]);
-    var findByFilter = useCallback(function (filter, options) {
+    const findByFilter = useCallback((filter, options) => {
         var _a;
-        var loadFilter = options === null || options === void 0 ? void 0 : options.loadFilter;
-        var queryKey = modelName + JSON.stringify((_a = options === null || options === void 0 ? void 0 : options.loadFilter) !== null && _a !== void 0 ? _a : {});
-        var value = (state.status === LoadingStatus.Loaded
+        const loadFilter = options === null || options === void 0 ? void 0 : options.loadFilter;
+        const queryKey = modelName + JSON.stringify((_a = options === null || options === void 0 ? void 0 : options.loadFilter) !== null && _a !== void 0 ? _a : {});
+        const value = (state.status === LoadingStatus.Loaded
             ? state.value.find(filter)
             : undefined);
         // if value is added after an initial failure to find, make sure we return it in instead of null
@@ -819,13 +706,13 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
             return value;
         if (loadFilter && ((options === null || options === void 0 ? void 0 : options.reload) || (value === undefined && !didFetch('findOne' + queryKey)))) {
             setFetched('findOne' + queryKey, true); // prevent multiple API calls
-            findOne === null || findOne === void 0 ? void 0 : findOne(loadFilter).then(function (found) {
+            findOne === null || findOne === void 0 ? void 0 : findOne(loadFilter).then(found => {
                 // prevent unnecessary re-renders by calling addLocalElement, when the exact value already exists
-                var existingUnchanged = value_is_loaded(state) && state.value.find(function (v) { return filter(v) && objects_equivalent(v, found); });
+                const existingUnchanged = value_is_loaded(state) && state.value.find(v => filter(v) && objects_equivalent(v, found));
                 if (existingUnchanged)
                     return;
                 addLocalElement(found, { replaceIfMatch: true });
-            }).catch(function (e) {
+            }).catch(e => {
                 setFetched('recordNotFound' + queryKey, true); // mark record not found for id
                 console.error(e);
             });
@@ -833,18 +720,17 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
         return value;
     }, [addLocalElement, findOne, state, modelName, setFetched, didFetch]);
     // make consistent with search function in Webapp search.tsx
-    var searchLocalElements = useCallback(function (query) {
-        var matches = [];
+    const searchLocalElements = useCallback(query => {
+        const matches = [];
         if (state.status !== LoadingStatus.Loaded)
             return matches;
-        var queryLC = query.toLowerCase();
-        for (var _i = 0, _a = state.value; _i < _a.length; _i++) {
-            var element = _a[_i];
+        const queryLC = query.toLowerCase();
+        for (const element of state.value) {
             // todo: recursive search matches on array / object fields
-            for (var field in element) {
+            for (const field in element) {
                 if (['createdAt', 'updatedAt', 'businessId', 'creator'].includes(field))
                     continue;
-                var value = element[field];
+                const value = element[field];
                 if (field === 'id') {
                     if (value.toString().toLowerCase() === queryLC) {
                         matches.push(element);
@@ -858,7 +744,7 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
         }
         return matches;
     }, [state]);
-    var filtered = useCallback(function (filter) {
+    const filtered = useCallback(filter => {
         if (value_is_loaded(state)) {
             return {
                 status: state.status,
@@ -867,27 +753,28 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
         }
         return state;
     }, [state]);
-    var cantRead = (session.type === 'user' && !((_d = (_c = (_b = session === null || session === void 0 ? void 0 : session.userInfo) === null || _b === void 0 ? void 0 : _b.access) === null || _c === void 0 ? void 0 : _c[modelName]) === null || _d === void 0 ? void 0 : _d.read));
-    var load = useCallback(function (force, loadOptions) {
-        var _a, _b, _c, _d;
+    const cantRead = (session.type === 'user' && !((_c = (_b = (_a = session === null || session === void 0 ? void 0 : session.userInfo) === null || _a === void 0 ? void 0 : _a.access) === null || _b === void 0 ? void 0 : _b[modelName]) === null || _c === void 0 ? void 0 : _c.read));
+    const load = useCallback((force, loadOptions) => {
+        var _a;
+        var _b, _c, _d;
         if (cantRead)
             return;
-        var _loadFilter = (_a = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.loadFilter) !== null && _a !== void 0 ? _a : options === null || options === void 0 ? void 0 : options.loadFilter;
-        var loadFilter = (_loadFilter && object_is_empty(_loadFilter)) ? undefined : _loadFilter;
-        var sort = (_b = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.sort) !== null && _b !== void 0 ? _b : options === null || options === void 0 ? void 0 : options.sort;
-        var sortBy = (_c = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.sortBy) !== null && _c !== void 0 ? _c : options === null || options === void 0 ? void 0 : options.sortBy;
-        var _mdbFilter = (loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.mdbFilter) || (options === null || options === void 0 ? void 0 : options.mdbFilter);
-        var mdbFilter = (_mdbFilter && ((_d = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _d === void 0 ? void 0 : _d.length)) ? _mdbFilter : undefined;
+        const _loadFilter = (_b = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.loadFilter) !== null && _b !== void 0 ? _b : options === null || options === void 0 ? void 0 : options.loadFilter;
+        const loadFilter = (_loadFilter && object_is_empty(_loadFilter)) ? undefined : _loadFilter;
+        const sort = (_c = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.sort) !== null && _c !== void 0 ? _c : options === null || options === void 0 ? void 0 : options.sort;
+        const sortBy = (_d = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.sortBy) !== null && _d !== void 0 ? _d : options === null || options === void 0 ? void 0 : options.sortBy;
+        const _mdbFilter = (loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.mdbFilter) || (options === null || options === void 0 ? void 0 : options.mdbFilter);
+        const mdbFilter = (_mdbFilter && ((_a = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _a === void 0 ? void 0 : _a.length)) ? _mdbFilter : undefined;
         if (!loadQuery)
             return;
         if ((options === null || options === void 0 ? void 0 : options.dontFetch) && !force)
             return;
-        var fetchKey = (mdbFilter || loadFilter || sort || sortBy) ? JSON.stringify(__assign(__assign(__assign({}, mdbFilter), loadFilter), { sort: sort, sortBy: sortBy })) + modelName : modelName;
+        const fetchKey = (mdbFilter || loadFilter || sort || sortBy) ? JSON.stringify({ ...mdbFilter, ...loadFilter, sort, sortBy }) + modelName : modelName;
         if (didFetch(fetchKey, force, options === null || options === void 0 ? void 0 : options.refetchInMS))
             return;
         setFetched(fetchKey, true);
-        var limit = (options === null || options === void 0 ? void 0 : options.limit) || DEFAULT_FETCH_LIMIT;
-        toLoadedData(function () { return loadQuery({ mdbFilter: mdbFilter, filter: loadFilter, limit: limit, sort: sort, sortBy: sortBy }); }, { valueOnError: mdbFilter ? [] : undefined }).then(function (es) {
+        const limit = (options === null || options === void 0 ? void 0 : options.limit) || DEFAULT_FETCH_LIMIT;
+        toLoadedData(() => loadQuery({ mdbFilter, filter: loadFilter, limit, sort, sortBy }), { valueOnError: mdbFilter ? [] : undefined }).then(es => {
             var _a, _b;
             if (es.status === LoadingStatus.Loaded) {
                 if (es.value.length < limit && !loadFilter && !mdbFilter) {
@@ -898,7 +785,7 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
                 }
                 if (es.value.length) { // don't store oldest record from a filter, may skip some pages
                     setLastId(fetchKey, (_b = (_a = es.value[es.value.length - 1]) === null || _a === void 0 ? void 0 : _a.id) === null || _b === void 0 ? void 0 : _b.toString());
-                    var createdAt = es.value[es.value.length - 1].createdAt;
+                    const createdAt = es.value[es.value.length - 1].createdAt;
                     if (typeof createdAt === 'string' || createdAt instanceof Date) {
                         setLastDate(modelName, new Date(createdAt));
                     }
@@ -914,208 +801,158 @@ export var useListStateHook = function (modelName, state, session, slice, apiCal
             }
         });
     }, [cantRead, setFetched, didFetch, modelName, options, loadQuery, options === null || options === void 0 ? void 0 : options.dontFetch, dispatch]);
-    var getOldestLoadedId = function () { return getLastId(modelName); };
-    var setOldestLoadedId = function (id) { return setLastId(modelName, id); };
-    var setOldestLoadedDate = function (d) { return setLastDate(modelName, d); };
-    var getOldestLoadedDate = function () { return getLastDate(modelName); };
-    var reload = useCallback(function (options) { return load(true, __assign(__assign({}, options), { reloading: true })); }, [load]);
-    useEffect(function () {
+    const getOldestLoadedId = () => getLastId(modelName);
+    const setOldestLoadedId = (id) => setLastId(modelName, id);
+    const setOldestLoadedDate = (d) => setLastDate(modelName, d);
+    const getOldestLoadedDate = () => getLastDate(modelName);
+    const reload = useCallback(options => load(true, { ...options, reloading: true }), [load]);
+    useEffect(() => {
         if (options === null || options === void 0 ? void 0 : options.unbounceMS) {
-            var i_1 = setTimeout(function () { return load(false); }, options.unbounceMS);
-            return function () { clearTimeout(i_1); };
+            const i = setTimeout(() => load(false), options.unbounceMS);
+            return () => { clearTimeout(i); };
         }
         load(false);
     }, [load, options === null || options === void 0 ? void 0 : options.unbounceMS]);
-    var doneLoading = useCallback(function (key) {
+    const doneLoading = useCallback((key = "id") => {
         var _a;
-        if (key === void 0) { key = "id"; }
-        var unfileteredCase = didFetch(key + modelName + DONE_LOADING_TOKEN);
+        const unfileteredCase = didFetch(key + modelName + DONE_LOADING_TOKEN);
         if (unfileteredCase)
             return true;
-        var sort = options === null || options === void 0 ? void 0 : options.sort;
-        var sortBy = options === null || options === void 0 ? void 0 : options.sortBy;
-        var _filter = options === null || options === void 0 ? void 0 : options.loadFilter;
-        var filter = (_filter && object_is_empty(_filter)) ? undefined : _filter;
-        var _mdbFilter = options === null || options === void 0 ? void 0 : options.mdbFilter;
-        var mdbFilter = (_mdbFilter && ((_a = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _a === void 0 ? void 0 : _a.length)) ? _mdbFilter : undefined;
-        var filterKey = ((mdbFilter || filter || sort || sortBy)
-            ? JSON.stringify(__assign(__assign(__assign({}, mdbFilter), filter), { sort: sort, sortBy: sortBy })) + modelName
+        const sort = options === null || options === void 0 ? void 0 : options.sort;
+        const sortBy = options === null || options === void 0 ? void 0 : options.sortBy;
+        const _filter = options === null || options === void 0 ? void 0 : options.loadFilter;
+        const filter = (_filter && object_is_empty(_filter)) ? undefined : _filter;
+        const _mdbFilter = options === null || options === void 0 ? void 0 : options.mdbFilter;
+        const mdbFilter = (_mdbFilter && ((_a = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _a === void 0 ? void 0 : _a.length)) ? _mdbFilter : undefined;
+        const filterKey = ((mdbFilter || filter || sort || sortBy)
+            ? JSON.stringify({ ...mdbFilter, ...filter, sort, sortBy }) + modelName
             : modelName);
         if (didFetch(filterKey + DONE_LOADING_TOKEN))
             return true;
         return false;
     }, [didFetch, modelName, options === null || options === void 0 ? void 0 : options.loadFilter, options === null || options === void 0 ? void 0 : options.mdbFilter, options === null || options === void 0 ? void 0 : options.sort, options === null || options === void 0 ? void 0 : options.sortBy]);
-    var loadMore = useCallback(function (loadOptions) { return __awaiter(void 0, void 0, void 0, function () {
-        var sort, sortBy, _filter, filter, _mdbFilter, mdbFilter, mdbFilterIsActive, filterKey, lastId, key, limit;
-        var _a, _b, _c, _d, _e, _f;
-        return __generator(this, function (_g) {
-            sort = options === null || options === void 0 ? void 0 : options.sort;
-            sortBy = options === null || options === void 0 ? void 0 : options.sortBy;
-            _filter = (_a = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.filter) !== null && _a !== void 0 ? _a : options === null || options === void 0 ? void 0 : options.loadFilter;
-            filter = (_filter && object_is_empty(_filter)) ? undefined : _filter;
-            _mdbFilter = (loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.mdbFilter) || (options === null || options === void 0 ? void 0 : options.mdbFilter);
-            mdbFilter = (_mdbFilter && ((_b = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _b === void 0 ? void 0 : _b.length)) ? _mdbFilter : undefined;
-            mdbFilterIsActive = (mdbFilter && ((_c = mdbFilter === null || mdbFilter === void 0 ? void 0 : mdbFilter.$and) === null || _c === void 0 ? void 0 : _c.length));
-            filterKey = ((mdbFilter || filter || sort || sortBy)
-                ? JSON.stringify(__assign(__assign(__assign({}, mdbFilter), filter), { sort: sort, sortBy: sortBy })) + modelName
-                : modelName);
-            lastId = getLastId(filterKey);
-            if (!lastId)
-                return [2 /*return*/];
-            if (!loadQuery)
-                return [2 /*return*/];
-            if (didFetch(filterKey + 'lastId' + lastId))
-                return [2 /*return*/];
-            setFetched(filterKey + 'lastId' + lastId, true);
-            key = (_d = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.key) !== null && _d !== void 0 ? _d : 'id';
-            if (key !== 'id')
-                console.warn("Unrecognized key provided");
-            limit = (_f = (_e = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.limit) !== null && _e !== void 0 ? _e : options === null || options === void 0 ? void 0 : options.limit) !== null && _f !== void 0 ? _f : DEFAULT_FETCH_LIMIT;
-            return [2 /*return*/, toLoadedData(function () { return loadQuery({
-                    // lastId: !options?.filter ? oldestRecord?.id?.toString() : undefined,  // don't provide a lastId when there's a filter, filter could include that on its own
-                    lastId: lastId,
-                    limit: limit,
-                    filter: filter,
-                    mdbFilter: mdbFilterIsActive ? mdbFilter : undefined,
-                }); }).then(function (es) {
-                    var _a, _b;
-                    if (es.status === LoadingStatus.Loaded) {
-                        if (es.value.length < limit && !mdbFilter && (!filter || object_is_empty(filter))) {
-                            setFetched(key + modelName + DONE_LOADING_TOKEN, true);
-                        }
-                        else if (es.value.length < limit) {
-                            setFetched(filterKey + DONE_LOADING_TOKEN, true);
-                        }
-                        var newLastId = (_b = (_a = es.value[es.value.length - 1]) === null || _a === void 0 ? void 0 : _a.id) === null || _b === void 0 ? void 0 : _b.toString();
-                        if (newLastId) {
-                            setLastId(filterKey, newLastId);
-                        }
-                        dispatch(slice.actions.addSome({ value: es.value, options: { replaceIfMatch: true, addTo: 'end' } }));
-                    }
-                    else if (es.status === LoadingStatus.Error) {
-                        console.error('error loading more', es.value);
-                    }
-                })];
-        });
-    }); }, [getLastId, modelName, loadQuery, didFetch, setFetched, options === null || options === void 0 ? void 0 : options.mdbFilter, options === null || options === void 0 ? void 0 : options.loadFilter, options === null || options === void 0 ? void 0 : options.sort, options === null || options === void 0 ? void 0 : options.sortBy, options === null || options === void 0 ? void 0 : options.limit, dispatch]);
-    var loadRecentlyCreated = React.useCallback(function () { return __awaiter(void 0, void 0, void 0, function () {
-        var from, created, err_2;
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    if (!loadQuery)
-                        return [2 /*return*/, []];
-                    from = recentlyCreatedFetch.current;
-                    if (from.getTime() + 1000 > Date.now())
-                        return [2 /*return*/, []]; // throttle by 1 sec
-                    recentlyCreatedFetch.current = new Date();
-                    setLastDate("".concat(modelName, "-recentlyCreatedFetch"), recentlyCreatedFetch.current);
-                    _a.label = 1;
-                case 1:
-                    _a.trys.push([1, 3, , 4]);
-                    return [4 /*yield*/, loadQuery({ from: from })];
-                case 2:
-                    created = _a.sent();
-                    if (created.length === 0)
-                        return [2 /*return*/, []];
-                    return [2 /*return*/, addLocalElements(created, { replaceIfMatch: true })];
-                case 3:
-                    err_2 = _a.sent();
-                    console.error(err_2);
-                    return [3 /*break*/, 4];
-                case 4: return [2 /*return*/, []];
+    const loadMore = useCallback(async (loadOptions) => {
+        var _a, _b;
+        var _c, _d, _e, _f;
+        const sort = options === null || options === void 0 ? void 0 : options.sort;
+        const sortBy = options === null || options === void 0 ? void 0 : options.sortBy;
+        const _filter = (_c = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.filter) !== null && _c !== void 0 ? _c : options === null || options === void 0 ? void 0 : options.loadFilter;
+        const filter = (_filter && object_is_empty(_filter)) ? undefined : _filter;
+        const _mdbFilter = (loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.mdbFilter) || (options === null || options === void 0 ? void 0 : options.mdbFilter);
+        const mdbFilter = (_mdbFilter && ((_a = _mdbFilter === null || _mdbFilter === void 0 ? void 0 : _mdbFilter.$and) === null || _a === void 0 ? void 0 : _a.length)) ? _mdbFilter : undefined;
+        const mdbFilterIsActive = (mdbFilter && ((_b = mdbFilter === null || mdbFilter === void 0 ? void 0 : mdbFilter.$and) === null || _b === void 0 ? void 0 : _b.length));
+        const filterKey = ((mdbFilter || filter || sort || sortBy)
+            ? JSON.stringify({ ...mdbFilter, ...filter, sort, sortBy }) + modelName
+            : modelName);
+        const lastId = getLastId(filterKey);
+        if (!lastId)
+            return;
+        if (!loadQuery)
+            return;
+        if (didFetch(filterKey + 'lastId' + lastId))
+            return;
+        setFetched(filterKey + 'lastId' + lastId, true);
+        // todo: support for updatedAt as well, and more?
+        const key = (_d = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.key) !== null && _d !== void 0 ? _d : 'id';
+        if (key !== 'id')
+            console.warn("Unrecognized key provided");
+        const limit = (_f = (_e = loadOptions === null || loadOptions === void 0 ? void 0 : loadOptions.limit) !== null && _e !== void 0 ? _e : options === null || options === void 0 ? void 0 : options.limit) !== null && _f !== void 0 ? _f : DEFAULT_FETCH_LIMIT;
+        return toLoadedData(() => loadQuery({
+            // lastId: !options?.filter ? oldestRecord?.id?.toString() : undefined,  // don't provide a lastId when there's a filter, filter could include that on its own
+            lastId,
+            limit,
+            filter,
+            mdbFilter: mdbFilterIsActive ? mdbFilter : undefined,
+        })).then(es => {
+            var _a, _b;
+            if (es.status === LoadingStatus.Loaded) {
+                if (es.value.length < limit && !mdbFilter && (!filter || object_is_empty(filter))) {
+                    setFetched(key + modelName + DONE_LOADING_TOKEN, true);
+                }
+                else if (es.value.length < limit) {
+                    setFetched(filterKey + DONE_LOADING_TOKEN, true);
+                }
+                const newLastId = (_b = (_a = es.value[es.value.length - 1]) === null || _a === void 0 ? void 0 : _a.id) === null || _b === void 0 ? void 0 : _b.toString();
+                if (newLastId) {
+                    setLastId(filterKey, newLastId);
+                }
+                dispatch(slice.actions.addSome({ value: es.value, options: { replaceIfMatch: true, addTo: 'end' } }));
+            }
+            else if (es.status === LoadingStatus.Error) {
+                console.error('error loading more', es.value);
             }
         });
-    }); }, [session.api, modelName, addLocalElements, loadQuery, setLastDate]);
-    var loadRecentlyUpdated = React.useCallback(function () { return __awaiter(void 0, void 0, void 0, function () {
-        var fromUpdated, created, err_3;
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    if (!loadQuery)
-                        return [2 /*return*/, []];
-                    fromUpdated = recentlyUpdatedFetch.current;
-                    if (fromUpdated.getTime() + 1000 > Date.now())
-                        return [2 /*return*/, []]; // throttle by 1 sec
-                    recentlyUpdatedFetch.current = new Date();
-                    setLastDate("".concat(modelName, "-recentlyUpdatedFetch"), recentlyUpdatedFetch.current);
-                    _a.label = 1;
-                case 1:
-                    _a.trys.push([1, 3, , 4]);
-                    return [4 /*yield*/, loadQuery({ fromUpdated: fromUpdated })];
-                case 2:
-                    created = _a.sent();
-                    if (created.length === 0)
-                        return [2 /*return*/, []];
-                    return [2 /*return*/, addLocalElements(created, { replaceIfMatch: true })];
-                case 3:
-                    err_3 = _a.sent();
-                    console.error(err_3);
-                    return [3 /*break*/, 4];
-                case 4: return [2 /*return*/, []];
-            }
-        });
-    }); }, [session.api, modelName, addLocalElements, loadQuery, setLastDate]);
+    }, [getLastId, modelName, loadQuery, didFetch, setFetched, options === null || options === void 0 ? void 0 : options.mdbFilter, options === null || options === void 0 ? void 0 : options.loadFilter, options === null || options === void 0 ? void 0 : options.sort, options === null || options === void 0 ? void 0 : options.sortBy, options === null || options === void 0 ? void 0 : options.limit, dispatch]);
+    const loadRecentlyCreated = React.useCallback(async () => {
+        if (!loadQuery)
+            return [];
+        const from = recentlyCreatedFetch.current;
+        if (from.getTime() + 1000 > Date.now())
+            return []; // throttle by 1 sec
+        recentlyCreatedFetch.current = new Date();
+        setLastDate(`${modelName}-recentlyCreatedFetch`, recentlyCreatedFetch.current);
+        try {
+            const created = await loadQuery({ from });
+            if (created.length === 0)
+                return [];
+            return addLocalElements(created, { replaceIfMatch: true });
+        }
+        catch (err) {
+            console.error(err);
+        }
+        return [];
+    }, [session.api, modelName, addLocalElements, loadQuery, setLastDate]);
+    const loadRecentlyUpdated = React.useCallback(async () => {
+        if (!loadQuery)
+            return [];
+        const fromUpdated = recentlyUpdatedFetch.current;
+        if (fromUpdated.getTime() + 1000 > Date.now())
+            return []; // throttle by 1 sec
+        recentlyUpdatedFetch.current = new Date();
+        setLastDate(`${modelName}-recentlyUpdatedFetch`, recentlyUpdatedFetch.current);
+        try {
+            const created = await loadQuery({ fromUpdated });
+            if (created.length === 0)
+                return [];
+            return addLocalElements(created, { replaceIfMatch: true });
+        }
+        catch (err) {
+            console.error(err);
+        }
+        return [];
+    }, [session.api, modelName, addLocalElements, loadQuery, setLastDate]);
     return [
         state,
         {
-            addLocalElement: addLocalElement,
-            addLocalElements: addLocalElements,
-            replaceLocalElement: replaceLocalElement,
-            modifyLocalElements: modifyLocalElements,
-            searchLocalElements: searchLocalElements,
-            createElement: createElement,
-            createElements: createElements,
-            updateElement: updateElement,
-            updateLocalElement: updateLocalElement,
-            updateLocalElements: updateLocalElements,
-            findByFilter: findByFilter,
-            findById: findById,
-            removeElement: removeElement,
-            removeLocalElements: removeLocalElements,
-            reload: reload,
-            loadMore: loadMore,
-            doneLoading: doneLoading,
-            filtered: filtered,
-            getOldestLoadedDate: getOldestLoadedDate,
-            setOldestLoadedDate: setOldestLoadedDate,
-            setOldestLoadedId: setOldestLoadedId,
-            getOldestLoadedId: getOldestLoadedId,
-            loadRecentlyCreated: loadRecentlyCreated,
-            loadRecentlyUpdated: loadRecentlyUpdated,
+            addLocalElement, addLocalElements, replaceLocalElement, modifyLocalElements, searchLocalElements,
+            createElement, createElements, updateElement, updateLocalElement, updateLocalElements, findByFilter, findById, removeElement, removeLocalElements,
+            reload, loadMore, doneLoading, filtered,
+            getOldestLoadedDate, setOldestLoadedDate, setOldestLoadedId, getOldestLoadedId,
+            loadRecentlyCreated, loadRecentlyUpdated,
             recentlyCreatedFetch: recentlyCreatedFetch.current,
         }
     ];
 };
-export var useChatRoomDisplayInfo = function (roomId, options) {
+export const useChatRoomDisplayInfo = (roomId, options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    var state = useTypedSelector(function (s) { return s.chatRoomDisplayInfo; });
-    var lookup = useListStateHook('chat-room-display-info', state, session, chatRoomDisplayInfoslice, {
-        loadQuery: function () { return __awaiter(void 0, void 0, void 0, function () {
-            var _a, id, display_info;
-            return __generator(this, function (_b) {
-                switch (_b.label) {
-                    case 0: return [4 /*yield*/, session.api.chat_rooms.display_info({ id: roomId })];
-                    case 1:
-                        _a = _b.sent(), id = _a.id, display_info = _a.display_info;
-                        return [2 /*return*/, [__assign({ id: id }, display_info)]];
-                }
-            });
-        }); }
-    }, __assign({}, options))[0];
+    const session = useResolvedSession();
+    const state = useTypedSelector(s => s.chatRoomDisplayInfo);
+    const [lookup] = useListStateHook('chat-room-display-info', state, session, chatRoomDisplayInfoslice, {
+        loadQuery: async () => {
+            const { id, display_info } = await session.api.chat_rooms.display_info({ id: roomId });
+            return [{ id, ...display_info }];
+        }
+    }, { ...options });
     return (value_is_loaded(lookup)
-        ? [{ status: LoadingStatus.Loaded, value: (_a = lookup.value.find(function (v) { return v.id === roomId; })) !== null && _a !== void 0 ? _a : {} }]
+        ? [{ status: LoadingStatus.Loaded, value: (_a = lookup.value.find(v => v.id === roomId)) !== null && _a !== void 0 ? _a : {} }]
         : [{ status: lookup.status, value: {} }]);
 };
-export var useUserAndEnduserDisplayInfo = function () {
-    var usersLoading = useUsers()[0];
-    var endusersLoading = useEndusers()[0];
-    var displayInfo = {};
+export const useUserAndEnduserDisplayInfo = () => {
+    const [usersLoading] = useUsers();
+    const [endusersLoading] = useEndusers();
+    const displayInfo = {};
     if (value_is_loaded(usersLoading)) {
-        for (var _i = 0, _a = usersLoading.value; _i < _a.length; _i++) {
-            var u = _a[_i];
+        for (const u of usersLoading.value) {
             displayInfo[u.id] = {
                 id: u.id,
                 avatar: u.avatar,
@@ -1128,8 +965,7 @@ export var useUserAndEnduserDisplayInfo = function () {
         }
     }
     if (value_is_loaded(endusersLoading)) {
-        for (var _b = 0, _c = endusersLoading.value; _b < _c.length; _b++) {
-            var u = _c[_b];
+        for (const u of endusersLoading.value) {
             displayInfo[u.id] = {
                 id: u.id,
                 avatar: u.avatar,
@@ -1143,10 +979,9 @@ export var useUserAndEnduserDisplayInfo = function () {
     }
     return displayInfo;
 };
-export var useEnduserEligibilityResults = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_eligibility_results', useTypedSelector(function (s) { return s.enduser_eligibility_results; }), session, enduserEligibilityResultsSlice, {
+export const useEnduserEligibilityResults = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_eligibility_results', useTypedSelector(s => s.enduser_eligibility_results), session, enduserEligibilityResultsSlice, {
         loadQuery: session.api.enduser_eligibility_results.getSome,
         findOne: session.api.enduser_eligibility_results.getOne,
         findByIds: session.api.enduser_eligibility_results.getByIds,
@@ -1154,12 +989,13 @@ export var useEnduserEligibilityResults = function (options) {
         addSome: session.api.enduser_eligibility_results.createSome,
         deleteOne: session.api.enduser_eligibility_results.deleteOne,
         updateOne: session.api.enduser_eligibility_results.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useAIConversations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('ai_conversations', useTypedSelector(function (s) { return s.ai_conversations; }), session, aiConversationsSlice, {
+export const useAIConversations = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('ai_conversations', useTypedSelector(s => s.ai_conversations), session, aiConversationsSlice, {
         loadQuery: session.api.ai_conversations.getSome,
         findOne: session.api.ai_conversations.getOne,
         findByIds: session.api.ai_conversations.getByIds,
@@ -1167,12 +1003,13 @@ export var useAIConversations = function (options) {
         addSome: session.api.ai_conversations.createSome,
         deleteOne: session.api.ai_conversations.deleteOne,
         updateOne: session.api.ai_conversations.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useSuggestedContacts = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('suggested_contacts', useTypedSelector(function (s) { return s.suggested_contacts; }), session, suggestedContactsSlice, {
+export const useSuggestedContacts = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('suggested_contacts', useTypedSelector(s => s.suggested_contacts), session, suggestedContactsSlice, {
         loadQuery: session.api.suggested_contacts.getSome,
         findOne: session.api.suggested_contacts.getOne,
         findByIds: session.api.suggested_contacts.getByIds,
@@ -1180,12 +1017,13 @@ export var useSuggestedContacts = function (options) {
         addSome: session.api.suggested_contacts.createSome,
         deleteOne: session.api.suggested_contacts.deleteOne,
         updateOne: session.api.suggested_contacts.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useFaxLogs = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('fax_logs', useTypedSelector(function (s) { return s.fax_logs; }), session, faxLogsSlice, {
+export const useFaxLogs = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('fax_logs', useTypedSelector(s => s.fax_logs), session, faxLogsSlice, {
         loadQuery: session.api.fax_logs.getSome,
         findOne: session.api.fax_logs.getOne,
         findByIds: session.api.fax_logs.getByIds,
@@ -1193,12 +1031,13 @@ export var useFaxLogs = function (options) {
         addSome: session.api.fax_logs.createSome,
         deleteOne: session.api.fax_logs.deleteOne,
         updateOne: session.api.fax_logs.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useMessageTemplateSnippets = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('message_template_snippets', useTypedSelector(function (s) { return s.message_template_snippets; }), session, messageTemplateSnippetsSlice, {
+export const useMessageTemplateSnippets = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('message_template_snippets', useTypedSelector(s => s.message_template_snippets), session, messageTemplateSnippetsSlice, {
         loadQuery: session.api.message_template_snippets.getSome,
         findOne: session.api.message_template_snippets.getOne,
         findByIds: session.api.message_template_snippets.getByIds,
@@ -1206,12 +1045,13 @@ export var useMessageTemplateSnippets = function (options) {
         addSome: session.api.message_template_snippets.createSome,
         deleteOne: session.api.message_template_snippets.deleteOne,
         updateOne: session.api.message_template_snippets.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var usePortalBrandings = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('portal_brandings', useTypedSelector(function (s) { return s.portal_brandings; }), session, portalBrandingsSlice, {
+export const usePortalBrandings = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('portal_brandings', useTypedSelector(s => s.portal_brandings), session, portalBrandingsSlice, {
         loadQuery: session.api.portal_brandings.getSome,
         findOne: session.api.portal_brandings.getOne,
         findByIds: session.api.portal_brandings.getByIds,
@@ -1219,12 +1059,13 @@ export var usePortalBrandings = function (options) {
         addSome: session.api.portal_brandings.createSome,
         deleteOne: session.api.portal_brandings.deleteOne,
         updateOne: session.api.portal_brandings.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useAllergyCodes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('allergy_codes', useTypedSelector(function (s) { return s.allergy_codes; }), session, allergyCodesSlice, {
+export const useAllergyCodes = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('allergy_codes', useTypedSelector(s => s.allergy_codes), session, allergyCodesSlice, {
         loadQuery: session.api.allergy_codes.getSome,
         findOne: session.api.allergy_codes.getOne,
         findByIds: session.api.allergy_codes.getByIds,
@@ -1232,12 +1073,13 @@ export var useAllergyCodes = function (options) {
         addSome: session.api.allergy_codes.createSome,
         deleteOne: session.api.allergy_codes.deleteOne,
         updateOne: session.api.allergy_codes.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useDiagnosisCodes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('diagnosis_codes', useTypedSelector(function (s) { return s.diagnosis_codes; }), session, diagnosisCodesSlice, {
+export const useDiagnosisCodes = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('diagnosis_codes', useTypedSelector(s => s.diagnosis_codes), session, diagnosisCodesSlice, {
         loadQuery: session.api.diagnosis_codes.getSome,
         findOne: session.api.diagnosis_codes.getOne,
         findByIds: session.api.diagnosis_codes.getByIds,
@@ -1245,12 +1087,13 @@ export var useDiagnosisCodes = function (options) {
         addSome: session.api.diagnosis_codes.createSome,
         deleteOne: session.api.diagnosis_codes.deleteOne,
         updateOne: session.api.diagnosis_codes.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEnduserProblems = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_problems', useTypedSelector(function (s) { return s.enduser_problems; }), session, enduserProblemsSlice, {
+export const useEnduserProblems = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_problems', useTypedSelector(s => s.enduser_problems), session, enduserProblemsSlice, {
         loadQuery: session.api.enduser_problems.getSome,
         findOne: session.api.enduser_problems.getOne,
         findByIds: session.api.enduser_problems.getByIds,
@@ -1258,12 +1101,13 @@ export var useEnduserProblems = function (options) {
         addSome: session.api.enduser_problems.createSome,
         deleteOne: session.api.enduser_problems.deleteOne,
         updateOne: session.api.enduser_problems.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEnduserMedications = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_medications', useTypedSelector(function (s) { return s.enduser_medications; }), session, enduserMedicationsSlice, {
+export const useEnduserMedications = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_medications', useTypedSelector(s => s.enduser_medications), session, enduserMedicationsSlice, {
         loadQuery: session.api.enduser_medications.getSome,
         findOne: session.api.enduser_medications.getOne,
         findByIds: session.api.enduser_medications.getByIds,
@@ -1271,12 +1115,13 @@ export var useEnduserMedications = function (options) {
         addSome: session.api.enduser_medications.createSome,
         deleteOne: session.api.enduser_medications.deleteOne,
         updateOne: session.api.enduser_medications.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEnduserOrders = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_orders', useTypedSelector(function (s) { return s.enduser_orders; }), session, enduserOrdersSlice, {
+export const useEnduserOrders = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_orders', useTypedSelector(s => s.enduser_orders), session, enduserOrdersSlice, {
         loadQuery: session.api.enduser_orders.getSome,
         findOne: session.api.enduser_orders.getOne,
         findByIds: session.api.enduser_orders.getByIds,
@@ -1284,12 +1129,11 @@ export var useEnduserOrders = function (options) {
         addSome: session.api.enduser_orders.createSome,
         deleteOne: session.api.enduser_orders.deleteOne,
         updateOne: session.api.enduser_orders.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useIntegrationLogs = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('integration_logs', useTypedSelector(function (s) { return s.integration_logs; }), session, integrationLogsSlice, {
+export const useIntegrationLogs = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('integration_logs', useTypedSelector(s => s.integration_logs), session, integrationLogsSlice, {
         loadQuery: session.api.integration_logs.getSome,
         findOne: session.api.integration_logs.getOne,
         findByIds: session.api.integration_logs.getByIds,
@@ -1297,22 +1141,20 @@ export var useIntegrationLogs = function (options) {
         addSome: session.api.integration_logs.createSome,
         deleteOne: session.api.integration_logs.deleteOne,
         updateOne: session.api.integration_logs.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useOrganizationPayments = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('organization_payments', useTypedSelector(function (s) { return s.organization_payments; }), session, organizationPaymentsSlice, {
+export const useOrganizationPayments = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('organization_payments', useTypedSelector(s => s.organization_payments), session, organizationPaymentsSlice, {
         loadQuery: session.api.organization_payments.getSome,
         findOne: session.api.organization_payments.getOne,
         findByIds: session.api.organization_payments.getByIds,
         // Read-only collection - no create, update, delete
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useWebhookLogs = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('webhook_logs', useTypedSelector(function (s) { return s.webhook_logs; }), session, webhookLogsSlice, {
+export const useWebhookLogs = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('webhook_logs', useTypedSelector(s => s.webhook_logs), session, webhookLogsSlice, {
         loadQuery: session.api.webhook_logs.getSome,
         findOne: session.api.webhook_logs.getOne,
         findByIds: session.api.webhook_logs.getByIds,
@@ -1320,12 +1162,11 @@ export var useWebhookLogs = function (options) {
         addSome: session.api.webhook_logs.createSome,
         deleteOne: session.api.webhook_logs.deleteOne,
         updateOne: session.api.webhook_logs.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useFormGroups = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('form_groups', useTypedSelector(function (s) { return s.form_groups; }), session, formGroupsSlice, {
+export const useFormGroups = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('form_groups', useTypedSelector(s => s.form_groups), session, formGroupsSlice, {
         loadQuery: session.api.form_groups.getSome,
         findOne: session.api.form_groups.getOne,
         findByIds: session.api.form_groups.getByIds,
@@ -1333,12 +1174,11 @@ export var useFormGroups = function (options) {
         addSome: session.api.form_groups.createSome,
         deleteOne: session.api.form_groups.deleteOne,
         updateOne: session.api.form_groups.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useFlowchartNotes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('flowchart_notes', useTypedSelector(function (s) { return s.flowchart_notes; }), session, flowchartNotesSlice, {
+export const useFlowchartNotes = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('flowchart_notes', useTypedSelector(s => s.flowchart_notes), session, flowchartNotesSlice, {
         loadQuery: session.api.flowchart_notes.getSome,
         findOne: session.api.flowchart_notes.getOne,
         findByIds: session.api.flowchart_notes.getByIds,
@@ -1346,12 +1186,11 @@ export var useFlowchartNotes = function (options) {
         addSome: session.api.flowchart_notes.createSome,
         deleteOne: session.api.flowchart_notes.deleteOne,
         updateOne: session.api.flowchart_notes.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useEnduserEncounters = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('enduser_encounters', useTypedSelector(function (s) { return s.enduser_encounters; }), session, enduserEncountersSlice, {
+export const useEnduserEncounters = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('enduser_encounters', useTypedSelector(s => s.enduser_encounters), session, enduserEncountersSlice, {
         loadQuery: session.api.enduser_encounters.getSome,
         findOne: session.api.enduser_encounters.getOne,
         findByIds: session.api.enduser_encounters.getByIds,
@@ -1359,12 +1198,11 @@ export var useEnduserEncounters = function (options) {
         addSome: session.api.enduser_encounters.createSome,
         deleteOne: session.api.enduser_encounters.deleteOne,
         updateOne: session.api.enduser_encounters.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useVitalConfigurations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('vital_configurations', useTypedSelector(function (s) { return s.vital_configurations; }), session, vitalConfigurationsSlice, {
+export const useVitalConfigurations = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('vital_configurations', useTypedSelector(s => s.vital_configurations), session, vitalConfigurationsSlice, {
         loadQuery: session.api.vital_configurations.getSome,
         findOne: session.api.vital_configurations.getOne,
         findByIds: session.api.vital_configurations.getByIds,
@@ -1372,12 +1210,11 @@ export var useVitalConfigurations = function (options) {
         addSome: session.api.vital_configurations.createSome,
         deleteOne: session.api.vital_configurations.deleteOne,
         updateOne: session.api.vital_configurations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useCalendarEvents = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('calendar_events', useTypedSelector(function (s) { return s.calendar_events; }), session, calendarEventsSlice, {
+export const useCalendarEvents = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('calendar_events', useTypedSelector(s => s.calendar_events), session, calendarEventsSlice, {
         loadQuery: session.api.calendar_events.getSome,
         findOne: session.api.calendar_events.getOne,
         findByIds: session.api.calendar_events.getByIds,
@@ -1385,12 +1222,13 @@ export var useCalendarEvents = function (options) {
         addSome: session.api.calendar_events.createSome,
         deleteOne: session.api.calendar_events.deleteOne,
         updateOne: session.api.calendar_events.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEngagementEvents = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('engagement_events', useTypedSelector(function (s) { return s.engagement_events; }), session, engagementEventsSlice, {
+export const useEngagementEvents = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('engagement_events', useTypedSelector(s => s.engagement_events), session, engagementEventsSlice, {
         loadQuery: session.api.engagement_events.getSome,
         findOne: session.api.engagement_events.getOne,
         findByIds: session.api.engagement_events.getByIds,
@@ -1398,12 +1236,13 @@ export var useEngagementEvents = function (options) {
         addSome: session.api.engagement_events.createSome,
         deleteOne: session.api.engagement_events.deleteOne,
         updateOne: session.api.engagement_events.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useGroupMMSConversations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('group_mms_conversations', useTypedSelector(function (s) { return s.group_mms_conversations; }), session, groupMMSConversationsSlice, {
+export const useGroupMMSConversations = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('group_mms_conversations', useTypedSelector(s => s.group_mms_conversations), session, groupMMSConversationsSlice, {
         loadQuery: session.api.group_mms_conversations.getSome,
         findOne: session.api.group_mms_conversations.getOne,
         findByIds: session.api.group_mms_conversations.getByIds,
@@ -1411,12 +1250,13 @@ export var useGroupMMSConversations = function (options) {
         addSome: session.api.group_mms_conversations.createSome,
         deleteOne: session.api.group_mms_conversations.deleteOne,
         updateOne: session.api.group_mms_conversations.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEnduserProfileViews = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('enduser_profile_views', useTypedSelector(function (s) { return s.enduser_profile_views; }), session, enduserProfileViewsSlice, {
+export const useEnduserProfileViews = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('enduser_profile_views', useTypedSelector(s => s.enduser_profile_views), session, enduserProfileViewsSlice, {
         loadQuery: session.api.enduser_profile_views.getSome,
         findOne: session.api.enduser_profile_views.getOne,
         findByIds: session.api.enduser_profile_views.getByIds,
@@ -1424,12 +1264,13 @@ export var useEnduserProfileViews = function (options) {
         addSome: session.api.enduser_profile_views.createSome,
         deleteOne: session.api.enduser_profile_views.deleteOne,
         updateOne: session.api.enduser_profile_views.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useCallHoldQueues = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('call_hold_queues', useTypedSelector(function (s) { return s.call_hold_queues; }), session, callHoldQueuesSlice, {
+export const useCallHoldQueues = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('call_hold_queues', useTypedSelector(s => s.call_hold_queues), session, callHoldQueuesSlice, {
         loadQuery: session.api.call_hold_queues.getSome,
         findOne: session.api.call_hold_queues.getOne,
         findByIds: session.api.call_hold_queues.getByIds,
@@ -1437,12 +1278,13 @@ export var useCallHoldQueues = function (options) {
         addSome: session.api.call_hold_queues.createSome,
         deleteOne: session.api.call_hold_queues.deleteOne,
         updateOne: session.api.call_hold_queues.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useTicketQueues = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('ticket_queues', useTypedSelector(function (s) { return s.ticket_queues; }), session, ticketQueuesSlice, {
+export const useTicketQueues = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('ticket_queues', useTypedSelector(s => s.ticket_queues), session, ticketQueuesSlice, {
         loadQuery: session.api.ticket_queues.getSome,
         findOne: session.api.ticket_queues.getOne,
         findByIds: session.api.ticket_queues.getByIds,
@@ -1450,12 +1292,13 @@ export var useTicketQueues = function (options) {
         addSome: session.api.ticket_queues.createSome,
         deleteOne: session.api.ticket_queues.deleteOne,
         updateOne: session.api.ticket_queues.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useTicketTemplates = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('ticket_templates', useTypedSelector(function (s) { return s.ticket_templates; }), session, ticketTemplatesSlice, {
+export const useTicketTemplates = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('ticket_templates', useTypedSelector(s => s.ticket_templates), session, ticketTemplatesSlice, {
         loadQuery: session.api.ticket_templates.getSome,
         findOne: session.api.ticket_templates.getOne,
         findByIds: session.api.ticket_templates.getByIds,
@@ -1463,12 +1306,13 @@ export var useTicketTemplates = function (options) {
         addSome: session.api.ticket_templates.createSome,
         deleteOne: session.api.ticket_templates.deleteOne,
         updateOne: session.api.ticket_templates.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useConfigurations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('configurations', useTypedSelector(function (s) { return s.configurations; }), session, configurationsSlice, {
+export const useConfigurations = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('configurations', useTypedSelector(s => s.configurations), session, configurationsSlice, {
         loadQuery: session.api.configurations.getSome,
         findOne: session.api.configurations.getOne,
         findByIds: session.api.configurations.getByIds,
@@ -1476,12 +1320,13 @@ export var useConfigurations = function (options) {
         addSome: session.api.configurations.createSome,
         deleteOne: session.api.configurations.deleteOne,
         updateOne: session.api.configurations.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var usePhoneTrees = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('phone_trees', useTypedSelector(function (s) { return s.phone_trees; }), session, phoneTreesSlice, {
+export const usePhoneTrees = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('phone_trees', useTypedSelector(s => s.phone_trees), session, phoneTreesSlice, {
         loadQuery: session.api.phone_trees.getSome,
         findOne: session.api.phone_trees.getOne,
         findByIds: session.api.phone_trees.getByIds,
@@ -1489,12 +1334,13 @@ export var usePhoneTrees = function (options) {
         addSome: session.api.phone_trees.createSome,
         deleteOne: session.api.phone_trees.deleteOne,
         updateOne: session.api.phone_trees.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useAutomationTriggers = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('automation_triggers', useTypedSelector(function (s) { return s.automation_triggers; }), session, automationTriggersSlice, {
+export const useAutomationTriggers = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('automation_triggers', useTypedSelector(s => s.automation_triggers), session, automationTriggersSlice, {
         loadQuery: session.api.automation_triggers.getSome,
         findOne: session.api.automation_triggers.getOne,
         findByIds: session.api.automation_triggers.getByIds,
@@ -1502,12 +1348,13 @@ export var useAutomationTriggers = function (options) {
         addSome: session.api.automation_triggers.createSome,
         deleteOne: session.api.automation_triggers.deleteOne,
         updateOne: session.api.automation_triggers.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useAutomatedActions = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('automated_actions', useTypedSelector(function (s) { return s.automated_actions; }), session, automatedActionsSlice, {
+export const useAutomatedActions = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('automated_actions', useTypedSelector(s => s.automated_actions), session, automatedActionsSlice, {
         loadQuery: session.api.automated_actions.getSome,
         findOne: session.api.automated_actions.getOne,
         findByIds: session.api.automated_actions.getByIds,
@@ -1515,12 +1362,13 @@ export var useAutomatedActions = function (options) {
         addSome: session.api.automated_actions.createSome,
         deleteOne: session.api.automated_actions.deleteOne,
         updateOne: session.api.automated_actions.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEmails = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession(); // endusers cannot send emails for now
-    return useListStateHook('emails', useTypedSelector(function (s) { return s.emails; }), session, emailsSlice, {
+export const useEmails = (options = {}) => {
+    const session = useSession(); // endusers cannot send emails for now
+    return useListStateHook('emails', useTypedSelector(s => s.emails), session, emailsSlice, {
         loadQuery: session.api.emails.getSome,
         findOne: session.api.emails.getOne,
         findByIds: session.api.emails.getByIds,
@@ -1528,12 +1376,13 @@ export var useEmails = function (options) {
         addSome: session.api.emails.createSome,
         deleteOne: session.api.emails.deleteOne,
         updateOne: session.api.emails.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useSmsMessages = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession(); // endusers cannot send sms messages for now
-    return useListStateHook('sms_messages', useTypedSelector(function (s) { return s.sms_messages; }), session, smsMessagesSlice, {
+export const useSmsMessages = (options = {}) => {
+    const session = useSession(); // endusers cannot send sms messages for now
+    return useListStateHook('sms_messages', useTypedSelector(s => s.sms_messages), session, smsMessagesSlice, {
         loadQuery: session.api.sms_messages.getSome,
         findOne: session.api.sms_messages.getOne,
         findByIds: session.api.sms_messages.getByIds,
@@ -1541,12 +1390,13 @@ export var useSmsMessages = function (options) {
         addSome: session.api.sms_messages.createSome,
         deleteOne: session.api.sms_messages.deleteOne,
         updateOne: session.api.sms_messages.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useNotifications = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession(); // endusers do not have notifications
-    return useListStateHook('user_notifications', useTypedSelector(function (s) { return s.user_notifications; }), session, userNotifcationsSlice, {
+export const useNotifications = (options = {}) => {
+    const session = useSession(); // endusers do not have notifications
+    return useListStateHook('user_notifications', useTypedSelector(s => s.user_notifications), session, userNotifcationsSlice, {
         loadQuery: session.api.user_notifications.getSome,
         findOne: session.api.user_notifications.getOne,
         findByIds: session.api.user_notifications.getByIds,
@@ -1554,12 +1404,13 @@ export var useNotifications = function (options) {
         addSome: session.api.user_notifications.createSome,
         deleteOne: session.api.user_notifications.deleteOne,
         updateOne: session.api.user_notifications.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useUserLogs = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('user_logs', useTypedSelector(function (s) { return s.user_logs; }), session, userLogsSlice, {
+export const useUserLogs = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('user_logs', useTypedSelector(s => s.user_logs), session, userLogsSlice, {
         loadQuery: session.api.user_logs.getSome,
         findOne: session.api.user_logs.getOne,
         findByIds: session.api.user_logs.getByIds,
@@ -1567,12 +1418,13 @@ export var useUserLogs = function (options) {
         addSome: session.api.user_logs.createSome,
         deleteOne: session.api.user_logs.deleteOne,
         updateOne: session.api.user_logs.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useAnalyticsFrames = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('analytics_frames', useTypedSelector(function (s) { return s.analytics_frames; }), session, analyticsFramesSlice, {
+export const useAnalyticsFrames = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('analytics_frames', useTypedSelector(s => s.analytics_frames), session, analyticsFramesSlice, {
         loadQuery: session.api.analytics_frames.getSome,
         findOne: session.api.analytics_frames.getOne,
         findByIds: session.api.analytics_frames.getByIds,
@@ -1580,12 +1432,13 @@ export var useAnalyticsFrames = function (options) {
         addSome: session.api.analytics_frames.createSome,
         deleteOne: session.api.analytics_frames.deleteOne,
         updateOne: session.api.analytics_frames.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useEnduserCustomTypes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('enduser_custom_types', useTypedSelector(function (s) { return s.enduser_custom_types; }), session, enduserCustomTypesSlice, {
+export const useEnduserCustomTypes = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('enduser_custom_types', useTypedSelector(s => s.enduser_custom_types), session, enduserCustomTypesSlice, {
         loadQuery: session.api.enduser_custom_types.getSome,
         findOne: session.api.enduser_custom_types.getOne,
         findByIds: session.api.enduser_custom_types.getByIds,
@@ -1593,13 +1446,14 @@ export var useEnduserCustomTypes = function (options) {
         addSome: session.api.enduser_custom_types.createSome,
         deleteOne: session.api.enduser_custom_types.deleteOne,
         updateOne: session.api.enduser_custom_types.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useChatRooms = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
+export const useChatRooms = (options = {}) => {
+    const session = useResolvedSession();
     // const dispatch = useTellescopeDispatch()
-    var rooms = useTypedSelector(function (s) { return s.chat_rooms; });
+    const rooms = useTypedSelector(s => s.chat_rooms);
     // const onUpdate = useCallback((updated: ({ id: string | number } & Partial<ChatRoom>)[]) => {
     //   for (const u of updated) {
     //     // fetch updated display info if enduserIds or userIds have changed
@@ -1620,46 +1474,50 @@ export var useChatRooms = function (options) {
         addSome: session.api.chat_rooms.createSome,
         deleteOne: session.api.chat_rooms.deleteOne,
         updateOne: session.api.chat_rooms.updateOne,
-    }, __assign({}, options));
+    }, {
+        // onUpdate, 
+        ...options,
+    });
 };
-export var useChats = function (roomId, options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    var state = useTypedSelector(function (s) { return s.chats; });
-    var _a = useChatRooms(), _ = _a[0], updateLocalChatRoom = _a[1].updateLocalElement;
+export const useChats = (roomId, options = {}) => {
+    const session = useResolvedSession();
+    const state = useTypedSelector(s => s.chats);
+    const [_, { updateLocalElement: updateLocalChatRoom }] = useChatRooms();
     // don't rely on socket update for new messages
-    var onAdd = useCallback(function (ms) {
+    const onAdd = useCallback((ms) => {
         var _a;
         if (ms.length === 0)
             return;
-        var newest = ms[0];
+        const newest = ms[0];
         updateLocalChatRoom(newest.roomId, {
             recentMessage: newest.message,
             recentSender: (_a = newest.senderId) !== null && _a !== void 0 ? _a : '',
             recentMessageSentAt: Date.now(),
         });
     }, [updateLocalChatRoom]);
-    var toReturn = useListStateHook('chats', state, session, chatsSlice, {
-        loadQuery: session.api.chats.getSome,
+    const toReturn = useListStateHook('chats', state, session, chatsSlice, {
+        loadQuery: session.api.chats.getSome, // !roomId ? undefined : session.api.chats.getSome,
         findOne: session.api.chats.getOne,
         findByIds: session.api.chats.getByIds,
         addOne: session.api.chats.createOne,
         addSome: session.api.chats.createSome,
         deleteOne: session.api.chats.deleteOne,
         updateOne: session.api.chats.updateOne,
-    }, __assign(__assign({}, options), { loadFilter: __assign(__assign({}, options.loadFilter), { roomId: roomId }), 
+    }, {
+        ...options,
+        loadFilter: { ...options.loadFilter, roomId },
         // returnFilter: v => (options.returnFilter ?? (v => true))(v) && v.roomId === roomId,
-        onAdd: onAdd }));
+        onAdd,
+    });
     if (roomId) {
-        return [toReturn[1].filtered(function (c) { return c.roomId === roomId; }), toReturn[1]];
+        return [toReturn[1].filtered(c => c.roomId === roomId), toReturn[1]];
     }
     return toReturn;
 };
-export var useEndusers = function (options) {
+export const useEndusers = (options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('endusers', useTypedSelector(function (s) { return s.endusers; }), session, endusersSlice, {
+    const session = useResolvedSession();
+    return useListStateHook('endusers', useTypedSelector(s => s.endusers), session, endusersSlice, {
         loadQuery: session.api.endusers.getSome,
         findOne: session.api.endusers.getOne,
         findByIds: session.api.endusers.getByIds,
@@ -1667,29 +1525,29 @@ export var useEndusers = function (options) {
         addSome: session.api.endusers.createSome,
         deleteOne: session.api.endusers.deleteOne,
         updateOne: session.api.endusers.updateOne,
-    }, __assign(__assign({}, options), { 
+    }, {
+        ...options,
         // A patient session may not list patients: the API refuses the request. Everything that reads
         // this hook under a patient session (chat senders, room previews, community posts) goes
         // through here, so this stops the load each of them made on mount. Reading one patient by id
         // still works. A component that waits on this list must not wait under a patient session
         // (UserAndEnduserSelector), and the search inputs call the list directly, not through here.
-        dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : session.type === 'enduser' }));
+        dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : session.type === 'enduser',
+    });
 };
-export var useTimeTracks = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('time_tracks', useTypedSelector(function (s) { return s.time_tracks; }), session, timeTracksSlice, {
+export const useTimeTracks = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('time_tracks', useTypedSelector(s => s.time_tracks), session, timeTracksSlice, {
         loadQuery: session.api.time_tracks.getSome,
         findOne: session.api.time_tracks.getOne,
         addOne: session.api.time_tracks.createOne,
         deleteOne: session.api.time_tracks.deleteOne,
         updateOne: session.api.time_tracks.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useTickets = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('tickets', useTypedSelector(function (s) { return s.tickets; }), session, ticketsSlice, {
+export const useTickets = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('tickets', useTypedSelector(s => s.tickets), session, ticketsSlice, {
         loadQuery: session.api.tickets.getSome,
         findOne: session.api.tickets.getOne,
         findByIds: session.api.tickets.getByIds,
@@ -1697,12 +1555,11 @@ export var useTickets = function (options) {
         addSome: session.api.tickets.createSome,
         deleteOne: session.api.tickets.deleteOne,
         updateOne: session.api.tickets.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useMeetings = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('meetings', useTypedSelector(function (s) { return s.meetings; }), session, meetingsSlice, {
+export const useMeetings = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('meetings', useTypedSelector(s => s.meetings), session, meetingsSlice, {
         loadQuery: session.api.meetings.my_meetings,
         findOne: session.api.meetings.getOne,
         findByIds: session.api.meetings.getByIds,
@@ -1710,23 +1567,21 @@ export var useMeetings = function (options) {
         addSome: session.api.meetings.createSome,
         deleteOne: session.api.meetings.deleteOne,
         updateOne: session.api.meetings.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useFiles = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('files', useTypedSelector(function (s) { return s.files; }), session, filesSlice, {
+export const useFiles = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('files', useTypedSelector(s => s.files), session, filesSlice, {
         loadQuery: session.api.files.getSome,
         findOne: session.api.files.getOne,
         findByIds: session.api.files.getByIds,
         deleteOne: session.api.files.deleteOne,
         updateOne: session.api.files.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useJourneys = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('journeys', useTypedSelector(function (s) { return s.journeys; }), session, journeysSlice, {
+export const useJourneys = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('journeys', useTypedSelector(s => s.journeys), session, journeysSlice, {
         loadQuery: session.api.journeys.getSome,
         findOne: session.api.journeys.getOne,
         findByIds: session.api.journeys.getByIds,
@@ -1734,12 +1589,11 @@ export var useJourneys = function (options) {
         addSome: session.api.journeys.createSome,
         deleteOne: session.api.journeys.deleteOne,
         updateOne: session.api.journeys.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useUsers = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('users', useTypedSelector(function (s) { return s.users; }), session, usersSlice, {
+export const useUsers = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('users', useTypedSelector(s => s.users), session, usersSlice, {
         loadQuery: session.api.users.getSome,
         findOne: session.api.users.getOne,
         findByIds: session.api.users.getByIds,
@@ -1747,12 +1601,11 @@ export var useUsers = function (options) {
         addSome: session.api.users.createSome,
         deleteOne: session.api.users.deleteOne,
         updateOne: session.api.users.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useAutomationSteps = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('automation_steps', useTypedSelector(function (s) { return s.automation_steps; }), session, automationStepsSlice, {
+export const useAutomationSteps = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('automation_steps', useTypedSelector(s => s.automation_steps), session, automationStepsSlice, {
         loadQuery: session.api.automation_steps.getSome,
         findOne: session.api.automation_steps.getOne,
         findByIds: session.api.automation_steps.getByIds,
@@ -1760,12 +1613,11 @@ export var useAutomationSteps = function (options) {
         addSome: session.api.automation_steps.createSome,
         deleteOne: session.api.automation_steps.deleteOne,
         updateOne: session.api.automation_steps.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useNotes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('notes', useTypedSelector(function (s) { return s.notes; }), session, notesSlice, {
+export const useNotes = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('notes', useTypedSelector(s => s.notes), session, notesSlice, {
         loadQuery: session.api.notes.getSome,
         findOne: session.api.notes.getOne,
         findByIds: session.api.notes.getByIds,
@@ -1773,12 +1625,11 @@ export var useNotes = function (options) {
         addSome: session.api.notes.createSome,
         deleteOne: session.api.notes.deleteOne,
         updateOne: session.api.notes.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useAvailabilityBlocks = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('availability_blocks', useTypedSelector(function (s) { return s.availability_blocks; }), session, availabilityBlocksSlice, {
+export const useAvailabilityBlocks = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('availability_blocks', useTypedSelector(s => s.availability_blocks), session, availabilityBlocksSlice, {
         loadQuery: session.api.availability_blocks.getSome,
         findOne: session.api.availability_blocks.getOne,
         findByIds: session.api.availability_blocks.getByIds,
@@ -1786,12 +1637,11 @@ export var useAvailabilityBlocks = function (options) {
         addSome: session.api.availability_blocks.createSome,
         deleteOne: session.api.availability_blocks.deleteOne,
         updateOne: session.api.availability_blocks.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useTemplates = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('templates', useTypedSelector(function (s) { return s.templates; }), session, templatesSlice, {
+export const useTemplates = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('templates', useTypedSelector(s => s.templates), session, templatesSlice, {
         loadQuery: session.api.templates.getSome,
         findOne: session.api.templates.getOne,
         findByIds: session.api.templates.getByIds,
@@ -1799,12 +1649,11 @@ export var useTemplates = function (options) {
         addSome: session.api.templates.createSome,
         deleteOne: session.api.templates.deleteOne,
         updateOne: session.api.templates.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useForms = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('forms', useTypedSelector(function (s) { return s.forms; }), session, formsSlice, {
+export const useForms = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('forms', useTypedSelector(s => s.forms), session, formsSlice, {
         loadQuery: session.api.forms.getSome,
         findOne: session.api.forms.getOne,
         findByIds: session.api.forms.getByIds,
@@ -1812,12 +1661,11 @@ export var useForms = function (options) {
         addSome: session.api.forms.createSome,
         deleteOne: session.api.forms.deleteOne,
         updateOne: session.api.forms.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useFormFields = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('form_fields', useTypedSelector(function (s) { return s.form_fields; }), session, formsFieldsSlice, {
+export const useFormFields = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('form_fields', useTypedSelector(s => s.form_fields), session, formsFieldsSlice, {
         loadQuery: session.api.form_fields.getSome,
         findOne: session.api.form_fields.getOne,
         findByIds: session.api.form_fields.getByIds,
@@ -1825,12 +1673,11 @@ export var useFormFields = function (options) {
         addSome: session.api.form_fields.createSome,
         deleteOne: session.api.form_fields.deleteOne,
         updateOne: session.api.form_fields.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useFormResponses = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('form_responses', useTypedSelector(function (s) { return s.form_responses; }), session, formResponsesSlice, {
+export const useFormResponses = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('form_responses', useTypedSelector(s => s.form_responses), session, formResponsesSlice, {
         loadQuery: session.api.form_responses.getSome,
         findOne: session.api.form_responses.getOne,
         findByIds: session.api.form_responses.getByIds,
@@ -1838,21 +1685,21 @@ export var useFormResponses = function (options) {
         addSome: session.api.form_responses.createSome,
         deleteOne: session.api.form_responses.deleteOne,
         updateOne: session.api.form_responses.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
 /** @deprecated */
-export var useUserDisplayInfo = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useEnduserSession();
-    var state = useTypedSelector(function (s) { return s.users_display; });
+export const useUserDisplayInfo = (options = {}) => {
+    const session = useEnduserSession();
+    const state = useTypedSelector(s => s.users_display);
     return useListStateHook('users', state, session, usersDisplaySlice, {
         loadQuery: session.api.users.display_info,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useEnduserObservations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_observations', useTypedSelector(function (s) { return s.enduser_observations; }), session, enduserObservationsSlice, {
+export const useEnduserObservations = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_observations', useTypedSelector(s => s.enduser_observations), session, enduserObservationsSlice, {
         loadQuery: session.api.enduser_observations.getSome,
         findOne: session.api.enduser_observations.getOne,
         findByIds: session.api.enduser_observations.getByIds,
@@ -1860,12 +1707,11 @@ export var useEnduserObservations = function (options) {
         addSome: session.api.enduser_observations.createSome,
         deleteOne: session.api.enduser_observations.deleteOne,
         updateOne: session.api.enduser_observations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useManagedContentRecords = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('managed_content_records', useTypedSelector(function (s) { return s.managed_content_records; }), session, managedContentRecoredsSlice, {
+export const useManagedContentRecords = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('managed_content_records', useTypedSelector(s => s.managed_content_records), session, managedContentRecoredsSlice, {
         loadQuery: session.api.managed_content_records.getSome,
         findOne: session.api.managed_content_records.getOne,
         findByIds: session.api.managed_content_records.getByIds,
@@ -1873,12 +1719,11 @@ export var useManagedContentRecords = function (options) {
         addSome: session.api.managed_content_records.createSome,
         deleteOne: session.api.managed_content_records.deleteOne,
         updateOne: session.api.managed_content_records.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useManagedContentRecordAssignments = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('managed_content_record_assignments', useTypedSelector(function (s) { return s.managed_content_record_assignments; }), session, managedContentRecoredAssignmentsSlice, {
+export const useManagedContentRecordAssignments = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('managed_content_record_assignments', useTypedSelector(s => s.managed_content_record_assignments), session, managedContentRecoredAssignmentsSlice, {
         loadQuery: session.api.managed_content_record_assignments.getSome,
         findOne: session.api.managed_content_record_assignments.getOne,
         findByIds: session.api.managed_content_record_assignments.getByIds,
@@ -1886,12 +1731,11 @@ export var useManagedContentRecordAssignments = function (options) {
         addSome: session.api.managed_content_record_assignments.createSome,
         deleteOne: session.api.managed_content_record_assignments.deleteOne,
         updateOne: session.api.managed_content_record_assignments.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useForums = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('forums', useTypedSelector(function (s) { return s.forums; }), session, forumsSlice, {
+export const useForums = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('forums', useTypedSelector(s => s.forums), session, forumsSlice, {
         loadQuery: session.api.forums.getSome,
         findOne: session.api.forums.getOne,
         findByIds: session.api.forums.getByIds,
@@ -1899,12 +1743,11 @@ export var useForums = function (options) {
         addSome: session.api.forums.createSome,
         deleteOne: session.api.forums.deleteOne,
         updateOne: session.api.forums.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useForumPosts = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('forum_posts', useTypedSelector(function (s) { return s.forum_posts; }), session, forumPostsSlice, {
+export const useForumPosts = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('forum_posts', useTypedSelector(s => s.forum_posts), session, forumPostsSlice, {
         loadQuery: session.api.forum_posts.getSome,
         findOne: session.api.forum_posts.getOne,
         findByIds: session.api.forum_posts.getByIds,
@@ -1912,12 +1755,11 @@ export var useForumPosts = function (options) {
         addSome: session.api.forum_posts.createSome,
         deleteOne: session.api.forum_posts.deleteOne,
         updateOne: session.api.forum_posts.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var usePostComments = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('post_comments', useTypedSelector(function (s) { return s.post_comments; }), session, postCommentsSlice, {
+export const usePostComments = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('post_comments', useTypedSelector(s => s.post_comments), session, postCommentsSlice, {
         loadQuery: session.api.post_comments.getSome,
         findOne: session.api.post_comments.getOne,
         findByIds: session.api.post_comments.getByIds,
@@ -1925,12 +1767,11 @@ export var usePostComments = function (options) {
         addSome: session.api.post_comments.createSome,
         deleteOne: session.api.post_comments.deleteOne,
         updateOne: session.api.post_comments.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var usePostLikes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('post_likes', useTypedSelector(function (s) { return s.post_likes; }), session, postLikesSlice, {
+export const usePostLikes = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('post_likes', useTypedSelector(s => s.post_likes), session, postLikesSlice, {
         loadQuery: session.api.post_likes.getSome,
         findOne: session.api.post_likes.getOne,
         findByIds: session.api.post_likes.getByIds,
@@ -1938,12 +1779,11 @@ export var usePostLikes = function (options) {
         addSome: session.api.post_likes.createSome,
         deleteOne: session.api.post_likes.deleteOne,
         updateOne: session.api.post_likes.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useCommentLikes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('comment_likes', useTypedSelector(function (s) { return s.comment_likes; }), session, commentLikesSlice, {
+export const useCommentLikes = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('comment_likes', useTypedSelector(s => s.comment_likes), session, commentLikesSlice, {
         loadQuery: session.api.comment_likes.getSome,
         findOne: session.api.comment_likes.getOne,
         findByIds: session.api.comment_likes.getByIds,
@@ -1951,12 +1791,11 @@ export var useCommentLikes = function (options) {
         addSome: session.api.comment_likes.createSome,
         deleteOne: session.api.comment_likes.deleteOne,
         updateOne: session.api.comment_likes.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useCalendarEventRSVPs = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('calendar_event_RSVPs', useTypedSelector(function (s) { return s.calendar_event_RSVPs; }), session, calendarEventRSVPsSlice, {
+export const useCalendarEventRSVPs = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('calendar_event_RSVPs', useTypedSelector(s => s.calendar_event_RSVPs), session, calendarEventRSVPsSlice, {
         loadQuery: session.api.calendar_event_RSVPs.getSome,
         findOne: session.api.calendar_event_RSVPs.getOne,
         findByIds: session.api.calendar_event_RSVPs.getByIds,
@@ -1964,12 +1803,11 @@ export var useCalendarEventRSVPs = function (options) {
         addSome: session.api.calendar_event_RSVPs.createSome,
         deleteOne: session.api.calendar_event_RSVPs.deleteOne,
         updateOne: session.api.calendar_event_RSVPs.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useRoleBasedAccessPermissions = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('role_based_access_permissions', useTypedSelector(function (s) { return s.role_based_access_permissions; }), session, roleBasedAccessPermissionsSlice, {
+export const useRoleBasedAccessPermissions = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('role_based_access_permissions', useTypedSelector(s => s.role_based_access_permissions), session, roleBasedAccessPermissionsSlice, {
         loadQuery: session.api.role_based_access_permissions.getSome,
         findOne: session.api.role_based_access_permissions.getOne,
         findByIds: session.api.role_based_access_permissions.getByIds,
@@ -1977,13 +1815,14 @@ export var useRoleBasedAccessPermissions = function (options) {
         addSome: session.api.role_based_access_permissions.createSome,
         deleteOne: session.api.role_based_access_permissions.deleteOne,
         updateOne: session.api.role_based_access_permissions.updateOne,
-    }, __assign({}, options));
+    }, 
+    // @ts-ignore
+    { ...options });
 };
-export var useTicketThreads = function (options) {
+export const useTicketThreads = (options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('ticket_threads', useTypedSelector(function (s) { return s.ticket_threads; }), session, ticketThreadsSlice, {
+    const session = useSession();
+    return useListStateHook('ticket_threads', useTypedSelector(s => s.ticket_threads), session, ticketThreadsSlice, {
         loadQuery: session.api.ticket_threads.getSome,
         findOne: session.api.ticket_threads.getOne,
         findByIds: session.api.ticket_threads.getByIds,
@@ -1991,13 +1830,15 @@ export var useTicketThreads = function (options) {
         addSome: session.api.ticket_threads.createSome,
         deleteOne: session.api.ticket_threads.deleteOne,
         updateOne: session.api.ticket_threads.updateOne,
-    }, __assign(__assign({}, options), { dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !session.userInfo.ticketThreadsEnabled }));
+    }, {
+        ...options,
+        dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !session.userInfo.ticketThreadsEnabled,
+    });
 };
-export var useTicketThreadComments = function (options) {
+export const useTicketThreadComments = (options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('ticket_thread_comments', useTypedSelector(function (s) { return s.ticket_thread_comments; }), session, ticketThreadCommentsSlice, {
+    const session = useSession();
+    return useListStateHook('ticket_thread_comments', useTypedSelector(s => s.ticket_thread_comments), session, ticketThreadCommentsSlice, {
         loadQuery: session.api.ticket_thread_comments.getSome,
         findOne: session.api.ticket_thread_comments.getOne,
         findByIds: session.api.ticket_thread_comments.getByIds,
@@ -2005,12 +1846,14 @@ export var useTicketThreadComments = function (options) {
         addSome: session.api.ticket_thread_comments.createSome,
         deleteOne: session.api.ticket_thread_comments.deleteOne,
         updateOne: session.api.ticket_thread_comments.updateOne,
-    }, __assign(__assign({}, options), { dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !session.userInfo.ticketThreadsEnabled }));
+    }, {
+        ...options,
+        dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !session.userInfo.ticketThreadsEnabled,
+    });
 };
-export var useSuperbills = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('superbills', useTypedSelector(function (s) { return s.superbills; }), session, superbillsSlice, {
+export const useSuperbills = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('superbills', useTypedSelector(s => s.superbills), session, superbillsSlice, {
         loadQuery: session.api.superbills.getSome,
         findOne: session.api.superbills.getOne,
         findByIds: session.api.superbills.getByIds,
@@ -2018,12 +1861,11 @@ export var useSuperbills = function (options) {
         addSome: session.api.superbills.createSome,
         deleteOne: session.api.superbills.deleteOne,
         updateOne: session.api.superbills.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useSuperbillProviders = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('superbill_providers', useTypedSelector(function (s) { return s.superbill_providers; }), session, superbillProvidersSlice, {
+export const useSuperbillProviders = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('superbill_providers', useTypedSelector(s => s.superbill_providers), session, superbillProvidersSlice, {
         loadQuery: session.api.superbill_providers.getSome,
         findOne: session.api.superbill_providers.getOne,
         findByIds: session.api.superbill_providers.getByIds,
@@ -2031,12 +1873,11 @@ export var useSuperbillProviders = function (options) {
         addSome: session.api.superbill_providers.createSome,
         deleteOne: session.api.superbill_providers.deleteOne,
         updateOne: session.api.superbill_providers.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useTableViews = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('table_views', useTypedSelector(function (s) { return s.table_views; }), session, tableViewsSlice, {
+export const useTableViews = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('table_views', useTypedSelector(s => s.table_views), session, tableViewsSlice, {
         loadQuery: session.api.table_views.getSome,
         findOne: session.api.table_views.getOne,
         findByIds: session.api.table_views.getByIds,
@@ -2044,12 +1885,11 @@ export var useTableViews = function (options) {
         addSome: session.api.table_views.createSome,
         deleteOne: session.api.table_views.deleteOne,
         updateOne: session.api.table_views.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useEmailSyncDenials = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('email_sync_denials', useTypedSelector(function (s) { return s.email_sync_denials; }), session, emailSyncDenialsSlice, {
+export const useEmailSyncDenials = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('email_sync_denials', useTypedSelector(s => s.email_sync_denials), session, emailSyncDenialsSlice, {
         loadQuery: session.api.email_sync_denials.getSome,
         findOne: session.api.email_sync_denials.getOne,
         findByIds: session.api.email_sync_denials.getByIds,
@@ -2057,13 +1897,12 @@ export var useEmailSyncDenials = function (options) {
         addSome: session.api.email_sync_denials.createSome,
         deleteOne: session.api.email_sync_denials.deleteOne,
         updateOne: session.api.email_sync_denials.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var usePhoneCalls = function (options) {
+export const usePhoneCalls = (options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('phone_calls', useTypedSelector(function (s) { return s.phone_calls; }), session, phoneCallsSlice, {
+    const session = useSession();
+    return useListStateHook('phone_calls', useTypedSelector(s => s.phone_calls), session, phoneCallsSlice, {
         loadQuery: session.api.phone_calls.getSome,
         findOne: session.api.phone_calls.getOne,
         findByIds: session.api.phone_calls.getByIds,
@@ -2071,12 +1910,14 @@ export var usePhoneCalls = function (options) {
         addSome: session.api.phone_calls.createSome,
         deleteOne: session.api.phone_calls.deleteOne,
         updateOne: session.api.phone_calls.updateOne,
-    }, __assign(__assign({}, options), { dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !(session.userInfo.orgTwilioNumber || session.userInfo.twilioNumber) }));
+    }, {
+        ...options,
+        dontFetch: (_a = options.dontFetch) !== null && _a !== void 0 ? _a : !(session.userInfo.orgTwilioNumber || session.userInfo.twilioNumber)
+    });
 };
-export var useOrganizations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('organizations', useTypedSelector(function (s) { return s.organizations; }), session, organizationsSlice, {
+export const useOrganizations = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('organizations', useTypedSelector(s => s.organizations), session, organizationsSlice, {
         loadQuery: session.api.organizations.getSome,
         findOne: session.api.organizations.getOne,
         findByIds: session.api.organizations.getByIds,
@@ -2084,26 +1925,24 @@ export var useOrganizations = function (options) {
         // addSome: session.api.organizations.createSome,
         deleteOne: session.api.organizations.deleteOne,
         updateOne: session.api.organizations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useOrganization = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    var _a = useOrganizations(options), organizationsLoading = _a[0], actions = _a[1];
+export const useOrganization = (options = {}) => {
+    const session = useResolvedSession();
+    const [organizationsLoading, actions] = useOrganizations(options);
     return [
         {
             status: organizationsLoading.status,
             value: (value_is_loaded(organizationsLoading)
-                ? organizationsLoading.value.find(function (o) { return matches_organization(session.userInfo, o); })
+                ? organizationsLoading.value.find(o => matches_organization(session.userInfo, o))
                 : undefined)
         },
         actions,
     ];
 };
-export var useIntegrations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('integrations', useTypedSelector(function (s) { return s.integrations; }), session, integrationsSlice, {
+export const useIntegrations = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('integrations', useTypedSelector(s => s.integrations), session, integrationsSlice, {
         loadQuery: session.api.integrations.getSome,
         findOne: session.api.integrations.getOne,
         findByIds: session.api.integrations.getByIds,
@@ -2111,53 +1950,47 @@ export var useIntegrations = function (options) {
         addSome: session.api.integrations.createSome,
         deleteOne: session.api.integrations.deleteOne,
         updateOne: session.api.integrations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useRedactedIntegrations = function () {
-    var session = useSession();
-    var _a = useState({ status: LoadingStatus.Fetching, value: [] }), loadingState = _a[0], setLoadingState = _a[1];
-    var fetchedRef = useRef(false);
-    useEffect(function () {
+export const useRedactedIntegrations = () => {
+    const session = useSession();
+    const [loadingState, setLoadingState] = useState({ status: LoadingStatus.Fetching, value: [] });
+    const fetchedRef = useRef(false);
+    useEffect(() => {
         if (fetchedRef.current)
             return;
         fetchedRef.current = true;
-        var cancelled = false;
+        let cancelled = false;
         session.api.integrations.load_redacted({})
-            .then(function (result) {
+            .then((result) => {
             if (!cancelled)
                 setLoadingState({ status: LoadingStatus.Loaded, value: result.integrations });
         })
-            .catch(function (err) {
+            .catch((err) => {
             if (!cancelled)
                 setLoadingState({ status: LoadingStatus.Error, value: err });
         });
-        return function () { cancelled = true; };
+        return () => { cancelled = true; };
     }, [session]);
-    var updateIntegration = useCallback(function (id, updates) { return __awaiter(void 0, void 0, void 0, function () {
-        var result;
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0: return [4 /*yield*/, session.api.integrations.update_settings({ id: id, updates: updates })];
-                case 1:
-                    result = _a.sent();
-                    setLoadingState(function (prev) {
-                        if (prev.status !== LoadingStatus.Loaded)
-                            return prev;
-                        return __assign(__assign({}, prev), { value: prev.value.map(function (i) { return i.id === id ? __assign(__assign({}, i), result.integration) : i; }) });
-                    });
-                    return [2 /*return*/];
-            }
+    const updateIntegration = useCallback(async (id, updates) => {
+        const result = await session.api.integrations.update_settings({ id, updates });
+        setLoadingState((prev) => {
+            if (prev.status !== LoadingStatus.Loaded)
+                return prev;
+            return {
+                ...prev,
+                value: prev.value.map((i) => i.id === id ? { ...i, ...result.integration } : i),
+            };
         });
-    }); }, [session]);
+    }, [session]);
     return [
         loadingState,
-        { updateIntegration: updateIntegration },
+        { updateIntegration },
     ];
 };
-export var usePortalCustomizations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('portal_customizations', useTypedSelector(function (s) { return s.portal_customizations; }), session, portalCustomizationsSlice, {
+export const usePortalCustomizations = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('portal_customizations', useTypedSelector(s => s.portal_customizations), session, portalCustomizationsSlice, {
         loadQuery: session.api.portal_customizations.getSome,
         findOne: session.api.portal_customizations.getOne,
         findByIds: session.api.portal_customizations.getByIds,
@@ -2165,12 +1998,11 @@ export var usePortalCustomizations = function (options) {
         addSome: session.api.portal_customizations.createSome,
         deleteOne: session.api.portal_customizations.deleteOne,
         updateOne: session.api.portal_customizations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useCarePlans = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('care_plans', useTypedSelector(function (s) { return s.care_plans; }), session, carePlansSlice, {
+export const useCarePlans = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('care_plans', useTypedSelector(s => s.care_plans), session, carePlansSlice, {
         loadQuery: session.api.care_plans.getSome,
         findOne: session.api.care_plans.getOne,
         findByIds: session.api.care_plans.getByIds,
@@ -2178,12 +2010,11 @@ export var useCarePlans = function (options) {
         addSome: session.api.care_plans.createSome,
         deleteOne: session.api.care_plans.deleteOne,
         updateOne: session.api.care_plans.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useEnduserTasks = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('enduser_tasks', useTypedSelector(function (s) { return s.enduser_tasks; }), session, enduserTasksSlice, {
+export const useEnduserTasks = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('enduser_tasks', useTypedSelector(s => s.enduser_tasks), session, enduserTasksSlice, {
         loadQuery: session.api.enduser_tasks.getSome,
         findOne: session.api.enduser_tasks.getOne,
         findByIds: session.api.enduser_tasks.getByIds,
@@ -2191,12 +2022,11 @@ export var useEnduserTasks = function (options) {
         addSome: session.api.enduser_tasks.createSome,
         deleteOne: session.api.enduser_tasks.deleteOne,
         updateOne: session.api.enduser_tasks.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useCalendarEventTemplates = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('calendar_event_templates', useTypedSelector(function (s) { return s.calendar_event_templates; }), session, calendarEventTemplatesSlice, {
+export const useCalendarEventTemplates = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('calendar_event_templates', useTypedSelector(s => s.calendar_event_templates), session, calendarEventTemplatesSlice, {
         loadQuery: session.api.calendar_event_templates.getSome,
         findOne: session.api.calendar_event_templates.getOne,
         findByIds: session.api.calendar_event_templates.getByIds,
@@ -2204,12 +2034,11 @@ export var useCalendarEventTemplates = function (options) {
         addSome: session.api.calendar_event_templates.createSome,
         deleteOne: session.api.calendar_event_templates.deleteOne,
         updateOne: session.api.calendar_event_templates.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useAppointmentBookingPages = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession(); // enduser should be able to load for self-scheduling
-    return useListStateHook('appointment_booking_pages', useTypedSelector(function (s) { return s.appointment_booking_pages; }), session, appointmentBookingPagesSlice, {
+export const useAppointmentBookingPages = (options = {}) => {
+    const session = useResolvedSession(); // enduser should be able to load for self-scheduling
+    return useListStateHook('appointment_booking_pages', useTypedSelector(s => s.appointment_booking_pages), session, appointmentBookingPagesSlice, {
         loadQuery: session.api.appointment_booking_pages.getSome,
         findOne: session.api.appointment_booking_pages.getOne,
         findByIds: session.api.appointment_booking_pages.getByIds,
@@ -2217,12 +2046,11 @@ export var useAppointmentBookingPages = function (options) {
         addSome: session.api.appointment_booking_pages.createSome,
         deleteOne: session.api.appointment_booking_pages.deleteOne,
         updateOne: session.api.appointment_booking_pages.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useEnduserViews = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('enduser_views', useTypedSelector(function (s) { return s.enduser_views; }), session, enduserViewsSlice, {
+export const useEnduserViews = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('enduser_views', useTypedSelector(s => s.enduser_views), session, enduserViewsSlice, {
         loadQuery: session.api.enduser_views.getSome,
         findOne: session.api.enduser_views.getOne,
         findByIds: session.api.enduser_views.getByIds,
@@ -2230,12 +2058,11 @@ export var useEnduserViews = function (options) {
         addSome: session.api.enduser_views.createSome,
         deleteOne: session.api.enduser_views.deleteOne,
         updateOne: session.api.enduser_views.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useBackgroundErrors = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('background_errors', useTypedSelector(function (s) { return s.background_errors; }), session, backgroundErrorsSlice, {
+export const useBackgroundErrors = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('background_errors', useTypedSelector(s => s.background_errors), session, backgroundErrorsSlice, {
         loadQuery: session.api.background_errors.getSome,
         findOne: session.api.background_errors.getOne,
         findByIds: session.api.background_errors.getByIds,
@@ -2243,12 +2070,11 @@ export var useBackgroundErrors = function (options) {
         addSome: session.api.background_errors.createSome,
         deleteOne: session.api.background_errors.deleteOne,
         updateOne: session.api.background_errors.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useAppointmentLocations = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('appointment_locations', useTypedSelector(function (s) { return s.appointment_locations; }), session, appointmentLocationsSlice, {
+export const useAppointmentLocations = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('appointment_locations', useTypedSelector(s => s.appointment_locations), session, appointmentLocationsSlice, {
         loadQuery: session.api.appointment_locations.getSome,
         findOne: session.api.appointment_locations.getOne,
         findByIds: session.api.appointment_locations.getByIds,
@@ -2256,12 +2082,11 @@ export var useAppointmentLocations = function (options) {
         addSome: session.api.appointment_locations.createSome,
         deleteOne: session.api.appointment_locations.deleteOne,
         updateOne: session.api.appointment_locations.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useDatabases = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('databases', useTypedSelector(function (s) { return s.databases; }), session, databasesSlice, {
+export const useDatabases = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('databases', useTypedSelector(s => s.databases), session, databasesSlice, {
         loadQuery: session.api.databases.getSome,
         findOne: session.api.databases.getOne,
         findByIds: session.api.databases.getByIds,
@@ -2269,13 +2094,12 @@ export var useDatabases = function (options) {
         addSome: session.api.databases.createSome,
         deleteOne: session.api.databases.deleteOne,
         updateOne: session.api.databases.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useDatabaseRecords = function (options) {
+export const useDatabaseRecords = (options = {}) => {
     var _a;
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('database_records', useTypedSelector(function (s) { return s.database_records; }), session, databaseRecordsSlice, {
+    const session = useSession();
+    return useListStateHook('database_records', useTypedSelector(s => s.database_records), session, databaseRecordsSlice, {
         loadQuery: (((_a = options.loadFilter) === null || _a === void 0 ? void 0 : _a.databaseId)
             ? session.api.database_records.getSome
             : undefined),
@@ -2285,12 +2109,11 @@ export var useDatabaseRecords = function (options) {
         addSome: session.api.database_records.createSome,
         deleteOne: session.api.database_records.deleteOne,
         updateOne: session.api.database_records.updateOne,
-    }, __assign({}, options));
+    }, { ...options });
 };
-export var useProducts = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('products', useTypedSelector(function (s) { return s.products; }), session, productsSlice, {
+export const useProducts = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('products', useTypedSelector(s => s.products), session, productsSlice, {
         loadQuery: session.api.products.getSome,
         findOne: session.api.products.getOne,
         findByIds: session.api.products.getByIds,
@@ -2298,12 +2121,13 @@ export var useProducts = function (options) {
         addSome: session.api.products.createSome,
         deleteOne: session.api.products.deleteOne,
         updateOne: session.api.products.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var usePurchases = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('purchases', useTypedSelector(function (s) { return s.purchases; }), session, purchasesSlice, {
+export const usePurchases = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('purchases', useTypedSelector(s => s.purchases), session, purchasesSlice, {
         loadQuery: session.api.purchases.getSome,
         findOne: session.api.purchases.getOne,
         findByIds: session.api.purchases.getByIds,
@@ -2311,12 +2135,13 @@ export var usePurchases = function (options) {
         addSome: session.api.purchases.createSome,
         deleteOne: session.api.purchases.deleteOne,
         updateOne: session.api.purchases.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var usePurchaseCredits = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useResolvedSession();
-    return useListStateHook('purchase_credits', useTypedSelector(function (s) { return s.purchase_credits; }), session, purchaseCreditsSlice, {
+export const usePurchaseCredits = (options = {}) => {
+    const session = useResolvedSession();
+    return useListStateHook('purchase_credits', useTypedSelector(s => s.purchase_credits), session, purchaseCreditsSlice, {
         loadQuery: session.api.purchase_credits.getSome,
         findOne: session.api.purchase_credits.getOne,
         findByIds: session.api.purchase_credits.getByIds,
@@ -2324,12 +2149,13 @@ export var usePurchaseCredits = function (options) {
         addSome: session.api.purchase_credits.createSome,
         deleteOne: session.api.purchase_credits.deleteOne,
         updateOne: session.api.purchase_credits.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useBlockedPhones = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('blocked_phones', useTypedSelector(function (s) { return s.blocked_phones; }), session, blockedPhonesSlice, {
+export const useBlockedPhones = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('blocked_phones', useTypedSelector(s => s.blocked_phones), session, blockedPhonesSlice, {
         loadQuery: session.api.blocked_phones.getSome,
         findOne: session.api.blocked_phones.getOne,
         findByIds: session.api.blocked_phones.getByIds,
@@ -2337,12 +2163,13 @@ export var useBlockedPhones = function (options) {
         addSome: session.api.blocked_phones.createSome,
         deleteOne: session.api.blocked_phones.deleteOne,
         updateOne: session.api.blocked_phones.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var usePrescriptionRoutes = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('prescription_routes', useTypedSelector(function (s) { return s.prescription_routes; }), session, prescriptionRoutesSlice, {
+export const usePrescriptionRoutes = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('prescription_routes', useTypedSelector(s => s.prescription_routes), session, prescriptionRoutesSlice, {
         loadQuery: session.api.prescription_routes.getSome,
         findOne: session.api.prescription_routes.getOne,
         findByIds: session.api.prescription_routes.getByIds,
@@ -2350,96 +2177,66 @@ export var usePrescriptionRoutes = function (options) {
         addSome: session.api.prescription_routes.createSome,
         deleteOne: session.api.prescription_routes.deleteOne,
         updateOne: session.api.prescription_routes.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
-export var useCalendarEventsForUser = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    var loadedRef = useRef({});
-    var fetchEvents = React.useCallback(function (calledOptions) { return __awaiter(void 0, void 0, void 0, function () {
+export const useCalendarEventsForUser = (options = {}) => {
+    const session = useSession();
+    const loadedRef = useRef({});
+    const fetchEvents = React.useCallback(async (calledOptions) => {
         var _a, _b, _c, _d, _e;
-        return __generator(this, function (_f) {
-            switch (_f.label) {
-                case 0: return [4 /*yield*/, session.api.calendar_events.get_events_for_user({
-                        userId: (_b = (_a = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.userId) !== null && _a !== void 0 ? _a : options === null || options === void 0 ? void 0 : options.userId) !== null && _b !== void 0 ? _b : session.userInfo.id,
-                        userIds: calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.userIds,
-                        limit: (_c = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.limit) !== null && _c !== void 0 ? _c : options === null || options === void 0 ? void 0 : options.limit,
-                        from: (_e = (_d = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.from) !== null && _d !== void 0 ? _d : options === null || options === void 0 ? void 0 : options.from) !== null && _e !== void 0 ? _e : new Date(),
-                    })];
-                case 1: return [2 /*return*/, (_f.sent()).events.filter(function (e) { return e.title !== '[Tellescope Event Placeholder]'; })];
+        return (await session.api.calendar_events.get_events_for_user({
+            userId: (_b = (_a = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.userId) !== null && _a !== void 0 ? _a : options === null || options === void 0 ? void 0 : options.userId) !== null && _b !== void 0 ? _b : session.userInfo.id,
+            userIds: calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.userIds,
+            limit: (_c = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.limit) !== null && _c !== void 0 ? _c : options === null || options === void 0 ? void 0 : options.limit,
+            from: (_e = (_d = calledOptions === null || calledOptions === void 0 ? void 0 : calledOptions.from) !== null && _d !== void 0 ? _d : options === null || options === void 0 ? void 0 : options.from) !== null && _e !== void 0 ? _e : new Date(),
+        })).events.filter((e) => e.title !== '[Tellescope Event Placeholder]');
+    }, [options, session]);
+    const [eventsLoading, { addLocalElements, filtered }] = useCalendarEvents();
+    const loadEvents = useCallback(async (options) => {
+        const key = JSON.stringify(options !== null && options !== void 0 ? options : {});
+        if (loadedRef.current[key])
+            return;
+        loadedRef.current[key] = Date.now();
+        const load = (from) => (console.log('Loading events from', from, 'to', options === null || options === void 0 ? void 0 : options.to),
+            fetchEvents({ ...options, from })
+                .then(es => addLocalElements(es, { replaceIfMatch: true }))
+                .catch(console.error));
+        let i = 0;
+        let from = options === null || options === void 0 ? void 0 : options.from;
+        while (i < 10) {
+            i++;
+            const loaded = await load(from);
+            const to = options === null || options === void 0 ? void 0 : options.to;
+            if (!to) {
+                break;
             }
-        });
-    }); }, [options, session]);
-    var _a = useCalendarEvents(), eventsLoading = _a[0], _b = _a[1], addLocalElements = _b.addLocalElements, filtered = _b.filtered;
-    var loadEvents = useCallback(function (options) { return __awaiter(void 0, void 0, void 0, function () {
-        var key, load, i, from, _loop_1, state_1;
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    key = JSON.stringify(options !== null && options !== void 0 ? options : {});
-                    if (loadedRef.current[key])
-                        return [2 /*return*/];
-                    loadedRef.current[key] = Date.now();
-                    load = function (from) { return (console.log('Loading events from', from, 'to', options === null || options === void 0 ? void 0 : options.to),
-                        fetchEvents(__assign(__assign({}, options), { from: from }))
-                            .then(function (es) { return addLocalElements(es, { replaceIfMatch: true }); })
-                            .catch(console.error)); };
-                    i = 0;
-                    from = options === null || options === void 0 ? void 0 : options.from;
-                    _loop_1 = function () {
-                        var loaded, to;
-                        return __generator(this, function (_b) {
-                            switch (_b.label) {
-                                case 0:
-                                    i++;
-                                    return [4 /*yield*/, load(from)];
-                                case 1:
-                                    loaded = _b.sent();
-                                    to = options === null || options === void 0 ? void 0 : options.to;
-                                    if (!to) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    if (!loaded) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    if (loaded.length === 0) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    if ((options === null || options === void 0 ? void 0 : options.limit) && loaded.length < (options === null || options === void 0 ? void 0 : options.limit)) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    // default limit on backend is 500 per user included, so this is a very safe default
-                                    if (!(options === null || options === void 0 ? void 0 : options.limit) && loaded.length < 100) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    if (loaded.find(function (e) { return new Date(e.startTimeInMS).getTime() > to.getTime(); })) {
-                                        return [2 /*return*/, "break"];
-                                    }
-                                    // else continue to loop (up to 10 times) until we find events after the to date
-                                    from = new Date(Math.max.apply(Math, loaded.map(function (e) { return e.startTimeInMS; })));
-                                    return [2 /*return*/];
-                            }
-                        });
-                    };
-                    _a.label = 1;
-                case 1:
-                    if (!(i < 10)) return [3 /*break*/, 3];
-                    return [5 /*yield**/, _loop_1()];
-                case 2:
-                    state_1 = _a.sent();
-                    if (state_1 === "break")
-                        return [3 /*break*/, 3];
-                    return [3 /*break*/, 1];
-                case 3: return [2 /*return*/];
+            if (!loaded) {
+                break;
             }
-        });
-    }); }, [session, loadedRef, fetchEvents, addLocalElements]);
-    return [eventsLoading, { loadEvents: loadEvents, filtered: filtered }];
+            if (loaded.length === 0) {
+                break;
+            }
+            if ((options === null || options === void 0 ? void 0 : options.limit) && loaded.length < (options === null || options === void 0 ? void 0 : options.limit)) {
+                break;
+            }
+            // default limit on backend is 500 per user included, so this is a very safe default
+            if (!(options === null || options === void 0 ? void 0 : options.limit) && loaded.length < 100) {
+                break;
+            }
+            if (loaded.find(e => new Date(e.startTimeInMS).getTime() > to.getTime())) {
+                break;
+            }
+            // else continue to loop (up to 10 times) until we find events after the to date
+            from = new Date(Math.max(...loaded.map(e => e.startTimeInMS)));
+        }
+    }, [session, loadedRef, fetchEvents, addLocalElements]);
+    return [eventsLoading, { loadEvents, filtered }];
 };
-export var useWaitlists = function (options) {
-    if (options === void 0) { options = {}; }
-    var session = useSession();
-    return useListStateHook('waitlists', useTypedSelector(function (s) { return s.waitlists; }), session, waitlistsSlice, {
+export const useWaitlists = (options = {}) => {
+    const session = useSession();
+    return useListStateHook('waitlists', useTypedSelector(s => s.waitlists), session, waitlistsSlice, {
         loadQuery: session.api.waitlists.getSome,
         findOne: session.api.waitlists.getOne,
         findByIds: session.api.waitlists.getByIds,
@@ -2447,6 +2244,8 @@ export var useWaitlists = function (options) {
         addSome: session.api.waitlists.createSome,
         deleteOne: session.api.waitlists.deleteOne,
         updateOne: session.api.waitlists.updateOne,
-    }, __assign({}, options));
+    }, {
+        ...options,
+    });
 };
 //# sourceMappingURL=state.js.map

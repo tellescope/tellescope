@@ -63,11 +63,11 @@ export declare const buildAISummarySourceFilter: ({ ds, enduserId, mapEntry, roo
     ds: AISummaryDataSourceConfig;
     enduserId: string;
     mapEntry: DataSourceMapEntry;
-    roomIds?: string[] | undefined;
+    roomIds?: string[];
 }) => {
     mdbFilter: object;
     effectiveLimit: number;
-    ids?: string[] | undefined;
+    ids?: string[];
 };
 export type AISummaryChatRooms = {
     roomIds: string[];
@@ -78,8 +78,8 @@ export declare const aiSummaryCurrentDateBlock: (timezone?: string, now?: Date) 
 export declare const assembleAISummaryContext: ({ profileBlock, sources, timezone, now }: {
     profileBlock: string;
     sources: AISummarySourceSection[];
-    timezone?: string | undefined;
-    now?: Date | undefined;
+    timezone?: string;
+    now?: Date;
 }) => AISummaryContext;
 export type LoadAISummaryRecordsArgs = {
     type: AISummaryDataSource;
@@ -94,8 +94,8 @@ export declare const loadAISummaryContext: ({ enduserId, configuration, loadProf
     configuration: AISummaryConfiguration;
     loadProfile: (enduserId: string) => Promise<Enduser>;
     loadRecords: (args: LoadAISummaryRecordsArgs) => Promise<any[]>;
-    loadChatRooms?: ((enduserId: string) => Promise<any[]>) | undefined;
-    includeProfile?: boolean | undefined;
-    timezone?: string | undefined;
+    loadChatRooms?: (enduserId: string) => Promise<any[]>;
+    includeProfile?: boolean;
+    timezone?: string;
 }) => Promise<AISummaryContext>;
 //# sourceMappingURL=ai_summary.d.ts.map

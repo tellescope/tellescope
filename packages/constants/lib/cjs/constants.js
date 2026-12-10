@@ -1,20 +1,9 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WELLE_TITLE = exports.SEASON_TITLE = exports.OPEN_LOOP_TITLE = exports.ZUS_TITLE = exports.ELATION_TITLE = exports.VITAL_TITLE = exports.PHOTON_TITLE = exports.MEDPLUM_TITLE = exports.ITERABLE_TITLE = exports.HEALTHIE_TITLE = exports.OPENAI_TITLE = exports.ZOOM_URI_ENDING = exports.ZOOM_TITLE = exports.ZOHO_URI_ENDING = exports.ZOHO_TITLE = exports.OKTA_INTEGRATIONS_TITLE = exports.OKTA_OIDC_URI_ENDING = exports.MICROSOFT_OIDC_URI_ENDING = exports.OUTLOOK_REDIRECT_URI_ENDING = exports.MICROSOFT_INTEGRATIONS_TITLE = exports.OUTLOOK_INTEGRATIONS_TITLE = exports.DIALPAD_REDIRECT_URI_ENDING = exports.DIALPAD_INTEGRATIONS_TITLE = exports.SQUARE_REDIRECT_URI_ENDING = exports.SQUARE_INTEGRATIONS_TITLE = exports.DR_CHRONO_REDIRECT_URI_ENDING = exports.DR_CHRONO_INTEGRATIONS_TITLE = exports.SMART_METER_TITLE = exports.PAGER_DUTY_TITLE = exports.GOOGLE_INTEGRATIONS_TITLE = exports.MM_DD_YYYY_REGEX = exports.QUESTION_GROUP_VALUE_PLACEHOLDER = exports.UNSEARCHABLE_FIELDS = exports.SECONDS_IN_ONE_YEAR = exports.ENDUSER_SESSION_TYPE = exports.USER_SESSION_TYPE = exports.PLACEHOLDER_ID = exports.ACCESS_ACTION_FOR_OPERATION = exports.DEFAULT_OPERATIONS = exports.CREATOR_ONLY_ACCESS = exports.BUSINESS_TYPE = exports.ADMIN_ROLE = exports.WARNING_HEX = exports.ERROR_HEX = exports.SECONDARY_HEX = exports.PRIMARY_HEX = exports.ENDUSER_FIELD_TYPES = exports.READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME = exports.ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME = exports.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME = void 0;
 exports.READ_ONLY_ALL = exports.INACCESSIBLE = exports.DEFAULT_ONLY_ACCESS = exports.ASSIGNED_AND_DEFAULT_ACCESS_ALL_CREATE = exports.ASSIGNED_AND_DEFAULT_ACCESS = exports.FULL_ACCESS = exports.NO_ACCESS = exports.DEFAULT_ACCESS = exports.ASSIGNED_ACCESS = exports.ALL_ACCESS = exports.UNIQUENESS_VIOLATION = exports.EMAIL_SYNC_FREQUENCY_IN_MS = exports.ONE_WEEK_IN_MS = exports.ONE_DAY_IN_MS = exports.ONE_HOUR_IN_MS = exports.ONE_MINUTE_IN_MS = exports.ORGANIZATION_WIDE_INTEGRATIONS = exports.GENERIC_INTEGRATIONS = exports.MDI_FILE_TYPES = exports.MDI_FLAG_ALL_ANSWERS = exports.VITL_TITLE = exports.MD_INTEGRATIONS_TITLE = exports.BRIDGE_TITLE = exports.PAUBOX_TITLE = exports.METRIPORT_TITLE = exports.BELUGA_TITLE = exports.PUPPETEER_TITLE = exports.CUSTOMER_IO_TITLE = exports.CHARGEBEE_TITLE = exports.KENDRA_TITLE = exports.DEVELOP_HEALTH_TITLE = exports.EMOTII_TITLE = exports.STRIPE_TITLE = exports.FULLSCRIPT_REDIRECT_URI_ENDING = exports.FULLSCRIPT_INTEGRATIONS_TITLE = exports.ZENDESK_REDIRECT_URI_ENDING = exports.INTEGRATION_SENSITIVE_FIELDS = exports.ZENDESK_INTEGRATIONS_TITLE = exports.ACTIVE_CAMPAIGN_TITLE = exports.DOCSUMO_TITLE = exports.USDA_TITLE = exports.SCRIPTSURE_TITLE = exports.DOSESPOT_TITLE = exports.SUPERDIAL_TITLE = exports.ATHENA_TITLE = exports.GOGO_MEDS_TITLE = exports.STEDI_TITLE = exports.CANDID_TITLE = exports.MFAX_TITLE = exports.CANVAS_TITLE = void 0;
 exports.SELECTABLE_AI_MODELS = exports.DEFAULT_HISTORICAL_DATA_SOURCE_LIMIT = exports.AI_SUMMARY_DATE_FIDELITY_INSTRUCTION = exports.MAX_AI_SUMMARY_CHAT_ROOMS = exports.MAX_AI_SUMMARY_RECORD_CHARS = exports.MAX_AI_SUMMARY_DATA_SOURCES = exports.DEFAULT_AI_SUMMARY_MAX_OUTPUT_TOKENS = exports.DEFAULT_AI_SUMMARY_DATA_SOURCE_LIMIT = exports.AI_SUMMARY_CACHE_TTL_MS = exports.MAX_AI_SUMMARY_INPUT_TOKENS = exports.DEFAULT_CALL_SUMMARY_MAX_TOKENS = exports.DEFAULT_CALL_SUMMARY_PROMPT = exports.ATHENA_DOCUMENT_TYPES_TO_DISPLAY = exports.TELLESCOPE_PORTAL_SOURCE = exports.USER_PERSONAL_EMAIL_OVERRIDE = exports.PORTAL_PAGES_HIDDEN_BY_DEFAULT = exports.DOCUMENT_TYPE_CODINGS = exports.DOCUMENT_REFERENCE_CODINGS = exports.HEALTHIE_FORCE_SYNC_FIELD = exports.BUILT_IN_BOOLEANS_FOR_SET_FIELDS = exports.BUILT_INS_FOR_SET_FIELDS = exports.CURRENT_POLICY_VERION = exports.DAYS_OF_WEEK_STARTING_SUNDAY = exports.CANDID_MODIFIERS = exports.WEIGHT_UNITS = exports.VITAL_UNITS = exports.VITAL_UNITS_INFO = exports.VITAL_RANGE_CLASSIFICATIONS = exports.TELLESCOPE_GENDERS = exports.INSURANCE_RELATIONSHIPS_CANVAS = exports.INSURANCE_RELATIONSHIPS_CANVAS_MAPPING = exports.INSURANCE_RELATIONSHIPS_ALPHABETICAL = exports.INSURANCE_RELATIONSHIPS = exports.INSURANCE_RELATIONSHIPS_TO_CODE = exports.get_inverse_relationship_type = exports.RELATIONSHIP_TYPES = exports.AUTOMATED_ACTION_CANCEL_REASONS = exports.AUTOMATED_ACTION_LOCK_TIMEOUT_MS = exports.HELPDESK_TICKET_CLOSE_REASONS = exports.CPT_CODES = exports.PHONE_LOGIN_DISABLED_MESSAGE = exports.PORTAL_DEFAULT_REGISTER_DESCRIPTION = exports.PORTAL_DEFAULT_REGISTER_TITLE = exports.PORTAL_DEFAULT_LOGIN_DESCRIPTION = exports.PORTAL_DEFAULT_LOGIN_TITLE = exports.PORTAL_DEFAULT_LANDING_TITLE = exports.ADMIN_PERMISSIONS = exports.PROVIDER_PERMISSIONS = exports.READ_ONLY_DEFAULT = exports.READ_ONLY_ASSIGNED = void 0;
-exports.AI_DOCUMENT_AGENT_KIND = exports.MODEL_READ_MANY_LIMITS = exports.AI_DOCUMENT_VERSIONS_PAGE_LIMIT = exports.AI_DOCUMENT_GOVERNANCE_FIELDS = exports.AI_DOCUMENT_CARD_MAX_LENGTH = exports.AI_DOCUMENT_DEFINITION_MAX_LENGTH = exports.SYSTEM_REVIEWER_ID = exports.VOICE_AGENT_FORM_RESPONSE_SOURCE = exports.VOICE_FORM_SUPPORTED_FIELD_TYPES = exports.SMS_AGENT_FORM_RESPONSE_SOURCE = exports.SMS_AGENT_CONVERSATION_TYPE = exports.DEFAULT_VOICE_AGENT_GREETING = exports.VOICE_AGENT_CONVERSATION_TYPE = exports.T2_TEMPLATE_EDITOR_STATE = exports.EXAMPLE_AI_SUGGESTED_REPLY_PROMPT = exports.EXAMPLE_FORM_RESPONSE_SUMMARY_PROMPT = exports.EXAMPLE_AI_SUMMARY_PROMPT = exports.DEFAULT_AI_MODEL = void 0;
+exports.AI_DOCUMENT_AGENT_KIND = exports.MODEL_READ_MANY_LIMITS = exports.AI_DOCUMENT_VERSIONS_PAGE_LIMIT = exports.AI_DOCUMENT_GOVERNANCE_FIELDS = exports.AI_DOCUMENT_CARD_MAX_LENGTH = exports.AI_DOCUMENT_DEFINITION_MAX_LENGTH = exports.AI_CONVERSATION_RUN_TTL_DAYS = exports.AI_CONVERSATION_RUN_LEASE_SECONDS_DEFAULT = exports.AI_CONVERSATION_RUN_LEASE_SECONDS_MAX = exports.AI_CONVERSATION_RUN_LEASE_SECONDS_MIN = exports.AI_CONVERSATION_RUN_STATE_MAX_LENGTH = exports.AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH = exports.AI_CONVERSATION_RUN_PHASES = exports.SYSTEM_REVIEWER_ID = exports.VOICE_AGENT_FORM_RESPONSE_SOURCE = exports.VOICE_FORM_SUPPORTED_FIELD_TYPES = exports.SMS_AGENT_FORM_RESPONSE_SOURCE = exports.SMS_AGENT_CONVERSATION_TYPE = exports.DEFAULT_VOICE_AGENT_GREETING = exports.VOICE_AGENT_CONVERSATION_TYPE = exports.T2_TEMPLATE_EDITOR_STATE = exports.EXAMPLE_AI_SUGGESTED_REPLY_PROMPT = exports.EXAMPLE_FORM_RESPONSE_SUMMARY_PROMPT = exports.EXAMPLE_AI_SUMMARY_PROMPT = exports.DEFAULT_AI_MODEL = void 0;
 exports.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME = {
     'id': "ID",
     'assignedTo': "Care Team",
@@ -49,11 +38,31 @@ exports.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME = {
     healthieIntegrationId: "Healthie Integration ID",
 };
 // Extended field mappings that include dotted notation for nested fields
-exports.ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME = __assign(__assign({}, exports.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME), { 
+exports.ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME = {
+    ...exports.ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME,
     // Insurance Primary fields
-    'insurance.payerName': 'Insurance Primary - Payer Name', 'insurance.memberId': 'Insurance Primary - Member ID', 'insurance.payerId': 'Insurance Primary - Payer ID', 'insurance.groupNumber': 'Insurance Primary - Group Number', 'insurance.planName': 'Insurance Primary - Plan Name', 'insurance.relationship': 'Insurance Primary - Relationship', 'insurance.eligibility': 'Insurance Primary - Eligibility', 'insurance.status': 'Insurance Primary - Status', 'insurance.payerType': 'Insurance Primary - Payer Type', 'insurance.startDate': 'Insurance Primary - Start Date', 
+    'insurance.payerName': 'Insurance Primary - Payer Name',
+    'insurance.memberId': 'Insurance Primary - Member ID',
+    'insurance.payerId': 'Insurance Primary - Payer ID',
+    'insurance.groupNumber': 'Insurance Primary - Group Number',
+    'insurance.planName': 'Insurance Primary - Plan Name',
+    'insurance.relationship': 'Insurance Primary - Relationship',
+    'insurance.eligibility': 'Insurance Primary - Eligibility',
+    'insurance.status': 'Insurance Primary - Status',
+    'insurance.payerType': 'Insurance Primary - Payer Type',
+    'insurance.startDate': 'Insurance Primary - Start Date',
     // Insurance Secondary fields
-    'insuranceSecondary.payerName': 'Insurance Secondary - Payer Name', 'insuranceSecondary.memberId': 'Insurance Secondary - Member ID', 'insuranceSecondary.payerId': 'Insurance Secondary - Payer ID', 'insuranceSecondary.groupNumber': 'Insurance Secondary - Group Number', 'insuranceSecondary.planName': 'Insurance Secondary - Plan Name', 'insuranceSecondary.relationship': 'Insurance Secondary - Relationship', 'insuranceSecondary.eligibility': 'Insurance Secondary - Eligibility', 'insuranceSecondary.status': 'Insurance Secondary - Status', 'insuranceSecondary.payerType': 'Insurance Secondary - Payer Type', 'insuranceSecondary.startDate': 'Insurance Secondary - Start Date' });
+    'insuranceSecondary.payerName': 'Insurance Secondary - Payer Name',
+    'insuranceSecondary.memberId': 'Insurance Secondary - Member ID',
+    'insuranceSecondary.payerId': 'Insurance Secondary - Payer ID',
+    'insuranceSecondary.groupNumber': 'Insurance Secondary - Group Number',
+    'insuranceSecondary.planName': 'Insurance Secondary - Plan Name',
+    'insuranceSecondary.relationship': 'Insurance Secondary - Relationship',
+    'insuranceSecondary.eligibility': 'Insurance Secondary - Eligibility',
+    'insuranceSecondary.status': 'Insurance Secondary - Status',
+    'insuranceSecondary.payerType': 'Insurance Secondary - Payer Type',
+    'insuranceSecondary.startDate': 'Insurance Secondary - Start Date',
+};
 exports.READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME = {
     recentFormSubmittedAt: "Recent Form Submitted At",
     recentEventBookedAt: "Recent Event Booked At",
@@ -235,13 +244,13 @@ exports.FULL_ACCESS = {
     delete: exports.ALL_ACCESS,
 };
 exports.ASSIGNED_AND_DEFAULT_ACCESS = {
-    create: exports.ASSIGNED_ACCESS,
+    create: exports.ASSIGNED_ACCESS, // allow for creating self-assigned objects
     read: exports.ASSIGNED_ACCESS,
     update: exports.ASSIGNED_ACCESS,
     delete: exports.NO_ACCESS,
 };
 exports.ASSIGNED_AND_DEFAULT_ACCESS_ALL_CREATE = {
-    create: exports.ALL_ACCESS,
+    create: exports.ALL_ACCESS, // allow for creating self-assigned objects
     read: exports.ASSIGNED_ACCESS,
     update: exports.ASSIGNED_ACCESS,
     delete: exports.NO_ACCESS,
@@ -303,45 +312,45 @@ exports.PROVIDER_PERMISSIONS = {
     portal_brandings: exports.INACCESSIBLE,
     webhook_logs: exports.INACCESSIBLE,
     call_hold_queues: {
-        create: exports.NO_ACCESS,
-        read: exports.DEFAULT_ACCESS,
+        create: exports.NO_ACCESS, // allow for creating self-assigned objects
+        read: exports.DEFAULT_ACCESS, // only by inclusion in userIds should it be accessible by default
         update: exports.NO_ACCESS,
         delete: exports.NO_ACCESS,
     },
     ticket_queues: {
-        create: exports.NO_ACCESS,
-        read: exports.DEFAULT_ACCESS,
+        create: exports.NO_ACCESS, // allow for creating self-assigned objects
+        read: exports.DEFAULT_ACCESS, // only by inclusion in userIds should it be accessible by default
         update: exports.NO_ACCESS,
         delete: exports.NO_ACCESS,
     },
     group_mms_conversations: {
-        create: exports.ALL_ACCESS,
-        read: exports.ASSIGNED_ACCESS,
+        create: exports.ALL_ACCESS, // allow for creating self-assigned objects
+        read: exports.ASSIGNED_ACCESS, // only by inclusion in userIds should it be accessible by default
         update: exports.ASSIGNED_ACCESS,
         delete: exports.NO_ACCESS,
     },
     enduser_encounters: {
-        create: exports.ALL_ACCESS,
+        create: exports.ALL_ACCESS, // allow for creating self-assigned objects
         read: exports.ASSIGNED_ACCESS,
         update: exports.ASSIGNED_ACCESS,
         delete: exports.NO_ACCESS,
     },
     enduser_orders: {
-        create: exports.ALL_ACCESS,
+        create: exports.ALL_ACCESS, // allow for creating self-assigned objects
         read: exports.ASSIGNED_ACCESS,
         update: exports.ASSIGNED_ACCESS,
         delete: exports.NO_ACCESS,
     },
     blocked_phones: {
-        create: exports.ALL_ACCESS,
+        create: exports.ALL_ACCESS, // allow for creating self-assigned objects
         read: exports.DEFAULT_ACCESS,
         update: exports.DEFAULT_ACCESS,
         delete: exports.DEFAULT_ACCESS,
     },
     vital_configurations: {
-        create: exports.ALL_ACCESS,
-        read: exports.ALL_ACCESS,
-        update: exports.ASSIGNED_ACCESS,
+        create: exports.ALL_ACCESS, // allow for creating self-assigned objects
+        read: exports.ALL_ACCESS, // need to be able to read global settings to create enduser-specific settings 
+        update: exports.ASSIGNED_ACCESS, // only allows updating enduser-specific settings when they can access the enduser, but not global settings
         delete: exports.NO_ACCESS,
     },
     message_template_snippets: exports.READ_ONLY_ALL,
@@ -353,13 +362,13 @@ exports.PROVIDER_PERMISSIONS = {
     availability_blocks: exports.READ_ONLY_ALL,
     analytics_frames: exports.READ_ONLY_ALL,
     api_keys: exports.INACCESSIBLE,
-    apiKeys: exports.INACCESSIBLE,
+    apiKeys: exports.INACCESSIBLE, // backwards compatibility with legacy webapp usage
     automation_steps: exports.INACCESSIBLE,
     automated_actions: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    chats: exports.FULL_ACCESS,
+    chats: exports.FULL_ACCESS, // access is later filtered by chat rooms
     chat_rooms: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     emails: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    endusers: exports.DEFAULT_ONLY_ACCESS,
+    endusers: exports.DEFAULT_ONLY_ACCESS, // equivalent to assigned access, but more efficient in this case
     enduser_status_updates: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     enduser_eligibility_results: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     engagement_events: exports.ASSIGNED_AND_DEFAULT_ACCESS,
@@ -388,25 +397,43 @@ exports.PROVIDER_PERMISSIONS = {
         update: exports.ASSIGNED_ACCESS,
         delete: exports.ASSIGNED_ACCESS,
     },
-    users: __assign(__assign({}, exports.READ_ONLY_ALL), { update: 'Default' }),
+    users: {
+        ...exports.READ_ONLY_ALL,
+        update: 'Default', // allow updating self, separate restriction exists to prevent updating other users if non-admin
+    },
     notes: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     webhooks: exports.INACCESSIBLE,
-    calendar_events: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { delete: exports.ASSIGNED_ACCESS }),
-    calendar_event_templates: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { create: exports.NO_ACCESS }),
-    calendar_event_RSVPs: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { delete: exports.ASSIGNED_ACCESS }),
+    calendar_events: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        delete: exports.ASSIGNED_ACCESS,
+    },
+    calendar_event_templates: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        create: exports.NO_ACCESS,
+    },
+    calendar_event_RSVPs: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        delete: exports.ASSIGNED_ACCESS,
+    },
     user_logs: exports.INACCESSIBLE,
-    user_notifications: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { delete: exports.ASSIGNED_ACCESS }),
+    user_notifications: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        delete: exports.ASSIGNED_ACCESS,
+    },
     fax_logs: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     enduser_observations: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     enduser_problems: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     forum_posts: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     forums: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     managed_content_records: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    managed_content_record_assignments: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { delete: exports.ASSIGNED_ACCESS }),
+    managed_content_record_assignments: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        delete: exports.ASSIGNED_ACCESS,
+    },
     post_comments: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     post_likes: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     comment_likes: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    integrations: exports.FULL_ACCESS,
+    integrations: exports.FULL_ACCESS, // controlled by creator only
     databases: {
         read: exports.ALL_ACCESS,
         create: exports.NO_ACCESS,
@@ -422,10 +449,13 @@ exports.PROVIDER_PERMISSIONS = {
     portal_customizations: exports.INACCESSIBLE,
     care_plans: exports.ASSIGNED_AND_DEFAULT_ACCESS,
     enduser_tasks: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    role_based_access_permissions: exports.READ_ONLY_ALL,
+    role_based_access_permissions: exports.READ_ONLY_ALL, // also controlled by adminOnly in schema
     products: exports.READ_ONLY_ALL,
     purchases: exports.ASSIGNED_AND_DEFAULT_ACCESS,
-    purchase_credits: __assign(__assign({}, exports.ASSIGNED_AND_DEFAULT_ACCESS), { delete: exports.NO_ACCESS }),
+    purchase_credits: {
+        ...exports.ASSIGNED_AND_DEFAULT_ACCESS,
+        delete: exports.NO_ACCESS,
+    },
     background_errors: exports.INACCESSIBLE,
     enduser_views: exports.READ_ONLY_ALL,
     table_views: exports.READ_ONLY_ALL,
@@ -441,7 +471,7 @@ exports.PROVIDER_PERMISSIONS = {
     flowchart_notes: {
         read: exports.ALL_ACCESS,
         create: exports.ALL_ACCESS,
-        update: exports.ASSIGNED_ACCESS,
+        update: exports.ASSIGNED_ACCESS, // only update ones they created
         delete: exports.NO_ACCESS,
     },
 };
@@ -485,7 +515,7 @@ exports.ADMIN_PERMISSIONS = {
     appointment_locations: exports.FULL_ACCESS,
     api_keys: exports.FULL_ACCESS,
     appointment_booking_pages: exports.FULL_ACCESS,
-    apiKeys: exports.FULL_ACCESS,
+    apiKeys: exports.FULL_ACCESS, // backwards compatibility with legacy webapp usage
     automated_actions: exports.FULL_ACCESS,
     chat_rooms: exports.FULL_ACCESS,
     emails: exports.FULL_ACCESS,
@@ -503,14 +533,17 @@ exports.ADMIN_PERMISSIONS = {
     tickets: exports.FULL_ACCESS,
     ticket_templates: exports.FULL_ACCESS,
     templates: exports.FULL_ACCESS,
-    users: exports.FULL_ACCESS,
+    users: exports.FULL_ACCESS, // create and delete adminOnly
     notes: exports.FULL_ACCESS,
     webhooks: exports.FULL_ACCESS,
     calendar_events: exports.FULL_ACCESS,
     calendar_event_templates: exports.FULL_ACCESS,
     calendar_event_RSVPs: exports.FULL_ACCESS,
     automation_steps: exports.FULL_ACCESS,
-    user_logs: __assign(__assign({}, exports.FULL_ACCESS), { delete: null }),
+    user_logs: {
+        ...exports.FULL_ACCESS,
+        delete: null,
+    },
     user_notifications: exports.FULL_ACCESS,
     enduser_observations: exports.FULL_ACCESS,
     forum_posts: exports.FULL_ACCESS,
@@ -604,7 +637,7 @@ exports.RELATIONSHIP_TYPES = [
     "Referring Provider",
     "Referred Patient",
 ];
-var get_inverse_relationship_type = function (type) { return (type === 'Child'
+const get_inverse_relationship_type = (type) => (type === 'Child'
     ? 'Parent'
     : type === 'Parent'
         ? 'Child'
@@ -638,7 +671,7 @@ var get_inverse_relationship_type = function (type) { return (type === 'Child'
                                                             ? 'Referring Provider'
                                                             : type === 'Care Partner'
                                                                 ? 'Care Partner'
-                                                                : 'Relates To'); };
+                                                                : 'Relates To');
 exports.get_inverse_relationship_type = get_inverse_relationship_type;
 // maps to HIPAA Individual Relationship Codes (source https://med.noridianmedicare.com/web/jea/topics/claim-submission/patient-relationship-codes)
 exports.INSURANCE_RELATIONSHIPS_TO_CODE = {
@@ -668,7 +701,7 @@ exports.INSURANCE_RELATIONSHIPS_TO_CODE = {
     "Other Relationship": "G8",
 };
 exports.INSURANCE_RELATIONSHIPS = Object.keys(exports.INSURANCE_RELATIONSHIPS_TO_CODE);
-exports.INSURANCE_RELATIONSHIPS_ALPHABETICAL = exports.INSURANCE_RELATIONSHIPS.sort(function (v1, v2) { return v1.localeCompare(v2); });
+exports.INSURANCE_RELATIONSHIPS_ALPHABETICAL = exports.INSURANCE_RELATIONSHIPS.sort((v1, v2) => v1.localeCompare(v2));
 exports.INSURANCE_RELATIONSHIPS_CANVAS_MAPPING = {
     'Child': 'child',
     Spouse: 'spouse',
@@ -1255,11 +1288,19 @@ exports.SELECTABLE_AI_MODELS = [
 // Moving this re-points every saved config that never chose a model (all four config editors persist
 // `undefined` when the selection equals the default) — stored values are deliberately NOT backfilled.
 exports.DEFAULT_AI_MODEL = 'Claude Sonnet 5.5';
-exports.EXAMPLE_AI_SUMMARY_PROMPT = "Summarize this patient's recent activity in 4-6 bullet points.\nFocus on changes since their last visit, current medications, recent symptoms or\ncomplaints, and any outstanding follow-ups. Keep clinical and concise.";
+exports.EXAMPLE_AI_SUMMARY_PROMPT = `Summarize this patient's recent activity in 4-6 bullet points.
+Focus on changes since their last visit, current medications, recent symptoms or
+complaints, and any outstanding follow-ups. Keep clinical and concise.`;
 // Shown in the Form Editor's response-summary block. The backend keeps its own fallback prompt
 // (DEFAULT_FORM_RESPONSE_SUMMARY_PROMPT) for configs saved without one.
-exports.EXAMPLE_FORM_RESPONSE_SUMMARY_PROMPT = "Summarize what this patient reported on this form in 3-5 bullet points.\nLead with anything clinically urgent, then symptoms and their severity, then\nmedications and allergies mentioned. Note explicitly if a required answer was\nleft blank. Keep it factual \u2014 do not infer beyond what was answered.";
-exports.EXAMPLE_AI_SUGGESTED_REPLY_PROMPT = "Draft a warm, concise reply to the patient's message. Answer their question\ndirectly using the reference content and templates provided. Keep it to a short\nparagraph, avoid clinical advice we haven't already approved in writing, and\nclose by inviting them to reply if they need anything else.";
+exports.EXAMPLE_FORM_RESPONSE_SUMMARY_PROMPT = `Summarize what this patient reported on this form in 3-5 bullet points.
+Lead with anything clinically urgent, then symptoms and their severity, then
+medications and allergies mentioned. Note explicitly if a required answer was
+left blank. Keep it factual — do not infer beyond what was answered.`;
+exports.EXAMPLE_AI_SUGGESTED_REPLY_PROMPT = `Draft a warm, concise reply to the patient's message. Answer their question
+directly using the reference content and templates provided. Keep it to a short
+paragraph, avoid clinical advice we haven't already approved in writing, and
+close by inviting them to reply if they need anything else.`;
 exports.T2_TEMPLATE_EDITOR_STATE = "TELLESCOPE_2_TEMPLATE_EDITOR";
 /******************************* Voice Agent (Phone Tree 'AI Agent' node) *******************************/
 // Only the values the webapp shares live here; backend tuning constants (caps, timeouts, TTLs,
@@ -1279,6 +1320,17 @@ exports.VOICE_AGENT_FORM_RESPONSE_SOURCE = "AI Voice Agent"; // form_responses.s
 // vital configuration range instead of by a human. Not a valid ObjectId, so it cannot collide with
 // a real user id — callers rendering reviewedBy must special-case it rather than looking up a user.
 exports.SYSTEM_REVIEWER_ID = 'system';
+/* ============================== ai_conversations runs ============================== */
+/** Durable state of a server-side agent loop over one ai_conversation (claim_run, save_run,
+ *  get_run, cancel_run). `pause` and `state` are opaque JSON strings the API never parses. */
+exports.AI_CONVERSATION_RUN_PHASES = ['idle', 'running', 'awaiting_approval', 'awaiting_answer', 'error'];
+exports.AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH = 100000;
+exports.AI_CONVERSATION_RUN_STATE_MAX_LENGTH = 2000000;
+exports.AI_CONVERSATION_RUN_LEASE_SECONDS_MIN = 30;
+exports.AI_CONVERSATION_RUN_LEASE_SECONDS_MAX = 900;
+exports.AI_CONVERSATION_RUN_LEASE_SECONDS_DEFAULT = 120;
+/** a run document is deleted this long after its last write */
+exports.AI_CONVERSATION_RUN_TTL_DAYS = 30;
 /* ============================== ai_documents / ai_document_versions ============================== */
 /** Opaque JSON blob caps. Generous on purpose: a real agent definition carries its whole tool set
  *  and prompt, and a truncated one is unusable. 25 MB is the body-parser limit above both. */

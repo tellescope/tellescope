@@ -27,15 +27,15 @@ export declare const youtube_embed_src: (link: string) => string | undefined;
 export declare const iframe_embed_src: (link: string) => string | undefined;
 export declare const ArticleViewer: ({ article, width, maxWidth, spacing, style, iframeWidthAdjustment, onLinkClick, }: {
     article: ManagedContentRecord;
-    spacing?: number | undefined;
-    style?: React.CSSProperties | undefined;
+    spacing?: number;
+    style?: React.CSSProperties;
     width?: React.CSSProperties['width'];
     maxWidth?: React.CSSProperties['width'];
-    iframeWidthAdjustment?: number | undefined;
-    onLinkClick?: ((r: ManagedContentRecord) => void) | undefined;
+    iframeWidthAdjustment?: number;
+    onLinkClick?: (r: ManagedContentRecord) => void;
 }) => JSX.Element;
 export declare const html_for_article: (article: ManagedContentRecord, options?: {
-    rootWidth?: number | undefined;
-} | undefined) => string;
+    rootWidth?: number;
+}) => string;
 export {};
 //# sourceMappingURL=ContentViewer.d.ts.map

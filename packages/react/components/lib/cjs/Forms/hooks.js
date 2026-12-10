@@ -1,104 +1,49 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (g && (g = 0, op[0] && (_ = 0)), _) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.useConditionalChoices = exports.useTellescopeForm = exports.isDateString = exports.useOrganizationTheme = exports.WithOrganizationTheme = exports.useFieldsForForm = exports.useLoadTreeForFormFields = exports.useListForFormFields = exports.field_with_templated_text = exports.getNextField = exports.useTreeForFormFields = exports.useGraphForFormFields = exports.COMPOUND_LOGIC_LABEL_SENTINEL = exports.default_label_for_compound_logic = exports.loopDetected = exports.useNodeInTree = exports.useFlattenedTree = exports.dateFromOffsetMs = exports.useFormDisplayLanguage = exports.language_code_for_legacy_form_language = void 0;
-var jsx_runtime_1 = require("react/jsx-runtime");
-var react_1 = require("react");
-var validation_1 = require("@tellescope/validation");
-var types_models_1 = require("@tellescope/types-models");
-var index_1 = require("../index");
-var react_ga4_1 = __importDefault(require("react-ga4"));
-var isEmail_1 = __importDefault(require("validator/lib/isEmail"));
-var utilities_1 = require("@tellescope/utilities");
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = require("react");
+const validation_1 = require("@tellescope/validation");
+const types_models_1 = require("@tellescope/types-models");
+const index_1 = require("../index");
+const react_ga4_1 = __importDefault(require("react-ga4"));
+const isEmail_1 = __importDefault(require("validator/lib/isEmail"));
+const utilities_1 = require("@tellescope/utilities");
 // Bridges legacy form-language display names ('English', 'Spanish', 'Español') and raw codes to a
 // TranslationLanguageCode, defaulting to English
-var language_code_for_legacy_form_language = function (value) {
-    var _a, _b;
+const language_code_for_legacy_form_language = (value) => {
+    var _a;
+    var _b;
     if (!value)
         return 'en';
     if (value === 'Español' || value === 'Spanish')
         return 'es';
-    if (utilities_1.TRANSLATION_LANGUAGES.some(function (l) { return l.code === value; }))
+    if (utilities_1.TRANSLATION_LANGUAGES.some(l => l.code === value))
         return value;
-    return (_b = (_a = utilities_1.TRANSLATION_LANGUAGES.find(function (l) { return l.label.toLowerCase() === value.trim().toLowerCase(); })) === null || _a === void 0 ? void 0 : _a.code) !== null && _b !== void 0 ? _b : 'en';
+    return (_b = (_a = utilities_1.TRANSLATION_LANGUAGES.find(l => l.label.toLowerCase() === value.trim().toLowerCase())) === null || _a === void 0 ? void 0 : _a.code) !== null && _b !== void 0 ? _b : 'en';
 };
 exports.language_code_for_legacy_form_language = language_code_for_legacy_form_language;
 // Resolves the patient's browser language to a supported translation code. Returns undefined when the
 // browser is English, unsupported, or unavailable (SSR / React Native), i.e. "no auto-detection".
-var browser_translation_language_code = function () {
-    var iso6391 = typeof navigator !== 'undefined' ? navigator.language : undefined;
+const browser_translation_language_code = () => {
+    const iso6391 = typeof navigator !== 'undefined' ? navigator.language : undefined;
     if (!iso6391)
         return undefined;
     // reuses the shared resolver: strips the region ('es-MX' -> 'es') and checks TRANSLATION_LANGUAGES
-    var code = (0, utilities_1.translationLanguageCodeForLanguage)({ iso6391: iso6391 }, { fallback: 'en' });
+    const code = (0, utilities_1.translationLanguageCodeForLanguage)({ iso6391 }, { fallback: 'en' });
     return code === 'en' ? undefined : code;
 };
-var resolve_default_language_code = function (form, initialLanguage, detectBrowserLanguage) {
+const resolve_default_language_code = (form, initialLanguage, detectBrowserLanguage) => {
     var _a;
     if (initialLanguage)
         return (0, exports.language_code_for_legacy_form_language)(initialLanguage);
-    var detected = detectBrowserLanguage !== false ? browser_translation_language_code() : undefined;
+    const detected = detectBrowserLanguage !== false ? browser_translation_language_code() : undefined;
     // only auto-select a language with a full translation map configured — never the legacy chrome-only
     // Spanish option (publicShowLanguage), which would render a half-translated form
-    if (detected && ((_a = form === null || form === void 0 ? void 0 : form.translationConfigurations) === null || _a === void 0 ? void 0 : _a.some(function (t) { return t.language === detected; })))
+    if (detected && ((_a = form === null || form === void 0 ? void 0 : form.translationConfigurations) === null || _a === void 0 ? void 0 : _a.some(t => t.language === detected)))
         return detected;
     return (0, exports.language_code_for_legacy_form_language)(form === null || form === void 0 ? void 0 : form.language);
 };
@@ -110,95 +55,87 @@ var resolve_default_language_code = function (form, initialLanguage, detectBrows
 // unauthenticated intake page). The returned formForDisplay carries `dynamicTranslations`, which
 // form_display_text_for_language resolves at RENDER TIME ONLY — stored response values, conditional
 // logic, and templatedResponses always operate on the original English strings.
-var useFormDisplayLanguage = function (_a) {
-    var form = _a.form, initialLanguage = _a.initialLanguage, detectBrowserLanguage = _a.detectBrowserLanguage, fetchTranslations = _a.fetchTranslations;
+const useFormDisplayLanguage = ({ form, initialLanguage, detectBrowserLanguage, fetchTranslations }) => {
     // Only the patient's explicit toggle is state; the default is derived, so it resolves correctly on the
     // surfaces where `form` loads after mount (the public intake page) with no effect syncing it back.
     // Once the patient picks a language it pins, and no later form/prop change can override it.
-    var _b = (0, react_1.useState)(), selectedLanguageCode = _b[0], setLanguageCode = _b[1];
-    var languageCode = (0, react_1.useMemo)(function () { return (selectedLanguageCode !== null && selectedLanguageCode !== void 0 ? selectedLanguageCode : resolve_default_language_code(form, initialLanguage, detectBrowserLanguage)); }, [selectedLanguageCode, form, initialLanguage, detectBrowserLanguage]);
-    var _c = (0, react_1.useState)({}), maps = _c[0], setMaps = _c[1];
-    var translationConfigurations = (0, react_1.useMemo)(function () { var _a; return (_a = form === null || form === void 0 ? void 0 : form.translationConfigurations) !== null && _a !== void 0 ? _a : []; }, [form === null || form === void 0 ? void 0 : form.translationConfigurations]);
-    var languageOptions = (0, react_1.useMemo)(function () {
-        var options = [{ code: 'en', label: 'English' }];
-        var _loop_1 = function (language) {
-            if (language === 'en' || options.some(function (o) { return o.code === language; }))
-                return "continue";
+    const [selectedLanguageCode, setLanguageCode] = (0, react_1.useState)();
+    const languageCode = (0, react_1.useMemo)(() => (selectedLanguageCode !== null && selectedLanguageCode !== void 0 ? selectedLanguageCode : resolve_default_language_code(form, initialLanguage, detectBrowserLanguage)), [selectedLanguageCode, form, initialLanguage, detectBrowserLanguage]);
+    const [maps, setMaps] = (0, react_1.useState)({});
+    const translationConfigurations = (0, react_1.useMemo)(() => { var _a; return (_a = form === null || form === void 0 ? void 0 : form.translationConfigurations) !== null && _a !== void 0 ? _a : []; }, [form === null || form === void 0 ? void 0 : form.translationConfigurations]);
+    const languageOptions = (0, react_1.useMemo)(() => {
+        const options = [{ code: 'en', label: 'English' }];
+        for (const { language } of translationConfigurations) {
+            if (language === 'en' || options.some(o => o.code === language))
+                continue;
             options.push({ code: language, label: language === 'es' ? 'Español' : (0, utilities_1.languageLabelForCode)(language) });
-        };
-        for (var _i = 0, translationConfigurations_1 = translationConfigurations; _i < translationConfigurations_1.length; _i++) {
-            var language = translationConfigurations_1[_i].language;
-            _loop_1(language);
         }
         // preserve the legacy chrome-only Spanish option when the form shows a selector without a configured map
-        if ((form === null || form === void 0 ? void 0 : form.publicShowLanguage) && !options.some(function (o) { return o.code === 'es'; })) {
+        if ((form === null || form === void 0 ? void 0 : form.publicShowLanguage) && !options.some(o => o.code === 'es')) {
             options.push({ code: 'es', label: 'Español' });
         }
         return options;
     }, [form === null || form === void 0 ? void 0 : form.publicShowLanguage, translationConfigurations]);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         var _a;
         if (languageCode === 'en' || maps[languageCode])
             return;
-        var configurationId = (_a = translationConfigurations.find(function (t) { return t.language === languageCode; })) === null || _a === void 0 ? void 0 : _a.configurationId;
+        const configurationId = (_a = translationConfigurations.find(t => t.language === languageCode)) === null || _a === void 0 ? void 0 : _a.configurationId;
         if (!configurationId || !fetchTranslations)
             return;
         fetchTranslations(configurationId, languageCode)
-            .then(function (map) { return setMaps(function (ms) {
-            var _a;
-            return (__assign(__assign({}, ms), (_a = {}, _a[languageCode] = map, _a)));
-        }); })
+            .then(map => setMaps(ms => ({ ...ms, [languageCode]: map })))
             .catch(console.error); // missing/unreadable map falls back to English gracefully
     }, [languageCode, maps, translationConfigurations, fetchTranslations]);
     // pass as the `form` prop so every form_display_text_for_language call site resolves translations
-    var formForDisplay = (0, react_1.useMemo)(function () {
-        var _a, _b;
-        return (form && __assign(__assign({}, form), { language: (_b = (_a = languageOptions.find(function (o) { return o.code === languageCode; })) === null || _a === void 0 ? void 0 : _a.label) !== null && _b !== void 0 ? _b : languageCode, dynamicTranslations: languageCode === 'en' ? undefined : maps[languageCode] }));
+    const formForDisplay = (0, react_1.useMemo)(() => {
+        var _a;
+        var _b;
+        return (form && {
+            ...form,
+            language: (_b = (_a = languageOptions.find(o => o.code === languageCode)) === null || _a === void 0 ? void 0 : _a.label) !== null && _b !== void 0 ? _b : languageCode,
+            dynamicTranslations: languageCode === 'en' ? undefined : maps[languageCode],
+        });
     }, [form, languageCode, maps, languageOptions]);
-    return { languageCode: languageCode, setLanguageCode: setLanguageCode, formForDisplay: formForDisplay, languageOptions: languageOptions };
+    return { languageCode, setLanguageCode, formForDisplay, languageOptions };
 };
 exports.useFormDisplayLanguage = useFormDisplayLanguage;
-var dateFromOffsetMs = function (offsetMs) {
-    var d = new Date();
+const dateFromOffsetMs = (offsetMs) => {
+    const d = new Date();
     d.setHours(0, 0, 0, 0);
     return new Date(d.getTime() + offsetMs);
 };
 exports.dateFromOffsetMs = dateFromOffsetMs;
-var useFlattenedTree = function (root) {
+const useFlattenedTree = (root) => {
     var _a;
-    var flat = [];
-    var processing = [root];
+    const flat = [];
+    const processing = [root];
     while (processing.length) {
-        var node = processing.pop();
+        const node = processing.pop();
         if (!node)
             break;
         flat.push(node.value);
-        var _loop_2 = function (child) {
+        for (const child of (_a = node.children) !== null && _a !== void 0 ? _a : []) {
             // continue DFS with unprocessed children
-            if (flat.find(function (e) { return e.id === child.value.id; }))
-                return "continue";
+            if (flat.find(e => e.id === child.value.id))
+                continue;
             processing.push(child);
-        };
-        for (var _i = 0, _b = (_a = node.children) !== null && _a !== void 0 ? _a : []; _i < _b.length; _i++) {
-            var child = _b[_i];
-            _loop_2(child);
         }
     }
     return flat;
 };
 exports.useFlattenedTree = useFlattenedTree;
-var useNodeInTree = function (root, nodeId) {
+const useNodeInTree = (root, nodeId) => {
     var _a;
-    var processed = [root.value.id];
-    var processing = [root];
+    const processed = [root.value.id];
+    const processing = [root];
     while (processing.length) {
-        var node = processing.pop();
+        const node = processing.pop();
         if (!node)
             break;
         if (node.value.id === nodeId)
             return node;
-        for (var _i = 0, _b = (_a = node.children) !== null && _a !== void 0 ? _a : []; _i < _b.length; _i++) {
-            var child = _b[_i];
+        for (const child of (_a = node.children) !== null && _a !== void 0 ? _a : []) {
             // continue DFS with unprocessed children
             if (processed.includes(child.value.id))
                 continue;
@@ -210,63 +147,55 @@ var useNodeInTree = function (root, nodeId) {
 };
 exports.useNodeInTree = useNodeInTree;
 // only need to consider a newly added edge if run on every newly added edge
-var loopDetected = function (edges, startId, endId) {
-    var startEdge = edges.find(function (e) { return e.source === startId && e.target === endId; });
-    var processed = [];
-    var processing = [startEdge];
-    var _loop_3 = function () {
-        var edge = processing.pop();
+const loopDetected = (edges, startId, endId) => {
+    const startEdge = edges.find(e => e.source === startId && e.target === endId);
+    const processed = [];
+    const processing = [startEdge];
+    while (processing.length) {
+        const edge = processing.pop();
         if (!edge)
-            return "break";
+            break;
         if (edge.target === startId)
-            return { value: true };
-        for (var _i = 0, _a = edges.filter(function (e) { return e.source === edge.target; }); _i < _a.length; _i++) {
-            var adjacentEdge = _a[_i];
+            return true;
+        for (const adjacentEdge of edges.filter(e => e.source === edge.target)) {
             // continue DFS with unprocessed children
             if (processed.includes(adjacentEdge.id))
                 continue;
             processing.push(adjacentEdge);
             processed.push(adjacentEdge.id);
         }
-    };
-    while (processing.length) {
-        var state_1 = _loop_3();
-        if (typeof state_1 === "object")
-            return state_1.value;
-        if (state_1 === "break")
-            break;
     }
     return false;
 };
 exports.loopDetected = loopDetected;
-var default_label_for_compound_logic = function (f) {
+const default_label_for_compound_logic = (f) => {
     try {
         if (f.$and) {
-            return "[".concat(f.$and.map(exports.default_label_for_compound_logic).join(' AND '), "]");
+            return `[${f.$and.map(exports.default_label_for_compound_logic).join(' AND ')}]`;
         }
         if (f.$or) {
-            return "(".concat(f.$or.map(exports.default_label_for_compound_logic).join(' OR '), ")");
+            return `(${f.$or.map(exports.default_label_for_compound_logic).join(' OR ')})`;
         }
         if (f.condition) {
             if (typeof f.condition === 'string')
                 return f.condition;
             if (typeof f.condition === 'object') {
-                var key = Object.keys(f.condition).pop();
+                const key = Object.keys(f.condition).pop();
                 if (!key)
                     return '';
                 if (key === '$exists')
                     return '';
-                var value = f.condition[key];
+                const value = f.condition[key];
                 if (value && typeof value === 'object') {
-                    var objectKey = Object.keys(value)[0];
+                    const objectKey = Object.keys(value)[0];
                     if (objectKey === '$ne') {
-                        return "".concat(key, " Does Not Equal ").concat(value[objectKey]);
+                        return `${key} Does Not Equal ${value[objectKey]}`;
                     }
                     if (objectKey === '$gt') {
-                        return "".concat(key, " Greater Than ").concat(value[objectKey]);
+                        return `${key} Greater Than ${value[objectKey]}`;
                     }
                     if (objectKey === '$lt') {
-                        return "".concat(key, " Less Than ").concat(value[objectKey]);
+                        return `${key} Less Than ${value[objectKey]}`;
                     }
                 }
                 if (typeof value !== 'string')
@@ -283,23 +212,21 @@ var default_label_for_compound_logic = function (f) {
 };
 exports.default_label_for_compound_logic = default_label_for_compound_logic;
 exports.COMPOUND_LOGIC_LABEL_SENTINEL = "___compound___";
-var useGraphForFormFields = function (fields) {
+const useGraphForFormFields = (fields) => {
     var _a;
-    var edges = [];
-    for (var _i = 0, fields_1 = fields; _i < fields_1.length; _i++) {
-        var field = fields_1[_i];
-        for (var _b = 0, _c = (_a = field.previousFields) !== null && _a !== void 0 ? _a : []; _b < _c.length; _b++) {
-            var parent_1 = _c[_b];
-            if (parent_1.info.fieldId) {
+    const edges = [];
+    for (const field of fields) {
+        for (const parent of (_a = field.previousFields) !== null && _a !== void 0 ? _a : []) {
+            if (parent.info.fieldId) {
                 edges.push({
-                    source: parent_1.info.fieldId,
+                    source: parent.info.fieldId,
                     target: field.id,
-                    type: parent_1.type,
-                    id: "".concat(parent_1.info.fieldId, "-").concat(field.id),
-                    label: (parent_1.type === 'previousEquals'
-                        ? parent_1.info.equals // if adding text, make sure that the edge editor is able to remove it first
-                        : parent_1.type === 'compoundLogic'
-                            ? (parent_1.info.label || (0, exports.default_label_for_compound_logic)(parent_1.info.condition)) // 'Advanced Logic')
+                    type: parent.type,
+                    id: `${parent.info.fieldId}-${field.id}`,
+                    label: (parent.type === 'previousEquals'
+                        ? parent.info.equals // if adding text, make sure that the edge editor is able to remove it first
+                        : parent.type === 'compoundLogic'
+                            ? (parent.info.label || (0, exports.default_label_for_compound_logic)(parent.info.condition)) // 'Advanced Logic')
                             : "Default"),
                 });
             }
@@ -307,54 +234,51 @@ var useGraphForFormFields = function (fields) {
     }
     return {
         nodes: ( // important that this is a copy, filter achieves this
-        fields.filter(function (f) {
+        fields.filter(f => {
             var _a;
             return !((f.isInGroup
-                && fields.find(function (p) { var _a, _b; return (_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(function (s) { return s.id === f.id; }); }))
+                && fields.find(p => { var _a, _b; return (_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(s => s.id === f.id); }))
                 // "Copy Field" inside a Question Group used to create the copy without isInGroup, leaving it
                 // both in the group and as a disconnected box. Hide such a copy only while it is unwired
                 // (no incoming or outgoing logic), so no live logic disappears from the flowchart.
                 // Only a Question Group parent counts: options.subFields survives a change of type.
                 || (!f.isInGroup
                     && ((_a = f.previousFields) !== null && _a !== void 0 ? _a : []).length === 0
-                    && fields.find(function (p) { var _a, _b; return p.type === 'Question Group' && ((_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(function (s) { return s.id === f.id; })); })
-                    && !fields.find(function (c) { var _a; return ((_a = c.previousFields) !== null && _a !== void 0 ? _a : []).find(function (pf) { var _a; return ((_a = pf.info) === null || _a === void 0 ? void 0 : _a.fieldId) === f.id; }); })));
+                    && fields.find(p => { var _a, _b; return p.type === 'Question Group' && ((_b = (_a = p.options) === null || _a === void 0 ? void 0 : _a.subFields) === null || _b === void 0 ? void 0 : _b.find(s => s.id === f.id)); })
+                    && !fields.find(c => { var _a; return ((_a = c.previousFields) !== null && _a !== void 0 ? _a : []).find(pf => { var _a; return ((_a = pf.info) === null || _a === void 0 ? void 0 : _a.fieldId) === f.id; }); })));
         })),
-        edges: edges
+        edges
     };
 };
 exports.useGraphForFormFields = useGraphForFormFields;
-var useTreeForFormFields = function (_fields) {
-    var _a, _b, _c;
+const useTreeForFormFields = (_fields) => {
+    var _a;
+    var _b, _c;
     // ensure all fields actually belong to the same form
-    var fields = _fields.filter(function (f) { return f.formId === _fields[0].formId; });
-    var nodesForId = {};
-    for (var _i = 0, fields_2 = fields; _i < fields_2.length; _i++) {
-        var step = fields_2[_i];
+    const fields = _fields.filter(f => f.formId === _fields[0].formId);
+    const nodesForId = {};
+    for (const step of fields) {
         nodesForId[step.id] = {
             value: step,
             children: [],
         };
     }
-    var _loop_4 = function (parentId) {
-        var parent_2 = nodesForId[parentId];
-        for (var childId in nodesForId) {
+    for (const parentId in nodesForId) {
+        const parent = nodesForId[parentId];
+        for (const childId in nodesForId) {
             if (childId === parentId)
                 continue;
-            var child = nodesForId[childId];
-            if (((_a = child.value.previousFields) !== null && _a !== void 0 ? _a : []).find(function (p) { var _a; return ((_a = p.info) === null || _a === void 0 ? void 0 : _a.fieldId) === parentId; })) {
-                parent_2.children.push(child);
+            const child = nodesForId[childId];
+            if (((_b = child.value.previousFields) !== null && _b !== void 0 ? _b : []).find(p => { var _a; return ((_a = p.info) === null || _a === void 0 ? void 0 : _a.fieldId) === parentId; })) {
+                parent.children.push(child);
             }
         }
-    };
-    for (var parentId in nodesForId) {
-        _loop_4(parentId);
     }
     // find and return root
-    return nodesForId[(_c = (_b = fields.find(function (s) { var _a; return ((_a = s.previousFields) !== null && _a !== void 0 ? _a : []).find(function (p) { return p.type === 'root'; }); })) === null || _b === void 0 ? void 0 : _b.id) !== null && _c !== void 0 ? _c : ''];
+    return nodesForId[(_c = (_a = fields.find(s => { var _a; return ((_a = s.previousFields) !== null && _a !== void 0 ? _a : []).find(p => p.type === 'root'); })) === null || _a === void 0 ? void 0 : _a.id) !== null && _c !== void 0 ? _c : ''];
 };
 exports.useTreeForFormFields = useTreeForFormFields;
-var getNextField = function (activeField, currentValue, responses, options) {
+const getNextField = (activeField, currentValue, responses, options) => {
     if (activeField.children.length === 0) {
         return;
     }
@@ -363,13 +287,12 @@ var getNextField = function (activeField, currentValue, responses, options) {
     //   return activeField.children[0]
     // } 
     try {
-        var advancedLogic = (activeField.children
-            .filter(function (c) { return !!c.value.previousFields.find(function (p) { return p.type === 'compoundLogic' && p.info.fieldId === currentValue.fieldId; }); })
-            .map(function (c) { return ({ node: c, logic: c.value.previousFields.find(function (p) { return p.type === 'compoundLogic' && p.info.fieldId === currentValue.fieldId; }) }); })
-            .sort(function (v1, v2) { return v2.logic.info.priority - v1.logic.info.priority; }) // sort descending (highest priority at index 0)
+        const advancedLogic = (activeField.children
+            .filter(c => !!c.value.previousFields.find(p => p.type === 'compoundLogic' && p.info.fieldId === currentValue.fieldId))
+            .map(c => ({ node: c, logic: c.value.previousFields.find(p => p.type === 'compoundLogic' && p.info.fieldId === currentValue.fieldId) }))
+            .sort((v1, v2) => v2.logic.info.priority - v1.logic.info.priority) // sort descending (highest priority at index 0)
         );
-        for (var _i = 0, advancedLogic_1 = advancedLogic; _i < advancedLogic_1.length; _i++) {
-            var _a = advancedLogic_1[_i], node = _a.node, logic = _a.logic;
+        for (const { node, logic } of advancedLogic) {
             if ((0, utilities_1.responses_satisfy_conditions)(responses, logic.info.condition, options)) {
                 return node;
             }
@@ -378,7 +301,7 @@ var getNextField = function (activeField, currentValue, responses, options) {
     catch (err) {
         console.error(err);
     }
-    return (activeField.children.find(function (c) { return c.value.previousFields.find(function (p) {
+    return (activeField.children.find(c => c.value.previousFields.find(p => {
         var _a, _b, _c, _d, _e, _g;
         return p.type === 'previousEquals'
             && p.info.fieldId === currentValue.fieldId
@@ -388,13 +311,11 @@ var getNextField = function (activeField, currentValue, responses, options) {
                 || (currentValue.answer.type === 'Address' && (p.info.equals === ((_b = currentValue.answer.value) === null || _b === void 0 ? void 0 : _b.state)
                     || p.info.equals === ((_c = currentValue.answer.value) === null || _c === void 0 ? void 0 : _c.zipCode)
                     || p.info.equals === ((_d = currentValue.answer.value) === null || _d === void 0 ? void 0 : _d.city)))
-                || (currentValue.answer.type === 'Database Select' && ((_e = currentValue.answer.value) === null || _e === void 0 ? void 0 : _e.find(function (v) { return v.text === p.info.equals; })))
+                || (currentValue.answer.type === 'Database Select' && ((_e = currentValue.answer.value) === null || _e === void 0 ? void 0 : _e.find(v => v.text === p.info.equals)))
                 || (currentValue.answer.type === 'Insurance' && (((_g = currentValue.answer.value) === null || _g === void 0 ? void 0 : _g.payerName) === p.info.equals)));
-    }); })) || (activeField
-        .children.find(function (c) { return (c.value.previousFields.find(function (p) {
-        return p.type === 'after'
-            && p.info.fieldId === activeField.value.id;
-    })); }));
+    }))) || (activeField
+        .children.find(c => (c.value.previousFields.find(p => p.type === 'after'
+        && p.info.fieldId === activeField.value.id))));
 };
 exports.getNextField = getNextField;
 /**
@@ -412,8 +333,8 @@ exports.getNextField = getNextField;
  * {{form_response.score.*}} and {{enduser.*}} render literally in those two layouts, and dynamic
  * translations do not apply to them.
  */
-var field_with_templated_text = function (field, response) {
-    var templated = response === null || response === void 0 ? void 0 : response.field;
+const field_with_templated_text = (field, response) => {
+    const templated = response === null || response === void 0 ? void 0 : response.field;
     if (!templated)
         return field;
     // A Hidden Value field's title is not display copy -- HiddenValueInput renders nothing and submits
@@ -426,99 +347,96 @@ var field_with_templated_text = function (field, response) {
     // templatedResponses templates `field.x || ''`, so an absent string comes back as ''. `undefined`
     // and '' are not interchangeable to every consumer, so preserve whichever the raw field had.
     // generic so `title`, which FormField types as required, stays `string`
-    var templated_text = function (value, raw) { return (raw === undefined ? undefined : (value !== null && value !== void 0 ? value : '')); };
-    var title = templated_text(templated.title, field.title);
-    var description = templated_text(templated.description, field.description);
-    var htmlDescription = templated_text(templated.htmlDescription, field.htmlDescription);
+    const templated_text = (value, raw) => (raw === undefined ? undefined : (value !== null && value !== void 0 ? value : ''));
+    const title = templated_text(templated.title, field.title);
+    const description = templated_text(templated.description, field.description);
+    const htmlDescription = templated_text(templated.htmlDescription, field.htmlDescription);
     // This is a React prop, and the overwhelming majority of fields carry neither a token nor a
     // translation, so hand back the same object rather than a fresh copy on every render.
     if (title === field.title
         && description === field.description
         && htmlDescription === field.htmlDescription)
         return field;
-    return __assign(__assign({}, field), { title: title, description: description, htmlDescription: htmlDescription });
+    return { ...field, title, description, htmlDescription };
 };
 exports.field_with_templated_text = field_with_templated_text;
-var useListForFormFields = function (fields, responses, options) {
-    var list = [];
-    var root = fields.find(function (f) { return f.previousFields.find(function (p) { return p.type === 'root'; }); });
+const useListForFormFields = (fields, responses, options) => {
+    const list = [];
+    const root = fields.find(f => f.previousFields.find(p => p.type === 'root'));
     if (!root)
         return [];
     list.push(root);
-    var _loop_5 = function () {
-        var lastField = list[list.length - 1];
-        if (!lastField)
-            return "break";
-        var currentValue = responses.find(function (r) { return r.fieldId === lastField.id; });
-        if (!currentValue)
-            return "break";
-        var nextField = (0, exports.getNextField)({
-            value: lastField,
-            children: (fields.filter(function (f) { return f.previousFields.find(function (p) { return p.type !== 'root' && p.info.fieldId === lastField.id; }); })
-                .map(function (value) { return ({
-                value: value,
-                children: []
-            }); }))
-        }, currentValue, responses, __assign(__assign({}, options), { activeResponses: responses.filter(function (r) { return r.fieldId === currentValue.fieldId || list.find(function (l) { return l.id === r.fieldId; }); }) }));
-        if (!nextField)
-            return "break";
-        if (list.find(function (f) { return f.id === nextField.value.id; }))
-            return "break"; // prevent infinite looping in safe case
-        list.push(nextField.value);
-    };
     while (true) {
-        var state_2 = _loop_5();
-        if (state_2 === "break")
+        const lastField = list[list.length - 1];
+        if (!lastField)
             break;
+        const currentValue = responses.find(r => r.fieldId === lastField.id);
+        if (!currentValue)
+            break;
+        const nextField = (0, exports.getNextField)({
+            value: lastField,
+            children: (fields.filter(f => f.previousFields.find(p => p.type !== 'root' && p.info.fieldId === lastField.id))
+                .map(value => ({
+                value,
+                children: []
+            })))
+        }, currentValue, responses, {
+            ...options,
+            activeResponses: responses.filter(r => r.fieldId === currentValue.fieldId || list.find(l => l.id === r.fieldId))
+        });
+        if (!nextField)
+            break;
+        if (list.find(f => f.id === nextField.value.id))
+            break; // prevent infinite looping in safe case
+        list.push(nextField.value);
     }
     // The list is built from the raw fields (navigation must not depend on templated text), but it is
     // also what the single-page renderers render, so hand back the display copy of each field. Both
     // forms.tsx and forms.v2.tsx single-page flows go through here.
-    var responseForFieldId = new Map(responses.map(function (r) { return [r.fieldId, r]; }));
-    return list.map(function (f) { return (0, exports.field_with_templated_text)(f, responseForFieldId.get(f.id)); });
+    const responseForFieldId = new Map(responses.map(r => [r.fieldId, r]));
+    return list.map(f => (0, exports.field_with_templated_text)(f, responseForFieldId.get(f.id)));
 };
 exports.useListForFormFields = useListForFormFields;
 // load and build a tree of questions for a form
 // only useful for clients who have broad access to forms and form resonses (e.g. users)
-var useLoadTreeForFormFields = function (formId) {
-    var _a = (0, index_1.useFormFields)({ loadFilter: { formId: formId } }), filtered = _a[1].filtered;
-    var formFieldsLoading = filtered(function (f) { return f.formId === formId; });
+const useLoadTreeForFormFields = (formId) => {
+    const [, { filtered }] = (0, index_1.useFormFields)({ loadFilter: { formId } });
+    const formFieldsLoading = filtered(f => f.formId === formId);
     if (!(0, index_1.value_is_loaded)(formFieldsLoading))
         return undefined;
     return (0, exports.useTreeForFormFields)(formFieldsLoading.value);
 };
 exports.useLoadTreeForFormFields = useLoadTreeForFormFields;
-var useFieldsForForm = function (formId) {
-    var _a = (0, index_1.useFormFields)({ loadFilter: { formId: formId !== null && formId !== void 0 ? formId : '' } }), _b = _a[1], filtered = _b.filtered, reload = _b.reload;
-    (0, react_1.useEffect)(function () {
+const useFieldsForForm = (formId) => {
+    const [, { filtered, reload }] = (0, index_1.useFormFields)({ loadFilter: { formId: formId !== null && formId !== void 0 ? formId : '' } });
+    (0, react_1.useEffect)(() => {
         if (!formId)
             return;
         // ensure formResponses are loaded for a given form
-        reload({ loadFilter: { formId: formId } });
+        reload({ loadFilter: { formId } });
     }, [formId, reload]);
-    return filtered(function (f) { return f.formId === formId; });
+    return filtered(f => f.formId === formId);
 };
 exports.useFieldsForForm = useFieldsForForm;
-var OrganizationThemeContext = (0, react_1.createContext)(null);
-var WithOrganizationTheme = function (_a) {
-    var businessId = _a.businessId, organizationIds = _a.organizationIds, children = _a.children;
-    var _b = (0, react_1.useState)({}), theme = _b[0], setTheme = _b[1];
-    return ((0, jsx_runtime_1.jsx)(OrganizationThemeContext.Provider, __assign({ value: { businessId: businessId, organizationIds: organizationIds, theme: theme, setTheme: setTheme } }, { children: (0, jsx_runtime_1.jsx)(index_1.WithTheme, __assign({ theme: {
+const OrganizationThemeContext = (0, react_1.createContext)(null);
+const WithOrganizationTheme = ({ businessId, organizationIds, children }) => {
+    const [theme, setTheme] = (0, react_1.useState)({});
+    return ((0, jsx_runtime_1.jsx)(OrganizationThemeContext.Provider, { value: { businessId, organizationIds, theme, setTheme }, children: (0, jsx_runtime_1.jsx)(index_1.WithTheme, { theme: {
                 primary: theme.themeColor,
                 secondary: theme.themeColorSecondary
-            } }, { children: children })) })));
+            }, children: children }) }));
 };
 exports.WithOrganizationTheme = WithOrganizationTheme;
 // uses context if provided, otherwise fetches separately for each hook call (but doesn't fail)
-var useOrganizationTheme = function () {
+const useOrganizationTheme = () => {
     var _a, _b;
-    var context = (0, react_1.useContext)(OrganizationThemeContext);
+    const context = (0, react_1.useContext)(OrganizationThemeContext);
     if (context === null) {
         console.warn("useOrganizationTheme should be called in a child of WithOrganizationTheme");
     }
-    var session = (0, index_1.useResolvedSession)();
-    var _c = (0, react_1.useState)((_a = context.theme) !== null && _a !== void 0 ? _a : {}), theme = _c[0], setTheme = _c[1];
-    (0, react_1.useEffect)(function () {
+    const session = (0, index_1.useResolvedSession)();
+    const [theme, setTheme] = (0, react_1.useState)((_a = context.theme) !== null && _a !== void 0 ? _a : {});
+    (0, react_1.useEffect)(() => {
         var _a, _b;
         if (theme.name)
             return; // indicates already loaded
@@ -526,8 +444,7 @@ var useOrganizationTheme = function () {
             businessId: (_a = context === null || context === void 0 ? void 0 : context.businessId) !== null && _a !== void 0 ? _a : session.userInfo.businessId,
             organizationIds: (_b = context === null || context === void 0 ? void 0 : context.organizationIds) !== null && _b !== void 0 ? _b : session.userInfo.organizationIds,
         })
-            .then(function (_a) {
-            var theme = _a.theme;
+            .then(({ theme }) => {
             setTheme(theme);
             context === null || context === void 0 ? void 0 : context.setTheme(theme);
         })
@@ -537,13 +454,12 @@ var useOrganizationTheme = function () {
 };
 exports.useOrganizationTheme = useOrganizationTheme;
 /** @deprecated Use is_valid_mm_dd_yyyy from @tellescope/validation instead — it validates days-in-month and leap years */
-var isDateString = function (_s) {
-    if (_s === void 0) { _s = ''; }
-    var s = _s.trim();
+const isDateString = (_s = '') => {
+    const s = _s.trim();
     if (!/^\d{2}-\d{2}-\d{4}$/.test(s)) {
         return false;
     }
-    var _a = s.split('-').map(function (v) { return parseInt(v); }), mm = _a[0], dd = _a[1]; // dont use shorthand map(parseInt), causes radix mess
+    const [mm, dd] = s.split('-').map(v => parseInt(v)); // dont use shorthand map(parseInt), causes radix mess
     if (mm === 0 || mm > 12)
         return false;
     if (dd === 0 || dd > 31)
@@ -556,16 +472,13 @@ var isDateString = function (_s) {
     return true;
 };
 exports.isDateString = isDateString;
-var isZIPString = function (s) {
-    if (s === void 0) { s = ''; }
-    return /^\d{5}$/.test(s) || /^\d{5}-\d{4}$/.test(s);
-};
+const isZIPString = (s = '') => /^\d{5}$/.test(s) || /^\d{5}-\d{4}$/.test(s);
 // return the existing value to initialie a field, but only if the field type is consistent with the existing response
-var existing_response_if_compatible = function (existingResponses, field) {
+const existing_response_if_compatible = (existingResponses, field) => {
     var _a;
     if (!existingResponses)
         return undefined;
-    var match = (_a = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (_f) { return _f.fieldId === field.id; })) === null || _a === void 0 ? void 0 : _a.answer;
+    const match = (_a = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(_f => _f.fieldId === field.id)) === null || _a === void 0 ? void 0 : _a.answer;
     if (!match)
         return;
     // fix for mismatch in loading stored responses
@@ -600,22 +513,23 @@ var existing_response_if_compatible = function (existingResponses, field) {
     return undefined; // no valid match, write off as data loss due to incompatible type of new question
 };
 // Filter stale multiple-choice/dropdown selections whose options are now hidden by showCondition
-var filter_stale_choices = function (value, field, responseContext, enduser, form) {
-    var _a, _b;
+const filter_stale_choices = (value, field, responseContext, enduser, form) => {
+    var _a;
+    var _b;
     if (!value || !Array.isArray(value))
         return value;
     if (field.type !== 'multiple_choice' && field.type !== 'Dropdown')
         return value;
-    var options = field.options;
+    const options = field.options;
     if (!((_a = options === null || options === void 0 ? void 0 : options.optionDetails) === null || _a === void 0 ? void 0 : _a.length))
         return value; // no option-level conditions to check
-    var choices = (_b = options.choices) !== null && _b !== void 0 ? _b : [];
-    return value.filter(function (v) {
+    const choices = (_b = options.choices) !== null && _b !== void 0 ? _b : [];
+    return value.filter(v => {
         var _a;
         // preserve values not in the choices array (e.g. "other" free-text)
         if (!choices.includes(v))
             return true;
-        var optionDetail = (_a = options.optionDetails) === null || _a === void 0 ? void 0 : _a.find(function (d) { return d.option === v; });
+        const optionDetail = (_a = options.optionDetails) === null || _a === void 0 ? void 0 : _a.find(d => d.option === v);
         if (!(optionDetail === null || optionDetail === void 0 ? void 0 : optionDetail.showCondition) || (0, utilities_1.object_is_empty)(optionDetail.showCondition)) {
             return true; // no condition means always visible
         }
@@ -623,12 +537,12 @@ var filter_stale_choices = function (value, field, responseContext, enduser, for
             dateOfBirth: enduser === null || enduser === void 0 ? void 0 : enduser.dateOfBirth,
             gender: enduser === null || enduser === void 0 ? void 0 : enduser.gender,
             state: enduser === null || enduser === void 0 ? void 0 : enduser.state,
-            form: form,
+            form,
             activeResponses: responseContext,
         });
     });
 };
-var shouldCallout = function (field, value) {
+const shouldCallout = (field, value) => {
     var _a;
     if (!field)
         return false;
@@ -637,93 +551,85 @@ var shouldCallout = function (field, value) {
     try {
         if (!((_a = field.calloutConditions) === null || _a === void 0 ? void 0 : _a.length))
             return false;
-        var _loop_6 = function (condition) {
-            if (Array.isArray(value) && value.find(function (v) { return v === condition.value; })) {
-                return { value: true };
+        for (const condition of field.calloutConditions) {
+            if (Array.isArray(value) && value.find(v => v === condition.value)) {
+                return true;
             }
             if (value === condition.value) {
-                return { value: true };
+                return true;
             }
-        };
-        for (var _i = 0, _b = field.calloutConditions; _i < _b.length; _i++) {
-            var condition = _b[_i];
-            var state_3 = _loop_6(condition);
-            if (typeof state_3 === "object")
-                return state_3.value;
         }
     }
     catch (err) { }
     return false;
 };
-var LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY = 'tellescope_last_booking_page_join_link';
-var useTellescopeForm = function (_a) {
-    var _b, _c, _d, _e, _g;
-    var dontAutoadvance = _a.dontAutoadvance, isPublicForm = _a.isPublicForm, form = _a.form, urlLogicValue = _a.urlLogicValue, customization = _a.customization, carePlanId = _a.carePlanId, calendarEventId = _a.calendarEventId, context = _a.context, ga4measurementId = _a.ga4measurementId, rootResponseId = _a.rootResponseId, parentResponseId = _a.parentResponseId, accessCode = _a.accessCode, existingResponses = _a.existingResponses, automationStepId = _a.automationStepId, enduserId = _a.enduserId, formResponseId = _a.formResponseId, fields = _a.fields, isInternalNote = _a.isInternalNote, formTitle = _a.formTitle, submitRedirectURL = _a.submitRedirectURL, enduser = _a.enduser, groupId = _a.groupId, groupInstance = _a.groupInstance, groupPosition = _a.groupPosition, startingFieldId = _a.startingFieldId, getEnduserAISummary = _a.getEnduserAISummary, viewedInLanguage = _a.viewedInLanguage, dynamicTranslations = _a.dynamicTranslations;
-    var _h = (0, utilities_1.get_time_values)(new Date()), amPm = _h.amPm, hoursAmPm = _h.hoursAmPm, minutes = _h.minutes;
-    var root = (0, exports.useTreeForFormFields)(fields);
+const LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY = 'tellescope_last_booking_page_join_link';
+const useTellescopeForm = ({ dontAutoadvance, isPublicForm, form, urlLogicValue, customization, carePlanId, calendarEventId, context, ga4measurementId, rootResponseId, parentResponseId, accessCode, existingResponses, automationStepId, enduserId, formResponseId, fields, isInternalNote, formTitle, submitRedirectURL, enduser, groupId, groupInstance, groupPosition, startingFieldId, getEnduserAISummary, viewedInLanguage, dynamicTranslations }) => {
+    var _a, _b, _c, _d;
+    var _e;
+    const { amPm, hoursAmPm, minutes } = (0, utilities_1.get_time_values)(new Date());
+    const root = (0, exports.useTreeForFormFields)(fields);
     if (!root) {
         console.error(fields);
         throw new Error("Root not found for given fields"); // don't change this message, error handlers expect it
     }
-    var formId = root.value.formId;
-    var session = (0, index_1.useResolvedSession)();
-    var sessionType = session.type;
-    var handleUpload = (0, index_1.useFileUpload)({ enduserId: session.type === 'enduser' ? session.userInfo.id : enduserId }).handleUpload;
-    var _j = (0, index_1.useFormResponses)({ dontFetch: true }), _k = _j[1], updateFormResponse = _k.updateElement, updateLocalFormResponse = _k.updateLocalElement;
-    var _l = (0, react_1.useState)(), customerId = _l[0], setCustomerId = _l[1];
-    var _m = (0, react_1.useState)(root), activeField = _m[0], setActiveField = _m[1];
-    var _o = (0, react_1.useState)(undefined), submittingStatus = _o[0], setSubmittingStatus = _o[1];
-    var _p = (0, react_1.useState)(''), submitErrorMessage = _p[0], setSubmitErrorMessage = _p[1];
-    var _q = (0, react_1.useState)(0), currentPageIndex = _q[0], setCurrentPageIndex = _q[1];
-    var _t = (0, react_1.useState)([]), uploadingFiles = _t[0], setUploadingFiles = _t[1];
-    var prevFieldStackRef = (0, react_1.useRef)([]);
-    var lastNavigationDirectionRef = (0, react_1.useRef)(null);
+    const formId = root.value.formId;
+    const session = (0, index_1.useResolvedSession)();
+    const sessionType = session.type;
+    const { handleUpload } = (0, index_1.useFileUpload)({ enduserId: session.type === 'enduser' ? session.userInfo.id : enduserId });
+    const [, { updateElement: updateFormResponse, updateLocalElement: updateLocalFormResponse }] = (0, index_1.useFormResponses)({ dontFetch: true });
+    const [customerId, setCustomerId] = (0, react_1.useState)();
+    const [activeField, setActiveField] = (0, react_1.useState)(root);
+    const [submittingStatus, setSubmittingStatus] = (0, react_1.useState)(undefined);
+    const [submitErrorMessage, setSubmitErrorMessage] = (0, react_1.useState)('');
+    const [currentPageIndex, setCurrentPageIndex] = (0, react_1.useState)(0);
+    const [uploadingFiles, setUploadingFiles] = (0, react_1.useState)([]);
+    const prevFieldStackRef = (0, react_1.useRef)([]);
+    const lastNavigationDirectionRef = (0, react_1.useRef)(null);
     // Join link of an appointment booked in this form since the page loaded (redirectToBookedAppointmentOnSubmit).
     // Held in memory only: it is never written to or read from browser storage.
-    var bookedAppointmentJoinLinkRef = (0, react_1.useRef)(undefined);
-    var setBookedAppointmentJoinLink = (0, react_1.useCallback)(function (link) {
+    const bookedAppointmentJoinLinkRef = (0, react_1.useRef)(undefined);
+    const setBookedAppointmentJoinLink = (0, react_1.useCallback)((link) => {
         bookedAppointmentJoinLinkRef.current = link;
     }, []);
     // retire the value earlier versions kept in localStorage
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         try {
             window.localStorage.removeItem(LEGACY_BOOKED_APPOINTMENT_JOIN_LINK_KEY);
         }
         catch (err) { }
     }, []);
     // Auto-advance state for form continuation
-    var _u = (0, react_1.useState)(false), isAutoAdvancing = _u[0], setIsAutoAdvancing = _u[1];
-    var autoAdvanceCompletedRef = (0, react_1.useRef)(false);
-    var autoAdvanceStartTimeRef = (0, react_1.useRef)(null);
-    var _v = (0, react_1.useState)({}), repeats = _v[0], setRepeats = _v[1];
-    var gaEventRef = (0, react_1.useRef)({});
-    var gtmEventRef = (0, react_1.useRef)({});
-    var fieldViewCacheRef = (0, react_1.useRef)({}); // fieldId -> timestamp
-    var goBackURL = '';
+    const [isAutoAdvancing, setIsAutoAdvancing] = (0, react_1.useState)(false);
+    const autoAdvanceCompletedRef = (0, react_1.useRef)(false);
+    const autoAdvanceStartTimeRef = (0, react_1.useRef)(null);
+    const [repeats, setRepeats] = (0, react_1.useState)({});
+    const gaEventRef = (0, react_1.useRef)({});
+    const gtmEventRef = (0, react_1.useRef)({});
+    const fieldViewCacheRef = (0, react_1.useRef)({}); // fieldId -> timestamp
+    let goBackURL = '';
     try {
         goBackURL = new URL(window.location.href).searchParams.get('back') || '';
     }
     catch (err) { }
     (0, index_1.useAddGTMTag)(form === null || form === void 0 ? void 0 : form.gtmTag);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         try {
             window.location.hash = activeField.value.id;
         }
         catch (err) { }
     }, [activeField]);
-    var getNumberOfRemainingPages = (0, react_1.useCallback)(function (field, explored) {
-        if (field === void 0) { field = activeField.value; }
-        if (explored === void 0) { explored = []; }
+    const getNumberOfRemainingPages = (0, react_1.useCallback)((field = activeField.value, explored = []) => {
         // prevents recursing on an already explored node (there shouldn't be loops anyway, but just in case)
         if (explored.includes(field.id))
             return 0;
         explored.push(field.id); // make sure to push this node to prevent future exploration
-        var children = fields.filter(function (f) { return (f.previousFields.find(function (f) { return f.type !== 'root' && f.info.fieldId === field.id; })); });
+        const children = fields.filter(f => (f.previousFields.find(f => f.type !== 'root' && f.info.fieldId === field.id)));
         if (children.length === 0)
             return 0;
-        return (1 + Math.max.apply(Math, children.map(function (c) { return getNumberOfRemainingPages(c, explored); })));
+        return (1 + Math.max(...children.map(c => getNumberOfRemainingPages(c, explored))));
     }, [activeField, fields]);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         if (!ga4measurementId)
             return;
         if (!gaEventRef.current['initialize']) {
@@ -734,14 +640,14 @@ var useTellescopeForm = function (_a) {
             return;
         gaEventRef.current[activeField.value.id] = true;
         react_ga4_1.default.event({
-            category: "form_".concat(activeField.value.formId),
+            category: `form_${activeField.value.formId}`,
             action: "Form Progress",
             label: activeField.value.title,
             transport: "beacon",
             value: 1,
         });
     }, [ga4measurementId, activeField]);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         var _a, _b;
         if (gtmEventRef.current[activeField.value.id])
             return;
@@ -756,34 +662,34 @@ var useTellescopeForm = function (_a) {
         });
     }, [activeField]);
     // Track field views for analytics
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         if (!accessCode && !formResponseId)
             return; // Need either accessCode or formResponseId
-        var fieldId = activeField.value.id;
-        var now = Date.now();
-        var lastLogged = fieldViewCacheRef.current[fieldId];
+        const fieldId = activeField.value.id;
+        const now = Date.now();
+        const lastLogged = fieldViewCacheRef.current[fieldId];
         // Only log if field hasn't been logged before, or more than 60 seconds have passed
-        var shouldLog = !lastLogged || (now - lastLogged > 60000); // 60 seconds
+        const shouldLog = !lastLogged || (now - lastLogged > 60000); // 60 seconds
         if (shouldLog) {
             fieldViewCacheRef.current[fieldId] = now;
             // Call API to log the view (fire and forget, don't block UI)
             session.api.form_responses.save_field_response({
-                accessCode: accessCode,
-                formResponseId: formResponseId,
+                accessCode,
+                formResponseId,
                 viewOnly: true,
-                fieldId: fieldId,
-            }).catch(function (err) {
+                fieldId,
+            }).catch(err => {
                 // Silent fail - view tracking is non-critical
                 console.debug('Failed to log field view:', err);
             });
         }
     }, [activeField, accessCode, formResponseId, session]);
     // placeholders for initial fields, reset when fields prop changes, since questions are now different (e.g. different form selected) 
-    var fieldInitRef = (0, react_1.useRef)('');
-    var initializeFields = (0, react_1.useCallback)(function () { return (fields.map(function (f) {
+    const fieldInitRef = (0, react_1.useRef)('');
+    const initializeFields = (0, react_1.useCallback)(() => (fields.map(f => {
         var _a, _b, _c, _d, _e, _g, _h, _j, _k, _l, _m, _o, _p, _q, _t, _u, _v, _w, _x;
-        var existingValue = existing_response_if_compatible(existingResponses, f);
-        var filteredValue = (existingValue != null && Array.isArray(existingValue) && (f.type === 'multiple_choice' || f.type === 'Dropdown')
+        const existingValue = existing_response_if_compatible(existingResponses, f);
+        const filteredValue = (existingValue != null && Array.isArray(existingValue) && (f.type === 'multiple_choice' || f.type === 'Dropdown')
             ? filter_stale_choices(existingValue, f, existingResponses !== null && existingResponses !== void 0 ? existingResponses : [], enduser, form)
             : existingValue);
         return {
@@ -796,21 +702,21 @@ var useTellescopeForm = function (_a) {
             touched: false,
             includeInSubmit: false,
             sharedWithEnduser: f.sharedWithEnduser,
-            isCalledOut: (_a = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _a === void 0 ? void 0 : _a.isCalledOut,
-            isHighlightedOnTimeline: (_b = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _b === void 0 ? void 0 : _b.isHighlightedOnTimeline,
-            disabled: !!(((_d = (_c = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _c === void 0 ? void 0 : _c.answer) === null || _d === void 0 ? void 0 : _d.value) && f.disabledWhenPrepopulated),
+            isCalledOut: (_a = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _a === void 0 ? void 0 : _a.isCalledOut,
+            isHighlightedOnTimeline: (_b = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _b === void 0 ? void 0 : _b.isHighlightedOnTimeline,
+            disabled: !!(((_d = (_c = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _c === void 0 ? void 0 : _c.answer) === null || _d === void 0 ? void 0 : _d.value) && f.disabledWhenPrepopulated),
             // keep consistent with onFieldChange
             computedValueKey: (
             // the height typeof is unnecessary (no actual type comparison), but don't change without testing both number and height question types
-            (f === null || f === void 0 ? void 0 : f.intakeField) === 'height' && typeof ((_g = (_e = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _e === void 0 ? void 0 : _e.answer) === null || _g === void 0 ? void 0 : _g.value)
+            (f === null || f === void 0 ? void 0 : f.intakeField) === 'height' && typeof ((_g = (_e = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _e === void 0 ? void 0 : _e.answer) === null || _g === void 0 ? void 0 : _g.value)
                 ? 'Height'
-                : (f === null || f === void 0 ? void 0 : f.intakeField) === 'weight' && typeof ((_j = (_h = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _h === void 0 ? void 0 : _h.answer) === null || _j === void 0 ? void 0 : _j.value) === 'number'
+                : (f === null || f === void 0 ? void 0 : f.intakeField) === 'weight' && typeof ((_j = (_h = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _h === void 0 ? void 0 : _h.answer) === null || _j === void 0 ? void 0 : _j.value) === 'number'
                     ? 'Weight'
-                    : (f === null || f === void 0 ? void 0 : f.intakeField) === 'dateOfBirth' && ((_l = (_k = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _k === void 0 ? void 0 : _k.answer) === null || _l === void 0 ? void 0 : _l.type) === 'dateString'
+                    : (f === null || f === void 0 ? void 0 : f.intakeField) === 'dateOfBirth' && ((_l = (_k = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _k === void 0 ? void 0 : _k.answer) === null || _l === void 0 ? void 0 : _l.type) === 'dateString'
                         ? 'Date of Birth'
-                        : (f === null || f === void 0 ? void 0 : f.intakeField) === 'gender' && ['multiple_choice', 'Dropdown'].includes(((_o = (_m = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id; })) === null || _m === void 0 ? void 0 : _m.answer) === null || _o === void 0 ? void 0 : _o.type) || '')
+                        : (f === null || f === void 0 ? void 0 : f.intakeField) === 'gender' && ['multiple_choice', 'Dropdown'].includes(((_o = (_m = existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id)) === null || _m === void 0 ? void 0 : _m.answer) === null || _o === void 0 ? void 0 : _o.type) || '')
                             ? 'Gender'
-                            : (f === null || f === void 0 ? void 0 : f.intakeField) === 'Address' && (existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(function (r) { return r.fieldId === f.id && r.answer.type === 'Address'; }))
+                            : (f === null || f === void 0 ? void 0 : f.intakeField) === 'Address' && (existingResponses === null || existingResponses === void 0 ? void 0 : existingResponses.find(r => r.fieldId === f.id && r.answer.type === 'Address'))
                                 ? 'State'
                                 : undefined),
             answer: {
@@ -822,7 +728,7 @@ var useTellescopeForm = function (_a) {
                         : f.type === 'ranking'
                             ? (_q = f.options) === null || _q === void 0 ? void 0 : _q.choices
                             : f.type === 'Time'
-                                ? "".concat("".concat(hoursAmPm < 10 ? '0' : '').concat(hoursAmPm), ":").concat(minutes, " ").concat(amPm.toUpperCase(), " ").concat((0, utilities_1.getLocalTimezone)())
+                                ? `${`${hoursAmPm < 10 ? '0' : ''}${hoursAmPm}`}:${minutes} ${amPm.toUpperCase()} ${(0, utilities_1.getLocalTimezone)()}`
                                 : f.type === 'rating'
                                     ? ((((_t = f.options) === null || _t === void 0 ? void 0 : _t.default) && !isNaN(parseInt(f.options.default)))
                                         ? parseInt(f.options.default)
@@ -839,9 +745,9 @@ var useTellescopeForm = function (_a) {
             },
             field: f,
         };
-    })); }, [fields, existingResponses, enduser, form]);
-    var _w = (0, react_1.useState)(initializeFields()), responses = _w[0], setResponses = _w[1];
-    (0, react_1.useEffect)(function () {
+    })), [fields, existingResponses, enduser, form]);
+    const [responses, setResponses] = (0, react_1.useState)(initializeFields());
+    (0, react_1.useEffect)(() => {
         // Be very careful about refreshing data to avoid losing progress -- only in the case the selected form has changed
         if (fieldInitRef.current === formId)
             return;
@@ -853,86 +759,91 @@ var useTellescopeForm = function (_a) {
     // Create templated versions of responses for UI display
     // This applies template value replacements (e.g., {{enduser.BMI}}) to field titles/descriptions
     // The templated responses are used ONLY for display and submission, not for navigation logic
-    var templatedResponses = (0, react_1.useMemo)(function () {
+    const templatedResponses = (0, react_1.useMemo)(() => {
         // Display translation must run BEFORE template replacement: the map is keyed by the raw English
         // source (with {{...}} placeholders intact — the translation prompt preserves them byte-for-byte),
         // so once values are spliced in the key no longer matches.
-        var translateDisplay = function (text) { return (dynamicTranslations === null || dynamicTranslations === void 0 ? void 0 : dynamicTranslations[text]) || text; };
+        const translateDisplay = (text) => (dynamicTranslations === null || dynamicTranslations === void 0 ? void 0 : dynamicTranslations[text]) || text;
         // Enables {{form_response.score.<title>}} in field text. Resolved against the answers given so
         // far, exactly like the real-time scoring banner, and independently of form.realTimeScoring.
-        var scoring = form === null || form === void 0 ? void 0 : form.scoring;
-        return responses.map(function (response) {
-            var originalField = fields.find(function (f) { return f.id === response.fieldId; }) || response.field;
-            return __assign(__assign({}, response), { 
+        const scoring = form === null || form === void 0 ? void 0 : form.scoring;
+        return responses.map(response => {
+            const originalField = fields.find(f => f.id === response.fieldId) || response.field;
+            return {
+                ...response,
                 // The top-level fieldTitle/fieldDescription/fieldHtmlDescription snapshots are persisted with
                 // the submission and must remain the (templated) ENGLISH source — never translated.
-                fieldTitle: (0, utilities_1.replace_form_field_template_values)(originalField.title || '', { enduser: enduser, responses: responses, scoring: scoring }), fieldDescription: (0, utilities_1.replace_form_field_template_values)(originalField.description || '', { enduser: enduser, responses: responses, scoring: scoring }), 
+                fieldTitle: (0, utilities_1.replace_form_field_template_values)(originalField.title || '', { enduser, responses, scoring }),
+                fieldDescription: (0, utilities_1.replace_form_field_template_values)(originalField.description || '', { enduser, responses, scoring }),
                 // No escapeHTMLValues here: this value is persisted with the submission and is only ever
                 // read back by sanitize_user_html (staff + portal submitted-response views), which strips
                 // iframes, so patient-supplied markup cannot become a frame.
-                fieldHtmlDescription: (0, utilities_1.replace_form_field_template_values)(originalField.htmlDescription || '', { enduser: enduser, responses: responses, scoring: scoring, escapeNewlinesAsHTMLBreaks: true }), 
+                fieldHtmlDescription: (0, utilities_1.replace_form_field_template_values)(originalField.htmlDescription || '', { enduser, responses, scoring, escapeNewlinesAsHTMLBreaks: true }),
                 // the nested field copy is what the live form renders — display-only, so translation is safe here
-                field: __assign(__assign({}, response.field), { title: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.title || ''), { enduser: enduser, responses: responses, scoring: scoring }), description: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.description || ''), { enduser: enduser, responses: responses, scoring: scoring }), 
+                field: {
+                    ...response.field,
+                    title: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.title || ''), { enduser, responses, scoring }),
+                    description: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.description || ''), { enduser, responses, scoring }),
                     // escapeHTMLValues is required here: this is what the live form renders via
                     // sanitize_user_html_with_iframes, so an unescaped patient answer spliced in from
                     // {{enduser.*}} could otherwise inject an iframe into an admin-authored description.
-                    htmlDescription: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.htmlDescription || ''), { enduser: enduser, responses: responses, scoring: scoring, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }) }) });
+                    htmlDescription: (0, utilities_1.replace_form_field_template_values)(translateDisplay(originalField.htmlDescription || ''), { enduser, responses, scoring, escapeNewlinesAsHTMLBreaks: true, escapeHTMLValues: true }),
+                }
+            };
         });
     }, [responses, fields, enduser, dynamicTranslations, form === null || form === void 0 ? void 0 : form.scoring]);
     // placeholders for initial files, reset when fields prop changes, since questions are now different (e.g. different form selected) 
-    var fileInitRef = (0, react_1.useRef)('');
-    var initializeFiles = (0, react_1.useCallback)(function () { return (fields.map(function (f) { return ({
+    const fileInitRef = (0, react_1.useRef)('');
+    const initializeFiles = (0, react_1.useCallback)(() => (fields.map(f => ({
         fieldId: f.id,
         fieldTitle: f.title,
         externalId: f.externalId,
         blob: undefined,
-    }); })); }, [fields]);
-    var _x = (0, react_1.useState)(initializeFiles()), selectedFiles = _x[0], setSelectedFiles = _x[1];
-    (0, react_1.useEffect)(function () {
+    }))), [fields]);
+    const [selectedFiles, setSelectedFiles] = (0, react_1.useState)(initializeFiles());
+    (0, react_1.useEffect)(() => {
         // Be very careful about refreshing data to avoid losing progress -- only in the case the selected form has changed
         if (fileInitRef.current === formId)
             return;
         fileInitRef.current = formId;
         setSelectedFiles(initializeFiles());
     }, [formId, initializeFiles]);
-    var currentValue = (templatedResponses.find(function (f) { return f.fieldId === activeField.value.id; }));
-    var currentFileValue = (selectedFiles.find(function (f) { return f.fieldId === activeField.value.id; }));
+    const currentValue = (templatedResponses.find(f => f.fieldId === activeField.value.id));
+    const currentFileValue = (selectedFiles.find(f => f.fieldId === activeField.value.id));
     // Create templated version of activeField for UI display
     // This applies template replacements to the field's title/description
-    var templatedActiveField = (0, react_1.useMemo)(function () {
-        var templatedResponse = templatedResponses.find(function (r) { return r.fieldId === activeField.value.id; });
+    const templatedActiveField = (0, react_1.useMemo)(() => {
+        const templatedResponse = templatedResponses.find(r => r.fieldId === activeField.value.id);
         if (templatedResponse) {
-            return __assign(__assign({}, activeField), { value: templatedResponse.field });
+            return {
+                ...activeField,
+                value: templatedResponse.field
+            };
         }
         return activeField;
     }, [activeField, templatedResponses]);
-    var activeResponses = templatedResponses.filter(function (r) { return r.includeInSubmit; });
+    const activeResponses = templatedResponses.filter(r => r.includeInSubmit);
     // Include Question Group sub-field responses for scoring
-    for (var _i = 0, activeResponses_1 = activeResponses; _i < activeResponses_1.length; _i++) {
-        var r = activeResponses_1[_i];
-        if (((_b = r === null || r === void 0 ? void 0 : r.answer) === null || _b === void 0 ? void 0 : _b.type) !== 'Question Group')
+    for (const r of activeResponses) {
+        if (((_a = r === null || r === void 0 ? void 0 : r.answer) === null || _a === void 0 ? void 0 : _a.type) !== 'Question Group')
             continue;
-        var _loop_7 = function (f) {
-            var match = templatedResponses.find(function (tr) { return tr.fieldId === (f === null || f === void 0 ? void 0 : f.id); });
-            if (!match || activeResponses.find(function (ar) { return ar.fieldId === match.fieldId; }))
-                return "continue";
+        for (const f of ((_e = r.answer.value) !== null && _e !== void 0 ? _e : [])) {
+            const match = templatedResponses.find(tr => tr.fieldId === (f === null || f === void 0 ? void 0 : f.id));
+            if (!match || activeResponses.find(ar => ar.fieldId === match.fieldId))
+                continue;
             activeResponses.push(match);
-        };
-        for (var _y = 0, _z = ((_c = r.answer.value) !== null && _c !== void 0 ? _c : []); _y < _z.length; _y++) {
-            var f = _z[_y];
-            _loop_7(f);
         }
     }
-    var logicOptions = {
-        urlLogicValue: urlLogicValue,
-        activeResponses: activeResponses,
+    const logicOptions = {
+        urlLogicValue,
+        activeResponses,
         dateOfBirth: enduser === null || enduser === void 0 ? void 0 : enduser.dateOfBirth,
         gender: enduser === null || enduser === void 0 ? void 0 : enduser.gender,
         state: enduser === null || enduser === void 0 ? void 0 : enduser.state,
-        form: form,
+        form,
     };
     // Auto-advance to target field when startingFieldId is provided
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         var _a;
         if (!startingFieldId || responses.length === 0 || autoAdvanceCompletedRef.current)
             return;
@@ -941,10 +852,10 @@ var useTellescopeForm = function (_a) {
             autoAdvanceStartTimeRef.current = Date.now();
             setIsAutoAdvancing(true);
         }
-        var finishAutoAdvance = function () {
-            var elapsed = Date.now() - (autoAdvanceStartTimeRef.current || 0);
-            var remainingTime = Math.max(0, 1000 - elapsed); // Ensure at least 1 second
-            setTimeout(function () {
+        const finishAutoAdvance = () => {
+            const elapsed = Date.now() - (autoAdvanceStartTimeRef.current || 0);
+            const remainingTime = Math.max(0, 1000 - elapsed); // Ensure at least 1 second
+            setTimeout(() => {
                 setIsAutoAdvancing(false);
                 autoAdvanceCompletedRef.current = true;
             }, remainingTime);
@@ -955,18 +866,18 @@ var useTellescopeForm = function (_a) {
             return;
         }
         // Find current response
-        var currentResponse = responses.find(function (r) { return r.fieldId === activeField.value.id; });
+        const currentResponse = responses.find(r => r.fieldId === activeField.value.id);
         // If no response or no answer, we've reached the first unanswered question
         if (!currentResponse || !((_a = currentResponse.answer) === null || _a === void 0 ? void 0 : _a.value)) {
             finishAutoAdvance();
             return;
         }
         // Auto-advance to next field using existing logic
-        if (!prevFieldStackRef.current.find(function (v) { return v.value.id === (activeField === null || activeField === void 0 ? void 0 : activeField.value.id); })) {
+        if (!prevFieldStackRef.current.find(v => v.value.id === (activeField === null || activeField === void 0 ? void 0 : activeField.value.id))) {
             prevFieldStackRef.current.push(activeField);
-            setCurrentPageIndex(function (i) { return i + 1; });
+            setCurrentPageIndex(i => i + 1);
         }
-        var nextNode = (0, exports.getNextField)(activeField, currentResponse, responses, logicOptions);
+        const nextNode = (0, exports.getNextField)(activeField, currentResponse, responses, logicOptions);
         if (nextNode) {
             setActiveField(nextNode);
             // The useEffect will run again with the new activeField
@@ -975,41 +886,41 @@ var useTellescopeForm = function (_a) {
             finishAutoAdvance();
         }
     }, [startingFieldId, responses.length, activeField, logicOptions]);
-    var handleDatabaseSelect = (0, react_1.useCallback)(function (databaseRecords) {
+    const handleDatabaseSelect = (0, react_1.useCallback)((databaseRecords) => {
         try {
             // no need to update if there's no prepopulation
-            if (!(fields === null || fields === void 0 ? void 0 : fields.find(function (f) { var _a, _b; return ((_a = f.prepopulateFromDatabase) === null || _a === void 0 ? void 0 : _a.databaseId) && ((_b = f.prepopulateFromDatabase) === null || _b === void 0 ? void 0 : _b.field); })))
+            if (!(fields === null || fields === void 0 ? void 0 : fields.find(f => { var _a, _b; return ((_a = f.prepopulateFromDatabase) === null || _a === void 0 ? void 0 : _a.databaseId) && ((_b = f.prepopulateFromDatabase) === null || _b === void 0 ? void 0 : _b.field); })))
                 return;
-            setResponses(function (rs) { return rs.map(function (r) {
-                var _a, _b, _c, _d, _e, _g, _h;
-                var field = fields.find(function (f) { return f.id === r.fieldId; });
+            setResponses(rs => rs.map(r => {
+                var _a, _b, _c, _d, _e, _g;
+                var _h;
+                const field = fields.find(f => f.id === r.fieldId);
                 // don't overwrite an existing value by default
                 if (!((_a = field === null || field === void 0 ? void 0 : field.prepopulateFromDatabase) === null || _a === void 0 ? void 0 : _a.overwrite)) {
                     if (r.answer.type === 'Address') {
-                        if (!(0, utilities_1.object_is_empty)((_b = r.answer.value) !== null && _b !== void 0 ? _b : {})) {
+                        if (!(0, utilities_1.object_is_empty)((_h = r.answer.value) !== null && _h !== void 0 ? _h : {})) {
                             return r;
                         }
                     }
-                    else if ((_c = r.answer) === null || _c === void 0 ? void 0 : _c.value) {
+                    else if ((_b = r.answer) === null || _b === void 0 ? void 0 : _b.value) {
                         return r;
                     }
                 }
-                if (!(((_d = field === null || field === void 0 ? void 0 : field.prepopulateFromDatabase) === null || _d === void 0 ? void 0 : _d.databaseId)
-                    && ((_e = field === null || field === void 0 ? void 0 : field.prepopulateFromDatabase) === null || _e === void 0 ? void 0 : _e.field))) {
+                if (!(((_c = field === null || field === void 0 ? void 0 : field.prepopulateFromDatabase) === null || _c === void 0 ? void 0 : _c.databaseId)
+                    && ((_d = field === null || field === void 0 ? void 0 : field.prepopulateFromDatabase) === null || _d === void 0 ? void 0 : _d.field))) {
                     return r;
                 }
-                var databaseValues = (databaseRecords
-                    .map(function (r) { return ((r.values || []).find(function (v) {
+                const databaseValues = (databaseRecords
+                    .map(r => ((r.values || []).find(v => {
                     var _a, _b, _c;
                     return (v.label === ((_a = field.prepopulateFromDatabase) === null || _a === void 0 ? void 0 : _a.field)
                         && ((_b = databaseRecords[0]) === null || _b === void 0 ? void 0 : _b.databaseId) === ((_c = field.prepopulateFromDatabase) === null || _c === void 0 ? void 0 : _c.databaseId));
-                })); })
-                    .filter(function (v) { return v; }));
+                })))
+                    .filter(v => v));
                 if (databaseValues.length === 0)
                     return r;
-                var stringValues = [];
-                for (var _i = 0, databaseValues_1 = databaseValues; _i < databaseValues_1.length; _i++) {
-                    var databaseValue = databaseValues_1[_i];
+                const stringValues = [];
+                for (const databaseValue of databaseValues) {
                     if (r.answer.type === 'Timezone') {
                         if (typeof databaseValue.value !== 'string') {
                             continue;
@@ -1017,12 +928,22 @@ var useTellescopeForm = function (_a) {
                         if (!types_models_1.TIMEZONES.includes(databaseValue.value)) {
                             continue;
                         }
-                        return __assign(__assign({}, r), { answer: __assign(__assign({}, r.answer), { value: databaseValue.value }) });
+                        return { ...r, answer: { ...r.answer, value: databaseValue.value } };
                     }
                     if (databaseValue.type === 'Address') {
                         if (r.answer.type !== 'Address')
                             return r;
-                        return __assign(__assign({}, r), { answer: __assign(__assign({}, r.answer), { value: __assign(__assign({}, databaseValue.value), { addressLineOne: ((_g = databaseValue.value) === null || _g === void 0 ? void 0 : _g.lineOne) || '', addressLineTwo: ((_h = databaseValue.value) === null || _h === void 0 ? void 0 : _h.lineTwo) || '' }) }) });
+                        return {
+                            ...r,
+                            answer: {
+                                ...r.answer,
+                                value: {
+                                    ...databaseValue.value,
+                                    addressLineOne: ((_e = databaseValue.value) === null || _e === void 0 ? void 0 : _e.lineOne) || '',
+                                    addressLineTwo: ((_g = databaseValue.value) === null || _g === void 0 ? void 0 : _g.lineTwo) || '',
+                                }
+                            }
+                        };
                     }
                     if (r.answer.type === 'string' || r.answer.type === 'stringLong') {
                         if ((databaseValue.type === 'Text' || databaseValue.type === 'Text Long')
@@ -1040,34 +961,45 @@ var useTellescopeForm = function (_a) {
                     }
                 }
                 if (stringValues.length && (r.answer.type === 'string' || r.answer.type === 'stringLong')) {
-                    return __assign(__assign({}, r), { answer: __assign(__assign({}, r.answer), { value: stringValues.join(' \n\n') }) });
+                    return {
+                        ...r,
+                        answer: {
+                            ...r.answer,
+                            value: stringValues.join(' \n\n')
+                        }
+                    };
                 }
                 return r;
-            }); });
+            }));
         }
         catch (err) {
             console.error(err);
         }
     }, [fields]);
-    var updateInclusion = (0, react_1.useCallback)(function (includeInSubmit) {
-        setResponses(function (rs) {
-            var current = rs.find(function (r) { return r.fieldId === (currentValue === null || currentValue === void 0 ? void 0 : currentValue.fieldId); });
+    const updateInclusion = (0, react_1.useCallback)((includeInSubmit) => {
+        setResponses(rs => {
+            const current = rs.find(r => r.fieldId === (currentValue === null || currentValue === void 0 ? void 0 : currentValue.fieldId));
             if (!current)
                 return rs;
-            return (__spreadArray(__spreadArray([], rs.filter(function (r) { return r.fieldId !== current.fieldId; }), true), [
-                __assign(__assign({}, current), { includeInSubmit: includeInSubmit })
-            ], false));
+            return ([
+                ...rs.filter(r => r.fieldId !== current.fieldId),
+                {
+                    ...current,
+                    includeInSubmit,
+                }
+            ]);
         });
     }, [currentValue]);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         if (currentValue === null || currentValue === void 0 ? void 0 : currentValue.includeInSubmit)
             return;
         updateInclusion(true);
     }, [updateInclusion, currentValue]);
-    var validateBasicField = (0, react_1.useCallback)(function (field) {
-        var _a, _b, _c, _d, _e, _g, _h, _j, _k, _l, _m, _o, _p, _q, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43;
-        var value = responses.find(function (r) { return r.fieldId === field.id; });
-        var file = selectedFiles.find(function (r) { return r.fieldId === field.id; });
+    const validateBasicField = (0, react_1.useCallback)((field) => {
+        var _a, _b, _c, _d, _e, _g, _h, _j, _k, _l, _m, _o, _p, _q, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35;
+        var _36, _37, _38, _39, _40, _41, _42, _43;
+        const value = responses.find(r => r.fieldId === field.id);
+        const file = selectedFiles.find(r => r.fieldId === field.id);
         if (!value)
             return "Value not provided";
         if (!file)
@@ -1098,7 +1030,7 @@ var useTellescopeForm = function (_a) {
             // already displays and which forms.tsx stamps onto the answer (CU-1dfjxwuyxmg). Reading the
             // same derived default here is what makes Policy Owner Details required when the screen shows
             // them — gating on `relationship && ...` let a blank answer skip all four checks.
-            var relationship = ((_j = value.answer.value) === null || _j === void 0 ? void 0 : _j.relationship) || (0, utilities_1.insurance_relationships_for_field)(field).defaultRelationship;
+            const relationship = ((_j = value.answer.value) === null || _j === void 0 ? void 0 : _j.relationship) || (0, utilities_1.insurance_relationships_for_field)(field).defaultRelationship;
             if (relationship !== 'Self' && !((_l = (_k = value.answer.value) === null || _k === void 0 ? void 0 : _k.relationshipDetails) === null || _l === void 0 ? void 0 : _l.fname)) {
                 return "First name is required";
             }
@@ -1124,79 +1056,79 @@ var useTellescopeForm = function (_a) {
                 validation_1.phoneValidator.validate()(value.answer.value);
             }
             catch (err) {
-                return (_w = err === null || err === void 0 ? void 0 : err.message) !== null && _w !== void 0 ? _w : "Enter a valid phone number";
+                return (_36 = err === null || err === void 0 ? void 0 : err.message) !== null && _36 !== void 0 ? _36 : "Enter a valid phone number";
             }
         }
         if (field.type === 'description')
             return null;
         if (field.type === 'string' || field.type === 'stringLong' || field.type === 'number') {
-            if (((_x = field.options) === null || _x === void 0 ? void 0 : _x.maxLength) && field.options.maxLength !== -1) {
-                if (((_y = value.answer.value) !== null && _y !== void 0 ? _y : '').toString().length > field.options.maxLength) {
-                    return "Answer must be no more than ".concat(field.options.maxLength, " characters");
+            if (((_w = field.options) === null || _w === void 0 ? void 0 : _w.maxLength) && field.options.maxLength !== -1) {
+                if (((_37 = value.answer.value) !== null && _37 !== void 0 ? _37 : '').toString().length > field.options.maxLength) {
+                    return `Answer must be no more than ${field.options.maxLength} characters`;
                 }
             }
-            if (((_z = field.options) === null || _z === void 0 ? void 0 : _z.minLength) && field.options.minLength !== -1) {
+            if (((_x = field.options) === null || _x === void 0 ? void 0 : _x.minLength) && field.options.minLength !== -1) {
                 // allow optional when min length is greater than 0, only show error when value is entered
                 if (field.isOptional && !value.answer.value)
                     return null;
-                if (((_0 = value.answer.value) !== null && _0 !== void 0 ? _0 : '').toString().length < field.options.minLength) {
-                    return "Answer must be at least ".concat(field.options.minLength, " characters");
+                if (((_38 = value.answer.value) !== null && _38 !== void 0 ? _38 : '').toString().length < field.options.minLength) {
+                    return `Answer must be at least ${field.options.minLength} characters`;
                 }
             }
-            if (((_1 = field.options) === null || _1 === void 0 ? void 0 : _1.repeat) && (!field.isOptional || value.answer.value || repeats[field.id])) {
+            if (((_y = field.options) === null || _y === void 0 ? void 0 : _y.repeat) && (!field.isOptional || value.answer.value || repeats[field.id])) {
                 if (value.answer.value !== repeats[field.id]) {
-                    return "Answers must match";
+                    return `Answers must match`;
                 }
             }
             if (value.answer.type === 'string' && (value.answer.value || '').length >= 5000) {
-                return "Must be under 5000 characters, got ".concat((_2 = value.answer.value) === null || _2 === void 0 ? void 0 : _2.length);
+                return `Must be under 5000 characters, got ${(_z = value.answer.value) === null || _z === void 0 ? void 0 : _z.length}`;
             }
             if (value.answer.type === 'stringLong' && (value.answer.value || '').length >= 20000) {
-                return "Must be under 20000 characters, got ".concat((_3 = value.answer.value) === null || _3 === void 0 ? void 0 : _3.length);
+                return `Must be under 20000 characters, got ${(_0 = value.answer.value) === null || _0 === void 0 ? void 0 : _0.length}`;
             }
         }
         if (value.answer.type === 'number' && value.answer.value) {
-            if (((_5 = (_4 = field.options) === null || _4 === void 0 ? void 0 : _4.min) !== null && _5 !== void 0 ? _5 : -Infinity) >= value.answer.value) {
-                return "Must be greater than ".concat((_6 = field.options) === null || _6 === void 0 ? void 0 : _6.min);
+            if (((_39 = (_1 = field.options) === null || _1 === void 0 ? void 0 : _1.min) !== null && _39 !== void 0 ? _39 : -Infinity) >= value.answer.value) {
+                return `Must be greater than ${(_2 = field.options) === null || _2 === void 0 ? void 0 : _2.min}`;
             }
-            if (((_8 = (_7 = field.options) === null || _7 === void 0 ? void 0 : _7.max) !== null && _8 !== void 0 ? _8 : Infinity) <= value.answer.value) {
-                return "Must be less than ".concat((_9 = field.options) === null || _9 === void 0 ? void 0 : _9.max);
+            if (((_40 = (_3 = field.options) === null || _3 === void 0 ? void 0 : _3.max) !== null && _40 !== void 0 ? _40 : Infinity) <= value.answer.value) {
+                return `Must be less than ${(_4 = field.options) === null || _4 === void 0 ? void 0 : _4.max}`;
             }
         }
         if (value.answer.type === 'dateString' && value.answer.value) {
-            var dateStr = value.answer.value;
-            if (((_10 = field.options) === null || _10 === void 0 ? void 0 : _10.minDateOffsetMs) !== undefined) {
-                var minDate = (0, exports.dateFromOffsetMs)(field.options.minDateOffsetMs);
-                var parsed = new Date((0, utilities_1.MM_DD_YYYY_to_YYYY_MM_DD)(dateStr));
+            const dateStr = value.answer.value;
+            if (((_5 = field.options) === null || _5 === void 0 ? void 0 : _5.minDateOffsetMs) !== undefined) {
+                const minDate = (0, exports.dateFromOffsetMs)(field.options.minDateOffsetMs);
+                const parsed = new Date((0, utilities_1.MM_DD_YYYY_to_YYYY_MM_DD)(dateStr));
                 parsed.setMinutes(parsed.getMinutes() + parsed.getTimezoneOffset());
                 parsed.setHours(0, 0, 0, 0);
                 if (parsed < minDate) {
-                    return "Date must not be earlier than ".concat((0, utilities_1.mm_dd_yyyy)(minDate));
+                    return `Date must not be earlier than ${(0, utilities_1.mm_dd_yyyy)(minDate)}`;
                 }
             }
-            if (((_11 = field.options) === null || _11 === void 0 ? void 0 : _11.maxDateOffsetMs) !== undefined) {
-                var maxDate = (0, exports.dateFromOffsetMs)(field.options.maxDateOffsetMs);
-                var parsed = new Date((0, utilities_1.MM_DD_YYYY_to_YYYY_MM_DD)(dateStr));
+            if (((_6 = field.options) === null || _6 === void 0 ? void 0 : _6.maxDateOffsetMs) !== undefined) {
+                const maxDate = (0, exports.dateFromOffsetMs)(field.options.maxDateOffsetMs);
+                const parsed = new Date((0, utilities_1.MM_DD_YYYY_to_YYYY_MM_DD)(dateStr));
                 parsed.setMinutes(parsed.getMinutes() + parsed.getTimezoneOffset());
                 parsed.setHours(0, 0, 0, 0);
                 if (parsed > maxDate) {
-                    return "Date must not be later than ".concat((0, utilities_1.mm_dd_yyyy)(maxDate));
+                    return `Date must not be later than ${(0, utilities_1.mm_dd_yyyy)(maxDate)}`;
                 }
             }
         }
         if (value.answer.type === 'date' && value.answer.value) {
-            var dateVal = new Date(value.answer.value);
-            if (((_12 = field.options) === null || _12 === void 0 ? void 0 : _12.minDateOffsetMs) !== undefined) {
-                var minDate = (0, exports.dateFromOffsetMs)(field.options.minDateOffsetMs);
+            const dateVal = new Date(value.answer.value);
+            if (((_7 = field.options) === null || _7 === void 0 ? void 0 : _7.minDateOffsetMs) !== undefined) {
+                const minDate = (0, exports.dateFromOffsetMs)(field.options.minDateOffsetMs);
                 if (dateVal < minDate) {
-                    return "Date must not be earlier than ".concat((0, utilities_1.mm_dd_yyyy)(minDate));
+                    return `Date must not be earlier than ${(0, utilities_1.mm_dd_yyyy)(minDate)}`;
                 }
             }
-            if (((_13 = field.options) === null || _13 === void 0 ? void 0 : _13.maxDateOffsetMs) !== undefined) {
-                var maxDate = (0, exports.dateFromOffsetMs)(field.options.maxDateOffsetMs);
+            if (((_8 = field.options) === null || _8 === void 0 ? void 0 : _8.maxDateOffsetMs) !== undefined) {
+                const maxDate = (0, exports.dateFromOffsetMs)(field.options.maxDateOffsetMs);
                 maxDate.setHours(23, 59, 59, 999);
                 if (dateVal > maxDate) {
-                    return "Date must not be later than ".concat((0, utilities_1.mm_dd_yyyy)(maxDate));
+                    return `Date must not be later than ${(0, utilities_1.mm_dd_yyyy)(maxDate)}`;
                 }
             }
         }
@@ -1204,43 +1136,42 @@ var useTellescopeForm = function (_a) {
             return null;
         }
         if (value.answer.type === 'Height') {
-            if (typeof ((_14 = value.answer.value) === null || _14 === void 0 ? void 0 : _14.feet) !== 'number' || isNaN((_15 = value.answer.value) === null || _15 === void 0 ? void 0 : _15.feet)) {
+            if (typeof ((_9 = value.answer.value) === null || _9 === void 0 ? void 0 : _9.feet) !== 'number' || isNaN((_10 = value.answer.value) === null || _10 === void 0 ? void 0 : _10.feet)) {
                 return "Feet must be provided";
             }
-            if (typeof ((_16 = value.answer.value) === null || _16 === void 0 ? void 0 : _16.inches) !== 'number' || isNaN((_17 = value.answer.value) === null || _17 === void 0 ? void 0 : _17.inches)) {
+            if (typeof ((_11 = value.answer.value) === null || _11 === void 0 ? void 0 : _11.inches) !== 'number' || isNaN((_12 = value.answer.value) === null || _12 === void 0 ? void 0 : _12.inches)) {
                 return "Inches must be provided (enter 0 for no inches)";
             }
             // Convert height to total inches for min/max validation
-            var totalInches = ((((_18 = value.answer.value) === null || _18 === void 0 ? void 0 : _18.feet) || 0) * 12) + (((_19 = value.answer.value) === null || _19 === void 0 ? void 0 : _19.inches) || 0);
-            if (((_20 = field.options) === null || _20 === void 0 ? void 0 : _20.min) !== undefined && field.options.min !== -Infinity && totalInches < field.options.min) {
-                var minFeet = Math.floor(field.options.min / 12);
-                var minInches = field.options.min % 12;
-                return "Height must be at least ".concat(minFeet, "' ").concat(minInches, "\"");
+            const totalInches = ((((_13 = value.answer.value) === null || _13 === void 0 ? void 0 : _13.feet) || 0) * 12) + (((_14 = value.answer.value) === null || _14 === void 0 ? void 0 : _14.inches) || 0);
+            if (((_15 = field.options) === null || _15 === void 0 ? void 0 : _15.min) !== undefined && field.options.min !== -Infinity && totalInches < field.options.min) {
+                const minFeet = Math.floor(field.options.min / 12);
+                const minInches = field.options.min % 12;
+                return `Height must be at least ${minFeet}' ${minInches}"`;
             }
-            if (((_21 = field.options) === null || _21 === void 0 ? void 0 : _21.max) !== undefined && field.options.max !== Infinity && totalInches > field.options.max) {
-                var maxFeet = Math.floor(field.options.max / 12);
-                var maxInches = field.options.max % 12;
-                return "Height must be no more than ".concat(maxFeet, "' ").concat(maxInches, "\"");
+            if (((_16 = field.options) === null || _16 === void 0 ? void 0 : _16.max) !== undefined && field.options.max !== Infinity && totalInches > field.options.max) {
+                const maxFeet = Math.floor(field.options.max / 12);
+                const maxInches = field.options.max % 12;
+                return `Height must be no more than ${maxFeet}' ${maxInches}"`;
             }
         }
         if (value.answer.type === 'Related Contacts') {
-            for (var i = 0; i < ((_22 = value.answer.value) !== null && _22 !== void 0 ? _22 : []).length; i++) {
-                var contact = value.answer.value[i];
-                var errorMessage = (0, index_1.contact_is_valid)(contact);
+            for (let i = 0; i < ((_41 = value.answer.value) !== null && _41 !== void 0 ? _41 : []).length; i++) {
+                const contact = value.answer.value[i];
+                const errorMessage = (0, index_1.contact_is_valid)(contact);
                 if (errorMessage) {
-                    return "Contact ".concat(i + 1, ": ").concat(errorMessage);
+                    return `Contact ${i + 1}: ${errorMessage}`;
                 }
-                if (Object.values(contact).every(function (v) { return !v; })) {
-                    return "Contact ".concat(i + 1, ": At least one field is required");
+                if (Object.values(contact).every(v => !v)) {
+                    return `Contact ${i + 1}: At least one field is required`;
                 }
             }
         }
         if (value.answer.type === 'Medications') {
-            if (!((_24 = (_23 = value.answer) === null || _23 === void 0 ? void 0 : _23.value) === null || _24 === void 0 ? void 0 : _24.length)) {
+            if (!((_18 = (_17 = value.answer) === null || _17 === void 0 ? void 0 : _17.value) === null || _18 === void 0 ? void 0 : _18.length)) {
                 return "At least one medication is required";
             }
-            for (var _i = 0, _44 = (_25 = value.answer.value) !== null && _25 !== void 0 ? _25 : []; _i < _44.length; _i++) {
-                var m = _44[_i];
+            for (const m of (_42 = value.answer.value) !== null && _42 !== void 0 ? _42 : []) {
                 if (!(m.drugName || m.otherDrug)) {
                     return "A drug selection is required for each medication";
                 }
@@ -1248,25 +1179,25 @@ var useTellescopeForm = function (_a) {
         }
         // remaining are required, non-empty
         if (field.type === 'file' || field.type === 'files') {
-            var blobCount = (_27 = (_26 = file.blobs) === null || _26 === void 0 ? void 0 : _26.length) !== null && _27 !== void 0 ? _27 : 0;
-            var existingCount = 0;
+            const blobCount = (_43 = (_19 = file.blobs) === null || _19 === void 0 ? void 0 : _19.length) !== null && _43 !== void 0 ? _43 : 0;
+            let existingCount = 0;
             if (field.type === 'files' && value.answer.type === 'files' && Array.isArray(value.answer.value)) {
-                existingCount = value.answer.value.filter(function (av) { var _a; return !((_a = file.blobs) === null || _a === void 0 ? void 0 : _a.some(function (b) { return b.name === av.name; })); }).length;
+                existingCount = value.answer.value.filter(av => { var _a; return !((_a = file.blobs) === null || _a === void 0 ? void 0 : _a.some(b => b.name === av.name)); }).length;
             }
-            else if (field.type === 'file' && value.answer.type === 'file' && ((_28 = value.answer.value) === null || _28 === void 0 ? void 0 : _28.secureName)) {
-                var existingFileName_1 = value.answer.value.name;
-                var hasMatchingBlob = (_29 = file.blobs) === null || _29 === void 0 ? void 0 : _29.some(function (b) { return b.name === existingFileName_1; });
+            else if (field.type === 'file' && value.answer.type === 'file' && ((_20 = value.answer.value) === null || _20 === void 0 ? void 0 : _20.secureName)) {
+                const existingFileName = value.answer.value.name;
+                const hasMatchingBlob = (_21 = file.blobs) === null || _21 === void 0 ? void 0 : _21.some(b => b.name === existingFileName);
                 existingCount = hasMatchingBlob ? 0 : 1;
             }
-            var totalCount = blobCount + existingCount;
+            const totalCount = blobCount + existingCount;
             if (totalCount === 0) {
                 return "A file is required";
             }
-            if (typeof ((_30 = field.options) === null || _30 === void 0 ? void 0 : _30.min) === 'number' && totalCount < field.options.min) {
-                return "At least ".concat((_31 = field.options) === null || _31 === void 0 ? void 0 : _31.min, " file(s) are required");
+            if (typeof ((_22 = field.options) === null || _22 === void 0 ? void 0 : _22.min) === 'number' && totalCount < field.options.min) {
+                return `At least ${(_23 = field.options) === null || _23 === void 0 ? void 0 : _23.min} file(s) are required`;
             }
-            if (typeof ((_32 = field.options) === null || _32 === void 0 ? void 0 : _32.max) === 'number' && totalCount > field.options.max) {
-                return "At most ".concat((_33 = field.options) === null || _33 === void 0 ? void 0 : _33.max, " file(s) are allowed");
+            if (typeof ((_24 = field.options) === null || _24 === void 0 ? void 0 : _24.max) === 'number' && totalCount > field.options.max) {
+                return `At most ${(_25 = field.options) === null || _25 === void 0 ? void 0 : _25.max} file(s) are allowed`;
             }
             return null; // no need to check against other stuff
         }
@@ -1283,7 +1214,7 @@ var useTellescopeForm = function (_a) {
         }
         // remaining values exist and need to be validated by type
         if (value.answer.type === 'Address') {
-            var stateOnly = (_35 = (_34 = field.options) === null || _34 === void 0 ? void 0 : _34.addressFields) === null || _35 === void 0 ? void 0 : _35.includes('state');
+            const stateOnly = (_27 = (_26 = field.options) === null || _26 === void 0 ? void 0 : _26.addressFields) === null || _27 === void 0 ? void 0 : _27.includes('state');
             if (!value.answer.value.addressLineOne && !stateOnly) {
                 return "Address Line 1 is required";
             }
@@ -1296,14 +1227,14 @@ var useTellescopeForm = function (_a) {
             if (!value.answer.value.zipCode && !stateOnly) {
                 return "ZIP code is required";
             }
-            if (!isZIPString((_36 = value.answer.value) === null || _36 === void 0 ? void 0 : _36.zipCode) && !stateOnly) {
+            if (!isZIPString((_28 = value.answer.value) === null || _28 === void 0 ? void 0 : _28.zipCode) && !stateOnly) {
                 return "Enter a valid ZIP code";
             }
-            if (!((_37 = value.answer.value) === null || _37 === void 0 ? void 0 : _37.zipPlusFour) && field.fullZIP && !stateOnly) {
+            if (!((_29 = value.answer.value) === null || _29 === void 0 ? void 0 : _29.zipPlusFour) && field.fullZIP && !stateOnly) {
                 return "ZIP+4 is required";
             }
-            if (((_38 = value.answer.value) === null || _38 === void 0 ? void 0 : _38.zipPlusFour) && !stateOnly) {
-                var zipPlus4 = ((_39 = value.answer.value) === null || _39 === void 0 ? void 0 : _39.zipPlusFour) || '';
+            if (((_30 = value.answer.value) === null || _30 === void 0 ? void 0 : _30.zipPlusFour) && !stateOnly) {
+                const zipPlus4 = ((_31 = value.answer.value) === null || _31 === void 0 ? void 0 : _31.zipPlusFour) || '';
                 if (zipPlus4.length !== 4 || !/\d{4}$/.test(zipPlus4)) {
                     return "ZIP+4 must be 4 digits";
                 }
@@ -1316,14 +1247,12 @@ var useTellescopeForm = function (_a) {
             }
         }
         else if (value.answer.type === 'Table Input') {
-            var rowNumber = 0;
-            for (var _45 = 0, _46 = value.answer.value || []; _45 < _46.length; _45++) {
-                var row = _46[_45];
+            let rowNumber = 0;
+            for (const row of value.answer.value || []) {
                 rowNumber++;
-                for (var _47 = 0, row_1 = row; _47 < row_1.length; _47++) {
-                    var cell = row_1[_47];
+                for (const cell of row) {
                     if (!cell.entry) {
-                        return "Enter a value for ".concat(cell.label, " in row ").concat(rowNumber);
+                        return `Enter a value for ${cell.label} in row ${rowNumber}`;
                     }
                 }
             }
@@ -1335,7 +1264,7 @@ var useTellescopeForm = function (_a) {
         }
         else if (value.answer.type === 'multiple_choice' || value.answer.type === 'Dropdown') {
             if (value.answer.value.length === 0) {
-                return "A value must be ".concat(value.answer.type === 'multiple_choice' ? 'checked' : 'selected');
+                return `A value must be ${value.answer.type === 'multiple_choice' ? 'checked' : 'selected'}`;
             }
         }
         else if (value.answer.type === 'number') {
@@ -1344,9 +1273,9 @@ var useTellescopeForm = function (_a) {
             }
         }
         else if (value.answer.type === 'rating') {
-            if ((((_40 = field === null || field === void 0 ? void 0 : field.options) === null || _40 === void 0 ? void 0 : _40.from) && value.answer.value < field.options.from)
-                || ((_41 = field === null || field === void 0 ? void 0 : field.options) === null || _41 === void 0 ? void 0 : _41.to) && value.answer.value > field.options.to) {
-                return "Please enter a number between ".concat((_42 = field === null || field === void 0 ? void 0 : field.options) === null || _42 === void 0 ? void 0 : _42.from, " and ").concat((_43 = field === null || field === void 0 ? void 0 : field.options) === null || _43 === void 0 ? void 0 : _43.to);
+            if ((((_32 = field === null || field === void 0 ? void 0 : field.options) === null || _32 === void 0 ? void 0 : _32.from) && value.answer.value < field.options.from)
+                || ((_33 = field === null || field === void 0 ? void 0 : field.options) === null || _33 === void 0 ? void 0 : _33.to) && value.answer.value > field.options.to) {
+                return `Please enter a number between ${(_34 = field === null || field === void 0 ? void 0 : field.options) === null || _34 === void 0 ? void 0 : _34.from} and ${(_35 = field === null || field === void 0 ? void 0 : field.options) === null || _35 === void 0 ? void 0 : _35.to}`;
             }
         }
         else if (value.answer.type === 'signature') {
@@ -1360,261 +1289,188 @@ var useTellescopeForm = function (_a) {
         return null;
     }, [responses, selectedFiles, currentValue, activeField, repeats, sessionType, logicOptions]);
     // nested Question Group fields are disabled, so it's safe to avoid recursion multiple times
-    var validateField = (0, react_1.useCallback)(function (field) {
-        var _a, _b, _c, _d, _e, _g, _h, _j;
-        var value = responses.find(function (r) { return r.fieldId === field.id; });
+    const validateField = (0, react_1.useCallback)((field) => {
+        var _a, _b, _c, _d, _e;
+        var _g, _h, _j;
+        const value = responses.find(r => r.fieldId === field.id);
         if (!value)
             return "Value is missing";
         if (value.answer.type === 'Question Group') {
-            var _loop_8 = function (f) {
-                var match = fields.find(function (_f) { return _f.id === f.id; });
+            for (const f of (_g = (_a = field.options) === null || _a === void 0 ? void 0 : _a.subFields) !== null && _g !== void 0 ? _g : []) {
+                const match = fields.find(_f => _f.id === f.id);
                 if (!match)
-                    return "continue";
-                var message_1 = validateBasicField(match);
-                if (message_1)
-                    return { value: message_1 };
-            };
-            for (var _i = 0, _k = (_b = (_a = field.options) === null || _a === void 0 ? void 0 : _a.subFields) !== null && _b !== void 0 ? _b : []; _i < _k.length; _i++) {
-                var f = _k[_i];
-                var state_4 = _loop_8(f);
-                if (typeof state_4 === "object")
-                    return state_4.value;
+                    continue;
+                const message = validateBasicField(match);
+                if (message)
+                    return message;
             }
         }
-        var message = validateBasicField(field);
+        const message = validateBasicField(field);
         if (message)
             return message;
         if (value.answer.type === 'Table Input') {
-            for (var _l = 0, _m = (_c = value.answer.value) !== null && _c !== void 0 ? _c : []; _l < _m.length; _l++) {
-                var row = _m[_l];
-                var _loop_9 = function (cell) {
-                    var type = (_g = (_e = (_d = field.options) === null || _d === void 0 ? void 0 : _d.tableChoices) === null || _e === void 0 ? void 0 : _e.find(function (t) { return t.label === cell.label; })) === null || _g === void 0 ? void 0 : _g.type;
+            for (const row of (_h = value.answer.value) !== null && _h !== void 0 ? _h : []) {
+                for (const cell of row) {
+                    const type = (_d = (_c = (_b = field.options) === null || _b === void 0 ? void 0 : _b.tableChoices) === null || _c === void 0 ? void 0 : _c.find(t => t.label === cell.label)) === null || _d === void 0 ? void 0 : _d.type;
                     if (type === 'Date' && !(0, validation_1.is_valid_mm_dd_yyyy)(cell.entry)) {
-                        return { value: "Enter a date in MM-DD-YYYY format for ".concat(cell.label, " in row ").concat(((_j = (_h = value.answer.value) === null || _h === void 0 ? void 0 : _h.indexOf(row)) !== null && _j !== void 0 ? _j : 0) + 1) };
+                        return `Enter a date in MM-DD-YYYY format for ${cell.label} in row ${((_j = (_e = value.answer.value) === null || _e === void 0 ? void 0 : _e.indexOf(row)) !== null && _j !== void 0 ? _j : 0) + 1}`;
                     }
-                };
-                for (var _o = 0, row_2 = row; _o < row_2.length; _o++) {
-                    var cell = row_2[_o];
-                    var state_5 = _loop_9(cell);
-                    if (typeof state_5 === "object")
-                        return state_5.value;
                 }
             }
         }
     }, [responses, fields, validateBasicField]);
-    var validateCurrentField = function () { return validateField(activeField.value); };
-    var validateResponsesForFields = (0, react_1.useCallback)(function (_fields) {
-        if (_fields === void 0) { _fields = fields; }
-        for (var _i = 0, _fields_1 = _fields; _i < _fields_1.length; _i++) {
-            var f = _fields_1[_i];
-            var errorMessage = validateField(f);
+    const validateCurrentField = () => validateField(activeField.value);
+    const validateResponsesForFields = (0, react_1.useCallback)((_fields = fields) => {
+        for (const f of _fields) {
+            const errorMessage = validateField(f);
             if (errorMessage)
                 return errorMessage;
         }
     }, [validateField, fields, responses]);
-    var nextField = (!currentValue ? undefined
+    const nextField = (!currentValue ? undefined
         : ((0, exports.getNextField)(activeField, currentValue, responses, logicOptions)));
-    var showSubmit = activeField.children.length === 0 || !nextField;
-    var getResponsesWithQuestionGroupAnswers = (0, react_1.useCallback)(function (responsesToSubmit) {
+    const showSubmit = activeField.children.length === 0 || !nextField;
+    const getResponsesWithQuestionGroupAnswers = (0, react_1.useCallback)((responsesToSubmit) => {
         // ensure Question Group responses are included
-        var _a, _b;
-        for (var _i = 0, responsesToSubmit_1 = responsesToSubmit; _i < responsesToSubmit_1.length; _i++) {
-            var r = responsesToSubmit_1[_i];
+        var _a;
+        var _b;
+        for (const r of responsesToSubmit) {
             if (((_a = r === null || r === void 0 ? void 0 : r.answer) === null || _a === void 0 ? void 0 : _a.type) !== 'Question Group')
                 continue;
-            var _loop_10 = function (f) {
-                var match = responses.find(function (r) { return r.fieldId === (f === null || f === void 0 ? void 0 : f.id); });
-                if (!match || responsesToSubmit.find(function (r) { return r.fieldId === match.fieldId; }))
-                    return "continue";
+            for (const f of (_b = r.answer.value) !== null && _b !== void 0 ? _b : []) {
+                const match = responses.find(r => r.fieldId === (f === null || f === void 0 ? void 0 : f.id));
+                if (!match || responsesToSubmit.find(r => r.fieldId === match.fieldId))
+                    continue;
                 responsesToSubmit.push(match);
-            };
-            for (var _c = 0, _d = (_b = r.answer.value) !== null && _b !== void 0 ? _b : []; _c < _d.length; _c++) {
-                var f = _d[_c];
-                _loop_10(f);
             }
         }
         return responsesToSubmit;
     }, [responses]);
-    var handleFileUpload = (0, react_1.useCallback)(function (blob, fieldId) { return __awaiter(void 0, void 0, void 0, function () {
-        var responseIndex, field, result, secureName;
-        var _a, _b, _c;
-        return __generator(this, function (_d) {
-            switch (_d.label) {
-                case 0:
-                    responseIndex = responses.findIndex(function (f) { return f.fieldId === fieldId; });
-                    field = fields.find(function (f) { return f.id === fieldId; });
-                    result = { name: blob.name, secureName: '' };
-                    return [4 /*yield*/, handleUpload({
-                            name: blob.name,
-                            size: blob.size,
-                            type: blob.type,
-                            enduserId: enduserId,
-                            hiddenFromEnduser: (_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.hideFromPortal,
-                        }, blob)];
-                case 1:
-                    secureName = (_d.sent()).secureName;
-                    if (responses[responseIndex].answer.type === 'files') {
-                        if (!responses[responseIndex].answer.value) {
-                            responses[responseIndex].answer.value = [];
-                        }
-                        responses[responseIndex].answer.value.push(__assign(__assign({}, result), { type: blob.type, secureName: secureName, name: (_b = result.name) !== null && _b !== void 0 ? _b : '' }));
-                    }
-                    else {
-                        responses[responseIndex].answer.value = __assign(__assign({}, result), { type: blob.type, secureName: secureName, name: (_c = result.name) !== null && _c !== void 0 ? _c : '' });
-                    }
-                    return [2 /*return*/];
+    const handleFileUpload = (0, react_1.useCallback)(async (blob, fieldId) => {
+        var _a;
+        var _b, _c;
+        const responseIndex = responses.findIndex(f => f.fieldId === fieldId);
+        const field = fields.find(f => f.id === fieldId);
+        const result = { name: blob.name, secureName: '' };
+        const { secureName } = await handleUpload({
+            name: blob.name,
+            size: blob.size,
+            type: blob.type,
+            enduserId,
+            hiddenFromEnduser: (_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.hideFromPortal,
+        }, blob);
+        if (responses[responseIndex].answer.type === 'files') {
+            if (!responses[responseIndex].answer.value) {
+                responses[responseIndex].answer.value = [];
             }
-        });
-    }); }, [responses, handleUpload, fields]);
-    var submit = (0, react_1.useCallback)(function (options) { return __awaiter(void 0, void 0, void 0, function () {
-        var hasFile, _loop_11, _i, selectedFiles_1, blobInfo, err_1, responsesToSubmit_3, _a, responsesToSubmit_2, r, _loop_12, _b, _c, f, errors, _d, _e, eId, _g, formResponse, nextFormGroupPublicURL, redirectTo, _h, _j, _k, err_2, url, err_3;
-        var _l;
-        var _m, _o, _p, _q, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5;
-        return __generator(this, function (_6) {
-            switch (_6.label) {
-                case 0:
-                    setSubmitErrorMessage('');
-                    hasFile = selectedFiles.find(function (f) { var _a; return !!((_a = f.blobs) === null || _a === void 0 ? void 0 : _a.length); }) !== undefined;
-                    setSubmittingStatus(hasFile ? 'submitting' : 'uploading-files');
-                    if (!hasFile) return [3 /*break*/, 8];
-                    _6.label = 1;
-                case 1:
-                    _6.trys.push([1, 6, 7, 8]);
-                    _loop_11 = function (blobInfo) {
-                        var blobs, fieldId, responseIndex, response, _7, blobs_1, blob;
-                        return __generator(this, function (_8) {
-                            switch (_8.label) {
-                                case 0:
-                                    blobs = blobInfo.blobs, fieldId = blobInfo.fieldId;
-                                    if (!blobs)
-                                        return [2 /*return*/, "continue"];
-                                    responseIndex = responses.findIndex(function (f) { return f.fieldId === fieldId; });
-                                    response = responses[responseIndex];
-                                    if ((_o = (_m = response.field) === null || _m === void 0 ? void 0 : _m.options) === null || _o === void 0 ? void 0 : _o.autoUploadFiles) {
-                                        return [2 /*return*/, "continue"];
-                                    } // must have uploaded prior to submission
-                                    _7 = 0, blobs_1 = blobs;
-                                    _8.label = 1;
-                                case 1:
-                                    if (!(_7 < blobs_1.length)) return [3 /*break*/, 4];
-                                    blob = blobs_1[_7];
-                                    return [4 /*yield*/, handleFileUpload(blob, fieldId)];
-                                case 2:
-                                    _8.sent();
-                                    _8.label = 3;
-                                case 3:
-                                    _7++;
-                                    return [3 /*break*/, 1];
-                                case 4: return [2 /*return*/];
-                            }
-                        });
-                    };
-                    _i = 0, selectedFiles_1 = selectedFiles;
-                    _6.label = 2;
-                case 2:
-                    if (!(_i < selectedFiles_1.length)) return [3 /*break*/, 5];
-                    blobInfo = selectedFiles_1[_i];
-                    return [5 /*yield**/, _loop_11(blobInfo)];
-                case 3:
-                    _6.sent();
-                    _6.label = 4;
-                case 4:
-                    _i++;
-                    return [3 /*break*/, 2];
-                case 5:
-                    setSubmittingStatus("submitting");
-                    return [3 /*break*/, 8];
-                case 6:
-                    err_1 = _6.sent();
-                    console.error(err_1);
-                    setSubmitErrorMessage((_p = err_1 === null || err_1 === void 0 ? void 0 : err_1.message) !== null && _p !== void 0 ? _p : 'Failed to upload file');
-                    return [3 /*break*/, 8];
-                case 7:
-                    setSubmittingStatus(undefined);
-                    return [7 /*endfinally*/];
-                case 8:
-                    (_q = options === null || options === void 0 ? void 0 : options.onFileUploadsDone) === null || _q === void 0 ? void 0 : _q.call(options);
-                    if (!accessCode && session.type === 'enduser')
-                        throw new Error('enduser session without accessCode');
-                    _6.label = 9;
-                case 9:
-                    _6.trys.push([9, 18, 19, 20]);
-                    responsesToSubmit_3 = ((options === null || options === void 0 ? void 0 : options.includedFieldIds)
-                        ? options.includedFieldIds.map(function (id) { return templatedResponses.find(function (r) { return r.fieldId === id; }); })
-                        : templatedResponses.filter(function (r) { return r.includeInSubmit; }));
-                    // ensure Question Group responses are included
-                    // see getResponsesWithQuestionGroupAnswers
-                    for (_a = 0, responsesToSubmit_2 = responsesToSubmit_3; _a < responsesToSubmit_2.length; _a++) {
-                        r = responsesToSubmit_2[_a];
-                        if (r.answer.type !== 'Question Group')
-                            continue;
-                        _loop_12 = function (f) {
-                            var match = templatedResponses.find(function (r) { return r.fieldId === (f === null || f === void 0 ? void 0 : f.id); });
-                            if (!match || responsesToSubmit_3.find(function (r) { return r.fieldId === match.fieldId; }))
-                                return "continue";
-                            // hidden in group by conditional logic
-                            if ((match.field.groupShowCondition && !(0, utilities_1.object_is_empty)(match.field.groupShowCondition)
-                                && !(0, utilities_1.responses_satisfy_conditions)(responses, match.field.groupShowCondition, logicOptions)))
-                                return "continue";
-                            responsesToSubmit_3.push(match);
-                        };
-                        for (_b = 0, _c = (_t = r.answer.value) !== null && _t !== void 0 ? _t : []; _b < _c.length; _b++) {
-                            f = _c[_b];
-                            _loop_12(f);
-                        }
+            responses[responseIndex].answer.value.push({
+                ...result, type: blob.type, secureName, name: (_b = result.name) !== null && _b !== void 0 ? _b : ''
+            });
+        }
+        else {
+            responses[responseIndex].answer.value = { ...result, type: blob.type, secureName, name: (_c = result.name) !== null && _c !== void 0 ? _c : '' };
+        }
+    }, [responses, handleUpload, fields]);
+    const submit = (0, react_1.useCallback)(async (options) => {
+        var _a, _b, _c, _d, _e, _g, _h, _j, _k, _l;
+        var _m, _o, _p, _q, _t, _u, _v;
+        setSubmitErrorMessage('');
+        const hasFile = selectedFiles.find(f => { var _a; return !!((_a = f.blobs) === null || _a === void 0 ? void 0 : _a.length); }) !== undefined;
+        setSubmittingStatus(hasFile ? 'submitting' : 'uploading-files');
+        if (hasFile) {
+            try { // convert FileBlobs to FileResponses
+                for (const blobInfo of selectedFiles) {
+                    const { blobs, fieldId } = blobInfo;
+                    if (!blobs)
+                        continue;
+                    const responseIndex = responses.findIndex(f => f.fieldId === fieldId);
+                    const response = responses[responseIndex];
+                    if ((_b = (_a = response.field) === null || _a === void 0 ? void 0 : _a.options) === null || _b === void 0 ? void 0 : _b.autoUploadFiles) {
+                        continue;
+                    } // must have uploaded prior to submission
+                    for (const blob of blobs) {
+                        await handleFileUpload(blob, fieldId);
                     }
-                    errors = [];
-                    _d = 0, _e = __spreadArray([enduserId], ((_u = options === null || options === void 0 ? void 0 : options.otherEnduserIds) !== null && _u !== void 0 ? _u : []), true);
-                    _6.label = 10;
-                case 10:
-                    if (!(_d < _e.length)) return [3 /*break*/, 17];
-                    eId = _e[_d];
-                    _6.label = 11;
-                case 11:
-                    _6.trys.push([11, 15, , 16]);
+                }
+                setSubmittingStatus("submitting");
+            }
+            catch (err) {
+                console.error(err);
+                setSubmitErrorMessage((_m = err === null || err === void 0 ? void 0 : err.message) !== null && _m !== void 0 ? _m : 'Failed to upload file');
+            }
+            finally {
+                setSubmittingStatus(undefined);
+            }
+        }
+        (_c = options === null || options === void 0 ? void 0 : options.onFileUploadsDone) === null || _c === void 0 ? void 0 : _c.call(options);
+        if (!accessCode && session.type === 'enduser')
+            throw new Error('enduser session without accessCode');
+        try {
+            // Use templatedResponses for submission to ensure template values are resolved
+            const responsesToSubmit = ((options === null || options === void 0 ? void 0 : options.includedFieldIds)
+                ? options.includedFieldIds.map(id => templatedResponses.find(r => r.fieldId === id))
+                : templatedResponses.filter(r => r.includeInSubmit));
+            // ensure Question Group responses are included
+            // see getResponsesWithQuestionGroupAnswers
+            for (const r of responsesToSubmit) {
+                if (r.answer.type !== 'Question Group')
+                    continue;
+                for (const f of (_o = r.answer.value) !== null && _o !== void 0 ? _o : []) {
+                    const match = templatedResponses.find(r => r.fieldId === (f === null || f === void 0 ? void 0 : f.id));
+                    if (!match || responsesToSubmit.find(r => r.fieldId === match.fieldId))
+                        continue;
+                    // hidden in group by conditional logic
+                    if ((match.field.groupShowCondition && !(0, utilities_1.object_is_empty)(match.field.groupShowCondition)
+                        && !(0, utilities_1.responses_satisfy_conditions)(responses, match.field.groupShowCondition, logicOptions)))
+                        continue;
+                    responsesToSubmit.push(match);
+                }
+            }
+            const errors = [];
+            for (const eId of [enduserId, ...((_p = options === null || options === void 0 ? void 0 : options.otherEnduserIds) !== null && _p !== void 0 ? _p : [])]) {
+                try {
                     (0, utilities_1.update_local_storage)('redirecting_public_group', '');
-                    _j = (_h = session.api.form_responses).submit_form_response;
-                    _l = {};
-                    _k = accessCode;
-                    if (_k) return [3 /*break*/, 13];
-                    return [4 /*yield*/, session.api.form_responses.prepare_form_response({
-                            formId: formId,
-                            enduserId: eId,
-                            isInternalNote: isInternalNote,
-                            title: formTitle,
-                            parentResponseId: parentResponseId,
-                            rootResponseId: rootResponseId,
-                            carePlanId: carePlanId,
-                            context: context,
-                            calendarEventId: calendarEventId,
-                            groupId: groupId,
-                            groupInstance: groupInstance,
-                            groupPosition: groupPosition,
-                        })];
-                case 12:
-                    _k = (_6.sent()).accessCode;
-                    _6.label = 13;
-                case 13: return [4 /*yield*/, _j.apply(_h, [__assign.apply(void 0, [__assign.apply(void 0, [(_l.accessCode = (_k), _l.responses = __spreadArray(__spreadArray([], responsesToSubmit_3, true), (existingResponses !== null && existingResponses !== void 0 ? existingResponses : []).filter(function (r) {
-                                    return !responsesToSubmit_3.find(function (_r) { return r.fieldId === _r.fieldId; })
-                                        // but don't include responses which were populated from a patient field and not a prior response
-                                        // if these are edited, they would be included in responsesToSubmit
-                                        && !r.isPrepopulatedFromEnduserField;
-                                })
-                                // initializeFields leverages filter_stale_choices to strip answers whose options are no longer visible in multiple choice type questions
-                                // existingResponses may still carry stale values for fields the user didn't interact with this session, but preserving them as-is avoids unexpected data loss
-                                , true), _l.automationStepId = automationStepId, _l.customerId = customerId, _l.productIds = responsesToSubmit_3.flatMap(function (r) { var _a, _b, _c; return (_c = (_b = (_a = r.field) === null || _a === void 0 ? void 0 : _a.options) === null || _b === void 0 ? void 0 : _b.productIds) !== null && _c !== void 0 ? _c : []; }), _l.utm = (0, utilities_1.get_utm_params)(), _l), (getEnduserAISummary && eId === enduserId ? { enduserAISummary: getEnduserAISummary() } : {})]), (viewedInLanguage && viewedInLanguage !== 'en' ? { viewedInLanguage: viewedInLanguage } : {})])])
-                    // do actual redirect later to prevent popup
-                ];
-                case 14:
-                    _g = _6.sent(), formResponse = _g.formResponse, nextFormGroupPublicURL = _g.nextFormGroupPublicURL, redirectTo = _g.redirectTo;
+                    const { formResponse, nextFormGroupPublicURL, redirectTo } = await session.api.form_responses.submit_form_response({
+                        accessCode: (accessCode
+                            || (await session.api.form_responses.prepare_form_response({
+                                formId, enduserId: eId, isInternalNote, title: formTitle,
+                                parentResponseId, rootResponseId,
+                                carePlanId,
+                                context,
+                                calendarEventId,
+                                groupId,
+                                groupInstance,
+                                groupPosition,
+                            })).accessCode),
+                        responses: [
+                            ...responsesToSubmit,
+                            // include existing responses in case previously saved as draft
+                            ...(existingResponses !== null && existingResponses !== void 0 ? existingResponses : []).filter(r => !responsesToSubmit.find(_r => r.fieldId === _r.fieldId)
+                                // but don't include responses which were populated from a patient field and not a prior response
+                                // if these are edited, they would be included in responsesToSubmit
+                                && !r.isPrepopulatedFromEnduserField)
+                            // initializeFields leverages filter_stale_choices to strip answers whose options are no longer visible in multiple choice type questions
+                            // existingResponses may still carry stale values for fields the user didn't interact with this session, but preserving them as-is avoids unexpected data loss
+                        ],
+                        automationStepId,
+                        customerId,
+                        productIds: responsesToSubmit.flatMap(r => { var _a, _b; var _c; return (_c = (_b = (_a = r.field) === null || _a === void 0 ? void 0 : _a.options) === null || _b === void 0 ? void 0 : _b.productIds) !== null && _c !== void 0 ? _c : []; }),
+                        utm: (0, utilities_1.get_utm_params)(),
+                        // only the primary enduser's response may carry the AI summary — otherEnduserIds
+                        // (bulk-for-event / bulk submit) are DIFFERENT patients, and the summary was
+                        // generated for `enduserId` only.
+                        ...(getEnduserAISummary && eId === enduserId ? { enduserAISummary: getEnduserAISummary() } : {}),
+                        // flags the display language only — the responses above are always the English source values
+                        ...(viewedInLanguage && viewedInLanguage !== 'en' ? { viewedInLanguage } : {}),
+                    });
                     // do actual redirect later to prevent popup
                     if (isPublicForm && nextFormGroupPublicURL) {
                         (0, utilities_1.update_local_storage)('redirecting_public_group', 'true');
                     }
-                    if (!((_v = options === null || options === void 0 ? void 0 : options.otherEnduserIds) === null || _v === void 0 ? void 0 : _v.length)) { // only track for signle submission
+                    if (!((_d = options === null || options === void 0 ? void 0 : options.otherEnduserIds) === null || _d === void 0 ? void 0 : _d.length)) { // only track for signle submission
                         if (ga4measurementId) {
                             react_ga4_1.default.event({
-                                category: "form_".concat(formResponse.formId),
+                                category: `form_${formResponse.formId}`,
                                 action: "Form Submitted",
                                 label: "Form Submitted",
                                 transport: "beacon",
@@ -1623,14 +1479,14 @@ var useTellescopeForm = function (_a) {
                         }
                         (0, utilities_1.emit_gtm_event)({ event: 'form_submitted', formId: formResponse.formId, fieldId: '', title: '', status: '', previousTitle: '', });
                         updateLocalFormResponse(formResponse.id, formResponse);
-                        (_w = options === null || options === void 0 ? void 0 : options.onPreRedirect) === null || _w === void 0 ? void 0 : _w.call(options); // in case redirect on success
-                        (_x = options === null || options === void 0 ? void 0 : options.onSuccess) === null || _x === void 0 ? void 0 : _x.call(options, formResponse);
+                        (_e = options === null || options === void 0 ? void 0 : options.onPreRedirect) === null || _e === void 0 ? void 0 : _e.call(options); // in case redirect on success
+                        (_g = options === null || options === void 0 ? void 0 : options.onSuccess) === null || _g === void 0 ? void 0 : _g.call(options, formResponse);
                     }
                     else {
                         if (eId === options.otherEnduserIds[options.otherEnduserIds.length - 1]) {
                             updateLocalFormResponse(formResponse.id, formResponse);
-                            (_y = options === null || options === void 0 ? void 0 : options.onPreRedirect) === null || _y === void 0 ? void 0 : _y.call(options); // in case redirect on success
-                            (_z = options === null || options === void 0 ? void 0 : options.onSuccess) === null || _z === void 0 ? void 0 : _z.call(options, formResponse);
+                            (_h = options === null || options === void 0 ? void 0 : options.onPreRedirect) === null || _h === void 0 ? void 0 : _h.call(options); // in case redirect on success
+                            (_j = options === null || options === void 0 ? void 0 : options.onSuccess) === null || _j === void 0 ? void 0 : _j.call(options, formResponse);
                         }
                     }
                     // Handle backend-provided redirect (e.g., Beluga booking link) with highest priority
@@ -1641,50 +1497,42 @@ var useTellescopeForm = function (_a) {
                     else if (isPublicForm && nextFormGroupPublicURL) {
                         window.location.href = nextFormGroupPublicURL;
                     }
-                    return [3 /*break*/, 16];
-                case 15:
-                    err_2 = _6.sent();
+                }
+                catch (err) {
                     if (options === null || options === void 0 ? void 0 : options.onBulkErrors) { // only track for signle submission
-                        errors.push({ enduserId: eId, message: (err_2 === null || err_2 === void 0 ? void 0 : err_2.message) || (err_2 === null || err_2 === void 0 ? void 0 : err_2.toString()) });
+                        errors.push({ enduserId: eId, message: (err === null || err === void 0 ? void 0 : err.message) || (err === null || err === void 0 ? void 0 : err.toString()) });
                     }
-                    return [3 /*break*/, 16];
-                case 16:
-                    _d++;
-                    return [3 /*break*/, 10];
-                case 17:
-                    if (errors.length) {
-                        (_0 = options === null || options === void 0 ? void 0 : options.onBulkErrors) === null || _0 === void 0 ? void 0 : _0.call(options, errors);
-                    }
-                    try {
-                        (_1 = window.parent) === null || _1 === void 0 ? void 0 : _1.postMessage({ type: 'Form Submitted' }, "*");
-                    }
-                    catch (err) { }
-                    if (goBackURL) {
-                        ((_2 = window === null || window === void 0 ? void 0 : window.top) !== null && _2 !== void 0 ? _2 : window).location.href = (0, utilities_1.append_current_utm_params)(goBackURL);
-                    }
-                    if (submitRedirectURL) {
-                        ((_3 = window === null || window === void 0 ? void 0 : window.top) !== null && _3 !== void 0 ? _3 : window).location.href = (0, utilities_1.append_current_utm_params)(submitRedirectURL);
-                    }
-                    if (form === null || form === void 0 ? void 0 : form.redirectToBookedAppointmentOnSubmit) {
-                        url = bookedAppointmentJoinLinkRef.current;
-                        if (url) {
-                            ((_4 = window === null || window === void 0 ? void 0 : window.top) !== null && _4 !== void 0 ? _4 : window).location.href = (0, utilities_1.append_current_utm_params)(url);
-                        }
-                    }
-                    return [3 /*break*/, 20];
-                case 18:
-                    err_3 = _6.sent();
-                    console.error(err_3);
-                    setSubmitErrorMessage((_5 = err_3 === null || err_3 === void 0 ? void 0 : err_3.message) !== null && _5 !== void 0 ? _5 : 'An error occurred');
-                    return [3 /*break*/, 20];
-                case 19:
-                    setSubmittingStatus(undefined);
-                    return [7 /*endfinally*/];
-                case 20: return [2 /*return*/];
+                }
             }
-        });
-    }); }, [accessCode, automationStepId, enduserId, responses, templatedResponses, selectedFiles, session, handleUpload, existingResponses, ga4measurementId, rootResponseId, parentResponseId, calendarEventId, goBackURL, logicOptions, handleFileUpload, viewedInLanguage]);
-    var isNextDisabled = (0, react_1.useCallback)(function () {
+            if (errors.length) {
+                (_k = options === null || options === void 0 ? void 0 : options.onBulkErrors) === null || _k === void 0 ? void 0 : _k.call(options, errors);
+            }
+            try {
+                (_l = window.parent) === null || _l === void 0 ? void 0 : _l.postMessage({ type: 'Form Submitted' }, "*");
+            }
+            catch (err) { }
+            if (goBackURL) {
+                ((_q = window === null || window === void 0 ? void 0 : window.top) !== null && _q !== void 0 ? _q : window).location.href = (0, utilities_1.append_current_utm_params)(goBackURL);
+            }
+            if (submitRedirectURL) {
+                ((_t = window === null || window === void 0 ? void 0 : window.top) !== null && _t !== void 0 ? _t : window).location.href = (0, utilities_1.append_current_utm_params)(submitRedirectURL);
+            }
+            if (form === null || form === void 0 ? void 0 : form.redirectToBookedAppointmentOnSubmit) {
+                const url = bookedAppointmentJoinLinkRef.current;
+                if (url) {
+                    ((_u = window === null || window === void 0 ? void 0 : window.top) !== null && _u !== void 0 ? _u : window).location.href = (0, utilities_1.append_current_utm_params)(url);
+                }
+            }
+        }
+        catch (err) {
+            console.error(err);
+            setSubmitErrorMessage((_v = err === null || err === void 0 ? void 0 : err.message) !== null && _v !== void 0 ? _v : 'An error occurred');
+        }
+        finally {
+            setSubmittingStatus(undefined);
+        }
+    }, [accessCode, automationStepId, enduserId, responses, templatedResponses, selectedFiles, session, handleUpload, existingResponses, ga4measurementId, rootResponseId, parentResponseId, calendarEventId, goBackURL, logicOptions, handleFileUpload, viewedInLanguage]);
+    const isNextDisabled = (0, react_1.useCallback)(() => {
         if (uploadingFiles.length) {
             return true;
         }
@@ -1702,18 +1550,18 @@ var useTellescopeForm = function (_a) {
     // payment-source check coming back -- by which time the patient may have pressed Previous and be
     // sitting on a different question. A flag carried no way to tell, so a late answer advanced
     // whichever question happened to be active when it arrived, silently undoing that navigation.
-    var autoAdvanceRequestRef = (0, react_1.useRef)(null);
+    const autoAdvanceRequestRef = (0, react_1.useRef)(null);
     // Holds the pending auto-advance timer. It lives outside the effect below (rather than in the
     // effect's closure, cleared by its cleanup) so that a re-render during the 250ms wait neither
     // cancels the advance nor schedules a second one.
-    var autoAdvanceTimeoutRef = (0, react_1.useRef)(null);
+    const autoAdvanceTimeoutRef = (0, react_1.useRef)(null);
     // Drops BOTH halves of a pending auto-advance: the armed timer and the not-yet-consumed request
     // set by onFieldChange. Clearing only the timer is not enough for a caller outside the hook:
     // child effects flush before the parent's, so TellescopeSingleQuestionFlow's auto-submit effect
     // runs before the effect below. With the request left set, the parent would schedule a fresh
     // advance immediately after the child cancelled it, and a form with both autoSubmit and
     // autoAdvance would flash the next question while submitting.
-    var cancelPendingAutoAdvance = (0, react_1.useCallback)(function () {
+    const cancelPendingAutoAdvance = (0, react_1.useCallback)(() => {
         autoAdvanceRequestRef.current = null;
         if (autoAdvanceTimeoutRef.current === null)
             return;
@@ -1721,7 +1569,7 @@ var useTellescopeForm = function (_a) {
         autoAdvanceTimeoutRef.current = null;
     }, []);
     // don't make option, to avoid user passing invalid data, like an onclick event
-    var goToNextField = (0, react_1.useCallback)(function (answer) {
+    const goToNextField = (0, react_1.useCallback)((answer) => {
         var _a, _b, _c;
         if (!currentValue)
             return;
@@ -1735,16 +1583,13 @@ var useTellescopeForm = function (_a) {
         lastNavigationDirectionRef.current = 'forward';
         console.log('going to next field');
         if (currentValue.answer.type === 'Question Group') {
-            var responsesToSave = ((((_a = currentValue.field.options) === null || _a === void 0 ? void 0 : _a.subFields) || [])
-                .map(function (_a) {
-                var id = _a.id;
-                return responses.find(function (f) { return f.fieldId === id; });
-            })
-                .filter(function (f) { return f && (f === null || f === void 0 ? void 0 : f.answer.type) !== 'file' && (f === null || f === void 0 ? void 0 : f.answer.type) !== 'files'; }));
+            const responsesToSave = ((((_a = currentValue.field.options) === null || _a === void 0 ? void 0 : _a.subFields) || [])
+                .map(({ id }) => responses.find(f => f.fieldId === id))
+                .filter(f => f && (f === null || f === void 0 ? void 0 : f.answer.type) !== 'file' && (f === null || f === void 0 ? void 0 : f.answer.type) !== 'files'));
             if (responsesToSave.length) {
                 session.api.form_responses.save_field_response({
-                    accessCode: accessCode,
-                    formResponseId: formResponseId,
+                    accessCode,
+                    formResponseId,
                     responses: responsesToSave,
                 })
                     .catch(console.error);
@@ -1752,9 +1597,12 @@ var useTellescopeForm = function (_a) {
         }
         else if (((_b = currentValue === null || currentValue === void 0 ? void 0 : currentValue.answer) === null || _b === void 0 ? void 0 : _b.type) !== 'file' && ((_c = currentValue === null || currentValue === void 0 ? void 0 : currentValue.answer) === null || _c === void 0 ? void 0 : _c.type) !== 'files' && (formResponseId || accessCode)) {
             session.api.form_responses.save_field_response({
-                accessCode: accessCode,
-                formResponseId: formResponseId,
-                response: __assign(__assign({}, currentValue), { answer: answer || currentValue.answer }),
+                accessCode,
+                formResponseId,
+                response: {
+                    ...currentValue,
+                    answer: answer || currentValue.answer
+                },
             })
                 .catch(console.error);
         }
@@ -1762,12 +1610,12 @@ var useTellescopeForm = function (_a) {
             window.scrollTo({ top: 0 });
         }
         catch (err) { } // scroll to top if needed
-        setActiveField(function (activeField) {
-            var newField = (0, exports.getNextField)(activeField, currentValue, responses, logicOptions);
+        setActiveField(activeField => {
+            let newField = (0, exports.getNextField)(activeField, currentValue, responses, logicOptions);
             // when autoadvancing, prevent adding duplicates by checking whether already on stack
-            if (newField !== undefined && !prevFieldStackRef.current.find(function (v) { return v.value.id === (activeField === null || activeField === void 0 ? void 0 : activeField.value.id); })) {
+            if (newField !== undefined && !prevFieldStackRef.current.find(v => v.value.id === (activeField === null || activeField === void 0 ? void 0 : activeField.value.id))) {
                 prevFieldStackRef.current.push(activeField);
-                setCurrentPageIndex(function (i) { return i + 1; });
+                setCurrentPageIndex(i => i + 1);
             }
             return newField || activeField;
         });
@@ -1777,12 +1625,12 @@ var useTellescopeForm = function (_a) {
     // time. activeFieldId comes along so the timer can tell whether the form already moved on.
     // useLayoutEffect, not useEffect: this runs inside the commit, so no timer can fire between a
     // render that moved the form on and the ref catching up to it.
-    var latestAutoAdvanceRef = (0, react_1.useRef)({ goToNextField: goToNextField, activeFieldId: (_d = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _d === void 0 ? void 0 : _d.id });
-    (0, react_1.useLayoutEffect)(function () {
+    const latestAutoAdvanceRef = (0, react_1.useRef)({ goToNextField, activeFieldId: (_b = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _b === void 0 ? void 0 : _b.id });
+    (0, react_1.useLayoutEffect)(() => {
         var _a;
-        latestAutoAdvanceRef.current = { goToNextField: goToNextField, activeFieldId: (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id };
+        latestAutoAdvanceRef.current = { goToNextField, activeFieldId: (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id };
     }, [goToNextField, activeField]);
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         var _a, _b, _c, _d, _e;
         if (dontAutoadvance) {
             // a form that can't auto-advance must not fire a timer scheduled before the flag flipped
@@ -1790,13 +1638,13 @@ var useTellescopeForm = function (_a) {
             cancelPendingAutoAdvance();
             return;
         }
-        var requestedFieldId = autoAdvanceRequestRef.current;
+        const requestedFieldId = autoAdvanceRequestRef.current;
         if (requestedFieldId === null)
             return;
         // Consume the request before any guard below, never after one: leaving it set would schedule a
         // fresh timer on the render that follows the pending one firing, skipping a question.
         autoAdvanceRequestRef.current = null;
-        var scheduledForFieldId = (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id;
+        const scheduledForFieldId = (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.id;
         // Only an answer to the question the patient is actually on may advance the form. Anything else
         // is a late async answer for a question already left behind (see autoAdvanceRequestRef), and
         // advancing on it would move the form off a question the patient has not answered -- undoing a
@@ -1808,7 +1656,7 @@ var useTellescopeForm = function (_a) {
         // Question Group auto-advance altogether. goToNextField still validates the whole group first.
         if (requestedFieldId !== scheduledForFieldId
             && !(((_b = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _b === void 0 ? void 0 : _b.type) === 'Question Group'
-                && ((_e = (_d = (_c = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _c === void 0 ? void 0 : _c.options) === null || _d === void 0 ? void 0 : _d.subFields) === null || _e === void 0 ? void 0 : _e.some(function (s) { return s.id === requestedFieldId; }))))
+                && ((_e = (_d = (_c = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _c === void 0 ? void 0 : _c.options) === null || _d === void 0 ? void 0 : _d.subFields) === null || _e === void 0 ? void 0 : _e.some(s => s.id === requestedFieldId))))
             return;
         // An advance is already pending (a second answer on the same question inside the window, e.g. a
         // changed radio choice or a double click). Keep the first timer and drop this request: two timers
@@ -1816,9 +1664,9 @@ var useTellescopeForm = function (_a) {
         if (autoAdvanceTimeoutRef.current !== null)
             return;
         // add slight delay so it's obvious which answer was selected before proceeding
-        autoAdvanceTimeoutRef.current = setTimeout(function () {
+        autoAdvanceTimeoutRef.current = setTimeout(() => {
             autoAdvanceTimeoutRef.current = null;
-            var _a = latestAutoAdvanceRef.current, latestGoToNextField = _a.goToNextField, activeFieldId = _a.activeFieldId;
+            const { goToNextField: latestGoToNextField, activeFieldId } = latestAutoAdvanceRef.current;
             // The form already moved off the answered question while we waited; advancing now would skip a
             // question. goToNextField/goToPreviousField cancel this timer themselves, so in practice this
             // covers the one path that moves activeField without them: the startingFieldId
@@ -1835,41 +1683,51 @@ var useTellescopeForm = function (_a) {
         // The pending timer is cancelled only when the form actually leaves the question it was
         // scheduled for (goToNextField / goToPreviousField) and on unmount, by the effect below.
     }, [responses, goToNextField, dontAutoadvance, cancelPendingAutoAdvance, activeField]);
-    (0, react_1.useEffect)(function () { return cancelPendingAutoAdvance; }, [cancelPendingAutoAdvance]);
-    var isPreviousDisabled = (0, react_1.useCallback)(function () {
+    (0, react_1.useEffect)(() => cancelPendingAutoAdvance, [cancelPendingAutoAdvance]);
+    const isPreviousDisabled = (0, react_1.useCallback)(() => {
         var _a, _b;
         return (prevFieldStackRef.current.length === 0
             || ((_b = (_a = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _a === void 0 ? void 0 : _a.options) === null || _b === void 0 ? void 0 : _b.disableGoBack) === true);
-    }, [prevFieldStackRef, (_g = (_e = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _e === void 0 ? void 0 : _e.options) === null || _g === void 0 ? void 0 : _g.disableGoBack]);
-    var goToPreviousField = (0, react_1.useCallback)(function () {
+    }, [prevFieldStackRef, (_d = (_c = activeField === null || activeField === void 0 ? void 0 : activeField.value) === null || _c === void 0 ? void 0 : _c.options) === null || _d === void 0 ? void 0 : _d.disableGoBack]);
+    const goToPreviousField = (0, react_1.useCallback)(() => {
         if (isPreviousDisabled())
             return;
         cancelPendingAutoAdvance(); // leaving this question: see goToNextField
         lastNavigationDirectionRef.current = 'backward';
         updateInclusion(false);
-        var previous = prevFieldStackRef.current.pop();
+        const previous = prevFieldStackRef.current.pop();
         if (previous) {
             try {
                 window.scrollTo({ top: 0 });
             }
             catch (err) { } // scroll to top if needed
             setActiveField(previous);
-            setCurrentPageIndex(function (i) { return i - 1; });
+            setCurrentPageIndex(i => i - 1);
         }
     }, [isPreviousDisabled, updateInclusion, prevFieldStackRef, cancelPendingAutoAdvance]);
-    var onFieldChange = (0, react_1.useCallback)(function (value, fieldId, touched) {
+    const onFieldChange = (0, react_1.useCallback)((value, fieldId, touched = true) => {
         var _a;
-        if (touched === void 0) { touched = true; }
-        var field = fields.find(function (f) { return f.id === fieldId; });
+        const field = fields.find(f => f.id === fieldId);
         // chargebee_answer_is_confirmed: a collect-payment-method-only Chargebee field records an answer
         // on iframe load that the server has not confirmed yet. Only the verified one may advance.
         if (((_a = field === null || field === void 0 ? void 0 : field.options) === null || _a === void 0 ? void 0 : _a.autoAdvance) && (0, utilities_1.field_can_autoadvance)(field) && (0, utilities_1.chargebee_answer_is_confirmed)(field, value)) {
             autoAdvanceRequestRef.current = fieldId;
         }
-        setResponses(function (rs) {
-            var updated = rs.map(function (r) {
+        setResponses(rs => {
+            const updated = rs.map(r => {
                 var _a;
-                return r.fieldId !== fieldId ? r : (__assign(__assign(__assign(__assign({}, r), { touched: touched, isCalledOut: shouldCallout(fields === null || fields === void 0 ? void 0 : fields.find(function (f) { return (f === null || f === void 0 ? void 0 : f.id) === fieldId; }), value), isHighlightedOnTimeline: (_a = fields === null || fields === void 0 ? void 0 : fields.find(function (f) { return (f === null || f === void 0 ? void 0 : f.id) === fieldId; })) === null || _a === void 0 ? void 0 : _a.highlightOnTimeline }), ((field === null || field === void 0 ? void 0 : field.type) === 'description' && typeof value === 'string' && value ? { includeInSubmit: true } : {})), { answer: __assign(__assign({}, r.answer), { value: value }), 
+                return r.fieldId !== fieldId ? r : ({
+                    ...r,
+                    touched,
+                    isCalledOut: shouldCallout(fields === null || fields === void 0 ? void 0 : fields.find(f => (f === null || f === void 0 ? void 0 : f.id) === fieldId), value),
+                    isHighlightedOnTimeline: (_a = fields === null || fields === void 0 ? void 0 : fields.find(f => (f === null || f === void 0 ? void 0 : f.id) === fieldId)) === null || _a === void 0 ? void 0 : _a.highlightOnTimeline,
+                    // description fields are never "active", so the normal updateInclusion effect won't fire for them
+                    // explicitly mark as included when they receive a non-empty string value (historical data snapshot)
+                    ...((field === null || field === void 0 ? void 0 : field.type) === 'description' && typeof value === 'string' && value ? { includeInSubmit: true } : {}),
+                    answer: {
+                        ...r.answer,
+                        value: value,
+                    },
                     // keep consistent with initialize existing responses
                     computedValueKey: ((field === null || field === void 0 ? void 0 : field.intakeField) === 'height'
                         ? 'Height'
@@ -1881,46 +1739,54 @@ var useTellescopeForm = function (_a) {
                                     ? 'Gender'
                                     : (field === null || field === void 0 ? void 0 : field.intakeField) === 'Address' && r.answer.type === 'Address'
                                         ? 'State'
-                                        : undefined) }));
+                                        : undefined)
+                });
             });
             // Re-apply filter_stale_choices to every other multiple_choice/Dropdown response now that an upstream
             // answer may have changed which option-level showCondition results have flipped. Without this cascade,
             // selections made earlier in the session for options that are no longer visible would silently persist
             // and pass validation since the stored array remains non-empty.
-            return updated.map(function (r) {
+            return updated.map(r => {
                 if (r.fieldId === fieldId)
                     return r;
                 if (r.answer.type !== 'multiple_choice' && r.answer.type !== 'Dropdown')
                     return r;
-                var otherField = fields.find(function (f) { return f.id === r.fieldId; });
+                const otherField = fields.find(f => f.id === r.fieldId);
                 if (!otherField)
                     return r;
                 if (otherField.type !== 'multiple_choice' && otherField.type !== 'Dropdown')
                     return r;
-                var prior = r.answer.value;
+                const prior = r.answer.value;
                 if (!Array.isArray(prior))
                     return r;
-                var filtered = filter_stale_choices(prior, otherField, updated, enduser, form);
+                const filtered = filter_stale_choices(prior, otherField, updated, enduser, form);
                 if (!Array.isArray(filtered))
                     return r;
                 // shallow array comparison — preserve reference if unchanged so memoized derivations don't churn
-                if (filtered.length === prior.length && filtered.every(function (v, i) { return v === prior[i]; })) {
+                if (filtered.length === prior.length && filtered.every((v, i) => v === prior[i])) {
                     return r;
                 }
-                var isEmpty = filtered.length === 0;
-                return __assign(__assign(__assign({}, r), (isEmpty ? { touched: false, includeInSubmit: false } : {})), { answer: __assign(__assign({}, r.answer), { value: filtered }) });
+                const isEmpty = filtered.length === 0;
+                return {
+                    ...r,
+                    ...(isEmpty ? { touched: false, includeInSubmit: false } : {}),
+                    answer: {
+                        ...r.answer,
+                        value: filtered,
+                    },
+                };
             });
         });
         // ensure stripe payment is stored as saved immediately
-        var saveField = fields.find(function (f) { return f.id === fieldId && (f.type === 'Stripe' || f.type === 'Appointment Booking'); });
+        const saveField = fields.find(f => f.id === fieldId && (f.type === 'Stripe' || f.type === 'Appointment Booking'));
         if (saveField && typeof value === 'string' && (formResponseId || accessCode)) {
             session.api.form_responses.save_field_response({
-                accessCode: accessCode,
-                formResponseId: formResponseId,
+                accessCode,
+                formResponseId,
                 response: {
                     answer: {
                         type: saveField.type,
-                        value: value,
+                        value,
                     },
                     fieldId: saveField.id,
                     fieldTitle: saveField.title,
@@ -1931,15 +1797,15 @@ var useTellescopeForm = function (_a) {
             })
                 .catch(console.error);
         }
-        var cbSaveField = fields.find(function (f) { return f.id === fieldId && (f.type === 'Chargebee'); });
+        const cbSaveField = fields.find(f => f.id === fieldId && (f.type === 'Chargebee'));
         if (cbSaveField && typeof value === 'object' && (formResponseId || accessCode)) {
             session.api.form_responses.save_field_response({
-                accessCode: accessCode,
-                formResponseId: formResponseId,
+                accessCode,
+                formResponseId,
                 response: {
                     answer: {
                         type: cbSaveField.type,
-                        value: value,
+                        value,
                     },
                     fieldId: cbSaveField.id,
                     fieldTitle: cbSaveField.title,
@@ -1951,54 +1817,55 @@ var useTellescopeForm = function (_a) {
                 .catch(console.error);
         }
     }, [fields, enduser, form]);
-    var onAddFile = (0, react_1.useCallback)(function (blobs, fieldId) {
-        if (fieldId === void 0) { fieldId = activeField.value.id; }
-        setSelectedFiles(function (fs) { return fs.map(function (f) { return f.fieldId !== fieldId ? f : (__assign(__assign({}, f), { blobs: (blobs === undefined
+    const onAddFile = (0, react_1.useCallback)((blobs, fieldId = activeField.value.id) => {
+        setSelectedFiles(fs => fs.map(f => f.fieldId !== fieldId ? f : ({
+            ...f,
+            blobs: (blobs === undefined
                 ? undefined
                 : Array.isArray(blobs)
                     ? blobs
-                    : [blobs]) })); }); });
+                    : [blobs]),
+        })));
     }, [activeField, fields]);
     return {
-        enduserId: enduserId,
-        formResponseId: formResponseId,
-        activeField: templatedActiveField,
-        currentValue: currentValue,
-        currentFileValue: currentFileValue,
-        getResponsesWithQuestionGroupAnswers: getResponsesWithQuestionGroupAnswers,
-        fields: fields,
-        responses: templatedResponses,
-        selectedFiles: selectedFiles,
-        onFieldChange: onFieldChange,
-        onAddFile: onAddFile,
-        isNextDisabled: isNextDisabled,
-        isPreviousDisabled: isPreviousDisabled,
-        goToPreviousField: goToPreviousField,
-        goToNextField: goToNextField,
-        submit: submit,
-        showSubmit: showSubmit,
+        enduserId,
+        formResponseId,
+        activeField: templatedActiveField, // Use templated activeField for UI display
+        currentValue,
+        currentFileValue,
+        getResponsesWithQuestionGroupAnswers,
+        fields,
+        responses: templatedResponses, // Use templated responses - only display fields differ, answer values unchanged
+        selectedFiles,
+        onFieldChange,
+        onAddFile,
+        isNextDisabled,
+        isPreviousDisabled,
+        goToPreviousField,
+        goToNextField,
+        submit,
+        showSubmit,
         // submitDisabled,
-        submitErrorMessage: submitErrorMessage,
-        submittingStatus: submittingStatus,
-        validateField: validateField,
-        validateResponsesForFields: validateResponsesForFields,
-        validateCurrentField: validateCurrentField,
-        existingResponses: existingResponses,
-        repeats: repeats,
-        setRepeats: setRepeats,
-        currentPageIndex: currentPageIndex,
-        getNumberOfRemainingPages: getNumberOfRemainingPages,
-        setCustomerId: setCustomerId,
-        customization: customization,
-        handleDatabaseSelect: handleDatabaseSelect,
-        logicOptions: logicOptions,
-        uploadingFiles: uploadingFiles,
-        setUploadingFiles: setUploadingFiles,
-        handleFileUpload: handleFileUpload,
-        isAutoAdvancing: isAutoAdvancing,
-        cancelPendingAutoAdvance: cancelPendingAutoAdvance,
-        lastNavigationDirectionRef: lastNavigationDirectionRef,
-        setBookedAppointmentJoinLink: setBookedAppointmentJoinLink,
+        submitErrorMessage,
+        submittingStatus,
+        validateField,
+        validateResponsesForFields,
+        validateCurrentField,
+        existingResponses,
+        repeats,
+        setRepeats,
+        currentPageIndex,
+        getNumberOfRemainingPages,
+        setCustomerId,
+        customization,
+        handleDatabaseSelect,
+        logicOptions,
+        uploadingFiles, setUploadingFiles,
+        handleFileUpload,
+        isAutoAdvancing,
+        cancelPendingAutoAdvance,
+        lastNavigationDirectionRef,
+        setBookedAppointmentJoinLink,
     };
 };
 exports.useTellescopeForm = useTellescopeForm;
@@ -2007,15 +1874,14 @@ exports.useTellescopeForm = useTellescopeForm;
  * Computes visible choices based on showCondition and provides an onChange wrapper
  * that auto-filters hidden choices from selections (event-driven, not useEffect).
  */
-var useConditionalChoices = function (_a) {
-    var choices = _a.choices, optionDetails = _a.optionDetails, responses = _a.responses, enduser = _a.enduser, form = _a.form, onChange = _a.onChange, fieldId = _a.fieldId, otherString = _a.otherString;
+const useConditionalChoices = ({ choices, optionDetails, responses, enduser, form, onChange, fieldId, otherString, }) => {
     // Compute visible choices based on showCondition
-    var visibleChoices = (0, react_1.useMemo)(function () {
+    const visibleChoices = (0, react_1.useMemo)(() => {
         if (!choices)
             return [];
-        return choices.filter(function (choice, index) {
+        return choices.filter((choice, index) => {
             var _a;
-            var optionDetail = (_a = optionDetails === null || optionDetails === void 0 ? void 0 : optionDetails.find(function (d) { return d.option === choice; })) !== null && _a !== void 0 ? _a : optionDetails === null || optionDetails === void 0 ? void 0 : optionDetails[index];
+            const optionDetail = (_a = optionDetails === null || optionDetails === void 0 ? void 0 : optionDetails.find(d => d.option === choice)) !== null && _a !== void 0 ? _a : optionDetails === null || optionDetails === void 0 ? void 0 : optionDetails[index];
             if (!(optionDetail === null || optionDetail === void 0 ? void 0 : optionDetail.showCondition) || (0, utilities_1.object_is_empty)(optionDetail.showCondition)) {
                 return true;
             }
@@ -2023,21 +1889,19 @@ var useConditionalChoices = function (_a) {
                 dateOfBirth: enduser === null || enduser === void 0 ? void 0 : enduser.dateOfBirth,
                 gender: enduser === null || enduser === void 0 ? void 0 : enduser.gender,
                 state: enduser === null || enduser === void 0 ? void 0 : enduser.state,
-                form: form,
+                form,
                 activeResponses: responses,
             });
         });
     }, [choices, optionDetails, responses, enduser, form]);
     // Wrap onChange to auto-filter hidden choices (event-driven)
-    var handleChange = (0, react_1.useCallback)(function (newValue, fieldId) {
+    const handleChange = (0, react_1.useCallback)((newValue, fieldId) => {
         // Filter out any hidden choices from the new value
         // Allow through: visible choices, the "other" string, and values not in the choices array (custom "other" text)
-        var filteredValue = newValue.filter(function (v) {
-            return visibleChoices.includes(v) || v === otherString || !(choices === null || choices === void 0 ? void 0 : choices.includes(v));
-        });
+        const filteredValue = newValue.filter(v => visibleChoices.includes(v) || v === otherString || !(choices === null || choices === void 0 ? void 0 : choices.includes(v)));
         onChange(filteredValue, fieldId);
     }, [visibleChoices, otherString, choices, onChange]);
-    return { visibleChoices: visibleChoices, handleChange: handleChange };
+    return { visibleChoices, handleChange };
 };
 exports.useConditionalChoices = useConditionalChoices;
 //# sourceMappingURL=hooks.js.map

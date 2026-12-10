@@ -91,6 +91,8 @@ import {
   AIDecisionAutomationAction,
   AgentMessageInput,
   AgentReply,
+  AIConversationRun,
+  AIConversationRunPhase,
   AgentTextBlock,
   AgentToolChoice,
   AgentToolInput,
@@ -302,6 +304,7 @@ import {
   automatioNTriggerStatusValidator,
   exactMatchValidator,
   exactMatchValidatorOptional,
+  numberValidatorBuilder,
   exactMatchListValidator,
   listOfMongoIdStringValidatorOptionalOrEmptyOk,
   listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk,
@@ -421,6 +424,11 @@ import {
   AI_DOCUMENT_AGENT_KIND,
   AI_DOCUMENT_CARD_MAX_LENGTH,
   AI_DOCUMENT_DEFINITION_MAX_LENGTH,
+  AI_CONVERSATION_RUN_PHASES,
+  AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH,
+  AI_CONVERSATION_RUN_STATE_MAX_LENGTH,
+  AI_CONVERSATION_RUN_LEASE_SECONDS_MIN,
+  AI_CONVERSATION_RUN_LEASE_SECONDS_MAX,
   AI_DOCUMENT_GOVERNANCE_FIELDS,
   ENDUSER_SESSION_TYPE,
   USER_SESSION_TYPE,
@@ -1266,7 +1274,7 @@ export type CustomActions = {
     get_distribution_report: CustomAction<{  range?: DateRange }, { report: Report[keyof Report] }>,
     assign_from_queue: CustomAction<{ userId?: string, ticketId?: string, queueId?: string, overrideRestrictions?: boolean, }, { ticket: Ticket, queue: TicketQueue, enduser: Enduser }>,
     bulk_delete: CustomAction<{ ids: string[] }, {  }>,
-    bulk_assign: CustomAction<{ ids: string[], userId: string, addToCareTeam?: boolean, queueId?: string, }, { assigned: number, skipped: number }>,
+    bulk_assign: CustomAction<{ ids: string[], userId?: string, addToCareTeam?: boolean, queueId?: string, toQueueId?: string, }, { assigned: number, skipped: number }>,
   },
   ticket_threads: {
     send_message: CustomAction<{
@@ -1425,6 +1433,32 @@ export type CustomActions = {
       journeyId?: string, // optional journey that produced this conversation
       automationStepId?: string, // optional automation step that produced this conversation
     }, { conversationId: string, reply: AgentReply }>,
+    // Resumable run state for a server-side agent loop (see AIConversationRun). Every action is
+    // limited to the conversation's creator; every write bumps run.seq.
+    claim_run: CustomAction<{
+      conversationId?: string, // omitted: creates the conversation (agent_message's create checks and credit gate) and claims it
+      leaseSeconds?: number, // 30-900, default 120
+      type?: string, // only when creating; as agent_message
+      model?: string, // only when creating; as agent_message (sets the record's modelName)
+      orchestrationId?: string, // only when creating
+    }, { run: AIConversationRun }>, // run carries state, leaseId and the conversationId; 409 while another lease is live
+    save_run: CustomAction<{
+      conversationId: string,
+      leaseId: string, // from claim_run; 409 once superseded or released
+      phase?: AIConversationRunPhase, // 'idle' also clears pause, and clears state unless state is sent
+      pause?: string, // opaque JSON string, <= 100,000 chars
+      state?: string, // opaque JSON string, <= 2,000,000 chars
+      leaseSeconds?: number, // 30-900; renews the lease (omitted: the claim's own duration)
+      release?: boolean, // gives up the lease after this write
+    }, { run: AIConversationRun }>,
+    get_run: CustomAction<{
+      conversationId: string,
+      sinceSeq?: number, // answer { unchanged: true } when run.seq still equals this
+      includeState?: boolean,
+    }, { run?: AIConversationRun, unchanged?: boolean }>,
+    cancel_run: CustomAction<{
+      conversationId: string,
+    }, { run: AIConversationRun }>,
   },
   ai_documents: {
     /**
@@ -1611,6 +1645,25 @@ const diagnosisCodesValidator = listValidatorOptionalOrEmptyOk(objectValidator<F
   description: stringValidatorOptionalEmptyOkay,
 }))
 
+
+const aiConversationRunLeaseSecondsValidator = numberValidatorBuilder({
+  lower: AI_CONVERSATION_RUN_LEASE_SECONDS_MIN,
+  upper: AI_CONVERSATION_RUN_LEASE_SECONDS_MAX,
+  isOptional: true,
+})
+// documents the response shape only (responses are not validated)
+const aiConversationRunValidator = objectValidator<AIConversationRun>({
+  conversationId: mongoIdStringRequired,
+  phase: exactMatchValidator<AIConversationRunPhase>([...AI_CONVERSATION_RUN_PHASES]),
+  seq: nonNegNumberValidator,
+  leaseId: stringValidatorOptional,
+  leaseExpiresAt: dateValidatorOptional,
+  cancelRequestedAt: dateValidatorOptional,
+  pause: stringValidatorOptional,
+  state: stringValidatorOptional,
+  updatedAt: dateValidatorOptional,
+})
+
 export const schema: SchemaV1 = build_schema({
   endusers: {
     info: {
@@ -1783,7 +1836,7 @@ export const schema: SchemaV1 = build_schema({
           },
         ]
       },
-      scheduledJourneys: { validator: scheduledJourneysValidator },
+      scheduledJourneys: { validator: scheduledJourneysValidator, enduserUpdatesDisabled: true }, // endusers leave an enrolled journey via remove_from_journey
       tags: {
         redactions: ['enduser'],
         validator: listOfStringsValidatorUniqueOptionalOrEmptyOkay,
@@ -1875,7 +1928,7 @@ export const schema: SchemaV1 = build_schema({
       humanReadableId: { validator: stringValidator100 },
       displayName: { validator: stringValidator250 }, // intentionally not redacted for other endusers
       unsubscribedFromPortalChatNotifications: { validator: booleanValidator },
-      triggeredEvents: { validator: objectAnyFieldsValidator(numberValidator) },
+      triggeredEvents: { validator: objectAnyFieldsValidator(numberValidator), enduserUpdatesDisabled: true },
       customTypeId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       language: { validator: languageValidator },
       relationships: {
@@ -1886,10 +1939,10 @@ export const schema: SchemaV1 = build_schema({
         // each entry is mirrored onto the enduser it names, so an enduser session cannot write it
         enduserUpdatesDisabled: true,
       },
-      markedReadAt: { validator: dateOptionalOrEmptyStringValidator },
-      markedUnreadAt: { validator: dateOptionalOrEmptyStringValidator },
+      markedReadAt: { validator: dateOptionalOrEmptyStringValidator, enduserUpdatesDisabled: true },
+      markedUnreadAt: { validator: dateOptionalOrEmptyStringValidator, enduserUpdatesDisabled: true },
       note: { validator: stringValidator25000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
-      noteIsFlagged: { validator: booleanValidator },
+      noteIsFlagged: { validator: booleanValidator, enduserUpdatesDisabled: true },
       insurance: { validator: insuranceOptionalValidator, redactions: ['enduser'], enduserUpdatesDisabled: true }, // patient insurance entry is supported via intake forms (server-side write)
       insuranceSecondary: { validator: insuranceOptionalValidator, redactions: ['enduser'], enduserUpdatesDisabled: true },
       bookingNotes: {
@@ -1926,6 +1979,7 @@ export const schema: SchemaV1 = build_schema({
           archivedAt: dateValidatorOptional,
         })),
         redactions: ['enduser'],
+        enduserUpdatesDisabled: true,
       },
       programs: {
         validator: enduserProgramsValidator,
@@ -1936,11 +1990,11 @@ export const schema: SchemaV1 = build_schema({
       athenaDepartmentId: { validator: stringValidator100, redactions: ['enduser'], enduserUpdatesDisabled: true },
       athenaPracticeId: { validator: stringValidator100, redactions: ['enduser'], enduserUpdatesDisabled: true },
       salesforceId: { validator: stringValidator100, redactions: ['enduser'], enduserUpdatesDisabled: true },
-      vitalTriggersDisabled: { validator: booleanValidator },
-      defaultFromPhone: { validator: phoneValidator, redactions: ['enduser'] },
-      defaultFromEmail: { validator: emailValidator, redactions: ['enduser'] },
-      useDefaultFromEmailInAutomations: { validator: booleanValidator },
-      useDefaultFromPhoneInAutomations: { validator: booleanValidator },
+      vitalTriggersDisabled: { validator: booleanValidator, enduserUpdatesDisabled: true },
+      defaultFromPhone: { validator: phoneValidator, redactions: ['enduser'], enduserUpdatesDisabled: true },
+      defaultFromEmail: { validator: emailValidator, redactions: ['enduser'], enduserUpdatesDisabled: true },
+      useDefaultFromEmailInAutomations: { validator: booleanValidator, enduserUpdatesDisabled: true },
+      useDefaultFromPhoneInAutomations: { validator: booleanValidator, enduserUpdatesDisabled: true },
       stripeCustomerId: { validator: stringValidator100, redactions: ['enduser'], enduserUpdatesDisabled: true },
       stripeKey: { validator: stringValidator250, redactions: ['enduser'], enduserUpdatesDisabled: true },
       // One customer id per connected Stripe Custom integration, so a patient can be charged on more
@@ -4927,12 +4981,13 @@ export const schema: SchemaV1 = build_schema({
         op: "custom", access: 'update', method: "patch",
         name: 'Bulk Assign Tickets',
         path: '/tickets/bulk-assign',
-        description: "Assigns a list of tickets by id (does not send webhooks). When addToCareTeam is true, the new owner is also added to the care team of each ticket's enduser. When queueId is provided, only tickets still in that queue are assigned, and they are removed from the queue (as with assign-from-queue) rather than left in it.",
+        description: "Assigns a list of tickets by id (does not send webhooks). When addToCareTeam is true, the new owner is also added to the care team of each ticket's enduser. When queueId is provided, only tickets still in that queue are assigned, and they are removed from the queue (as with assign-from-queue) rather than left in it. A non-admin caller assigning tickets to itself is added only to the care team of endusers it can already read. Exactly one of userId or toQueueId is required. When toQueueId is provided (requires queueId, and must differ from it), tickets still in queueId are moved into toQueueId instead of being assigned: they stay unowned, and owner, dequeue fields and care teams are unchanged (addToCareTeam is ignored). In that case assigned is the number of tickets moved.",
         parameters: {
           ids: { validator: listOfMongoIdStringValidator, required: true },
-          userId: { validator: mongoIdStringValidator, required: true },
+          userId: { validator: mongoIdStringValidator },
           addToCareTeam: { validator: booleanValidatorOptional },
           queueId: { validator: mongoIdStringValidator },
+          toQueueId: { validator: mongoIdStringValidator },
         },
         returns: {
           assigned: { validator: nonNegNumberValidator },
@@ -5666,14 +5721,14 @@ export const schema: SchemaV1 = build_schema({
       // An enduser session could otherwise set it on a draft response of its own and forge that.
       source: { validator: stringValidator250, enduserUpdatesDisabled: true },
       externalId: { validator: stringValidator250, enduserUpdatesDisabled: true },
-      rootResponseId: { validator: mongoIdStringValidator },
-      parentResponseId: { validator: mongoIdStringValidator },
+      rootResponseId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
+      parentResponseId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       tags: { validator: listOfStringsValidatorOptionalOrEmptyOk, enduserUpdatesDisabled: true },
       carePlanId: { validator: mongoIdStringValidator },
       context: { validator: stringValidator1000 },
       logoURL: { validator: stringValidator5000, enduserUpdatesDisabled: true },
       logoHeight: { validator: numberValidator, enduserUpdatesDisabled: true },
-      calendarEventId: { validator: mongoIdStringValidator },
+      calendarEventId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       references: { validator: listOfRelatedRecordsValidator, readonly: true },
       releasedAfterPaymentAt: { validator: dateValidator, readonly: true },
       groupId: { validator: mongoIdStringValidator },
@@ -6224,6 +6279,26 @@ export const schema: SchemaV1 = build_schema({
             return "Endusers may only add or remove themselves as an attendee"
           }
         }
+      }, {
+        // statusChangeSource attributes a status change (a cancel) and drives the by-patient / by-staff
+        // filter of the appointment triggers. An enduser that writes statusChangeSource may only attribute
+        // the change to itself. Judged on the MERGED value (a write without replaceObjectFields keeps
+        // stored sub-fields), and applied to writes that carry the field. Staff sessions are unrestricted.
+        explanation: 'enduser may only attribute a status change to themselves',
+        evaluate: (r, t, s, method, options) => {
+          if (s.type === 'user') return
+          if (options?.updates?.statusChangeSource === undefined) return
+
+          const source = r.statusChangeSource
+          if (
+            source?.source !== 'enduser'
+            || typeof source.identifier !== 'string'
+            || source.identifier.toLowerCase() !== String(s.id).toLowerCase()
+            || (source.byEnduserExternal != null && source.byEnduserExternal !== true)
+          ) {
+            return "Endusers may only attribute a status change to themselves"
+          }
+        }
       }]
     },
     defaultActions: DEFAULT_OPERATIONS,
@@ -6552,38 +6627,48 @@ export const schema: SchemaV1 = build_schema({
     },
     fields: {
       ...BuiltInFields, 
-      sendIcsEmail: { validator: booleanValidator },
+      sendIcsEmail: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       athenaDepartmentId: { validator: stringValidator1000, enduserUpdatesDisabled: true },
       generateAthenaTelehealthLink: { validator: booleanValidator },
       athenaTypeId: { validator: stringValidator1000, enduserUpdatesDisabled: true },
       athenaBookingTypeId: { validator: stringValidator1000, enduserUpdatesDisabled: true },
-      preventCancelMinutesInAdvance: { validator: numberValidator },
-      preventRescheduleMinutesInAdvance: { validator: numberValidator },
-      preventCancelInPortal: { validator: booleanValidator },
-      preventRescheduleInPortal: { validator: booleanValidator },
-      actualDuration: { validator: nonNegNumberValidator },
+      preventCancelMinutesInAdvance: { validator: numberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      preventRescheduleMinutesInAdvance: { validator: numberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      preventCancelInPortal: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      preventRescheduleInPortal: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      actualDuration: { validator: nonNegNumberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       dontSyncToCanvas: { validator: booleanValidator },
+      // title, displayTitle, displayDescription, description, startTimeInMS, instructions and
+      // externalVideoURL are enduserUpdatesDisabled: an enduser attendee may PATCH the event
+      // (enduserActions.update, for cancelling), and these are staff-set content rendered into
+      // outbound messages (directly, or inside add_to_gcal_link) by {{calendar_event.*}} and
+      // {{calendar_event.next_event.*}}. A patient-written value there would be templated into another
+      // attendee's message, and a moved start time would make a shared event another patient's "next
+      // appointment". The portal never writes them (see the note on the video fields below).
       title: {
         validator: stringValidator250,
         required: true,
         examples: ["Text"],
+        enduserUpdatesDisabled: true,
       }, 
-      displayTitle: { validator: stringValidator250 },
-      displayDescription: { validator: stringValidator5000 },
+      displayTitle: { validator: stringValidator250, enduserUpdatesDisabled: true },
+      displayDescription: { validator: stringValidator5000, enduserUpdatesDisabled: true },
       startTimeInMS: { 
         validator: nonNegNumberValidator,
         examples: [100],
         required: true,
+        enduserUpdatesDisabled: true,
       }, 
-      durationInMinutes: { 
+      durationInMinutes: { // event-wide staff/server state, see completedAt
         validator: nonNegNumberValidator,
         examples: [100],
         required: true,
+        enduserUpdatesDisabled: true,
       },
       locationId: { validator: mongoIdStringValidator },
       locationIds: { validator: listOfMongoIdStringValidatorOptionalOrEmptyOk },
       type: { validator: stringValidator100 },
-      description: { validator: stringValidator5000 },
+      description: { validator: stringValidator5000, enduserUpdatesDisabled: true },
       agreedToTerms: { validator: appointmentTermsValidator },
       meetingId: { validator: mongoIdStringValidator, readonly: true },
       bookingPageId: { validator: mongoIdStringValidator }, // allows rescheduling via booking page
@@ -6592,7 +6677,7 @@ export const schema: SchemaV1 = build_schema({
       attachments: { validator: listOfGenericAttachmentsValidator },
       cancelledAt: { validator: dateOptionalOrEmptyStringValidator },
       rescheduledAt: { validator: dateOptionalOrEmptyStringValidator },
-      noShowedAt: { validator: dateOptionalOrEmptyStringValidator },
+      noShowedAt: { validator: dateOptionalOrEmptyStringValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       rescheduledTo: { validator: mongoIdStringValidator },
       chatRoomId: { 
         validator: mongoIdStringValidator,
@@ -6612,7 +6697,7 @@ export const schema: SchemaV1 = build_schema({
           onDependencyDelete: 'setNull',
         }]
       },
-      carePlanNote: { validator: stringValidator5000EmptyOkay },
+      carePlanNote: { validator: stringValidator5000EmptyOkay, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       attendees: { 
         validator: calendarEventAttendeesValidator,
         initializer: () => [],
@@ -6622,8 +6707,9 @@ export const schema: SchemaV1 = build_schema({
         initializer: () => [],
         enduserUpdatesDisabled: true, // patients read only their own skipEnduserIds; reminders are staff-managed
       },
-      templateId: { 
+      templateId: { // event-wide staff/server state, see completedAt
         validator: mongoIdStringValidator,
+        enduserUpdatesDisabled: true,
         dependencies: [{
           dependsOn: ['calendar_event_templates'],
           dependencyField: '_id',
@@ -6642,10 +6728,10 @@ export const schema: SchemaV1 = build_schema({
       enduserFormResponses: { validator: enduserFormResponsesForEventValidator },
       enduserTasks: { validator: enduserTasksForEventValidator },
       color: { validator: stringValidator1000 },
-      location: { validator: stringValidator1000 },
-      locationURL: { validator: stringValidator1000 },
-      locationNotes: { validator: stringValidator5000 },
-      phone: { validator: stringValidator100 }, // leave more generous than phone validator in favor of lower friction
+      location: { validator: stringValidator1000, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      locationURL: { validator: stringValidator1000, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      locationNotes: { validator: stringValidator5000, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      phone: { validator: stringValidator100, enduserUpdatesDisabled: true }, // leave more generous than phone validator in favor of lower friction; event-wide staff/server state, see completedAt
       portalSettings: { validator: calendarEventPortalSettingsValidator },
       externalId: { validator: stringValidator, enduserUpdatesDisabled: true },
       source: { validator: stringValidator },
@@ -6663,24 +6749,30 @@ export const schema: SchemaV1 = build_schema({
       // patient attendee. Note that custom actions returning a calendar event (book_appointment)
       // bypass applyRedactions and have to strip it themselves.
       videoStartURL: { validator: stringValidator, redactions: ['enduser'], enduserUpdatesDisabled: true },
-      externalVideoURL: { validator: stringValidator },
+      externalVideoURL: { validator: stringValidator, enduserUpdatesDisabled: true },
       timezone: { validator: timezoneValidator},
       copiedFrom: { validator: mongoIdStringValidator },
       // Staff-facing. book_appointment fills it from enduser.bookingNotes, which is itself redacted for
       // endusers, and on a group event every attendee reads the same record — so without this the
       // note about one patient reached that patient and everyone who joined after them.
       internalNotes: { validator: stringValidator5000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
-      hiddenFromPortal: { validator: booleanValidatorOptional },
-      enduserAttendeeLimit: { validator: numberValidator },
-      bufferEndMinutes: { validator: numberValidator },
-      bufferStartMinutes: { validator: numberValidator },
+      hiddenFromPortal: { validator: booleanValidatorOptional, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      enduserAttendeeLimit: { validator: numberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      bufferEndMinutes: { validator: numberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
+      bufferStartMinutes: { validator: numberValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       canvasCoding: { validator: canvasCodingValidatorOptional },
       canvasReasonCoding: { validator: canvasCodingValidatorOptional },
       canvasLocationId: { validator: stringValidator100, enduserUpdatesDisabled: true },
       references: { validator: listOfRelatedRecordsValidator, enduserUpdatesDisabled: true },
-      completedAt: { validator: dateValidatorOptional },
-      completedBy: { validator: stringValidator },
-      confirmedAt: { validator: dateValidatorOptional },
+      // Event-wide staff/server state: on a group event every attendee shares this record, so these are
+      // staff/API-key writable only (enduserUpdatesDisabled, not updatesDisabled): completedAt, completedBy,
+      // noShowedAt, confirmedAt, actualDuration, outOfOffice, hiddenFromPortal, dontSyncToElation, sendIcsEmail,
+      // allowGroupReschedule, preventRescheduleInPortal, preventRescheduleMinutesInAdvance, preventCancelInPortal,
+      // preventCancelMinutesInAdvance, requirePortalCancelReason, enduserAttendeeLimit, durationInMinutes,
+      // bufferStartMinutes, bufferEndMinutes, locationURL, location, locationNotes, phone, carePlanNote, templateId
+      completedAt: { validator: dateValidatorOptional, enduserUpdatesDisabled: true },
+      completedBy: { validator: stringValidator, enduserUpdatesDisabled: true },
+      confirmedAt: { validator: dateValidatorOptional, enduserUpdatesDisabled: true },
       tags: { validator: listOfStringsValidatorUniqueOptionalOrEmptyOkay },
       cancelledGroupAttendees: {
         validator: listValidatorOptionalOrEmptyOk(objectValidator<GroupCancellation>({
@@ -6696,7 +6788,7 @@ export const schema: SchemaV1 = build_schema({
         }))
       },
       useUserURL: { validator: booleanValidator },
-      instructions: { validator: stringValidator5000EmptyOkay },
+      instructions: { validator: stringValidator5000EmptyOkay, enduserUpdatesDisabled: true },
       reason: { validator: stringValidator5000 },
       scheduledBy: { validator: mongoIdStringValidator },
       // isAllDay: { validator: booleanValidator },
@@ -6712,12 +6804,12 @@ export const schema: SchemaV1 = build_schema({
       healthieInsuranceBillingEnabled: { validator: booleanValidator },
       // staff/API only: a patient attendee could otherwise reopen the host's slot for their own appointment
       dontBlockAvailability: { validator: booleanValidator, enduserUpdatesDisabled: true },
-      outOfOffice: { validator: booleanValidator },
+      outOfOffice: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       previousStartTimes: { validator: listOfNumbersValidatorUniqueOptionalOrEmptyOkay },
-      requirePortalCancelReason: { validator: booleanValidator },
+      requirePortalCancelReason: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       startLinkToken: { validator: stringValidator250, enduserUpdatesDisabled: true, redactions: ['all'] }, // write-only-by-design (staff/API-key set it via PATCH, nothing reads it back). enduserUpdatesDisabled blocks the patient WRITE; redactions:['all'] blocks the READ for endusers + non-admin users (both could otherwise redeem a staff-set token for the host's session). NOT readonly (would break the legit staff write).
       canvasEncounterId: { validator: stringValidator100, enduserUpdatesDisabled: true },
-      allowGroupReschedule: { validator: booleanValidator },
+      allowGroupReschedule: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       joinedVideoCall: { 
         validator: listValidatorOptionalOrEmptyOk(objectValidator<{ id: string, at: Date }>({
           id: mongoIdStringRequired, 
@@ -6725,7 +6817,7 @@ export const schema: SchemaV1 = build_schema({
         }))
       },
       createAndBookAthenaSlot: { validator: booleanValidator },
-      dontSyncToElation: { validator: booleanValidator },
+      dontSyncToElation: { validator: booleanValidator, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       resendRemindersOnAttendeeAdd: { validator: booleanValidator },
     }
   },
@@ -7257,7 +7349,11 @@ export const schema: SchemaV1 = build_schema({
       showWithPlotsByUnit: { validator: listOfStringsValidatorOptionalOrEmptyOk },
       invalidationReason: { validator: stringValidatorOptionalEmptyOkay },
       externalId: { validator: stringValidator250, enduserUpdatesDisabled: true },
-      programs: { validator: recordProgramsValidator },
+      // enduserUpdatesDisabled: the Vital Count trigger's programs filter is a database predicate over
+      // this field, so an enduser could otherwise re-tag a reading they created and move themselves
+      // between non-adherence thresholds. `create` stays open to enduser sessions, and the field stays
+      // enduser-readable — the patient is enrolled in the program.
+      programs: { validator: recordProgramsValidator, enduserUpdatesDisabled: true },
     }
   },
   managed_content_records: {
@@ -7754,6 +7850,83 @@ export const schema: SchemaV1 = build_schema({
           }
         },
         {
+          explanation: 'AI credit alerts require at least one notification recipient',
+          // An alert threshold with nobody to notify is a setting that silently does nothing, so
+          // the pair is refused rather than saved with a warning. Both directions are covered:
+          // setting a threshold while the merged recipient list is empty, and emptying the list
+          // while a threshold is already stored.
+          evaluate: (updated, lookup, session, type, options) => {
+            if (type !== 'create' && type !== 'update') return
+
+            const updates = (options.updates ?? {}) as Partial<Organization>
+            const original = (options.original ?? {}) as Partial<Organization>
+
+            // PRESENCE, never truthiness — the same rule as the two constraints above. `0` is a
+            // legitimate threshold ("only tell me when I actually run out") and `[]` is exactly
+            // the recipient list this rule exists to catch; both are falsy.
+            const thresholdInUpdates = 'aiCreditAlertThreshold' in updates
+            const emailsInUpdates = 'aiCreditAlertEmails' in updates
+            if (type === 'update' && !thresholdInUpdates && !emailsInUpdates) return // not changing
+
+            // On create `options.updates` is not populated (routing.ts passes `{}`), so the built
+            // document is what has to be inspected.
+            const created = updated as Partial<Organization>
+
+            // Merged state: the update's value where the update carries the field, the stored one
+            // otherwise.
+            const threshold = type === 'create'
+              ? created.aiCreditAlertThreshold
+              : thresholdInUpdates ? updates.aiCreditAlertThreshold : original.aiCreditAlertThreshold
+
+            // `aiCreditAlertEmails` is a LIST, and withObjectUpdates (api/modules/database.ts)
+            // turns a list update into a `$push` unless `replaceObjectFields` is set — so
+            // `aiCreditAlertEmails: []` on its own appends nothing and leaves the stored list
+            // alone, and only a replacing update can actually empty it. Modelling that here is
+            // what keeps the rule from refusing a save that would not have emptied anything, and
+            // what lets the cap below count the list as it will be STORED.
+            const emails = (() => {
+              if (type === 'create') return created.aiCreditAlertEmails
+              if (!emailsInUpdates) return original.aiCreditAlertEmails
+              if (options.replaceObjectFields) return updates.aiCreditAlertEmails
+              return [...(original.aiCreditAlertEmails ?? []), ...(updates.aiCreditAlertEmails ?? [])]
+            })()
+
+            // The ceiling on the list, BEFORE the "no threshold" return below: a list can be grown
+            // with no threshold stored, and the default threshold still sends to it. Each alert is
+            // one email per address from Tellescope's own notifications address, so an uncapped
+            // list is a way to mail any number of unverified third parties. Only when the update
+            // carries the list (or on create), so an unrelated threshold change is never refused
+            // on account of a list this update did not touch.
+            //
+            // NOT atomic: this reads the stored list and the write that follows appends to it, so
+            // appends racing each other can each pass and together store more than the cap. That
+            // is tolerated because the cap that bounds MAIL is applied again when an alert is sent
+            // (runAICreditAlertCheck); an over-long stored list only shows addresses that are
+            // never written to, and any further append to it is refused.
+            if (
+              (type === 'create' || emailsInUpdates)
+              && Array.isArray(emails) && emails.length > Utilities.MAX_AI_CREDIT_ALERT_RECIPIENTS
+            ) {
+              return `AI credit alerts can have at most ${Utilities.MAX_AI_CREDIT_ALERT_RECIPIENTS} recipient emails`
+            }
+
+            if (threshold === undefined) return // no threshold stored or being set — nothing to require
+
+            // An update field validates with isOptional, and build_validator returns '' unchanged
+            // before any numeric coercion — so `aiCreditAlertThreshold: ''` would be STORED as a
+            // falsy non-number, read back by resolveAICreditAlertThreshold as "unset", and
+            // silently restore the $10 default. That is precisely the inert threshold this rule
+            // exists to prevent, so refuse it instead of storing it.
+            if (typeof threshold !== 'number' || !Number.isFinite(threshold)) {
+              return 'AI credit alert threshold must be a number of credits'
+            }
+
+            if (Array.isArray(emails) && emails.length > 0) return
+
+            return 'At least one AI credit alert recipient email is required when an alert threshold is set'
+          }
+        },
+        {
           explanation: 'Nested list fields in settings must not contain duplicates',
           evaluate: (updated, lookup, session, type, options) => {
             if (type !== 'update') return
@@ -7956,6 +8129,38 @@ export const schema: SchemaV1 = build_schema({
       },
       onboardingStatus: { validator: userPortalSettingsValidator }, // key-value store, same shape as User.portalSettings; read/write for org admins (not super-admin restricted)
       creditCount: { validator: numberValidator, readonly: true },
+      /* ------------------- AI credit low-balance alerts ------------------- */
+      // Threshold in CREDITS, the same unit as creditCount above ($1 = 1,000,000). Writable by
+      // an organization admin (deliberately NOT in SUPER_ADMIN_ONLY_ORGANIZATION_FIELDS — it
+      // controls when a customer is warned about their own balance, not whether they may spend).
+      // Unset means DEFAULT_AI_CREDIT_ALERT_THRESHOLD ($10); there is no migration.
+      // `redactions: ['enduser']` on both: applyRedactions is a DENYLIST over schema fields, so a
+      // field that is not listed is handed to whoever can read the record. `enduserActions` is
+      // empty today, so no patient-session read of an organization exists — this is the guarantee
+      // that holds if one is ever added, rather than leaving the billing contacts' addresses to be
+      // noticed later. Staff sessions are unaffected: the nav-bar banner reads the threshold from
+      // a user session, and the module test pins both halves (ai_credit_alerts.test.ts).
+      aiCreditAlertThreshold: { validator: nonNegNumberValidator, redactions: ['enduser'] },
+      // Alert recipients. Unique + lowercased by the validator; an EMPTY list alongside a stored
+      // threshold is refused by the 'AI credit alerts require at least one notification
+      // recipient' relationship constraint above, so a threshold is never silently inert. The same
+      // constraint refuses a list longer than MAX_AI_CREDIT_ALERT_RECIPIENTS.
+      aiCreditAlertEmails: {
+        validator: listOfEmailsValidatorUniqueOptionalOrEmptyOkay,
+        redactions: ['enduser'],
+      },
+      // Server-only per-episode markers, set by the atomic claim in modules/ai_credit_alerts.ts.
+      // `readonly: true` keeps every session from writing them (a customer could otherwise
+      // silence their own alerts, or re-trigger them at will), and `redactions: ['all']` keeps
+      // them out of every read that goes through applyRedactions and out of aggregation output —
+      // applyRedactions is a denylist over schema FIELDS, so omitting them from the schema
+      // entirely would have left them exposed by convert_id_name's spread. NOT every response:
+      // organizations.link_twilio and organizations.add_athena_subscription (both adminOnly,
+      // api/v1/api.ts) answer with the stored record unredacted, so an Admin can read these two
+      // timestamps for their own organization there. They say when it was emailed about its own
+      // balance: no credential, no PHI, and still unwritable.
+      aiCreditAlertLowSentAt: { validator: dateValidator, readonly: true, redactions: ['all'] },
+      aiCreditAlertZeroSentAt: { validator: dateValidator, readonly: true, redactions: ['all'] },
       stripeKeyDetails: {
         validator: listValidatorOptionalOrEmptyOk(objectValidator<StripeKeyDetail>({
           key: stringValidator5000EmptyOkay,
@@ -8927,6 +9132,8 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
       recordingId: { validator: stringValidator100 },
       // set by the recording webhook when the org copies call recordings into files; never client-written
       recordingFileId: { validator: mongoIdStringValidator, readonly: true },
+      // set by delete_recordings to the RecordingSid it removed; checked by the copy before it links a file
+      deletedRecordingId: { validator: stringValidator100, readonly: true, redactions: ['all'] },
       transcriptionId: { validator: stringValidator100 },
       recordingDurationInSeconds: { validator: nonNegNumberValidator },
 
@@ -10818,7 +11025,73 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
           reply: { validator: objectAnyFieldsAnyValuesValidator as any, required: true },
         },
       },
-      
+      // Resumable run state (claim_run / save_run / get_run / cancel_run). It lives in an internal
+      // collection beside the conversation, never on the record, so it is never part of a read of
+      // the conversation or of the webhook agent_message triggers. Every action on an existing
+      // conversation requires the continue-a-record roles agent_message requires AND that the caller
+      // created the conversation (admins included), else 404. claim_run without a conversationId
+      // creates one behind agent_message's create checks and credit gate instead.
+      claim_run: {
+        op: "custom", access: 'update', method: "post",
+        name: 'Claim Run',
+        path: '/ai-conversations/claim-run',
+        description: "Claims the renewable lease on a conversation's agent run and returns the run with its saved state and a new leaseId. Answers 409 while another lease is live. Clears any pending cancel request. Without conversationId, creates the conversation from type, model and orchestrationId (behind the same role check and credit gate as agent_message, which answer with agent_message's errors) and claims its run in the same request; run.conversationId is the new id. type, model and orchestrationId are refused alongside a conversationId.",
+        parameters: {
+          conversationId: { validator: mongoIdStringValidator },
+          leaseSeconds: { validator: aiConversationRunLeaseSecondsValidator },
+          type: { validator: stringValidator100 }, // only used on creation
+          model: { validator: selectableAIModelValidator }, // only used on creation; see SELECTABLE_AI_MODELS (constants)
+          orchestrationId: { validator: stringValidatorOptional }, // only used on creation
+        },
+        returns: {
+          run: { validator: aiConversationRunValidator as any, required: true },
+        },
+      },
+      save_run: {
+        op: "custom", access: 'update', method: "post",
+        name: 'Save Run',
+        path: '/ai-conversations/save-run',
+        description: "Saves a conversation's agent run as the lease holder and renews the lease (or releases it). Saving phase 'idle' clears pause, and clears state unless state is sent. Answers 409 when leaseId is no longer the current lease. The response shows cancelRequestedAt when a cancel is pending.",
+        parameters: {
+          conversationId: { validator: mongoIdStringValidator, required: true },
+          leaseId: { validator: stringValidator100, required: true },
+          phase: { validator: exactMatchValidator<AIConversationRunPhase>([...AI_CONVERSATION_RUN_PHASES]) },
+          pause: { validator: jsonStringValidator({ maxLength: AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH, label: 'pause' }) },
+          state: { validator: jsonStringValidator({ maxLength: AI_CONVERSATION_RUN_STATE_MAX_LENGTH, label: 'state' }) },
+          leaseSeconds: { validator: aiConversationRunLeaseSecondsValidator },
+          release: { validator: booleanValidatorOptional },
+        },
+        returns: {
+          run: { validator: aiConversationRunValidator as any, required: true },
+        },
+      },
+      get_run: {
+        op: "custom", access: 'read', method: "get",
+        name: 'Get Run',
+        path: '/ai-conversations/run',
+        description: "Reads a conversation's agent run (phase 'idle', seq 0 when none was saved). Returns { unchanged: true } instead when sinceSeq equals the run's seq. state is included only with includeState.",
+        parameters: {
+          conversationId: { validator: mongoIdStringValidator, required: true },
+          sinceSeq: { validator: nonNegNumberValidatorOptional },
+          includeState: { validator: booleanValidatorOptional },
+        },
+        returns: {
+          run: { validator: aiConversationRunValidator as any },
+          unchanged: { validator: booleanValidatorOptional },
+        },
+      },
+      cancel_run: {
+        op: "custom", access: 'update', method: "post",
+        name: 'Cancel Run',
+        path: '/ai-conversations/cancel-run',
+        description: "Requests cancellation of a conversation's agent run; needs no lease. The lease holder sees cancelRequestedAt in its next save_run response, and the next claim_run clears it. When the conversation has no saved run there is nothing to cancel: nothing is recorded, and the idle default (seq 0, no cancelRequestedAt) is returned.",
+        parameters: {
+          conversationId: { validator: mongoIdStringValidator, required: true },
+        },
+        returns: {
+          run: { validator: aiConversationRunValidator as any, required: true },
+        },
+      },
     },
     fields: {
       ...BuiltInFields,
@@ -11175,8 +11448,8 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
     info: { description: '' },
     constraints: { unique: [], relationship: [], access: [] },
     // we can't offer read defaults because they don't account for access permissions of each message channel
-    // include create, createMany, and delete for easier automated testing
-    defaultActions: { create: {}, createMany: {}, update: { }, delete: {} }, 
+    // Threads are built by the server; the generic create and createMany routes are Admin-only
+    defaultActions: { create: { adminOnly: true }, createMany: { adminOnly: true }, update: { }, delete: {} },
     customActions: {
       build_threads: {
         op: "custom", access: 'create', method: "post",

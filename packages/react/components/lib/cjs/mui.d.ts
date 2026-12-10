@@ -11,9 +11,9 @@ export { SortAscendingIcon, SortDescendingIcon, SortInactiveIcon, CancelIcon, Fi
 import { SxProps } from "@mui/material";
 import { PropsWithChildren } from "react";
 import { Indexable } from "@tellescope/utilities";
-export declare const Link: <T extends string>({ to, query, ...props }: React.PropsWithChildren<{
+export declare const Link: <T extends string>({ to, query, ...props }: PropsWithChildren<{
     to: T;
-    query?: Indexable<any> | undefined;
+    query?: Indexable;
 }>) => JSX.Element;
 export declare const DownloadIcon: (p: IconProps) => JSX.Element;
 export declare const SendIcon: (p: IconProps) => JSX.Element;
@@ -69,9 +69,9 @@ export interface PaperProps extends Styled, Parent, Elevated, CanFlex, Clickable
 }
 export declare const Paper: ({ children, style, flex, onClick, onPress, ...props }: PaperProps) => JSX.Element;
 export declare const HoverPaper: ({ children, sx, disabled, baseElevation, hoveredElevation, ...props }: PaperProps & {
-    baseElevation?: number | undefined;
-    hoveredElevation?: number | undefined;
-    disabled?: boolean | undefined;
+    baseElevation?: number;
+    hoveredElevation?: number;
+    disabled?: boolean;
     sx?: MuiPaperProps['sx'];
 }) => JSX.Element;
 export interface IconProps extends Styled {
@@ -126,7 +126,7 @@ export type TextFieldProps = {
     autoCorrect?: boolean;
 } & Changeable & Styled;
 export declare const TextField: ({ autoCapitalize, autoCorrect, variant, onChange, ...props }: TextFieldProps) => JSX.Element;
-export declare const KeyboardAvoidingTextField: ({ autoCapitalize, autoCorrect, variant, onChange, ...props }: TextFieldProps) => JSX.Element;
+export declare const KeyboardAvoidingTextField: typeof TextField;
 export type ButtonProps = {
     color?: "primary" | "secondary";
     variant?: "text" | "contained" | "outlined";

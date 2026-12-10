@@ -87,6 +87,14 @@ export interface LoadFunctionArguments <T> {
 
 export type LoadFunction<T> = (o?: LoadFunctionArguments<T>) => Promise<T[]>
 
+/**
+ * For phone_trees and automation_steps (other models refuse the field): the id of the record a new
+ * one is a copy of. Reads never return the SIP and webhook credentials nested in those records, so
+ * a copy built from a read lacks them; naming its source has the server carry them over, provided
+ * the caller can read that source. Accepted on each record of createSome as well.
+ */
+type CopyCredentialsFrom = string
+
 export interface APIQuery<
   N extends keyof ClientModelForName, 
   T=ClientModelForName[N], 
@@ -94,7 +102,7 @@ export interface APIQuery<
   UPDATE=Omit<Partial<T>, keyof (ClientModelForName_readonly[N] & ClientModelForName_updatesDisabled[N])> & { organizationIds?: string[], sharedWithOrganizations?: string[][] },
 > 
 {
-  createOne: (t: CREATE & { sharedWithOrganizations?: string[][], _overrideUnique?: boolean }) => Promise<T>;
+  createOne: (t: CREATE & { sharedWithOrganizations?: string[][], _overrideUnique?: boolean, _copyCredentialsFrom?: CopyCredentialsFrom }) => Promise<T>;
   createSome: (ts: CREATE[], o?: { _overrideUnique?: boolean }) => Promise<{ created: T[], errors: object[] }>;
   getOne: (argument: string | ReadFilter<T>, mdbFilter?: MDBFilter<T>) => Promise<T>;
   getSome: LoadFunction<T>;
@@ -904,6 +912,18 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     agent_message: (args: extractFields<CustomActions['ai_conversations']['agent_message']['parameters']>) => (
       Promise<extractFields<CustomActions['ai_conversations']['agent_message']['returns']>>
     ),
+    claim_run: (args: extractFields<CustomActions['ai_conversations']['claim_run']['parameters']>) => (
+      Promise<extractFields<CustomActions['ai_conversations']['claim_run']['returns']>>
+    ),
+    save_run: (args: extractFields<CustomActions['ai_conversations']['save_run']['parameters']>) => (
+      Promise<extractFields<CustomActions['ai_conversations']['save_run']['returns']>>
+    ),
+    get_run: (args: extractFields<CustomActions['ai_conversations']['get_run']['parameters']>) => (
+      Promise<extractFields<CustomActions['ai_conversations']['get_run']['returns']>>
+    ),
+    cancel_run: (args: extractFields<CustomActions['ai_conversations']['cancel_run']['parameters']>) => (
+      Promise<extractFields<CustomActions['ai_conversations']['cancel_run']['returns']>>
+    ),
   },
   automated_actions: {
     process: (args: extractFields<CustomActions['automated_actions']['process']['parameters']>) => (
@@ -1211,6 +1231,10 @@ export class Session extends SessionManager {
     queries.ai_conversations.send_message = args => this._POST(`/v1${schema.ai_conversations.customActions.send_message.path}`, args)
     queries.ai_conversations.generate_ai_decision = args => this._POST(`/v1${schema.ai_conversations.customActions.generate_ai_decision.path}`, args)
     queries.ai_conversations.agent_message = args => this._POST(`/v1${schema.ai_conversations.customActions.agent_message.path}`, args)
+    queries.ai_conversations.claim_run = args => this._POST(`/v1${schema.ai_conversations.customActions.claim_run.path}`, args)
+    queries.ai_conversations.save_run = args => this._POST(`/v1${schema.ai_conversations.customActions.save_run.path}`, args)
+    queries.ai_conversations.get_run = args => this._GET(`/v1${schema.ai_conversations.customActions.get_run.path}`, args)
+    queries.ai_conversations.cancel_run = args => this._POST(`/v1${schema.ai_conversations.customActions.cancel_run.path}`, args)
 
     queries.automated_actions.process = args => this._POST(`/v1${schema.automated_actions.customActions.process.path}`, args)
 

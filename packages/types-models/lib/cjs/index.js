@@ -1,16 +1,4 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var _a;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.USA_STATE_TO_TIMEZONE = exports.VALID_STATES = exports.TIMEZONES_USA = exports.TIMEZONES = exports.TIMEZONE_MAP = exports.isModelName = exports.is_webhook_supported_model = exports.WEBHOOK_MODELS = exports.modelNameChecker = exports.DIAGNOSIS_TYPE_MAPPING = exports.resource_to_modelName = exports.DEFAULT_PATIENT_PORTAL_BOTTOM_NAVIGATION_POSITIONS = exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION = exports.EmbeddingInfo = exports.TEXT_EMBEDDING_ADA_002 = exports.AI_DECISION_NO_MATCH_OUTCOME = exports.SESSION_SCOPES = exports.API_KEY_SCOPES = exports.FORM_INGESTION_API_KEY_SCOPE = exports.MFA_METHODS = exports.FilterKeys = exports.SORT_BY_OPTIONS = void 0;
 exports.SORT_BY_OPTIONS = ['updatedAt', 'dueDateInMS', 'closedAt', 'timestamp'];
@@ -42,18 +30,18 @@ exports.SESSION_SCOPES = [
 // Journey Editor renders it as a first-class "Fallback" option ("No Matching Outcome").
 exports.AI_DECISION_NO_MATCH_OUTCOME = '____NO_MATCH____';
 exports.TEXT_EMBEDDING_ADA_002 = "text-embedding-ada-002";
-exports.EmbeddingInfo = (_a = {},
-    _a[exports.TEXT_EMBEDDING_ADA_002] = {
+exports.EmbeddingInfo = {
+    [exports.TEXT_EMBEDDING_ADA_002]: {
         maxTokens: 8191,
-    },
-    _a);
+    }
+};
 exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION = 1000;
 exports.DEFAULT_PATIENT_PORTAL_BOTTOM_NAVIGATION_POSITIONS = {
     'Home': 0,
     Communications: 1,
     Documents: 2,
     Education: 3,
-    Community: exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
+    Community: exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION, // ensure community is disabled by default
     "Care Plan": exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "Appointment Booking": exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "My Events": exports.MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
@@ -185,13 +173,13 @@ exports.modelNameChecker = {
     email_sync_denials: true,
     time_tracks: true,
 };
-var WEBHOOK_MODELS = __assign({}, exports.modelNameChecker);
+const WEBHOOK_MODELS = { ...exports.modelNameChecker, };
 exports.WEBHOOK_MODELS = WEBHOOK_MODELS;
 delete WEBHOOK_MODELS['api_keys'];
 delete WEBHOOK_MODELS['integrations'];
-var is_webhook_supported_model = function (m) { return (WEBHOOK_MODELS[m] !== undefined); };
+const is_webhook_supported_model = (m) => (WEBHOOK_MODELS[m] !== undefined);
 exports.is_webhook_supported_model = is_webhook_supported_model;
-var isModelName = function (s) { return exports.modelNameChecker[s]; };
+const isModelName = (s) => exports.modelNameChecker[s];
 exports.isModelName = isModelName;
 // https://gist.github.com/aviflax/a4093965be1cd008f172/ 
 exports.TIMEZONE_MAP = {
@@ -832,7 +820,7 @@ exports.USA_STATE_TO_TIMEZONE = {
     "MI": 'US/Eastern',
     "MN": 'US/Central',
     "MO": 'US/Central',
-    "MP": 'Pacific/Port_Moresby',
+    "MP": 'Pacific/Port_Moresby', // northern mariana islands, not exact, but same +10 UTC offset
     "MS": 'US/Central',
     "MT": 'US/Mountain',
     "NC": 'US/Eastern',

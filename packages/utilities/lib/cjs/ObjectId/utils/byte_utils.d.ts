@@ -40,7 +40,7 @@ export type ByteUtils = {
  * @internal
  */
 export declare const ByteUtils: ByteUtils;
-export declare class BSONDataView extends DataView {
-    static fromUint8Array(input: Uint8Array): DataView;
+export declare class BSONDataView extends DataView<ArrayBufferLike> {
+    static fromUint8Array(input: Uint8Array): DataView<ArrayBufferLike>;
 }
 //# sourceMappingURL=byte_utils.d.ts.map

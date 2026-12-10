@@ -71,47 +71,28 @@ export declare const DownloadFileIconButton: ({ preferInBrowser, publicURL, secu
 interface UseModalIconButtonProps extends LabeledIconButtonProps {
 }
 export declare const useModalIconButton: (props: UseModalIconButtonProps) => {
+    offsetX?: number;
+    offsetY?: number;
     Icon: React.ElementType;
     label: string;
-    id?: string | undefined;
-    ariaLabel?: string | undefined;
-    disabled?: boolean | undefined;
-    color?: "primary" | "secondary" | "warning" | "error" | "inherit" | "default" | "white" | undefined;
-    placement?: TooltipPlacement | undefined;
-    onClick?: ((e: any) => void) | undefined;
-    showArrow?: boolean | undefined;
-    padding?: number | undefined;
-    className?: string | undefined;
-    open: boolean;
+    id?: string;
+    ariaLabel?: string;
+    disabled?: boolean;
+    color?: "primary" | "secondary" | "inherit" | 'default' | 'white' | 'error' | 'warning';
+    placement?: TooltipPlacement;
+    onClick?: (e: any) => void;
+    showArrow?: boolean;
+    padding?: number;
+    className?: string;
     size?: number | undefined;
-    enterDelay?: number | undefined;
-    enterNextDelay?: number | undefined;
-    offsetX?: number | undefined;
-    offsetY?: number | undefined;
+    enterDelay?: number;
+    enterNextDelay?: number;
+    open: boolean;
     setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 export declare const defaultModalStyle: React.CSSProperties;
-export declare const IconModal: ({ open, setOpen, children, disabled, onClick, style, ModalComponent, ...props }: {
-    Icon: React.ElementType;
-    label: string;
-    id?: string | undefined;
-    ariaLabel?: string | undefined;
-    disabled?: boolean | undefined;
-    color?: "primary" | "secondary" | "warning" | "error" | "inherit" | "default" | "white" | undefined;
-    placement?: TooltipPlacement | undefined;
-    onClick?: ((e: any) => void) | undefined;
-    showArrow?: boolean | undefined;
-    padding?: number | undefined;
-    className?: string | undefined;
-    open: boolean;
-    size?: number | undefined;
-    enterDelay?: number | undefined;
-    enterNextDelay?: number | undefined;
-    offsetX?: number | undefined;
-    offsetY?: number | undefined;
-    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
-} & Styled & {
-    ModalComponent?: React.JSXElementConstructor<ModalProps> | undefined;
+export declare const IconModal: ({ open, setOpen, children, disabled, onClick, style, ModalComponent, ...props }: ReturnType<typeof useModalIconButton> & Styled & {
+    ModalComponent?: React.JSXElementConstructor<ModalProps>;
     children: React.ReactNode;
 }) => JSX.Element;
 export {};

@@ -35,26 +35,6 @@ export declare const ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME: {
     healthieIntegrationId: string;
 };
 export declare const ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME: {
-    readonly 'insurance.payerName': "Insurance Primary - Payer Name";
-    readonly 'insurance.memberId': "Insurance Primary - Member ID";
-    readonly 'insurance.payerId': "Insurance Primary - Payer ID";
-    readonly 'insurance.groupNumber': "Insurance Primary - Group Number";
-    readonly 'insurance.planName': "Insurance Primary - Plan Name";
-    readonly 'insurance.relationship': "Insurance Primary - Relationship";
-    readonly 'insurance.eligibility': "Insurance Primary - Eligibility";
-    readonly 'insurance.status': "Insurance Primary - Status";
-    readonly 'insurance.payerType': "Insurance Primary - Payer Type";
-    readonly 'insurance.startDate': "Insurance Primary - Start Date";
-    readonly 'insuranceSecondary.payerName': "Insurance Secondary - Payer Name";
-    readonly 'insuranceSecondary.memberId': "Insurance Secondary - Member ID";
-    readonly 'insuranceSecondary.payerId': "Insurance Secondary - Payer ID";
-    readonly 'insuranceSecondary.groupNumber': "Insurance Secondary - Group Number";
-    readonly 'insuranceSecondary.planName': "Insurance Secondary - Plan Name";
-    readonly 'insuranceSecondary.relationship': "Insurance Secondary - Relationship";
-    readonly 'insuranceSecondary.eligibility': "Insurance Secondary - Eligibility";
-    readonly 'insuranceSecondary.status': "Insurance Secondary - Status";
-    readonly 'insuranceSecondary.payerType': "Insurance Secondary - Payer Type";
-    readonly 'insuranceSecondary.startDate': "Insurance Secondary - Start Date";
     readonly id: string;
     readonly assignedTo: string;
     readonly fname: string;
@@ -86,6 +66,26 @@ export declare const ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME: {
     readonly customTypeId: string;
     readonly healthie_dietitian_id: string;
     readonly healthieIntegrationId: string;
+    readonly 'insurance.payerName': 'Insurance Primary - Payer Name';
+    readonly 'insurance.memberId': 'Insurance Primary - Member ID';
+    readonly 'insurance.payerId': 'Insurance Primary - Payer ID';
+    readonly 'insurance.groupNumber': 'Insurance Primary - Group Number';
+    readonly 'insurance.planName': 'Insurance Primary - Plan Name';
+    readonly 'insurance.relationship': 'Insurance Primary - Relationship';
+    readonly 'insurance.eligibility': 'Insurance Primary - Eligibility';
+    readonly 'insurance.status': 'Insurance Primary - Status';
+    readonly 'insurance.payerType': 'Insurance Primary - Payer Type';
+    readonly 'insurance.startDate': 'Insurance Primary - Start Date';
+    readonly 'insuranceSecondary.payerName': 'Insurance Secondary - Payer Name';
+    readonly 'insuranceSecondary.memberId': 'Insurance Secondary - Member ID';
+    readonly 'insuranceSecondary.payerId': 'Insurance Secondary - Payer ID';
+    readonly 'insuranceSecondary.groupNumber': 'Insurance Secondary - Group Number';
+    readonly 'insuranceSecondary.planName': 'Insurance Secondary - Plan Name';
+    readonly 'insuranceSecondary.relationship': 'Insurance Secondary - Relationship';
+    readonly 'insuranceSecondary.eligibility': 'Insurance Secondary - Eligibility';
+    readonly 'insuranceSecondary.status': 'Insurance Secondary - Status';
+    readonly 'insuranceSecondary.payerType': 'Insurance Secondary - Payer Type';
+    readonly 'insuranceSecondary.startDate': 'Insurance Secondary - Start Date';
 };
 export declare const READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME: {
     recentFormSubmittedAt: string;
@@ -99,18 +99,7 @@ export declare const READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME: {
     recentOutboundEmailAt: string;
     recentInboundEmailAt: string;
 };
-export declare const ENDUSER_FIELD_TYPES: {
-    email: FormFieldType[];
-    phone: FormFieldType[];
-    landline: FormFieldType[];
-    fname: FormFieldType[];
-    lname: FormFieldType[];
-    dateOfBirth: FormFieldType[];
-    height: FormFieldType[];
-    weight: FormFieldType[];
-    preferredPharmacy: FormFieldType[];
-    Insurance: FormFieldType[];
-};
+export declare const ENDUSER_FIELD_TYPES: { [K in EnduserField | 'Insurance' | 'preferredPharmacy']: FormFieldType[]; };
 export declare const PRIMARY_HEX = "#1564bf";
 export declare const SECONDARY_HEX = "#1c4378";
 export declare const ERROR_HEX = "#bf2c15";
@@ -178,7 +167,7 @@ export declare const USDA_TITLE = "USDA";
 export declare const DOCSUMO_TITLE = "Docsumo";
 export declare const ACTIVE_CAMPAIGN_TITLE = "ActiveCampaign";
 export declare const ZENDESK_INTEGRATIONS_TITLE = "Zendesk";
-export declare const INTEGRATION_SENSITIVE_FIELDS: readonly ["authentication", "webhooksSecret", "fhirClientId", "fhirClientSecret", "fhirAccessToken"];
+export declare const INTEGRATION_SENSITIVE_FIELDS: readonly ['authentication', 'webhooksSecret', 'fhirClientId', 'fhirClientSecret', 'fhirAccessToken'];
 export declare const ZENDESK_REDIRECT_URI_ENDING = "/zendesk-oauth2-verify";
 export declare const FULLSCRIPT_INTEGRATIONS_TITLE = "Fullscript";
 export declare const FULLSCRIPT_REDIRECT_URI_ENDING = "/fullscript-oauth2-verify";
@@ -196,7 +185,7 @@ export declare const BRIDGE_TITLE = "Bridge";
 export declare const MD_INTEGRATIONS_TITLE = "MD Integrations";
 export declare const VITL_TITLE = "VITL";
 export declare const MDI_FLAG_ALL_ANSWERS = "*";
-export declare const MDI_FILE_TYPES: readonly ["document", "review", "other", "insurance-policy", "contract", "driver-license", "lab-result", "photo", "av-video", "full-body-photo", "back-photo", "face-photo", "avatar-photo", "ipledge-document", "auth-form"];
+export declare const MDI_FILE_TYPES: readonly ['document', 'review', 'other', 'insurance-policy', 'contract', 'driver-license', 'lab-result', 'photo', 'av-video', 'full-body-photo', 'back-photo', 'face-photo', 'avatar-photo', 'ipledge-document', 'auth-form'];
 export type MDIFileType = typeof MDI_FILE_TYPES[number];
 export declare const GENERIC_INTEGRATIONS: string[];
 export declare const ORGANIZATION_WIDE_INTEGRATIONS: string[];
@@ -238,8 +227,8 @@ export declare const CPT_CODES: {
 }[];
 export declare const HELPDESK_TICKET_CLOSE_REASONS: string[];
 export declare const AUTOMATED_ACTION_LOCK_TIMEOUT_MS: number;
-export declare const AUTOMATED_ACTION_CANCEL_REASONS: readonly ["Removed by User", "Restarted in Journey", "Form Submission", "Incoming Communication", "Removed by Automation", "Journey Deleted", "Restored from Deletion"];
-export declare const RELATIONSHIP_TYPES: ("Parent" | "Child" | "Spouse" | "Partner" | "Sibling" | "Grandparent" | "Grandchild" | "Caregiver" | "Care Recipient" | "Power of Attorney" | "Power of Attorney For" | "Emergency Contact" | "Emergency Contact For" | "Care Partner" | "Relates To" | "Referring Provider" | "Referred Patient")[];
+export declare const AUTOMATED_ACTION_CANCEL_REASONS: readonly ['Removed by User', 'Restarted in Journey', 'Form Submission', 'Incoming Communication', 'Removed by Automation', 'Journey Deleted', 'Restored from Deletion'];
+export declare const RELATIONSHIP_TYPES: ("Care Partner" | "Care Recipient" | "Caregiver" | "Child" | "Emergency Contact" | "Emergency Contact For" | "Grandchild" | "Grandparent" | "Parent" | "Partner" | "Power of Attorney" | "Power of Attorney For" | "Referred Patient" | "Referring Provider" | "Relates To" | "Sibling" | "Spouse")[];
 export declare const get_inverse_relationship_type: (type: EnduserRelationship['type']) => EnduserRelationship['type'];
 export declare const INSURANCE_RELATIONSHIPS_TO_CODE: {
     [K in InsuranceRelationship]: number | string;
@@ -294,7 +283,7 @@ export declare const MAX_AI_SUMMARY_RECORD_CHARS = 8000;
 export declare const MAX_AI_SUMMARY_CHAT_ROOMS = 100;
 export declare const AI_SUMMARY_DATE_FIDELITY_INSTRUCTION: string;
 export declare const DEFAULT_HISTORICAL_DATA_SOURCE_LIMIT = 100;
-export declare const SELECTABLE_AI_MODELS: readonly ["Claude Sonnet 5.5", "Claude Opus 5.5", "Claude Sonnet 5", "Claude Opus 5", "Claude Opus 4.8"];
+export declare const SELECTABLE_AI_MODELS: readonly ['Claude Sonnet 5.5', 'Claude Opus 5.5', 'Claude Sonnet 5', 'Claude Opus 5', 'Claude Opus 4.8'];
 export type SelectableAIModel = (typeof SELECTABLE_AI_MODELS)[number];
 export declare const DEFAULT_AI_MODEL: SelectableAIModel;
 export declare const EXAMPLE_AI_SUMMARY_PROMPT = "Summarize this patient's recent activity in 4-6 bullet points.\nFocus on changes since their last visit, current medications, recent symptoms or\ncomplaints, and any outstanding follow-ups. Keep clinical and concise.";
@@ -306,9 +295,19 @@ export declare const VOICE_AGENT_CONVERSATION_TYPE = "voice_agent";
 export declare const DEFAULT_VOICE_AGENT_GREETING = "Hello! How can I help you today?";
 export declare const SMS_AGENT_CONVERSATION_TYPE = "sms_agent";
 export declare const SMS_AGENT_FORM_RESPONSE_SOURCE = "AI Text Agent";
-export declare const VOICE_FORM_SUPPORTED_FIELD_TYPES: readonly ["string", "stringLong", "email", "phone", "multiple_choice", "Dropdown", "number", "rating", "date", "dateString"];
+export declare const VOICE_FORM_SUPPORTED_FIELD_TYPES: readonly ['string', 'stringLong', 'email', 'phone', 'multiple_choice', 'Dropdown', 'number', 'rating', 'date', 'dateString'];
 export declare const VOICE_AGENT_FORM_RESPONSE_SOURCE = "AI Voice Agent";
 export declare const SYSTEM_REVIEWER_ID = "system";
+/** Durable state of a server-side agent loop over one ai_conversation (claim_run, save_run,
+ *  get_run, cancel_run). `pause` and `state` are opaque JSON strings the API never parses. */
+export declare const AI_CONVERSATION_RUN_PHASES: readonly ['idle', 'running', 'awaiting_approval', 'awaiting_answer', 'error'];
+export declare const AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH = 100000;
+export declare const AI_CONVERSATION_RUN_STATE_MAX_LENGTH = 2000000;
+export declare const AI_CONVERSATION_RUN_LEASE_SECONDS_MIN = 30;
+export declare const AI_CONVERSATION_RUN_LEASE_SECONDS_MAX = 900;
+export declare const AI_CONVERSATION_RUN_LEASE_SECONDS_DEFAULT = 120;
+/** a run document is deleted this long after its last write */
+export declare const AI_CONVERSATION_RUN_TTL_DAYS = 30;
 /** Opaque JSON blob caps. Generous on purpose: a real agent definition carries its whole tool set
  *  and prompt, and a truncated one is unusable. 25 MB is the body-parser limit above both. */
 export declare const AI_DOCUMENT_DEFINITION_MAX_LENGTH = 2000000;

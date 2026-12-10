@@ -8,6 +8,8 @@
   },
   "references": [
     { "path": "../types-models/tsconfig.cjs.json" },
-    { "path": "../constants/tsconfig.cjs.json" }
+    { "path": "../constants/tsconfig.cjs.json" },
+    { "path": "../types-models" },
+    { "path": "../constants" }
   ]
 }

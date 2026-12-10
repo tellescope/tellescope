@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.booking_display_text_for_language = exports.form_display_text_for_language = exports.FORM_CHROME_ENGLISH_STRINGS = void 0;
-var SPANISH_TRANSLATIONS = {
+const SPANISH_TRANSLATIONS = {
     // Personal Information
     'First Name': 'Nombre',
     'Last Name': 'Apellido',
@@ -138,15 +138,15 @@ exports.FORM_CHROME_ENGLISH_STRINGS = Object.keys(SPANISH_TRANSLATIONS);
 // AI-generated map (English source string -> translation) attached client-side to the form object for
 // rendering — it is never persisted on the form and never applied to stored response values.
 // Lookup order: dynamic map, then the static Spanish chrome dictionary, then placeholder/English.
-var form_display_text_for_language = function (form, text, placeholder) {
+const form_display_text_for_language = (form, text, placeholder) => {
     var _a;
     if (!form)
         return text;
-    var dynamicTranslation = (_a = form.dynamicTranslations) === null || _a === void 0 ? void 0 : _a[text];
+    const dynamicTranslation = (_a = form.dynamicTranslations) === null || _a === void 0 ? void 0 : _a[text];
     if (dynamicTranslation)
         return dynamicTranslation;
     if (form.language === 'Spanish' || form.language === 'Español' || form.language === 'es') {
-        var translation = SPANISH_TRANSLATIONS[text];
+        const translation = SPANISH_TRANSLATIONS[text];
         if (translation)
             return translation;
         if (typeof placeholder === 'string')
@@ -155,7 +155,7 @@ var form_display_text_for_language = function (form, text, placeholder) {
     return text;
 };
 exports.form_display_text_for_language = form_display_text_for_language;
-var SPANISH_BOOKING_TRANSLATIONS = {
+const SPANISH_BOOKING_TRANSLATIONS = {
     // Event Selection
     'What would you like to schedule?': '¿Qué desea programar?',
     'Minute Appointment': 'Minutos de Cita',
@@ -216,7 +216,7 @@ var SPANISH_BOOKING_TRANSLATIONS = {
     'Your payment details have been saved!': '¡Sus datos de pago han sido guardados!',
     'Save Payment Details': 'Guardar Datos de Pago',
 };
-var booking_display_text_for_language = function (bookingPage, text, placeholder) {
+const booking_display_text_for_language = (bookingPage, text, placeholder) => {
     var _a, _b;
     if (!bookingPage)
         return text;

@@ -1,51 +1,4 @@
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (g && (g = 0, op[0] && (_ = 0)), _) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
-import { jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
 import React, { useCallback, useContext, useState, useEffect } from "react";
 import { useResolvedSession, useSession, } from "@tellescope/react-components";
 import { ThemeProvider } from 'styled-components';
@@ -67,14 +20,14 @@ import { CurrentCallContext, } from "./index";
 import { ConsoleLogger, DefaultDeviceController, isVideoTransformDevice, LogLevel, MeetingSessionConfiguration } from "amazon-chime-sdk-js";
 import { useCalendarEvents } from "@tellescope/react-components";
 import { useCurrentCallContext } from "./index";
-export var useMeetingForCalendarEvent = function (event) {
-    var meeting = useCurrentCallContext().meeting;
-    var startAndJoinMeeting = useStartAndJoinMeetingForCalendarEvent(event.id).startAndJoinMeeting;
-    var joinMeeting = useJoinMeeting().joinMeeting;
+export const useMeetingForCalendarEvent = (event) => {
+    const { meeting } = useCurrentCallContext();
+    const { startAndJoinMeeting } = useStartAndJoinMeetingForCalendarEvent(event.id);
+    const { joinMeeting } = useJoinMeeting();
     return {
-        startAndJoinMeeting: startAndJoinMeeting,
-        joinMeeting: joinMeeting,
-        meeting: meeting,
+        startAndJoinMeeting,
+        joinMeeting,
+        meeting,
         meetingStatus: (!event.enableVideoCall
             ? 'disabled'
             : !(event.meetingId)
@@ -84,142 +37,111 @@ export var useMeetingForCalendarEvent = function (event) {
                     : 'loading')
     };
 };
-export var useStartAndJoinMeetingForCalendarEvent = function (calendarEventId) {
-    var session = useSession();
-    var _a = useCalendarEvents(), updateLocalEvent = _a[1].updateLocalElement;
-    var meetingManager = useMeetingManager();
-    var _b = useContext(CurrentCallContext), setMeeting = _b.setMeeting, setIsHost = _b.setIsHost;
+export const useStartAndJoinMeetingForCalendarEvent = (calendarEventId) => {
+    const session = useSession();
+    const [, { updateLocalElement: updateLocalEvent }] = useCalendarEvents();
+    const meetingManager = useMeetingManager();
+    const { setMeeting, setIsHost } = useContext(CurrentCallContext);
     if (!(!!setMeeting && setIsHost)) {
         throw new Error("Missing CurrentCallContext");
     }
-    var startAndJoinMeeting = useCallback(function () { return __awaiter(void 0, void 0, void 0, function () {
-        var _a, meeting, host, id, meetingSessionConfiguration;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0: return [4 /*yield*/, session.api.meetings.start_meeting_for_event({ calendarEventId: calendarEventId })];
-                case 1:
-                    _a = _b.sent(), meeting = _a.meeting, host = _a.host, id = _a.id;
-                    updateLocalEvent(calendarEventId, { meetingId: id });
-                    setMeeting(meeting);
-                    meetingSessionConfiguration = new MeetingSessionConfiguration(meeting, host.info);
-                    return [4 /*yield*/, meetingManager.join(meetingSessionConfiguration)];
-                case 2:
-                    _b.sent(); // Use the join API to create a meeting session
-                    return [4 /*yield*/, meetingManager.start()];
-                case 3:
-                    _b.sent(); // At this point you can let users setup their devices, or start the session immediately
-                    setMeeting(meeting.Meeting);
-                    setIsHost(true);
-                    return [2 /*return*/];
-            }
-        });
-    }); }, [session, calendarEventId, updateLocalEvent, meetingManager, setMeeting, setIsHost]);
+    const startAndJoinMeeting = useCallback(async () => {
+        const { meeting, host, id } = await session.api.meetings.start_meeting_for_event({ calendarEventId });
+        updateLocalEvent(calendarEventId, { meetingId: id });
+        setMeeting(meeting);
+        const meetingSessionConfiguration = new MeetingSessionConfiguration(meeting, host.info);
+        await meetingManager.join(meetingSessionConfiguration); // Use the join API to create a meeting session
+        await meetingManager.start(); // At this point you can let users setup their devices, or start the session immediately
+        setMeeting(meeting.Meeting);
+        setIsHost(true);
+    }, [session, calendarEventId, updateLocalEvent, meetingManager, setMeeting, setIsHost]);
     return {
-        startAndJoinMeeting: startAndJoinMeeting,
+        startAndJoinMeeting,
     };
 };
-export var useJoinMeeting = function () {
-    var session = useResolvedSession();
-    var meetingManager = useMeetingManager();
-    var _a = useContext(CurrentCallContext), setMeeting = _a.setMeeting, setIsHost = _a.setIsHost;
+export const useJoinMeeting = () => {
+    const session = useResolvedSession();
+    const meetingManager = useMeetingManager();
+    const { setMeeting, setIsHost } = useContext(CurrentCallContext);
     if (!(!!setMeeting && setIsHost)) {
         throw new Error("Missing CurrentCallContext");
     }
-    var joinMeeting = useCallback(function (meeting) { return __awaiter(void 0, void 0, void 0, function () {
-        var attendeeInfo, calendarEventId, result, meetingSessionConfiguration;
+    const joinMeeting = useCallback(async (meeting) => {
         var _a;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0:
-                    attendeeInfo = (_a = meeting.attendees.find(function (a) { return a.id === session.userInfo.id; })) === null || _a === void 0 ? void 0 : _a.info;
-                    if (!!attendeeInfo) return [3 /*break*/, 3];
-                    calendarEventId = meeting.calendarEventId;
-                    if (!calendarEventId) return [3 /*break*/, 2];
-                    return [4 /*yield*/, session.api.meetings.join_meeting_for_event({ calendarEventId: calendarEventId })];
-                case 1:
-                    result = _b.sent();
-                    attendeeInfo = result.attendee.info;
-                    _b.label = 2;
-                case 2:
-                    if (!attendeeInfo) {
-                        console.error("Could not find attendee info for joining meeting and failed to join");
-                        return [2 /*return*/];
-                    }
-                    _b.label = 3;
-                case 3:
-                    meetingSessionConfiguration = new MeetingSessionConfiguration(meeting.meetingInfo, attendeeInfo);
-                    return [4 /*yield*/, meetingManager.join(meetingSessionConfiguration)];
-                case 4:
-                    _b.sent(); // Use the join API to create a meeting session
-                    return [4 /*yield*/, meetingManager.start()];
-                case 5:
-                    _b.sent(); // At this point you can let users setup their devices, or start the session immediately
-                    setMeeting(meeting.meetingInfo.Meeting);
-                    setIsHost(meeting.creator === session.userInfo.id);
-                    return [2 /*return*/];
+        let attendeeInfo = (_a = meeting.attendees.find(a => a.id === session.userInfo.id)) === null || _a === void 0 ? void 0 : _a.info;
+        if (!attendeeInfo) {
+            const calendarEventId = meeting.calendarEventId;
+            if (calendarEventId) {
+                const result = await session.api.meetings.join_meeting_for_event({ calendarEventId });
+                attendeeInfo = result.attendee.info;
             }
-        });
-    }); }, [setMeeting, meetingManager, setMeeting, setIsHost]);
-    return {
-        joinMeeting: joinMeeting,
-    };
-};
-var useHandleDataMessages = function () {
-    var _a;
-    try {
-        var session_1 = useResolvedSession();
-        var audioVideo_1 = useAudioVideo();
-        var _b = useToggleLocalMute(), muted_1 = _b.muted, toggleMute_1 = _b.toggleMute;
-        useEffect(function () {
-            if (!audioVideo_1) {
+            if (!attendeeInfo) {
+                console.error("Could not find attendee info for joining meeting and failed to join");
                 return;
             }
-            audioVideo_1.realtimeSubscribeToReceiveDataMessage('Message', function (data) {
-                var message = (data && data.json()) || {};
-                if (message.type === 'mute' && message.userId === session_1.userInfo.id && !muted_1) {
-                    toggleMute_1();
+        }
+        const meetingSessionConfiguration = new MeetingSessionConfiguration(meeting.meetingInfo, attendeeInfo);
+        await meetingManager.join(meetingSessionConfiguration); // Use the join API to create a meeting session
+        await meetingManager.start(); // At this point you can let users setup their devices, or start the session immediately
+        setMeeting(meeting.meetingInfo.Meeting);
+        setIsHost(meeting.creator === session.userInfo.id);
+    }, [setMeeting, meetingManager, setMeeting, setIsHost]);
+    return {
+        joinMeeting,
+    };
+};
+const useHandleDataMessages = () => {
+    var _a;
+    try {
+        const session = useResolvedSession();
+        const audioVideo = useAudioVideo();
+        const { muted, toggleMute } = useToggleLocalMute();
+        useEffect(() => {
+            if (!audioVideo) {
+                return;
+            }
+            audioVideo.realtimeSubscribeToReceiveDataMessage('Message', (data) => {
+                const message = (data && data.json()) || {};
+                if (message.type === 'mute' && message.userId === session.userInfo.id && !muted) {
+                    toggleMute();
                 }
             });
-            return function () {
-                audioVideo_1.realtimeUnsubscribeFromReceiveDataMessage('Message');
+            return () => {
+                audioVideo.realtimeUnsubscribeFromReceiveDataMessage('Message');
             };
-        }, [audioVideo_1, muted_1, toggleMute_1, (_a = session_1.userInfo) === null || _a === void 0 ? void 0 : _a.id]);
+        }, [audioVideo, muted, toggleMute, (_a = session.userInfo) === null || _a === void 0 ? void 0 : _a.id]);
     }
     catch (err) {
         console.error(err);
     }
 };
-var WithContext = function (_a) {
-    var children = _a.children;
-    var _b = useState(undefined), meeting = _b[0], setMeeting = _b[1];
-    var _c = useState(false), isHost = _c[0], setIsHost = _c[1];
-    var _d = useLocalVideo(), toggleVideo = _d.toggleVideo, videoIsEnabled = _d.isVideoEnabled, localTileId = _d.tileId;
-    var roster = useRosterState().roster;
-    var tileId = useContentShareState().tileId;
-    var tiles = useRemoteVideoTileState().tiles;
-    var _e = useToggleLocalMute(), muted = _e.muted, toggleMute = _e.toggleMute;
+const WithContext = ({ children }) => {
+    const [meeting, setMeeting] = useState(undefined);
+    const [isHost, setIsHost] = useState(false);
+    const { toggleVideo, isVideoEnabled: videoIsEnabled, tileId: localTileId } = useLocalVideo();
+    const { roster } = useRosterState();
+    const { tileId } = useContentShareState();
+    const { tiles } = useRemoteVideoTileState();
+    const { muted, toggleMute } = useToggleLocalMute();
     useHandleDataMessages();
-    var attendees = [];
-    for (var attendeeId in roster) {
-        var externalUserId = roster[attendeeId].externalUserId;
-        attendees.push({ attendeeId: attendeeId, externalUserId: externalUserId });
+    const attendees = [];
+    for (const attendeeId in roster) {
+        const { externalUserId } = roster[attendeeId];
+        attendees.push({ attendeeId, externalUserId: externalUserId });
     }
-    return (_jsx(CurrentCallContext.Provider, __assign({ value: {
-            isHost: isHost,
-            setIsHost: setIsHost,
-            attendees: attendees,
-            localTileId: localTileId,
+    return (_jsx(CurrentCallContext.Provider, { value: {
+            isHost, setIsHost,
+            attendees,
+            localTileId,
             videoTiles: tiles,
             shareScreenId: tileId,
-            meeting: meeting,
-            setMeeting: setMeeting,
-            videoIsEnabled: videoIsEnabled,
-            toggleVideo: toggleVideo,
+            meeting,
+            setMeeting,
+            videoIsEnabled,
+            toggleVideo,
             microphoneIsEnabled: !muted,
-            toggleMicrophone: function () { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
-                return [2 /*return*/, toggleMute()];
-            }); }); },
-        } }, { children: children })));
+            toggleMicrophone: async () => toggleMute(),
+        }, children: children }));
 };
 // const load_image_blob = async () => (
 //   (await fetch('https://pathtoimage.jpeg')).blob()
@@ -243,127 +165,75 @@ var WithContext = function (_a) {
 //     </ThemeProvider>
 //   )
 // }
-export var WithVideo = function (_a) {
-    var children = _a.children;
-    return (_jsx(ThemeProvider, __assign({ theme: darkTheme }, { children: _jsx(MeetingProvider, { children: _jsx(BackgroundBlurProvider, { children: _jsx(WithContext, { children: children }) }) }) })));
+export const WithVideo = ({ children }) => (_jsx(ThemeProvider, { theme: darkTheme, children: _jsx(MeetingProvider, { children: _jsx(BackgroundBlurProvider, { children: _jsx(WithContext, { children: children }) }) }) }));
+export const useStartVideoCall = () => {
+    const [starting, setStarting] = useState(false);
+    const [ending, setEnding] = useState(false);
+    const { meeting, setMeeting, toggleVideo, videoIsEnabled, setIsHost } = React.useContext(CurrentCallContext);
+    const session = useSession(); // meetings can only be started by users, not endusers (for now)
+    const meetingManager = useMeetingManager();
+    const createAndStartMeeting = async (initialAttendees) => {
+        setStarting(true);
+        try {
+            const { id, meeting, host } = await session.api.meetings.start_meeting({ attendees: initialAttendees });
+            const meetingSessionConfiguration = new MeetingSessionConfiguration(meeting, host.info);
+            await meetingManager.join(meetingSessionConfiguration); // Use the join API to create a meeting session
+            await meetingManager.start(); // At this point you can let users setup their devices, or start the session immediately
+            setMeeting(meeting.Meeting);
+            setIsHost(true);
+            return id;
+        }
+        catch (err) {
+            console.error(err);
+            throw err;
+        }
+        finally {
+            setStarting(false);
+        }
+    };
+    const addAttendees = useCallback(async (attendees) => {
+        if (!meeting)
+            return;
+        await session.api.meetings.add_attendees_to_meeting({ id: meeting === null || meeting === void 0 ? void 0 : meeting.ExternalMeetingId, attendees });
+    }, [session, meeting]);
+    const endMeeting = async () => {
+        if (!meeting)
+            return;
+        setEnding(true);
+        try {
+            await session.api.meetings.end_meeting({ id: meeting.ExternalMeetingId });
+        }
+        catch (err) {
+            console.error(err);
+        }
+        setEnding(false);
+        setMeeting(undefined);
+    };
+    return { starting, ending, meeting, videoIsEnabled, toggleVideo, createAndStartMeeting, addAttendees, endMeeting };
 };
-export var useStartVideoCall = function () {
-    var _a = useState(false), starting = _a[0], setStarting = _a[1];
-    var _b = useState(false), ending = _b[0], setEnding = _b[1];
-    var _c = React.useContext(CurrentCallContext), meeting = _c.meeting, setMeeting = _c.setMeeting, toggleVideo = _c.toggleVideo, videoIsEnabled = _c.videoIsEnabled, setIsHost = _c.setIsHost;
-    var session = useSession(); // meetings can only be started by users, not endusers (for now)
-    var meetingManager = useMeetingManager();
-    var createAndStartMeeting = function (initialAttendees) { return __awaiter(void 0, void 0, void 0, function () {
-        var _a, id, meeting_1, host, meetingSessionConfiguration, err_1;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0:
-                    setStarting(true);
-                    _b.label = 1;
-                case 1:
-                    _b.trys.push([1, 5, 6, 7]);
-                    return [4 /*yield*/, session.api.meetings.start_meeting({ attendees: initialAttendees })];
-                case 2:
-                    _a = _b.sent(), id = _a.id, meeting_1 = _a.meeting, host = _a.host;
-                    meetingSessionConfiguration = new MeetingSessionConfiguration(meeting_1, host.info);
-                    return [4 /*yield*/, meetingManager.join(meetingSessionConfiguration)];
-                case 3:
-                    _b.sent(); // Use the join API to create a meeting session
-                    return [4 /*yield*/, meetingManager.start()];
-                case 4:
-                    _b.sent(); // At this point you can let users setup their devices, or start the session immediately
-                    setMeeting(meeting_1.Meeting);
-                    setIsHost(true);
-                    return [2 /*return*/, id];
-                case 5:
-                    err_1 = _b.sent();
-                    console.error(err_1);
-                    throw err_1;
-                case 6:
-                    setStarting(false);
-                    return [7 /*endfinally*/];
-                case 7: return [2 /*return*/];
-            }
-        });
-    }); };
-    var addAttendees = useCallback(function (attendees) { return __awaiter(void 0, void 0, void 0, function () {
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    if (!meeting)
-                        return [2 /*return*/];
-                    return [4 /*yield*/, session.api.meetings.add_attendees_to_meeting({ id: meeting === null || meeting === void 0 ? void 0 : meeting.ExternalMeetingId, attendees: attendees })];
-                case 1:
-                    _a.sent();
-                    return [2 /*return*/];
-            }
-        });
-    }); }, [session, meeting]);
-    var endMeeting = function () { return __awaiter(void 0, void 0, void 0, function () {
-        var err_2;
-        return __generator(this, function (_a) {
-            switch (_a.label) {
-                case 0:
-                    if (!meeting)
-                        return [2 /*return*/];
-                    setEnding(true);
-                    _a.label = 1;
-                case 1:
-                    _a.trys.push([1, 3, , 4]);
-                    return [4 /*yield*/, session.api.meetings.end_meeting({ id: meeting.ExternalMeetingId })];
-                case 2:
-                    _a.sent();
-                    return [3 /*break*/, 4];
-                case 3:
-                    err_2 = _a.sent();
-                    console.error(err_2);
-                    return [3 /*break*/, 4];
-                case 4:
-                    setEnding(false);
-                    setMeeting(undefined);
-                    return [2 /*return*/];
-            }
-        });
-    }); };
-    return { starting: starting, ending: ending, meeting: meeting, videoIsEnabled: videoIsEnabled, toggleVideo: toggleVideo, createAndStartMeeting: createAndStartMeeting, addAttendees: addAttendees, endMeeting: endMeeting };
-};
-export var useJoinVideoCall = function (props) {
-    var onCallEnd = (props !== null && props !== void 0 ? props : {}).onCallEnd;
-    var session = useResolvedSession();
-    var meetingManager = useMeetingManager();
-    var _a = React.useContext(CurrentCallContext), meeting = _a.meeting, setMeeting = _a.setMeeting, toggleVideo = _a.toggleVideo, videoIsEnabled = _a.videoIsEnabled;
-    var status = useMeetingStatus();
+export const useJoinVideoCall = (props) => {
+    const { onCallEnd } = props !== null && props !== void 0 ? props : {};
+    const session = useResolvedSession();
+    const meetingManager = useMeetingManager();
+    const { meeting, setMeeting, toggleVideo, videoIsEnabled } = React.useContext(CurrentCallContext);
+    const status = useMeetingStatus();
     // meetingInfo may be meetingId as string
-    var joinMeeting = function (meetingInfo, attendeeInfo) { return __awaiter(void 0, void 0, void 0, function () {
-        var meetings, meeting_2, meetingSessionConfiguration;
+    const joinMeeting = async (meetingInfo, attendeeInfo) => {
         var _a, _b, _c;
-        return __generator(this, function (_d) {
-            switch (_d.label) {
-                case 0:
-                    if (!(typeof meetingInfo == 'string')) return [3 /*break*/, 2];
-                    return [4 /*yield*/, session.api.meetings.my_meetings()];
-                case 1:
-                    meetings = _d.sent();
-                    meeting_2 = meetings.find(function (m) { return m.id === meetingInfo; });
-                    meetingInfo = meeting_2 === null || meeting_2 === void 0 ? void 0 : meeting_2.meetingInfo;
-                    attendeeInfo = { Attendee: (_c = (_b = meeting_2 === null || meeting_2 === void 0 ? void 0 : (_a = meeting_2.attendees).find) === null || _b === void 0 ? void 0 : _b.call(_a, function (a) { return a.id === session.userInfo.id; })) === null || _c === void 0 ? void 0 : _c.info };
-                    _d.label = 2;
-                case 2:
-                    if (!meetingInfo || typeof meetingInfo === 'string' || !attendeeInfo)
-                        return [2 /*return*/];
-                    meetingSessionConfiguration = new MeetingSessionConfiguration(meetingInfo, attendeeInfo);
-                    return [4 /*yield*/, meetingManager.join(meetingSessionConfiguration)];
-                case 3:
-                    _d.sent(); // Use the join API to create a meeting session
-                    return [4 /*yield*/, meetingManager.start()];
-                case 4:
-                    _d.sent(); // At this point you can let users setup their devices, or start the session immediately
-                    setMeeting(meetingInfo.Meeting);
-                    return [2 /*return*/];
-            }
-        });
-    }); };
-    var leaveMeeting = function () {
+        if (typeof meetingInfo == 'string') {
+            const meetings = await session.api.meetings.my_meetings();
+            const meeting = meetings.find(m => m.id === meetingInfo);
+            meetingInfo = meeting === null || meeting === void 0 ? void 0 : meeting.meetingInfo;
+            attendeeInfo = { Attendee: (_c = (_b = meeting === null || meeting === void 0 ? void 0 : (_a = meeting.attendees).find) === null || _b === void 0 ? void 0 : _b.call(_a, a => a.id === session.userInfo.id)) === null || _c === void 0 ? void 0 : _c.info };
+        }
+        if (!meetingInfo || typeof meetingInfo === 'string' || !attendeeInfo)
+            return;
+        const meetingSessionConfiguration = new MeetingSessionConfiguration(meetingInfo, attendeeInfo);
+        await meetingManager.join(meetingSessionConfiguration); // Use the join API to create a meeting session
+        await meetingManager.start(); // At this point you can let users setup their devices, or start the session immediately
+        setMeeting(meetingInfo.Meeting);
+    };
+    const leaveMeeting = () => {
         if (meetingManager.audioVideo) {
             meetingManager.audioVideo.stop();
             // Stop local video tile (stops sharing the video tile in the meeting)
@@ -375,7 +245,7 @@ export var useJoinVideoCall = function (props) {
         }
         setMeeting(undefined);
     };
-    useEffect(function () {
+    useEffect(() => {
         if (!meeting)
             return;
         if (status === MeetingStatus.Ended) {
@@ -383,72 +253,64 @@ export var useJoinVideoCall = function (props) {
             onCallEnd === null || onCallEnd === void 0 ? void 0 : onCallEnd();
         }
     }, [meeting, status, leaveMeeting]);
-    return { meeting: meeting, videoIsEnabled: videoIsEnabled, toggleVideo: toggleVideo, joinMeeting: joinMeeting, leaveMeeting: leaveMeeting };
+    return { meeting, videoIsEnabled: videoIsEnabled, toggleVideo, joinMeeting, leaveMeeting };
 };
-export var SelfView = function (_a) {
-    var style = _a.style;
-    return _jsx("div", __assign({ style: style }, { children: _jsx(LocalVideo, {}) }));
+export const SelfView = ({ style }) => _jsx("div", { style: style, children: _jsx(LocalVideo, {}) });
+export const useRemoteViews = (props = {}) => {
+    const { localTileId, videoTiles } = React.useContext(CurrentCallContext);
+    const nonLocal = videoTiles.filter(v => v !== localTileId);
+    return nonLocal.map(tileId => _jsx(RemoteVideo, { style: props.style, tileId: tileId }, tileId));
 };
-export var useRemoteViews = function (props) {
-    if (props === void 0) { props = {}; }
-    var _a = React.useContext(CurrentCallContext), localTileId = _a.localTileId, videoTiles = _a.videoTiles;
-    var nonLocal = videoTiles.filter(function (v) { return v !== localTileId; });
-    return nonLocal.map(function (tileId) {
-        return _jsx(RemoteVideo, { style: props.style, tileId: tileId }, tileId);
-    });
-};
-var SwappableLogger = /** @class */ (function () {
-    function SwappableLogger(inner) {
+class SwappableLogger {
+    constructor(inner) {
         this.inner = inner;
     }
-    SwappableLogger.prototype.debug = function (debugFunction) {
+    debug(debugFunction) {
         this.inner.debug(debugFunction);
-    };
-    SwappableLogger.prototype.info = function (msg) {
+    }
+    info(msg) {
         this.inner.info(msg);
-    };
-    SwappableLogger.prototype.error = function (msg) {
+    }
+    error(msg) {
         this.inner.error(msg);
-    };
-    SwappableLogger.prototype.warn = function (msg) {
+    }
+    warn(msg) {
         this.inner.warn(msg);
-    };
-    SwappableLogger.prototype.setLogLevel = function (level) {
+    }
+    setLogLevel(level) {
         this.inner.setLogLevel(level);
-    };
-    SwappableLogger.prototype.getLogLevel = function () {
+    }
+    getLogLevel() {
         return this.inner.getLogLevel();
-    };
-    return SwappableLogger;
-}());
-var PREVIEW_ELEMENT_ID = 'video-preview';
-var defaultPreviewStyle = {
+    }
+}
+const PREVIEW_ELEMENT_ID = 'video-preview';
+const defaultPreviewStyle = {
     width: 400,
     minHeight: 200,
     height: 'auto',
     maxHeight: 600,
     backgroundColor: '#f0f0f0'
 };
-export var LocalPreview = function (_a) {
-    var _b = _a.style, style = _b === void 0 ? defaultPreviewStyle : _b;
-    useEffect(function () {
-        var videoElement = document.getElementById(PREVIEW_ELEMENT_ID);
+export const LocalPreview = ({ style = defaultPreviewStyle }) => {
+    useEffect(() => {
+        const videoElement = document.getElementById(PREVIEW_ELEMENT_ID);
         if (!videoElement)
             return;
-        var deviceController = new DefaultDeviceController(new SwappableLogger(new ConsoleLogger('SDK', LogLevel.WARN)), { enableWebAudio: true });
+        const deviceController = new DefaultDeviceController(new SwappableLogger(new ConsoleLogger('SDK', LogLevel.WARN)), { enableWebAudio: true });
         //List the video device list
         deviceController.listVideoInputDevices()
-            .then(function (deviceList) {
+            .then(deviceList => {
             //Choose video device
             deviceController.startVideoInput(deviceList[0].deviceId)
-                .then(function () {
+                .then(() => {
                 deviceController.startVideoPreviewForVideoInput(videoElement);
             })
                 .catch(console.error);
         })
             .catch(console.error);
         // disconnect camera 
-        return function () {
+        return () => {
             deviceController.destroy();
         };
     }, []);
@@ -456,57 +318,42 @@ export var LocalPreview = function (_a) {
 };
 export { VideoTileGrid };
 // unimplemented for web
-export var VideoCallNative = function () { return (null); };
-export var ScreenShareIcon = function () { return (_jsx(ContentShareControl, { iconTitle: "Screen Share", label: "Share Screen" })); };
-export var BlurToggleIcon = function () { return (_jsx(VideoInputBackgroundBlurControl, {})); };
-export var ToggleBackgroundImageButton = function () {
-    var meetingManager = useMeetingManager();
-    var selectedDevice = useVideoInputs().selectedDevice;
-    var _a = useState(false), isVideoTransformCheckBoxOn = _a[0], setisVideoTransformCheckBoxOn = _a[1];
-    var _b = useBackgroundReplacement(), isBackgroundReplacementSupported = _b.isBackgroundReplacementSupported, createBackgroundReplacementDevice = _b.createBackgroundReplacementDevice;
-    useEffect(function () {
-        function toggleBackgroundReplacement() {
-            return __awaiter(this, void 0, void 0, function () {
-                var current, intrinsicDevice, error_1;
-                return __generator(this, function (_a) {
-                    switch (_a.label) {
-                        case 0:
-                            _a.trys.push([0, 6, , 7]);
-                            current = selectedDevice;
-                            if (!isVideoTransformCheckBoxOn) return [3 /*break*/, 2];
-                            return [4 /*yield*/, createBackgroundReplacementDevice(selectedDevice)];
-                        case 1:
-                            current = _a.sent();
-                            return [3 /*break*/, 4];
-                        case 2:
-                            if (!isVideoTransformDevice(selectedDevice)) return [3 /*break*/, 4];
-                            return [4 /*yield*/, selectedDevice.intrinsicDevice()];
-                        case 3:
-                            intrinsicDevice = _a.sent();
-                            selectedDevice.stop();
-                            current = intrinsicDevice;
-                            _a.label = 4;
-                        case 4: return [4 /*yield*/, meetingManager.startVideoInputDevice(current)];
-                        case 5:
-                            _a.sent();
-                            return [3 /*break*/, 7];
-                        case 6:
-                            error_1 = _a.sent();
-                            // Handle device selection failure here
-                            console.error('Failed to toggle BackgroundReplacement');
-                            return [3 /*break*/, 7];
-                        case 7: return [2 /*return*/];
+export const VideoCallNative = () => (null);
+export const ScreenShareIcon = () => (_jsx(ContentShareControl, { iconTitle: "Screen Share", label: "Share Screen" }));
+export const BlurToggleIcon = () => (_jsx(VideoInputBackgroundBlurControl, {}));
+export const ToggleBackgroundImageButton = () => {
+    const meetingManager = useMeetingManager();
+    const { selectedDevice } = useVideoInputs();
+    const [isVideoTransformCheckBoxOn, setisVideoTransformCheckBoxOn] = useState(false);
+    const { isBackgroundReplacementSupported, createBackgroundReplacementDevice } = useBackgroundReplacement();
+    useEffect(() => {
+        async function toggleBackgroundReplacement() {
+            try {
+                let current = selectedDevice;
+                if (isVideoTransformCheckBoxOn) {
+                    current = await createBackgroundReplacementDevice(selectedDevice);
+                }
+                else {
+                    if (isVideoTransformDevice(selectedDevice)) {
+                        let intrinsicDevice = await selectedDevice.intrinsicDevice();
+                        selectedDevice.stop();
+                        current = intrinsicDevice;
                     }
-                });
-            });
+                }
+                await meetingManager.startVideoInputDevice(current);
+            }
+            catch (error) {
+                // Handle device selection failure here
+                console.error('Failed to toggle BackgroundReplacement');
+            }
         }
         toggleBackgroundReplacement();
     }, [isVideoTransformCheckBoxOn]);
-    var onClick = function () {
-        setisVideoTransformCheckBoxOn(function (current) { return !current; });
+    const onClick = () => {
+        setisVideoTransformCheckBoxOn((current) => !current);
     };
-    return (_jsx("div", { children: isBackgroundReplacementSupported && (_jsx("button", __assign({ onClick: onClick }, { children: isVideoTransformDevice(selectedDevice)
+    return (_jsx("div", { children: isBackgroundReplacementSupported && (_jsx("button", { onClick: onClick, children: isVideoTransformDevice(selectedDevice)
                 ? 'Background Replacement Enabled'
-                : 'Enable Background Replacement' }))) }));
+                : 'Enable Background Replacement' })) }));
 };
 //# sourceMappingURL=video.js.map

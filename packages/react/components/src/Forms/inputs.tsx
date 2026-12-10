@@ -2620,7 +2620,7 @@ export const FileInput = ({ value, onChange, field, existingFileName, uploadingF
   const [error, setError] = useState('')
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ 
     onDrop: useCallback(
-      acceptedFiles => {
+      (acceptedFiles: any[]) => {
         const file = acceptedFiles.pop()
         if (!file) return
 
@@ -2755,7 +2755,7 @@ export const FilesInput = ({ value, onChange, field, existingFileName, uploading
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ 
     onDrop: useCallback(
-      async acceptedFiles => {
+      async (acceptedFiles: any[]) => {
         setUploadingFiles?.(fs => [...fs, { fieldId: field.id }])
         for (const file of acceptedFiles) {
           if (field.options?.validFileTypes?.length) {

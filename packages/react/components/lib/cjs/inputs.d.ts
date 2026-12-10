@@ -1,5 +1,3 @@
-/// <reference types="node" />
-/// <reference types="node" />
 import React from "react";
 import { FileBlob, FileDetails, ReactNativeFile } from "@tellescope/types-utilities";
 import { File as FileClientType } from "@tellescope/types-client";
@@ -27,7 +25,7 @@ export declare const MAX_AVATAR_FILE_SIZE: number;
 export declare const AVATAR_FILE_TOO_LARGE_MESSAGE = "Image must be 5MB or smaller";
 export declare const FileDropzone: ({ accept, file, label, style, dropzoneStyle, onChange, maxSize, onReject, DropzoneComponent }: FileSelector) => JSX.Element;
 export declare const useFileDropzone: ({ DropzoneComponent, style }: {
-    DropzoneComponent?: (({ isDragActive, label, file, style }: DropzoneContentProps & Styled) => JSX.Element) | undefined;
+    DropzoneComponent?: typeof DefaultDropzoneContent | undefined;
     style?: React.CSSProperties | undefined;
 }) => {
     file: FileBlob | undefined;
@@ -69,7 +67,7 @@ export interface FileUploaderProps extends SubmitButtonOptions, UseFileUploaderO
     onUpload?: (file: FileClientType) => void;
 }
 export declare const FileUploader: ({ submitText, submittingText, onUpload, style, enduserId, dropzoneStyle, variant, ...uploadOptions }: FileUploaderProps & Styled & {
-    dropzoneStyle?: React.CSSProperties | undefined;
+    dropzoneStyle?: React.CSSProperties;
 }) => JSX.Element;
 interface ConfirmationScreenProps<T> {
     action: () => Promise<T>;
@@ -90,38 +88,15 @@ interface DeleteWithConfirmationIconProps extends Omit<ConfirmationScreenProps<a
     iconProps?: Omit<LabeledIconButtonProps, 'Icon' | 'label'>;
 }
 export declare const DeleteWithConfimrationIcon: ({ modelName, color, iconProps, onSuccess, ...props }: DeleteWithConfirmationIconProps & Styled) => JSX.Element;
-export declare const SearchTextInput: ({ onChange, hideIcon, ...props }: {
-    value: string;
-    id?: string | undefined;
-    label?: string | undefined;
-    disabled?: boolean | undefined;
-    placeholder?: string | undefined;
-    error?: boolean | undefined;
-    helperText?: string | undefined;
-    size?: "small" | undefined;
-    onFocus?: ((e: any) => void) | undefined;
-    onBlur?: ((e: any) => void) | undefined;
-    autoComplete?: import("./forms").AutoComplete | undefined;
-    multiline?: boolean | undefined;
-    maxRows?: number | undefined;
-    autoFocus?: boolean | undefined;
-    InputProps?: any;
-    fullWidth?: boolean | undefined;
-    name?: string | undefined;
-    sx?: import("@mui/material").SxProps<{}> | undefined;
-    variant?: "outlined" | "filled" | "flat" | undefined;
-    type?: React.HTMLInputTypeAttribute | undefined;
-    autoCapitalize?: "none" | "characters" | "sentences" | "words" | undefined;
-    autoCorrect?: boolean | undefined;
-} & import("./mui").Changeable<string> & Styled & {
-    hideIcon?: boolean | undefined;
+export declare const SearchTextInput: ({ onChange, hideIcon, ...props }: TextFieldProps & {
+    hideIcon?: boolean;
 }) => JSX.Element;
 export declare const ImageOrDropzone: ({ style, maxHeight, width, existing, onUpload, uploadInModal, dropzoneText }: {
-    existing?: string | undefined;
-    dropzoneText?: string | undefined;
+    existing?: string;
+    dropzoneText?: string;
     onUpload: (secureName: string) => void;
-    maxHeight?: number | undefined;
-    width?: number | undefined;
-    uploadInModal?: boolean | undefined;
+    maxHeight?: number;
+    width?: number;
+    uploadInModal?: boolean;
 } & Styled) => JSX.Element;
 //# sourceMappingURL=inputs.d.ts.map

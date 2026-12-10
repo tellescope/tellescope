@@ -6,25 +6,25 @@ import { AddToDatabaseProps } from "./inputs";
 import { FormResponse, FormField, Form, Enduser } from "@tellescope/types-client";
 import { OrganizationTheme, HistoricalDataSource } from "@tellescope/types-models";
 export declare const TellescopeFormContainer: ({ businessId, organizationIds, ...props }: {
-    businessId?: string | undefined;
-    organizationIds?: string[] | undefined;
-    dontAddContext?: boolean | undefined;
+    businessId?: string;
+    organizationIds?: string[];
+    dontAddContext?: boolean;
     children: React.ReactNode;
-    hideBg?: boolean | undefined;
-    backgroundColor?: string | undefined;
-    hideLogo?: boolean | undefined;
-    showLogo?: boolean | undefined;
-    logoURL?: string | undefined;
-    logoHeight?: number | undefined;
-    logoAlignment?: "center" | "left" | "right" | undefined;
-    language?: string | undefined;
-    onChangeLanguage?: ((l: string) => void) | undefined;
+    hideBg?: boolean;
+    backgroundColor?: string;
+    hideLogo?: boolean;
+    showLogo?: boolean;
+    logoURL?: string;
+    logoHeight?: number;
+    logoAlignment?: 'left' | 'center' | 'right';
+    language?: string;
+    onChangeLanguage?: (l: string) => void;
     languageOptions?: {
         code: string;
         label: string;
-    }[] | undefined;
+    }[];
     paperMinHeight?: React.CSSProperties['minHeight'];
-    maxWidth?: number | undefined;
+    maxWidth?: number;
 } & Styled) => JSX.Element;
 export interface TellescopeFormProps extends ReturnType<typeof useTellescopeForm> {
     form?: Form;
@@ -58,21 +58,18 @@ export declare const TellescopeForm: (props: TellescopeFormProps & Styled & {
     inputStyle?: React.CSSProperties;
 }) => JSX.Element;
 export declare const QuestionForField: ({ form, value, field, file, responses, selectedFiles, onAddFile, onFieldChange, customInputs, fields, validateField, repeats, onRepeatsChange, setCustomerId, handleDatabaseSelect, enduser, goToPreviousField, isPreviousDisabled, enduserId, formResponseId, submit, groupId, groupInstance, goToNextField, spacing, isSinglePage, rootResponseId, isInQuestionGroup, logicOptions, uploadingFiles, setUploadingFiles, handleFileUpload, groupFields, AddToDatabase, lastNavigationDirectionRef, setBookedAppointmentJoinLink, }: {
-    spacing?: number | undefined;
-    form?: (import("@tellescope/types-models").Form & {
-        id: string;
-        createdAt: Date;
-    }) | undefined;
+    spacing?: number;
+    form?: Form;
     repeats: Record<string, string | number>;
     onRepeatsChange: (v: Record<string, string | number>) => void;
     value: Response;
     file: FileResponse;
     field: FormField;
     setCustomerId: React.Dispatch<React.SetStateAction<string | undefined>>;
-    isSinglePage?: boolean | undefined;
-    isInQuestionGroup?: boolean | undefined;
-    questionGroupSize?: number | undefined;
-    logicOptions?: NextFieldLogicOptions | undefined;
+    isSinglePage?: boolean;
+    isInQuestionGroup?: boolean;
+    questionGroupSize?: number;
+    logicOptions?: NextFieldLogicOptions;
     handleFileUpload: (blob: FileBlob, fieldId: string) => Promise<any>;
     uploadingFiles: {
         fieldId: string;
@@ -80,47 +77,44 @@ export declare const QuestionForField: ({ form, value, field, file, responses, s
     setUploadingFiles: React.Dispatch<React.SetStateAction<{
         fieldId: string;
     }[]>>;
-    groupFields?: (import("@tellescope/types-models").FormField & {
-        id: string;
-        createdAt: Date;
-    })[] | undefined;
-    AddToDatabase?: React.JSXElementConstructor<AddToDatabaseProps> | undefined;
-} & Pick<TellescopeFormProps, "enduserId" | "enduser" | "formResponseId" | "fields" | "rootResponseId" | "groupId" | "groupInstance" | "responses" | "submit" | "selectedFiles" | "goToNextField" | "goToPreviousField" | "isPreviousDisabled" | "lastNavigationDirectionRef" | "setBookedAppointmentJoinLink" | "handleDatabaseSelect" | "onAddFile" | "onFieldChange" | "customInputs" | "validateField">) => JSX.Element | null;
+    groupFields?: FormField[];
+    AddToDatabase?: React.JSXElementConstructor<AddToDatabaseProps>;
+} & Pick<TellescopeFormProps, "rootResponseId" | "goToNextField" | "groupId" | "groupInstance" | "submit" | "formResponseId" | 'enduserId' | 'isPreviousDisabled' | 'goToPreviousField' | 'enduser' | 'handleDatabaseSelect' | 'onAddFile' | 'onFieldChange' | 'fields' | 'customInputs' | 'responses' | 'selectedFiles' | 'validateField' | 'lastNavigationDirectionRef' | 'setBookedAppointmentJoinLink'>) => JSX.Element | null;
 export declare const TellescopeSingleQuestionFlow: typeof TellescopeForm;
 export declare const DEFAULT_THANKS_MESSAGE = "Your response was successfully recorded";
 export declare const ThanksMessage: ({ thanksMessage, htmlThanksMessage, showRestartAtEnd, downloadComponent, }: {
-    thanksMessage?: string | undefined;
-    htmlThanksMessage?: string | undefined;
-    showRestartAtEnd?: boolean | undefined;
+    thanksMessage?: string;
+    htmlThanksMessage?: string;
+    showRestartAtEnd?: boolean;
     downloadComponent?: React.ReactNode;
 }) => JSX.Element;
-export declare const SaveDraft: ({ selectedFiles, enduserId, responses, existingResponses, fields, onSuccess, formResponseId, includedFieldIds, formId, style, disabled, getResponsesWithQuestionGroupAnswers, isInternalNote, formTitle, rootResponseId, parentResponseId, }: Styled & Pick<TellescopeFormProps, "enduserId" | "onSuccess" | "fields" | "responses" | "existingResponses" | "selectedFiles" | "getResponsesWithQuestionGroupAnswers"> & {
-    disabled?: boolean | undefined;
-    formResponseId?: string | undefined;
+export declare const SaveDraft: ({ selectedFiles, enduserId, responses, existingResponses, fields, onSuccess, formResponseId, includedFieldIds, formId, style, disabled, getResponsesWithQuestionGroupAnswers, isInternalNote, formTitle, rootResponseId, parentResponseId, }: Styled & Pick<TellescopeFormProps, 'existingResponses' | 'fields' | 'onSuccess' | 'selectedFiles' | 'responses' | 'enduserId' | 'getResponsesWithQuestionGroupAnswers'> & {
+    disabled?: boolean;
+    formResponseId?: string;
     formId: string;
     includedFieldIds: string[];
-    isInternalNote?: boolean | undefined;
-    formTitle?: string | undefined;
-    rootResponseId?: string | undefined;
-    parentResponseId?: string | undefined;
+    isInternalNote?: boolean;
+    formTitle?: string;
+    rootResponseId?: string;
+    parentResponseId?: string;
 }) => JSX.Element;
-export declare const UpdateResponse: ({ selectedFiles, enduserId, responses, onSuccess, formResponseId, includedFieldIds, formId, style, disabled, getResponsesWithQuestionGroupAnswers, existingResponses, fields, }: Styled & Pick<TellescopeFormProps, "enduserId" | "onSuccess" | "fields" | "responses" | "existingResponses" | "selectedFiles" | "getResponsesWithQuestionGroupAnswers"> & {
-    disabled?: boolean | undefined;
-    formResponseId?: string | undefined;
+export declare const UpdateResponse: ({ selectedFiles, enduserId, responses, onSuccess, formResponseId, includedFieldIds, formId, style, disabled, getResponsesWithQuestionGroupAnswers, existingResponses, fields, }: Styled & Pick<TellescopeFormProps, 'existingResponses' | 'fields' | 'onSuccess' | 'selectedFiles' | 'responses' | 'enduserId' | 'getResponsesWithQuestionGroupAnswers'> & {
+    disabled?: boolean;
+    formResponseId?: string;
     formId: string;
     includedFieldIds: string[];
 }) => JSX.Element;
 export declare const HistoricalDataSection: ({ sources, enduserId, onDataLoaded, hideHeaders }: {
     sources: HistoricalDataSource[];
     enduserId: string;
-    onDataLoaded?: ((json: string) => void) | undefined;
-    hideHeaders?: boolean | undefined;
+    onDataLoaded?: (json: string) => void;
+    hideHeaders?: boolean;
 }) => JSX.Element | null;
 export declare const Description: ({ field, color, style, enduserId, onFieldChange }: {
     field: FormField;
-    color?: string | undefined;
-    enduserId?: string | undefined;
-    onFieldChange?: ((value: any, fieldId: string) => void) | undefined;
+    color?: string;
+    enduserId?: string;
+    onFieldChange?: (value: any, fieldId: string) => void;
 } & Styled) => JSX.Element;
 export declare const TellescopeSinglePageForm: React.JSXElementConstructor<TellescopeFormProps & Styled & {
     updating?: boolean;

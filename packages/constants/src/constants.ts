@@ -1405,6 +1405,19 @@ export const VOICE_AGENT_FORM_RESPONSE_SOURCE = "AI Voice Agent" // form_respons
 // a real user id — callers rendering reviewedBy must special-case it rather than looking up a user.
 export const SYSTEM_REVIEWER_ID = 'system'
 
+/* ============================== ai_conversations runs ============================== */
+
+/** Durable state of a server-side agent loop over one ai_conversation (claim_run, save_run,
+ *  get_run, cancel_run). `pause` and `state` are opaque JSON strings the API never parses. */
+export const AI_CONVERSATION_RUN_PHASES = ['idle', 'running', 'awaiting_approval', 'awaiting_answer', 'error'] as const
+export const AI_CONVERSATION_RUN_PAUSE_MAX_LENGTH = 100000
+export const AI_CONVERSATION_RUN_STATE_MAX_LENGTH = 2000000
+export const AI_CONVERSATION_RUN_LEASE_SECONDS_MIN = 30
+export const AI_CONVERSATION_RUN_LEASE_SECONDS_MAX = 900
+export const AI_CONVERSATION_RUN_LEASE_SECONDS_DEFAULT = 120
+/** a run document is deleted this long after its last write */
+export const AI_CONVERSATION_RUN_TTL_DAYS = 30
+
 /* ============================== ai_documents / ai_document_versions ============================== */
 
 /** Opaque JSON blob caps. Generous on purpose: a real agent definition carries its whole tool set

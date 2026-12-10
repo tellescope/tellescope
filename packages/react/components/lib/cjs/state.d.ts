@@ -2,11 +2,11 @@ import React from 'react';
 import { ReactReduxContextValue } from 'react-redux';
 import { Action, EnhancedStore, PayloadAction, Slice } from '@reduxjs/toolkit';
 import { APIError, Indexable, LoadingStatus, LoadedData, CustomUpdateOptions, SortOption } from "@tellescope/types-utilities";
-import { UserDisplayInfo, Integration } from "@tellescope/types-client";
+import { ChatRoom, ChatMessage, EngagementEvent, UserDisplayInfo, CalendarEvent, Email, SMSMessage, UserNotification, Enduser, TimeTrack, Ticket, Meeting, Note, File, Template, Form, FormResponse, Journey, User, AutomationStep, EnduserObservation, Forum, ForumPost, ManagedContentRecord, PostComment, PostLike, FormField, Integration, Organization, CalendarEventRSVP, CommentLike, DatabaseRecord, Database, CalendarEventTemplate, PortalCustomization, CarePlan, EnduserTask, ManagedContentRecordAssignment, AppointmentBookingPage, AppointmentLocation, Product, Purchase, PurchaseCredit, PhoneCall, AnalyticsFrame, AvailabilityBlock, BackgroundError, EnduserView, AutomationTrigger, SuperbillProvider, Superbill, EnduserProfileView, EnduserMedication, PhoneTree, EnduserCustomType, UserLog, TableView, EmailSyncDenial, TicketThread, TicketThreadComment, AutomatedAction, Configuration, TicketQueue, TicketTemplate, GroupMMSConversation, EnduserOrder, EnduserEncounter, VitalConfiguration, BlockedPhone, PrescriptionRoute, EnduserProblem, FlowchartNote, WebhookLog, FormGroup, PortalBranding, MessageTemplateSnippet, FaxLog, CallHoldQueue, SuggestedContact, DiagnosisCode, AllergyCode, IntegrationLog, OrganizationPayment, EnduserEligibilityResult, Waitlist, AIConversation } from "@tellescope/types-client";
 import { LoadFunction, Session, EnduserSession } from '@tellescope/sdk';
 import { ReadFilter, SortBy } from '@tellescope/types-models';
 export declare const resetStateAction: import("@reduxjs/toolkit").ActionCreatorWithoutPayload<"cache/reset">;
-export declare const TellescopeStoreContext: React.Context<ReactReduxContextValue<import("@reduxjs/toolkit").ThunkDispatch<{
+export declare const TellescopeStoreContext: React.Context<ReactReduxContextValue<import("redux-thunk").ThunkDispatch<{
     ai_conversations: LoadedData<(import("@tellescope/types-models").AIConversation & {
         id: string;
         createdAt: Date;
@@ -354,7 +354,7 @@ export declare const TellescopeStoreContext: React.Context<ReactReduxContextValu
         createdAt: Date;
     })[]>;
 }, undefined, import("redux").AnyAction> & import("redux").Dispatch<import("redux").AnyAction>, import("redux").AnyAction>>;
-export declare const createTellescopeSelector: () => <Selected extends unknown>(selector: (state: import("@reduxjs/toolkit").ThunkDispatch<{
+export declare const createTellescopeSelector: () => <Selected extends unknown>(selector: (state: import("redux-thunk").ThunkDispatch<{
     ai_conversations: LoadedData<(import("@tellescope/types-models").AIConversation & {
         id: string;
         createdAt: Date;
@@ -709,8 +709,8 @@ export declare const WithFetchContext: ({ children }: {
     children: React.ReactNode;
 }) => JSX.Element;
 export declare const toLoadedData: <T>(p: () => Promise<T>, o?: {
-    valueOnError?: T | undefined;
-} | undefined) => Promise<{
+    valueOnError?: T;
+}) => Promise<{
     status: LoadingStatus.Loaded;
     value: T;
 } | {
@@ -809,349 +809,349 @@ export declare const sharedConfig: {
         ai_conversations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AIConversation & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_eligibility_results: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserEligibilityResult & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         integration_logs: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").IntegrationLog & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         organization_payments: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").OrganizationPayment & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         ticket_queues: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TicketQueue & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         ticket_templates: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TicketTemplate & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         automation_triggers: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AutomationTrigger & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         automated_actions: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AutomatedAction & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_views: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserView & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         background_errors: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").BackgroundError & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         availability_blocks: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AvailabilityBlock & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         chat_rooms: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").ChatRoom & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         chats: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").ChatMessage & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
-        chatRoomDisplayInfo: import("redux").Reducer<LoadedData<ChatRoomDisplayInfo[]>, import("redux").AnyAction>;
+        })[]>>;
+        chatRoomDisplayInfo: import("redux").Reducer<LoadedData<ChatRoomDisplayInfo[]>>;
         calendar_events: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CalendarEvent & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         calendar_event_templates: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CalendarEventTemplate & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         configurations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Configuration & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         engagement_events: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EngagementEvent & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         emails: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Email & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         sms_messages: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").SMSMessage & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         user_notifications: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").UserNotification & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         endusers: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Enduser & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         time_tracks: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TimeTrack & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         tickets: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Ticket & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         meetings: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Meeting & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         files: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").File & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         notes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Note & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         templates: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").MessageTemplate & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         forms: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Form & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         form_fields: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").FormField & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         form_responses: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").FormResponse & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         journeys: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Journey & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         users: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").User & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
-        users_display: import("redux").Reducer<LoadedData<UserDisplayInfo[]>, import("redux").AnyAction>;
+        })[]>>;
+        users_display: import("redux").Reducer<LoadedData<UserDisplayInfo[]>>;
         automation_steps: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AutomationStep & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_observations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserObservation & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         forum_posts: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").ForumPost & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         forums: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Forum & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         managed_content_records: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").ManagedContentRecord & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         managed_content_record_assignments: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").ManagedContentRecordAssignment & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         post_comments: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PostComment & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         post_likes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PostLike & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         comment_likes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CommentLike & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         integrations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Integration & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         organizations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Organization & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         calendar_event_RSVPs: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CalendarEventRSVP & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         databases: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Database & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         database_records: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").DatabaseRecord & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         portal_customizations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PortalCustomization & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_tasks: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserTask & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         care_plans: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CarePlan & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         role_based_access_permissions: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").RoleBasedAccessPermission & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         appointment_booking_pages: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AppointmentBookingPage & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         appointment_locations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AppointmentLocation & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         products: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Product & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         purchases: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Purchase & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         purchase_credits: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PurchaseCredit & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         phone_calls: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PhoneCall & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         phone_trees: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PhoneTree & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         analytics_frames: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AnalyticsFrame & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         superbills: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Superbill & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         superbill_providers: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").SuperbillProvider & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_profile_views: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserProfileView & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_medications: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserMedication & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_custom_types: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserCustomType & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         user_logs: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").UserLog & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         table_views: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TableView & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         email_sync_denials: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EmailSyncDenial & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         ticket_threads: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TicketThread & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         ticket_thread_comments: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TicketThreadComment & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         group_mms_conversations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").GroupMMSConversation & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_orders: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserOrder & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_encounters: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserEncounter & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         vital_configurations: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").VitalConfiguration & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         blocked_phones: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").BlockedPhone & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         prescription_routes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PrescriptionRoute & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         enduser_problems: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserProblem & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         flowchart_notes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").FlowchartNote & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         webhook_logs: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").WebhookLog & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         form_groups: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").FormGroup & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         portal_brandings: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").PortalBranding & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         message_template_snippets: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").MessageTemplateSnippet & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         fax_logs: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").FaxLog & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         call_hold_queues: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").TicketQueue & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         suggested_contacts: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").SuggestedContact & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         diagnosis_codes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").DiagnosisCode & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         allergy_codes: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").AllergyCode & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
         waitlists: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").Waitlist & {
             id: string;
             createdAt: Date;
-        })[]>, import("redux").AnyAction>;
+        })[]>>;
     };
 };
 export declare const useResetState: () => () => void;
@@ -1160,14 +1160,14 @@ export declare const UserProvider: (props: {
 }) => JSX.Element;
 export declare const ExtendedUserProvider: <A, B extends Action<any>>(props: {
     children: React.ReactNode;
-    store: import("@reduxjs/toolkit/dist/configureStore").ToolkitStore<A, B, readonly import("redux").Middleware<{}, A, import("redux").Dispatch<import("redux").AnyAction>>[]>;
+    store: EnhancedStore<A, B>;
 }) => JSX.Element;
 export declare const EnduserProvider: (props: {
     children: React.ReactNode;
 }) => JSX.Element;
 export declare const ExtendedEnduserProvider: <A, B extends Action<any>>(props: {
     children: React.ReactNode;
-    store: import("@reduxjs/toolkit/dist/configureStore").ToolkitStore<A, B, readonly import("redux").Middleware<{}, A, import("redux").Dispatch<import("redux").AnyAction>>[]>;
+    store: EnhancedStore<A, B>;
 }) => JSX.Element;
 export type AddOptions = {
     addTo?: 'start' | 'end';
@@ -1204,136 +1204,76 @@ export declare const useDataSync____internal: () => {
     setLoadTiming: (key: string, loadTimeInMS: number) => void;
     setHandler: (key: string, handler: undefined | (() => void)) => void;
     removeHandler: (key: string, handler: () => void) => void;
-    getLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").File & {
+    getLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").AIConversation & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Enduser & {
+    }) | (import("@tellescope/types-models").AIDocument & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").User & {
+    }) | (import("@tellescope/types-models").AIDocumentVersion & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AIConversation & {
+    }) | (import("@tellescope/types-models").APIKey & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+    }) | (import("@tellescope/types-models").AllergyCode & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").IntegrationLog & {
+    }) | (import("@tellescope/types-models").AnalyticsFrame & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").OrganizationPayment & {
+    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationTrigger & {
+    }) | (import("@tellescope/types-models").AppointmentLocation & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AutomatedAction & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserView & {
+    }) | (import("@tellescope/types-models").AutomationStep & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").BackgroundError & {
+    }) | (import("@tellescope/types-models").AutomationTrigger & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AvailabilityBlock & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatRoom & {
+    }) | (import("@tellescope/types-models").BackgroundError & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatMessage & {
+    }) | (import("@tellescope/types-models").BlockedPhone & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CalendarEvent & {
         id: string;
         createdAt: Date;
+    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+        id: string;
+        createdAt: Date;
     }) | (import("@tellescope/types-models").CalendarEventTemplate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Configuration & {
+    }) | (import("@tellescope/types-models").CallHoldQueue & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EngagementEvent & {
+    }) | (import("@tellescope/types-models").CarePlan & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Email & {
+    }) | (import("@tellescope/types-models").ChatMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").SMSMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserNotification & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TimeTrack & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Ticket & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Meeting & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Note & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Form & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormField & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormResponse & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Journey & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationStep & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserObservation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ForumPost & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Forum & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecord & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PostComment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PostLike & {
+    }) | (import("@tellescope/types-models").ChatRoom & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CommentLike & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Integration & {
+    }) | (import("@tellescope/types-models").Configuration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Organization & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+    }) | (import("@tellescope/types-models").CustomDashboard & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Database & {
@@ -1342,22 +1282,139 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").DatabaseRecord & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalCustomization & {
+    }) | (import("@tellescope/types-models").DiagnosisCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Email & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Enduser & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserCustomType & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEncounter & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserMedication & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserObservation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserOrder & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProblem & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProfileView & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").CarePlan & {
+    }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
+    }) | (import("@tellescope/types-models").EngagementEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+    }) | (import("@tellescope/types-models").FaxLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentLocation & {
+    }) | (import("@tellescope/types-models").File & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FlowchartNote & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Form & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormField & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormGroup & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormResponse & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Forum & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ForumPost & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").InboxThread & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Integration & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").IntegrationLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Journey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Meeting & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Note & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Organization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").OrganizationPayment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneCall & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneTree & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalBranding & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalCustomization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostComment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostLike & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PrescriptionRoute & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Product & {
@@ -1369,13 +1426,13 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").PurchaseCredit & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneCall & {
+    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneTree & {
+    }) | (import("@tellescope/types-models").SMSMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+    }) | (import("@tellescope/types-models").SuggestedContact & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Superbill & {
@@ -1384,126 +1441,10 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").SuperbillProvider & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProfileView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserMedication & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserCustomType & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserLog & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").TableView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EmailSyncDenial & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketThreadComment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").GroupMMSConversation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserOrder & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEncounter & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").VitalConfiguration & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").BlockedPhone & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PrescriptionRoute & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProblem & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FlowchartNote & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebhookLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormGroup & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalBranding & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FaxLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SuggestedContact & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").DiagnosisCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AllergyCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").InboxThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocument & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CallHoldQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").APIKey & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebHook & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocumentVersion & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CustomDashboard & {
-        id: string;
-        createdAt: Date;
-    }))[];
-    getDeleted: <T_1 extends string>(modelName: T_1) => string[];
-    popLoaded: <T_2 extends string>(modelName: T_2) => ((import("@tellescope/types-models").File & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Enduser & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").User & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIConversation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").IntegrationLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").OrganizationPayment & {
+    }) | (import("@tellescope/types-models").Ticket & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TicketQueue & {
@@ -1512,109 +1453,108 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").TicketTemplate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationTrigger & {
+    }) | (import("@tellescope/types-models").TicketThread & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomatedAction & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").BackgroundError & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AvailabilityBlock & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatRoom & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEvent & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Configuration & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EngagementEvent & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Email & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SMSMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserNotification & {
+    }) | (import("@tellescope/types-models").TicketThreadComment & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TimeTrack & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Ticket & {
+    }) | (import("@tellescope/types-models").User & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Meeting & {
+    }) | (import("@tellescope/types-models").UserLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Note & {
+    }) | (import("@tellescope/types-models").UserNotification & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplate & {
+    }) | (import("@tellescope/types-models").VitalConfiguration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Form & {
+    }) | (import("@tellescope/types-models").Waitlist & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").FormField & {
+    }) | (import("@tellescope/types-models").WebHook & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").FormResponse & {
+    }) | (import("@tellescope/types-models").WebhookLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Journey & {
+    }))[];
+    getDeleted: <T extends string>(modelName: T) => string[];
+    popLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").AIConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AIDocument & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AIDocumentVersion & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").APIKey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AllergyCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AppointmentLocation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AutomatedAction & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AutomationStep & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserObservation & {
+    }) | (import("@tellescope/types-models").AutomationTrigger & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ForumPost & {
+    }) | (import("@tellescope/types-models").AvailabilityBlock & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Forum & {
+    }) | (import("@tellescope/types-models").BackgroundError & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+    }) | (import("@tellescope/types-models").BlockedPhone & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+    }) | (import("@tellescope/types-models").CalendarEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PostComment & {
+    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PostLike & {
+    }) | (import("@tellescope/types-models").CalendarEventTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").CallHoldQueue & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").CarePlan & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ChatMessage & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ChatRoom & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CommentLike & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Integration & {
+    }) | (import("@tellescope/types-models").Configuration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Organization & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+    }) | (import("@tellescope/types-models").CustomDashboard & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Database & {
@@ -1623,22 +1563,139 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").DatabaseRecord & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalCustomization & {
+    }) | (import("@tellescope/types-models").DiagnosisCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Email & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Enduser & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserCustomType & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEncounter & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserMedication & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserObservation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserOrder & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProblem & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProfileView & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").CarePlan & {
+    }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
+    }) | (import("@tellescope/types-models").EngagementEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+    }) | (import("@tellescope/types-models").FaxLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentLocation & {
+    }) | (import("@tellescope/types-models").File & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FlowchartNote & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Form & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormField & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormGroup & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormResponse & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Forum & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ForumPost & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").InboxThread & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Integration & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").IntegrationLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Journey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Meeting & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Note & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Organization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").OrganizationPayment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneCall & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneTree & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalBranding & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalCustomization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostComment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostLike & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PrescriptionRoute & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Product & {
@@ -1650,13 +1707,13 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").PurchaseCredit & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneCall & {
+    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneTree & {
+    }) | (import("@tellescope/types-models").SMSMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+    }) | (import("@tellescope/types-models").SuggestedContact & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Superbill & {
@@ -1665,22 +1722,16 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").SuperbillProvider & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProfileView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserMedication & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserCustomType & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserLog & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").TableView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+    }) | (import("@tellescope/types-models").Ticket & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").TicketQueue & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").TicketTemplate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TicketThread & {
@@ -1689,83 +1740,32 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").TicketThreadComment & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+    }) | (import("@tellescope/types-models").TimeTrack & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserOrder & {
+    }) | (import("@tellescope/types-models").User & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEncounter & {
+    }) | (import("@tellescope/types-models").UserLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").UserNotification & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").VitalConfiguration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").BlockedPhone & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PrescriptionRoute & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProblem & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FlowchartNote & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebhookLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormGroup & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalBranding & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FaxLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SuggestedContact & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").DiagnosisCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AllergyCode & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").InboxThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocument & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CallHoldQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").APIKey & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").WebHook & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocumentVersion & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CustomDashboard & {
+    }) | (import("@tellescope/types-models").WebhookLog & {
         id: string;
         createdAt: Date;
     }))[];
-    popDeleted: <T_3 extends string>(modelName: T_3) => string[];
+    popDeleted: <T extends string>(modelName: T) => string[];
 };
 export declare const WithDataSync: ({ children }: {
     children: React.ReactNode;
@@ -1774,136 +1774,76 @@ export declare const useSyncContext: () => {
     setLoadTiming: (key: string, loadTimeInMS: number) => void;
     setHandler: (key: string, handler: undefined | (() => void)) => void;
     removeHandler: (key: string, handler: () => void) => void;
-    getLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").File & {
+    getLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").AIConversation & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Enduser & {
+    }) | (import("@tellescope/types-models").AIDocument & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").User & {
+    }) | (import("@tellescope/types-models").AIDocumentVersion & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AIConversation & {
+    }) | (import("@tellescope/types-models").APIKey & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+    }) | (import("@tellescope/types-models").AllergyCode & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").IntegrationLog & {
+    }) | (import("@tellescope/types-models").AnalyticsFrame & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").OrganizationPayment & {
+    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationTrigger & {
+    }) | (import("@tellescope/types-models").AppointmentLocation & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AutomatedAction & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserView & {
+    }) | (import("@tellescope/types-models").AutomationStep & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").BackgroundError & {
+    }) | (import("@tellescope/types-models").AutomationTrigger & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AvailabilityBlock & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatRoom & {
+    }) | (import("@tellescope/types-models").BackgroundError & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatMessage & {
+    }) | (import("@tellescope/types-models").BlockedPhone & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CalendarEvent & {
         id: string;
         createdAt: Date;
+    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+        id: string;
+        createdAt: Date;
     }) | (import("@tellescope/types-models").CalendarEventTemplate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Configuration & {
+    }) | (import("@tellescope/types-models").CallHoldQueue & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EngagementEvent & {
+    }) | (import("@tellescope/types-models").CarePlan & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Email & {
+    }) | (import("@tellescope/types-models").ChatMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").SMSMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserNotification & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TimeTrack & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Ticket & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Meeting & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Note & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Form & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormField & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormResponse & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Journey & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationStep & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserObservation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ForumPost & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Forum & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecord & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PostComment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PostLike & {
+    }) | (import("@tellescope/types-models").ChatRoom & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CommentLike & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Integration & {
+    }) | (import("@tellescope/types-models").Configuration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Organization & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+    }) | (import("@tellescope/types-models").CustomDashboard & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Database & {
@@ -1912,22 +1852,139 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").DatabaseRecord & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalCustomization & {
+    }) | (import("@tellescope/types-models").DiagnosisCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Email & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Enduser & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserCustomType & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEncounter & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserMedication & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserObservation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserOrder & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProblem & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProfileView & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").CarePlan & {
+    }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
+    }) | (import("@tellescope/types-models").EngagementEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+    }) | (import("@tellescope/types-models").FaxLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentLocation & {
+    }) | (import("@tellescope/types-models").File & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FlowchartNote & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Form & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormField & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormGroup & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormResponse & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Forum & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ForumPost & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").InboxThread & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Integration & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").IntegrationLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Journey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Meeting & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Note & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Organization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").OrganizationPayment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneCall & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneTree & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalBranding & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalCustomization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostComment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostLike & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PrescriptionRoute & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Product & {
@@ -1939,13 +1996,13 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").PurchaseCredit & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneCall & {
+    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneTree & {
+    }) | (import("@tellescope/types-models").SMSMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+    }) | (import("@tellescope/types-models").SuggestedContact & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Superbill & {
@@ -1954,126 +2011,10 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").SuperbillProvider & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProfileView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserMedication & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserCustomType & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserLog & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").TableView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EmailSyncDenial & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").TicketThreadComment & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").GroupMMSConversation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserOrder & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEncounter & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").VitalConfiguration & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").BlockedPhone & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PrescriptionRoute & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProblem & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FlowchartNote & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebhookLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormGroup & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalBranding & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FaxLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SuggestedContact & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").DiagnosisCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AllergyCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").InboxThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocument & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CallHoldQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").APIKey & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebHook & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocumentVersion & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CustomDashboard & {
-        id: string;
-        createdAt: Date;
-    }))[];
-    getDeleted: <T_1 extends string>(modelName: T_1) => string[];
-    popLoaded: <T_2 extends string>(modelName: T_2) => ((import("@tellescope/types-models").File & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Enduser & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").User & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIConversation & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").IntegrationLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").OrganizationPayment & {
+    }) | (import("@tellescope/types-models").Ticket & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TicketQueue & {
@@ -2082,109 +2023,108 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").TicketTemplate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomationTrigger & {
+    }) | (import("@tellescope/types-models").TicketThread & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AutomatedAction & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").BackgroundError & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AvailabilityBlock & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatRoom & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").ChatMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEvent & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventTemplate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Configuration & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EngagementEvent & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").Email & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SMSMessage & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserNotification & {
+    }) | (import("@tellescope/types-models").TicketThreadComment & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TimeTrack & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Ticket & {
+    }) | (import("@tellescope/types-models").User & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Meeting & {
+    }) | (import("@tellescope/types-models").UserLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Note & {
+    }) | (import("@tellescope/types-models").UserNotification & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplate & {
+    }) | (import("@tellescope/types-models").VitalConfiguration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Form & {
+    }) | (import("@tellescope/types-models").Waitlist & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").FormField & {
+    }) | (import("@tellescope/types-models").WebHook & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").FormResponse & {
+    }) | (import("@tellescope/types-models").WebhookLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Journey & {
+    }))[];
+    getDeleted: <T extends string>(modelName: T) => string[];
+    popLoaded: <T extends string>(modelName: T) => ((import("@tellescope/types-models").AIConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AIDocument & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AIDocumentVersion & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").APIKey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AllergyCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AppointmentLocation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").AutomatedAction & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").AutomationStep & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserObservation & {
+    }) | (import("@tellescope/types-models").AutomationTrigger & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ForumPost & {
+    }) | (import("@tellescope/types-models").AvailabilityBlock & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Forum & {
+    }) | (import("@tellescope/types-models").BackgroundError & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+    }) | (import("@tellescope/types-models").BlockedPhone & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+    }) | (import("@tellescope/types-models").CalendarEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PostComment & {
+    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PostLike & {
+    }) | (import("@tellescope/types-models").CalendarEventTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").CallHoldQueue & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").CarePlan & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ChatMessage & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ChatRoom & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").CommentLike & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Integration & {
+    }) | (import("@tellescope/types-models").Configuration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").Organization & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CalendarEventRSVP & {
+    }) | (import("@tellescope/types-models").CustomDashboard & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Database & {
@@ -2193,22 +2133,139 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").DatabaseRecord & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalCustomization & {
+    }) | (import("@tellescope/types-models").DiagnosisCode & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Email & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Enduser & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserCustomType & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEligibilityResult & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserEncounter & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserMedication & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserObservation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserOrder & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProblem & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserProfileView & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").CarePlan & {
+    }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
+    }) | (import("@tellescope/types-models").EngagementEvent & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentBookingPage & {
+    }) | (import("@tellescope/types-models").FaxLog & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AppointmentLocation & {
+    }) | (import("@tellescope/types-models").File & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FlowchartNote & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Form & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormField & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormGroup & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").FormResponse & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Forum & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ForumPost & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").InboxThread & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Integration & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").IntegrationLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Journey & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecord & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").ManagedContentRecordAssignment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Meeting & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplate & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Note & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").Organization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").OrganizationPayment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneCall & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PhoneTree & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalBranding & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PortalCustomization & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostComment & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PostLike & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").PrescriptionRoute & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Product & {
@@ -2220,13 +2277,13 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").PurchaseCredit & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneCall & {
+    }) | (import("@tellescope/types-models").RoleBasedAccessPermission & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").PhoneTree & {
+    }) | (import("@tellescope/types-models").SMSMessage & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AnalyticsFrame & {
+    }) | (import("@tellescope/types-models").SuggestedContact & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").Superbill & {
@@ -2235,22 +2292,16 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").SuperbillProvider & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProfileView & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserMedication & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserCustomType & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").UserLog & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").TableView & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EmailSyncDenial & {
+    }) | (import("@tellescope/types-models").Ticket & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").TicketQueue & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").TicketTemplate & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").TicketThread & {
@@ -2259,83 +2310,32 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").TicketThreadComment & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").GroupMMSConversation & {
+    }) | (import("@tellescope/types-models").TimeTrack & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserOrder & {
+    }) | (import("@tellescope/types-models").User & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserEncounter & {
+    }) | (import("@tellescope/types-models").UserLog & {
+        id: string;
+        createdAt: Date;
+    }) | (import("@tellescope/types-models").UserNotification & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").VitalConfiguration & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").BlockedPhone & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PrescriptionRoute & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserProblem & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FlowchartNote & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").WebhookLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FormGroup & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").PortalBranding & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").MessageTemplateSnippet & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").FaxLog & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").SuggestedContact & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").DiagnosisCode & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AllergyCode & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").Waitlist & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").InboxThread & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocument & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CallHoldQueue & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").APIKey & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").WebHook & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").AIDocumentVersion & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").CustomDashboard & {
+    }) | (import("@tellescope/types-models").WebhookLog & {
         id: string;
         createdAt: Date;
     }))[];
-    popDeleted: <T_3 extends string>(modelName: T_3) => string[];
+    popDeleted: <T extends string>(modelName: T) => string[];
 };
 export type UpdateElement<T> = (id: string, e: Partial<T>, o?: CustomUpdateOptions, _overrideUnique?: boolean) => Promise<T>;
 export interface ListUpdateMethods<T, ADD> extends LoadMoreFunctions<T> {
@@ -2376,28 +2376,28 @@ export type ListStateReturnType<T extends {
 }, ADD = Partial<T>> = [LoadedData<T[]>, ListUpdateMethods<T, ADD>];
 export declare const useListStateHook: <T extends {
     id: string | number;
-}, ADD extends Partial<T>>(modelName: string, state: LoadedData<T[]>, session: Session | EnduserSession, slice: Slice<any, ListReducers<T>, string>, apiCalls: {
-    loadQuery?: LoadFunction<T> | undefined;
-    findOne?: ((idOrFilter: string | ReadFilter<T>) => Promise<T>) | undefined;
-    findByIds?: (({ ids }: {
+}, ADD extends Partial<T>>(modelName: string, state: LoadedData<T[]>, session: Session | EnduserSession, slice: Slice<any, ListReducers<T>>, apiCalls: {
+    loadQuery?: LoadFunction<T>;
+    findOne?: (idOrFilter: string | ReadFilter<T>) => Promise<T>;
+    findByIds?: ({ ids }: {
         ids: string[];
     }) => Promise<{
         matches: T[];
-    }>) | undefined;
-    addOne?: ((value: ADD) => Promise<T>) | undefined;
-    addSome?: ((values: ADD[]) => Promise<{
+    }>;
+    addOne?: (value: ADD) => Promise<T>;
+    addSome?: (values: ADD[]) => Promise<{
         created: T[];
         errors: any[];
-    }>) | undefined;
-    updateOne?: ((id: string, updates: Partial<T>, o?: CustomUpdateOptions, _overrideUnique?: boolean) => Promise<T>) | undefined;
-    deleteOne?: ((id: string) => Promise<void>) | undefined;
-}, options?: ({
-    onAdd?: ((n: T[]) => void) | undefined;
-    onUpdate?: ((n: ({
+    }>;
+    updateOne?: (id: string, updates: Partial<T>, o?: CustomUpdateOptions, _overrideUnique?: boolean) => Promise<T>;
+    deleteOne?: (id: string) => Promise<void>;
+}, options?: {
+    onAdd?: (n: T[]) => void;
+    onUpdate?: (n: ({
         id: string;
-    } & Partial<T>)[]) => void) | undefined;
-    onDelete?: ((id: string[]) => void) | undefined;
-} & HookOptions<T>) | undefined) => ListStateReturnType<T, ADD>;
+    } & Partial<T>)[]) => void;
+    onDelete?: (id: string[]) => void;
+} & HookOptions<T>) => ListStateReturnType<T, ADD>;
 export type HookOptions<T> = {
     sort?: SortOption;
     sortBy?: SortBy;
@@ -2414,918 +2414,564 @@ export declare const useChatRoomDisplayInfo: (roomId: string, options?: HookOpti
     [index: string]: UserDisplayInfo;
 }>];
 export declare const useUserAndEnduserDisplayInfo: () => Indexable<UserDisplayInfo>;
-export declare const useEnduserEligibilityResults: (options?: HookOptions<import("@tellescope/types-models").EnduserEligibilityResult & {
+export declare const useEnduserEligibilityResults: (options?: HookOptions<EnduserEligibilityResult>) => ListStateReturnType<import("@tellescope/types-models").EnduserEligibilityResult & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserEligibilityResult & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_eligibility_results", import("@tellescope/types-models").EnduserEligibilityResult & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_eligibility_results"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAIConversations: (options?: HookOptions<import("@tellescope/types-models").AIConversation & {
+export declare const useAIConversations: (options?: HookOptions<AIConversation>) => ListStateReturnType<import("@tellescope/types-models").AIConversation & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AIConversation & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"ai_conversations", import("@tellescope/types-models").AIConversation & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"ai_conversations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useSuggestedContacts: (options?: HookOptions<import("@tellescope/types-models").SuggestedContact & {
+export declare const useSuggestedContacts: (options?: HookOptions<SuggestedContact>) => ListStateReturnType<import("@tellescope/types-models").SuggestedContact & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").SuggestedContact & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"suggested_contacts", import("@tellescope/types-models").SuggestedContact & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"suggested_contacts"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFaxLogs: (options?: HookOptions<import("@tellescope/types-models").FaxLog & {
+export declare const useFaxLogs: (options?: HookOptions<FaxLog>) => ListStateReturnType<import("@tellescope/types-models").FaxLog & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").FaxLog & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"fax_logs", import("@tellescope/types-models").FaxLog & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"fax_logs"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useMessageTemplateSnippets: (options?: HookOptions<import("@tellescope/types-models").MessageTemplateSnippet & {
+export declare const useMessageTemplateSnippets: (options?: HookOptions<MessageTemplateSnippet>) => ListStateReturnType<import("@tellescope/types-models").MessageTemplateSnippet & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").MessageTemplateSnippet & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"message_template_snippets", import("@tellescope/types-models").MessageTemplateSnippet & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"message_template_snippets"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePortalBrandings: (options?: HookOptions<import("@tellescope/types-models").PortalBranding & {
+export declare const usePortalBrandings: (options?: HookOptions<PortalBranding>) => ListStateReturnType<import("@tellescope/types-models").PortalBranding & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PortalBranding & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"portal_brandings", import("@tellescope/types-models").PortalBranding & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"portal_brandings"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAllergyCodes: (options?: HookOptions<import("@tellescope/types-models").AllergyCode & {
+export declare const useAllergyCodes: (options?: HookOptions<AllergyCode>) => ListStateReturnType<import("@tellescope/types-models").AllergyCode & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AllergyCode & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"allergy_codes", import("@tellescope/types-models").AllergyCode & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"allergy_codes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useDiagnosisCodes: (options?: HookOptions<import("@tellescope/types-models").DiagnosisCode & {
+export declare const useDiagnosisCodes: (options?: HookOptions<DiagnosisCode>) => ListStateReturnType<import("@tellescope/types-models").DiagnosisCode & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").DiagnosisCode & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"diagnosis_codes", import("@tellescope/types-models").DiagnosisCode & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"diagnosis_codes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserProblems: (options?: HookOptions<import("@tellescope/types-models").EnduserProblem & {
+export declare const useEnduserProblems: (options?: HookOptions<EnduserProblem>) => ListStateReturnType<import("@tellescope/types-models").EnduserProblem & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserProblem & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_problems", import("@tellescope/types-models").EnduserProblem & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_problems"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserMedications: (options?: HookOptions<import("@tellescope/types-models").EnduserMedication & {
+export declare const useEnduserMedications: (options?: HookOptions<EnduserMedication>) => ListStateReturnType<import("@tellescope/types-models").EnduserMedication & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserMedication & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_medications", import("@tellescope/types-models").EnduserMedication & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_medications"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserOrders: (options?: HookOptions<import("@tellescope/types-models").EnduserOrder & {
+export declare const useEnduserOrders: (options?: HookOptions<EnduserOrder>) => ListStateReturnType<import("@tellescope/types-models").EnduserOrder & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserOrder & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_orders", import("@tellescope/types-models").EnduserOrder & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_orders"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useIntegrationLogs: (options?: HookOptions<import("@tellescope/types-models").IntegrationLog & {
+export declare const useIntegrationLogs: (options?: HookOptions<IntegrationLog>) => ListStateReturnType<import("@tellescope/types-models").IntegrationLog & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").IntegrationLog & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"integration_logs", import("@tellescope/types-models").IntegrationLog & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"integration_logs"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useOrganizationPayments: (options?: HookOptions<import("@tellescope/types-models").OrganizationPayment & {
-    id: string;
-    createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").OrganizationPayment & {
+export declare const useOrganizationPayments: (options?: HookOptions<OrganizationPayment>) => ListStateReturnType<import("@tellescope/types-models").OrganizationPayment & {
     id: string;
     createdAt: Date;
 }, Partial<import("@tellescope/types-models").OrganizationPayment & {
     id: string;
     createdAt: Date;
 }>>;
-export declare const useWebhookLogs: (options?: HookOptions<import("@tellescope/types-models").WebhookLog & {
+export declare const useWebhookLogs: (options?: HookOptions<WebhookLog>) => ListStateReturnType<import("@tellescope/types-models").WebhookLog & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").WebhookLog & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"webhook_logs", import("@tellescope/types-models").WebhookLog & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"webhook_logs"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFormGroups: (options?: HookOptions<import("@tellescope/types-models").FormGroup & {
+export declare const useFormGroups: (options?: HookOptions<FormGroup>) => ListStateReturnType<import("@tellescope/types-models").FormGroup & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").FormGroup & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"form_groups", import("@tellescope/types-models").FormGroup & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"form_groups"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFlowchartNotes: (options?: HookOptions<import("@tellescope/types-models").FlowchartNote & {
+export declare const useFlowchartNotes: (options?: HookOptions<FlowchartNote>) => ListStateReturnType<import("@tellescope/types-models").FlowchartNote & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").FlowchartNote & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"flowchart_notes", import("@tellescope/types-models").FlowchartNote & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"flowchart_notes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserEncounters: (options?: HookOptions<import("@tellescope/types-models").EnduserEncounter & {
+export declare const useEnduserEncounters: (options?: HookOptions<EnduserEncounter>) => ListStateReturnType<import("@tellescope/types-models").EnduserEncounter & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserEncounter & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_encounters", import("@tellescope/types-models").EnduserEncounter & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_encounters"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useVitalConfigurations: (options?: HookOptions<import("@tellescope/types-models").VitalConfiguration & {
+export declare const useVitalConfigurations: (options?: HookOptions<VitalConfiguration>) => ListStateReturnType<import("@tellescope/types-models").VitalConfiguration & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").VitalConfiguration & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"vital_configurations", import("@tellescope/types-models").VitalConfiguration & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"vital_configurations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCalendarEvents: (options?: HookOptions<import("@tellescope/types-models").CalendarEvent & {
+export declare const useCalendarEvents: (options?: HookOptions<CalendarEvent>) => ListStateReturnType<import("@tellescope/types-models").CalendarEvent & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CalendarEvent & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"calendar_events", import("@tellescope/types-models").CalendarEvent & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"calendar_events"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEngagementEvents: (options?: HookOptions<import("@tellescope/types-models").EngagementEvent & {
+export declare const useEngagementEvents: (options?: HookOptions<EngagementEvent>) => ListStateReturnType<import("@tellescope/types-models").EngagementEvent & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EngagementEvent & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"engagement_events", import("@tellescope/types-models").EngagementEvent & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"engagement_events"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useGroupMMSConversations: (options?: HookOptions<import("@tellescope/types-models").GroupMMSConversation & {
+export declare const useGroupMMSConversations: (options?: HookOptions<GroupMMSConversation>) => ListStateReturnType<import("@tellescope/types-models").GroupMMSConversation & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").GroupMMSConversation & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"group_mms_conversations", import("@tellescope/types-models").GroupMMSConversation & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"group_mms_conversations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserProfileViews: (options?: HookOptions<import("@tellescope/types-models").EnduserProfileView & {
+export declare const useEnduserProfileViews: (options?: HookOptions<EnduserProfileView>) => ListStateReturnType<import("@tellescope/types-models").EnduserProfileView & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserProfileView & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_profile_views", import("@tellescope/types-models").EnduserProfileView & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_profile_views"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCallHoldQueues: (options?: HookOptions<import("@tellescope/types-models").CallHoldQueue & {
+export declare const useCallHoldQueues: (options?: HookOptions<CallHoldQueue>) => ListStateReturnType<import("@tellescope/types-models").TicketQueue & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CallHoldQueue & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"call_hold_queues", import("@tellescope/types-models").CallHoldQueue & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"call_hold_queues"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTicketQueues: (options?: HookOptions<import("@tellescope/types-models").TicketQueue & {
+export declare const useTicketQueues: (options?: HookOptions<TicketQueue>) => ListStateReturnType<import("@tellescope/types-models").TicketQueue & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TicketQueue & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"ticket_queues", import("@tellescope/types-models").TicketQueue & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"ticket_queues"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTicketTemplates: (options?: HookOptions<import("@tellescope/types-models").TicketTemplate & {
+export declare const useTicketTemplates: (options?: HookOptions<TicketTemplate>) => ListStateReturnType<import("@tellescope/types-models").TicketTemplate & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TicketTemplate & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"ticket_templates", import("@tellescope/types-models").TicketTemplate & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"ticket_templates"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useConfigurations: (options?: HookOptions<import("@tellescope/types-models").Configuration & {
+export declare const useConfigurations: (options?: HookOptions<Configuration>) => ListStateReturnType<import("@tellescope/types-models").Configuration & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Configuration & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"configurations", import("@tellescope/types-models").Configuration & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"configurations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePhoneTrees: (options?: HookOptions<import("@tellescope/types-models").PhoneTree & {
+export declare const usePhoneTrees: (options?: HookOptions<PhoneTree>) => ListStateReturnType<import("@tellescope/types-models").PhoneTree & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PhoneTree & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"phone_trees", import("@tellescope/types-models").PhoneTree & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"phone_trees"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAutomationTriggers: (options?: HookOptions<import("@tellescope/types-models").AutomationTrigger & {
+export declare const useAutomationTriggers: (options?: HookOptions<AutomationTrigger>) => ListStateReturnType<import("@tellescope/types-models").AutomationTrigger & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AutomationTrigger & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"automation_triggers", import("@tellescope/types-models").AutomationTrigger & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"automation_triggers"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAutomatedActions: (options?: HookOptions<import("@tellescope/types-models").AutomatedAction & {
+export declare const useAutomatedActions: (options?: HookOptions<AutomatedAction>) => ListStateReturnType<import("@tellescope/types-models").AutomatedAction & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AutomatedAction & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"automated_actions", import("@tellescope/types-models").AutomatedAction & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"automated_actions"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEmails: (options?: HookOptions<import("@tellescope/types-models").Email & {
+export declare const useEmails: (options?: HookOptions<Email>) => ListStateReturnType<import("@tellescope/types-models").Email & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Email & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"emails", import("@tellescope/types-models").Email & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"emails"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useSmsMessages: (options?: HookOptions<import("@tellescope/types-models").SMSMessage & {
+export declare const useSmsMessages: (options?: HookOptions<SMSMessage>) => ListStateReturnType<import("@tellescope/types-models").SMSMessage & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").SMSMessage & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"sms_messages", import("@tellescope/types-models").SMSMessage & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"sms_messages"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useNotifications: (options?: HookOptions<import("@tellescope/types-models").UserNotification & {
+export declare const useNotifications: (options?: HookOptions<UserNotification>) => ListStateReturnType<import("@tellescope/types-models").UserNotification & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").UserNotification & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"user_notifications", import("@tellescope/types-models").UserNotification & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"user_notifications"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useUserLogs: (options?: HookOptions<import("@tellescope/types-models").UserLog & {
+export declare const useUserLogs: (options?: HookOptions<UserLog>) => ListStateReturnType<import("@tellescope/types-models").UserLog & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").UserLog & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"user_logs", import("@tellescope/types-models").UserLog & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"user_logs"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAnalyticsFrames: (options?: HookOptions<import("@tellescope/types-models").AnalyticsFrame & {
+export declare const useAnalyticsFrames: (options?: HookOptions<AnalyticsFrame>) => ListStateReturnType<import("@tellescope/types-models").AnalyticsFrame & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AnalyticsFrame & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"analytics_frames", import("@tellescope/types-models").AnalyticsFrame & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"analytics_frames"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserCustomTypes: (options?: HookOptions<import("@tellescope/types-models").EnduserCustomType & {
+export declare const useEnduserCustomTypes: (options?: HookOptions<EnduserCustomType>) => ListStateReturnType<import("@tellescope/types-models").EnduserCustomType & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserCustomType & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_custom_types", import("@tellescope/types-models").EnduserCustomType & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_custom_types"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useChatRooms: (options?: HookOptions<import("@tellescope/types-models").ChatRoom & {
+export declare const useChatRooms: (options?: HookOptions<ChatRoom>) => ListStateReturnType<import("@tellescope/types-models").ChatRoom & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").ChatRoom & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"chat_rooms", import("@tellescope/types-models").ChatRoom & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"chat_rooms"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useChats: (roomId?: string, options?: HookOptions<import("@tellescope/types-models").ChatMessage & {
+export declare const useChats: (roomId?: string, options?: HookOptions<ChatMessage>) => ListStateReturnType<import("@tellescope/types-models").ChatMessage & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").ChatMessage & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"chats", import("@tellescope/types-models").ChatMessage & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"chats"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEndusers: (options?: HookOptions<import("@tellescope/types-models").Enduser & {
+export declare const useEndusers: (options?: HookOptions<Enduser>) => ListStateReturnType<import("@tellescope/types-models").Enduser & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Enduser & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"endusers", import("@tellescope/types-models").Enduser & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"endusers"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTimeTracks: (options?: HookOptions<import("@tellescope/types-models").TimeTrack & {
-    id: string;
-    createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TimeTrack & {
+export declare const useTimeTracks: (options?: HookOptions<TimeTrack>) => ListStateReturnType<import("@tellescope/types-models").TimeTrack & {
     id: string;
     createdAt: Date;
 }, Partial<import("@tellescope/types-models").TimeTrack & {
     id: string;
     createdAt: Date;
 }>>;
-export declare const useTickets: (options?: HookOptions<import("@tellescope/types-models").Ticket & {
+export declare const useTickets: (options?: HookOptions<Ticket>) => ListStateReturnType<import("@tellescope/types-models").Ticket & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Ticket & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"tickets", import("@tellescope/types-models").Ticket & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"tickets"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useMeetings: (options?: HookOptions<import("@tellescope/types-models").Meeting & {
+export declare const useMeetings: (options?: HookOptions<Meeting>) => ListStateReturnType<import("@tellescope/types-models").Meeting & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Meeting & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"meetings", import("@tellescope/types-models").Meeting & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"meetings"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFiles: (options?: HookOptions<import("@tellescope/types-models").File & {
-    id: string;
-    createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").File & {
+export declare const useFiles: (options?: HookOptions<File>) => ListStateReturnType<import("@tellescope/types-models").File & {
     id: string;
     createdAt: Date;
 }, Partial<import("@tellescope/types-models").File & {
     id: string;
     createdAt: Date;
 }>>;
-export declare const useJourneys: (options?: HookOptions<import("@tellescope/types-models").Journey & {
+export declare const useJourneys: (options?: HookOptions<Journey>) => ListStateReturnType<import("@tellescope/types-models").Journey & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Journey & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"journeys", import("@tellescope/types-models").Journey & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"journeys"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useUsers: (options?: HookOptions<import("@tellescope/types-models").User & {
+export declare const useUsers: (options?: HookOptions<User>) => ListStateReturnType<import("@tellescope/types-models").User & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").User & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"users", import("@tellescope/types-models").User & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"users"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAutomationSteps: (options?: HookOptions<import("@tellescope/types-models").AutomationStep & {
+export declare const useAutomationSteps: (options?: HookOptions<AutomationStep>) => ListStateReturnType<import("@tellescope/types-models").AutomationStep & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AutomationStep & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"automation_steps", import("@tellescope/types-models").AutomationStep & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"automation_steps"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useNotes: (options?: HookOptions<import("@tellescope/types-models").Note & {
+export declare const useNotes: (options?: HookOptions<Note>) => ListStateReturnType<import("@tellescope/types-models").Note & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Note & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"notes", import("@tellescope/types-models").Note & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"notes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAvailabilityBlocks: (options?: HookOptions<import("@tellescope/types-models").AvailabilityBlock & {
+export declare const useAvailabilityBlocks: (options?: HookOptions<AvailabilityBlock>) => ListStateReturnType<import("@tellescope/types-models").AvailabilityBlock & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AvailabilityBlock & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"availability_blocks", import("@tellescope/types-models").AvailabilityBlock & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"availability_blocks"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTemplates: (options?: HookOptions<import("@tellescope/types-models").MessageTemplate & {
+export declare const useTemplates: (options?: HookOptions<Template>) => ListStateReturnType<import("@tellescope/types-models").MessageTemplate & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").MessageTemplate & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"templates", import("@tellescope/types-models").MessageTemplate & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"templates"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useForms: (options?: HookOptions<import("@tellescope/types-models").Form & {
+export declare const useForms: (options?: HookOptions<Form>) => ListStateReturnType<import("@tellescope/types-models").Form & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Form & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"forms", import("@tellescope/types-models").Form & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"forms"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFormFields: (options?: HookOptions<import("@tellescope/types-models").FormField & {
+export declare const useFormFields: (options?: HookOptions<FormField>) => ListStateReturnType<import("@tellescope/types-models").FormField & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").FormField & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"form_fields", import("@tellescope/types-models").FormField & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"form_fields"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useFormResponses: (options?: HookOptions<import("@tellescope/types-models").FormResponse & {
+export declare const useFormResponses: (options?: HookOptions<FormResponse>) => ListStateReturnType<import("@tellescope/types-models").FormResponse & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").FormResponse & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"form_responses", import("@tellescope/types-models").FormResponse & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"form_responses"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
 /** @deprecated */
 export declare const useUserDisplayInfo: (options?: HookOptions<UserDisplayInfo>) => ListStateReturnType<UserDisplayInfo, Partial<UserDisplayInfo>>;
-export declare const useEnduserObservations: (options?: HookOptions<import("@tellescope/types-models").EnduserObservation & {
+export declare const useEnduserObservations: (options?: HookOptions<EnduserObservation>) => ListStateReturnType<import("@tellescope/types-models").EnduserObservation & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserObservation & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_observations", import("@tellescope/types-models").EnduserObservation & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_observations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useManagedContentRecords: (options?: HookOptions<import("@tellescope/types-models").ManagedContentRecord & {
+export declare const useManagedContentRecords: (options?: HookOptions<ManagedContentRecord>) => ListStateReturnType<import("@tellescope/types-models").ManagedContentRecord & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").ManagedContentRecord & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"managed_content_records", import("@tellescope/types-models").ManagedContentRecord & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"managed_content_records"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useManagedContentRecordAssignments: (options?: HookOptions<import("@tellescope/types-models").ManagedContentRecordAssignment & {
+export declare const useManagedContentRecordAssignments: (options?: HookOptions<ManagedContentRecordAssignment>) => ListStateReturnType<import("@tellescope/types-models").ManagedContentRecordAssignment & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").ManagedContentRecordAssignment & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"managed_content_record_assignments", import("@tellescope/types-models").ManagedContentRecordAssignment & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"managed_content_record_assignments"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useForums: (options?: HookOptions<import("@tellescope/types-models").Forum & {
+export declare const useForums: (options?: HookOptions<Forum>) => ListStateReturnType<import("@tellescope/types-models").Forum & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Forum & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"forums", import("@tellescope/types-models").Forum & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"forums"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useForumPosts: (options?: HookOptions<import("@tellescope/types-models").ForumPost & {
+export declare const useForumPosts: (options?: HookOptions<ForumPost>) => ListStateReturnType<import("@tellescope/types-models").ForumPost & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").ForumPost & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"forum_posts", import("@tellescope/types-models").ForumPost & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"forum_posts"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePostComments: (options?: HookOptions<import("@tellescope/types-models").PostComment & {
+export declare const usePostComments: (options?: HookOptions<PostComment>) => ListStateReturnType<import("@tellescope/types-models").PostComment & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PostComment & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"post_comments", import("@tellescope/types-models").PostComment & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"post_comments"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePostLikes: (options?: HookOptions<import("@tellescope/types-models").PostLike & {
+export declare const usePostLikes: (options?: HookOptions<PostLike>) => ListStateReturnType<import("@tellescope/types-models").PostLike & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PostLike & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"post_likes", import("@tellescope/types-models").PostLike & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"post_likes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCommentLikes: (options?: HookOptions<import("@tellescope/types-models").CommentLike & {
+export declare const useCommentLikes: (options?: HookOptions<CommentLike>) => ListStateReturnType<import("@tellescope/types-models").CommentLike & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CommentLike & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"comment_likes", import("@tellescope/types-models").CommentLike & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"comment_likes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCalendarEventRSVPs: (options?: HookOptions<import("@tellescope/types-models").CalendarEventRSVP & {
+export declare const useCalendarEventRSVPs: (options?: HookOptions<CalendarEventRSVP>) => ListStateReturnType<import("@tellescope/types-models").CalendarEventRSVP & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CalendarEventRSVP & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"calendar_event_RSVPs", import("@tellescope/types-models").CalendarEventRSVP & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"calendar_event_RSVPs"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useRoleBasedAccessPermissions: (options?: HookOptions<import("@tellescope/types-models").Organization & {
+export declare const useRoleBasedAccessPermissions: (options?: HookOptions<Organization>) => ListStateReturnType<import("@tellescope/types-models").RoleBasedAccessPermission & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").RoleBasedAccessPermission & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"role_based_access_permissions", import("@tellescope/types-models").RoleBasedAccessPermission & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"role_based_access_permissions"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTicketThreads: (options?: HookOptions<import("@tellescope/types-models").TicketThread & {
+export declare const useTicketThreads: (options?: HookOptions<TicketThread>) => ListStateReturnType<import("@tellescope/types-models").TicketThread & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TicketThread & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"ticket_threads", import("@tellescope/types-models").TicketThread & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"ticket_threads"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTicketThreadComments: (options?: HookOptions<import("@tellescope/types-models").TicketThreadComment & {
+export declare const useTicketThreadComments: (options?: HookOptions<TicketThreadComment>) => ListStateReturnType<import("@tellescope/types-models").TicketThreadComment & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TicketThreadComment & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"ticket_thread_comments", import("@tellescope/types-models").TicketThreadComment & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"ticket_thread_comments"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useSuperbills: (options?: HookOptions<import("@tellescope/types-models").Superbill & {
+export declare const useSuperbills: (options?: HookOptions<Superbill>) => ListStateReturnType<import("@tellescope/types-models").Superbill & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Superbill & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"superbills", import("@tellescope/types-models").Superbill & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"superbills"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useSuperbillProviders: (options?: HookOptions<import("@tellescope/types-models").SuperbillProvider & {
+export declare const useSuperbillProviders: (options?: HookOptions<SuperbillProvider>) => ListStateReturnType<import("@tellescope/types-models").SuperbillProvider & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").SuperbillProvider & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"superbill_providers", import("@tellescope/types-models").SuperbillProvider & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"superbill_providers"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useTableViews: (options?: HookOptions<import("@tellescope/types-models").TableView & {
+export declare const useTableViews: (options?: HookOptions<TableView>) => ListStateReturnType<import("@tellescope/types-models").TableView & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").TableView & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"table_views", import("@tellescope/types-models").TableView & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"table_views"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEmailSyncDenials: (options?: HookOptions<import("@tellescope/types-models").EmailSyncDenial & {
+export declare const useEmailSyncDenials: (options?: HookOptions<EmailSyncDenial>) => ListStateReturnType<import("@tellescope/types-models").EmailSyncDenial & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EmailSyncDenial & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"email_sync_denials", import("@tellescope/types-models").EmailSyncDenial & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"email_sync_denials"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePhoneCalls: (options?: HookOptions<import("@tellescope/types-models").PhoneCall & {
+export declare const usePhoneCalls: (options?: HookOptions<PhoneCall>) => ListStateReturnType<import("@tellescope/types-models").PhoneCall & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PhoneCall & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"phone_calls", import("@tellescope/types-models").PhoneCall & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"phone_calls"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useOrganizations: (options?: HookOptions<import("@tellescope/types-models").Organization & {
-    id: string;
-    createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Organization & {
+export declare const useOrganizations: (options?: HookOptions<Organization>) => ListStateReturnType<import("@tellescope/types-models").Organization & {
     id: string;
     createdAt: Date;
 }, Partial<import("@tellescope/types-models").Organization & {
     id: string;
     createdAt: Date;
 }>>;
-export declare const useOrganization: (options?: HookOptions<import("@tellescope/types-models").Organization & {
+export declare const useOrganization: (options?: HookOptions<Organization>) => readonly [LoadedData<Organization>, ReturnType<typeof useOrganizations>[1]];
+export declare const useIntegrations: (options?: HookOptions<Integration>) => ListStateReturnType<import("@tellescope/types-models").Integration & {
     id: string;
     createdAt: Date;
-}>) => readonly [LoadedData<import("@tellescope/types-models").Organization & {
-    id: string;
-    createdAt: Date;
-}>, ListUpdateMethods<import("@tellescope/types-models").Organization & {
-    id: string;
-    createdAt: Date;
-}, Partial<import("@tellescope/types-models").Organization & {
-    id: string;
-    createdAt: Date;
-}>>];
-export declare const useIntegrations: (options?: HookOptions<import("@tellescope/types-models").Integration & {
-    id: string;
-    createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Integration & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"integrations", import("@tellescope/types-models").Integration & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"integrations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
 export declare const useRedactedIntegrations: () => readonly [LoadedData<(import("@tellescope/types-models").Integration & {
     id: string;
@@ -3333,200 +2979,125 @@ export declare const useRedactedIntegrations: () => readonly [LoadedData<(import
 })[]>, {
     readonly updateIntegration: (id: string, updates: Partial<Integration>) => Promise<void>;
 }];
-export declare const usePortalCustomizations: (options?: HookOptions<import("@tellescope/types-models").PortalCustomization & {
+export declare const usePortalCustomizations: (options?: HookOptions<PortalCustomization>) => ListStateReturnType<import("@tellescope/types-models").PortalCustomization & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PortalCustomization & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"portal_customizations", import("@tellescope/types-models").PortalCustomization & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"portal_customizations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCarePlans: (options?: HookOptions<import("@tellescope/types-models").CarePlan & {
+export declare const useCarePlans: (options?: HookOptions<CarePlan>) => ListStateReturnType<import("@tellescope/types-models").CarePlan & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CarePlan & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"care_plans", import("@tellescope/types-models").CarePlan & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"care_plans"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserTasks: (options?: HookOptions<import("@tellescope/types-models").EnduserTask & {
+export declare const useEnduserTasks: (options?: HookOptions<EnduserTask>) => ListStateReturnType<import("@tellescope/types-models").EnduserTask & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserTask & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_tasks", import("@tellescope/types-models").EnduserTask & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_tasks"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useCalendarEventTemplates: (options?: HookOptions<import("@tellescope/types-models").CalendarEventTemplate & {
+export declare const useCalendarEventTemplates: (options?: HookOptions<CalendarEventTemplate>) => ListStateReturnType<import("@tellescope/types-models").CalendarEventTemplate & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").CalendarEventTemplate & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"calendar_event_templates", import("@tellescope/types-models").CalendarEventTemplate & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"calendar_event_templates"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAppointmentBookingPages: (options?: HookOptions<import("@tellescope/types-models").AppointmentBookingPage & {
+export declare const useAppointmentBookingPages: (options?: HookOptions<AppointmentBookingPage>) => ListStateReturnType<import("@tellescope/types-models").AppointmentBookingPage & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AppointmentBookingPage & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"appointment_booking_pages", import("@tellescope/types-models").AppointmentBookingPage & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"appointment_booking_pages"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useEnduserViews: (options?: HookOptions<import("@tellescope/types-models").EnduserView & {
+export declare const useEnduserViews: (options?: HookOptions<EnduserView>) => ListStateReturnType<import("@tellescope/types-models").EnduserView & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").EnduserView & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_views", import("@tellescope/types-models").EnduserView & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"enduser_views"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useBackgroundErrors: (options?: HookOptions<import("@tellescope/types-models").BackgroundError & {
+export declare const useBackgroundErrors: (options?: HookOptions<BackgroundError>) => ListStateReturnType<import("@tellescope/types-models").BackgroundError & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").BackgroundError & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"background_errors", import("@tellescope/types-models").BackgroundError & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"background_errors"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useAppointmentLocations: (options?: HookOptions<import("@tellescope/types-models").AppointmentLocation & {
+export declare const useAppointmentLocations: (options?: HookOptions<AppointmentLocation>) => ListStateReturnType<import("@tellescope/types-models").AppointmentLocation & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").AppointmentLocation & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"appointment_locations", import("@tellescope/types-models").AppointmentLocation & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"appointment_locations"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useDatabases: (options?: HookOptions<import("@tellescope/types-models").Database & {
+export declare const useDatabases: (options?: HookOptions<Database>) => ListStateReturnType<import("@tellescope/types-models").Database & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Database & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"databases", import("@tellescope/types-models").Database & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"databases"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useDatabaseRecords: (options?: HookOptions<import("@tellescope/types-models").DatabaseRecord & {
+export declare const useDatabaseRecords: (options?: HookOptions<DatabaseRecord>) => ListStateReturnType<import("@tellescope/types-models").DatabaseRecord & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").DatabaseRecord & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"database_records", import("@tellescope/types-models").DatabaseRecord & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"database_records"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useProducts: (options?: HookOptions<import("@tellescope/types-models").Product & {
+export declare const useProducts: (options?: HookOptions<Product>) => ListStateReturnType<import("@tellescope/types-models").Product & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Product & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"products", import("@tellescope/types-models").Product & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"products"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePurchases: (options?: HookOptions<import("@tellescope/types-models").Purchase & {
+export declare const usePurchases: (options?: HookOptions<Purchase>) => ListStateReturnType<import("@tellescope/types-models").Purchase & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Purchase & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"purchases", import("@tellescope/types-models").Purchase & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"purchases"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePurchaseCredits: (options?: HookOptions<import("@tellescope/types-models").PurchaseCredit & {
+export declare const usePurchaseCredits: (options?: HookOptions<PurchaseCredit>) => ListStateReturnType<import("@tellescope/types-models").PurchaseCredit & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PurchaseCredit & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"purchase_credits", import("@tellescope/types-models").PurchaseCredit & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"purchase_credits"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const useBlockedPhones: (options?: HookOptions<import("@tellescope/types-models").BlockedPhone & {
+export declare const useBlockedPhones: (options?: HookOptions<BlockedPhone>) => ListStateReturnType<import("@tellescope/types-models").BlockedPhone & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").BlockedPhone & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"blocked_phones", import("@tellescope/types-models").BlockedPhone & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"blocked_phones"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
-export declare const usePrescriptionRoutes: (options?: HookOptions<import("@tellescope/types-models").PrescriptionRoute & {
+export declare const usePrescriptionRoutes: (options?: HookOptions<PrescriptionRoute>) => ListStateReturnType<import("@tellescope/types-models").PrescriptionRoute & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").PrescriptionRoute & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"prescription_routes", import("@tellescope/types-models").PrescriptionRoute & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"prescription_routes"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
 interface LoadEventOptions {
     userId?: string;
@@ -3534,10 +3105,7 @@ interface LoadEventOptions {
     from?: Date;
     limit?: number;
 }
-export declare const useCalendarEventsForUser: (options?: HookOptions<import("@tellescope/types-models").CalendarEvent & {
-    id: string;
-    createdAt: Date;
-}> & LoadEventOptions) => readonly [LoadedData<(import("@tellescope/types-models").CalendarEvent & {
+export declare const useCalendarEventsForUser: (options?: HookOptions<CalendarEvent> & LoadEventOptions) => readonly [LoadedData<(import("@tellescope/types-models").CalendarEvent & {
     id: string;
     createdAt: Date;
 })[]>, {
@@ -3552,18 +3120,13 @@ export declare const useCalendarEventsForUser: (options?: HookOptions<import("@t
         createdAt: Date;
     })[]>;
 }];
-export declare const useWaitlists: (options?: HookOptions<import("@tellescope/types-models").Waitlist & {
+export declare const useWaitlists: (options?: HookOptions<Waitlist>) => ListStateReturnType<import("@tellescope/types-models").Waitlist & {
     id: string;
     createdAt: Date;
-}>) => ListStateReturnType<import("@tellescope/types-models").Waitlist & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"waitlists", import("@tellescope/types-models").Waitlist & {
-    id: string;
-    createdAt: Date;
-}> & {
-    sharedWithOrganizations?: string[][] | undefined;
-    _overrideUnique?: boolean | undefined;
+}, import("@tellescope/types-client").CreateFields<"waitlists"> & {
+    sharedWithOrganizations?: string[][];
+    _overrideUnique?: boolean;
+    _copyCredentialsFrom?: string;
 }>;
 export {};
 //# sourceMappingURL=state.d.ts.map

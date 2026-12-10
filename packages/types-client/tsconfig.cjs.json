@@ -7,6 +7,7 @@
     "tsBuildInfoFile": "lib/cjs/tsconfig.cjs.tsbuildinfo"
   },
   "references": [
-    { "path": "../types-models/tsconfig.cjs.json" }
+    { "path": "../types-models/tsconfig.cjs.json" },
+    { "path": "../types-models" }
   ]
 }

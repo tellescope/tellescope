@@ -21,10 +21,10 @@ export type InputSchema<T extends HasValidators, V = any> = {
         required?: boolean;
     };
 };
-export declare const create_input_schema: <T extends InputSchema<any, any>>(o: T) => InputSchema<T, any>;
-export declare const validation_for_input_schema: <T extends InputSchema<any, any>>(schema: T) => import("yup/lib/object").OptionalObjectSchema<{ [K in keyof T]: T[K]["validator"]; }, import("yup/lib/object").AnyObject, import("yup/lib/object").TypeOfShape<{ [K in keyof T]: T[K]["validator"]; }>>;
-export declare const initial_values_for_input_schema: <T extends InputSchema<any, any>>(schema: T, dynamicallySet?: { [K in keyof T]?: Yup.Asserts<T[K]["validator"]> | undefined; }) => { [K_1 in keyof T]?: Yup.Asserts<T[K_1]["validator"]> | undefined; };
-export declare const initial_values_for_formik: <T extends InputSchema<any, any>>(schema: T, dynamicallySet?: { [K in keyof T]?: Yup.Asserts<T[K]["validator"]> | undefined; }) => { [K_1 in keyof T]: string; };
+export declare const create_input_schema: <T extends InputSchema<any>>(o: T) => InputSchema<T>;
+export declare const validation_for_input_schema: <T extends InputSchema<any>>(schema: T) => import("yup/lib/object").OptionalObjectSchema<{ [K in keyof T]: T[K]["validator"]; }, import("yup/lib/object").AnyObject, import("yup/lib/object").TypeOfShape<{ [K in keyof T]: T[K]["validator"]; }>>;
+export declare const initial_values_for_input_schema: <T extends InputSchema<any>>(schema: T, dynamicallySet?: { [K in keyof T]?: Yup.InferType<T[K]['validator']>; }) => { [K in keyof T]?: Yup.Asserts<T[K]["validator"]> | undefined; };
+export declare const initial_values_for_formik: <T extends InputSchema<any>>(schema: T, dynamicallySet?: { [K in keyof T]?: Yup.InferType<T[K]['validator']>; }) => { [K in keyof T]: string; };
 export type AutoComplete = "name" | "honorific-prefix" | "given-name" | "additional-name" | "family-name" | "honorific-suffix" | "nickname" | "username" | "new-password" | "current-password" | "one-time-code" | "organization-title" | "organization" | "street-address" | "address-line1" | "address-line2" | "address-line3" | "address-level4" | "address-level3" | "address-level2" | "address-level1" | "country" | "country-name" | "postal-code" | "cc-name" | "cc-given-name" | "cc-additional-name" | "cc-family-name" | "cc-number" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-csc" | "cc-type" | "transaction-currency" | "transaction-amount" | "language" | "bday" | "bday-day" | "bday-month" | "bday-year" | "sex" | "url" | "photo";
 export declare const validators: {
     firstName: Yup.StringSchema<string | undefined, import("yup/lib/types").AnyObject, string | undefined>;
@@ -59,8 +59,8 @@ interface FormField<T, ID extends keyof T, P = {}, V = T[ID], CMui = MuiComponen
     Component: (props: any) => React.ReactElement;
     componentProps?: Partial<CMui & P>;
 }
-export declare const emailInput: <T, ID extends keyof T>({ id, name, label, initialValue, required, autoComplete, ...props }: FormFieldInfo<T, ID, string> & Partial<MuiComponentProps<string>>) => FormField<T, ID, import("./mui").TextFieldProps, string, MuiComponentProps<string>, MuiFormikComponentProps<string>>;
-export declare const passwordInput: <T, ID extends keyof T>({ id, name, label, initialValue, required, autoComplete, ...props }: FormFieldInfo<T, ID, string> & Partial<MuiComponentProps<string>>) => FormField<T, ID, import("./mui").TextFieldProps, string, MuiComponentProps<string>, MuiFormikComponentProps<string>>;
+export declare const emailInput: <T, ID extends keyof T>({ id, name, label, initialValue, required, autoComplete, ...props }: FormFieldInfo<T, ID, string> & Partial<MuiComponentProps<string>>) => FormField<T, ID, Parameters<typeof TextField>[0], string>;
+export declare const passwordInput: <T, ID extends keyof T>({ id, name, label, initialValue, required, autoComplete, ...props }: FormFieldInfo<T, ID, string> & Partial<MuiComponentProps<string>>) => FormField<T, ID, Parameters<typeof TextField>[0], string>;
 export interface SubmitButtonOptions {
     submitText?: string;
     submittingText?: string;
@@ -89,7 +89,7 @@ interface LoadingButtonProps extends SubmitButtonOptions {
     muiColor?: string;
 }
 export declare const LoadingButton: ({ muiColor, disabled, uniquenessError, throwOnError, variant, onError, submitting, onClick, submitText, submittingText, type, style }: LoadingButtonProps & Styled & {
-    type?: "submit" | undefined;
+    type?: 'submit';
 }) => JSX.Element;
 export declare const SubmitButton: ({ onClick, ...props }: LoadingButtonProps & Styled) => JSX.Element;
 interface FormBuilder_T<T> extends SubmitButtonOptions, Styled {

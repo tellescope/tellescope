@@ -13,6 +13,13 @@
     { "path": "../../types-client/tsconfig.cjs.json" },
     { "path": "../../types-models/tsconfig.cjs.json" },
     { "path": "../../types-utilities/tsconfig.cjs.json" },
-    { "path": "../../constants/tsconfig.cjs.json" }
+    { "path": "../../constants/tsconfig.cjs.json" },
+    { "path": "../components" },
+    { "path": "../../sdk" },
+    { "path": "../../utilities" },
+    { "path": "../../types-client" },
+    { "path": "../../types-models" },
+    { "path": "../../types-utilities" },
+    { "path": "../../constants" }
   ]
 }

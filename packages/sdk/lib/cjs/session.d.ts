@@ -1,5 +1,3 @@
-/// <reference types="node" />
-/// <reference types="node" />
 import { ReactNativeFile, S3PresignedPost } from "@tellescope/types-utilities";
 import { ClientModelForName, User } from "@tellescope/types-client";
 import { Indexable } from "@tellescope/utilities";
@@ -89,20 +87,20 @@ export declare class Session {
     } | {
         servicesSecret: string;
         sessionInfo: {
+            id?: string | undefined;
             businessId: string | undefined;
             organization: string | undefined;
-            id?: string | undefined;
         };
     } | undefined;
     errorHandler: (_err: any) => Promise<any>;
-    POST: <A, R = void>(endpoint: string, args?: A | undefined, authenticated?: boolean, o?: {
+    POST: <A, R = void>(endpoint: string, args?: A, authenticated?: boolean, o?: {
         withCredentials?: boolean;
     }) => Promise<R>;
-    GET: <A, R = void>(endpoint: string, params?: A | undefined, authenticated?: boolean, options?: {
+    GET: <A, R = void>(endpoint: string, params?: A, authenticated?: boolean, options?: {
         responseType?: 'arraybuffer';
     }) => Promise<R>;
-    PATCH: <A, R = void>(endpoint: string, params?: A | undefined, authenticated?: boolean) => Promise<R>;
-    DELETE: <A, R = void>(endpoint: string, args?: A | undefined, authenticated?: boolean) => Promise<R>;
+    PATCH: <A, R = void>(endpoint: string, params?: A, authenticated?: boolean) => Promise<R>;
+    DELETE: <A, R = void>(endpoint: string, args?: A, authenticated?: boolean) => Promise<R>;
     UPLOAD: (presigned: S3PresignedPost, file: Blob | Buffer | ReactNativeFile) => Promise<void>;
     DOWNLOAD: (downloadURL: string) => Promise<any>;
     EMIT: (route: string, args: object, authenticated?: boolean, options?: RequestOptions) => Promise<void>;
@@ -111,10 +109,10 @@ export declare class Session {
     * @deprecated Use handle_events, subscription is no longer necessary
     */
     subscribe: (rooms: {
-        [index: string]: keyof import("@tellescope/types-models").ModelForName;
+        [index: string]: keyof ClientModelForName;
     }, handlers?: {
         [index: string]: (a: any) => void;
-    } | undefined) => void;
+    }) => void;
     handle_events: (handlers: {
         [index: string]: (a: any) => void;
     }) => void;

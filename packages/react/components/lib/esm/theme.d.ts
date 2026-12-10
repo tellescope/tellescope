@@ -1,5 +1,4 @@
 import React from "react";
-import { ThemeProvider } from "@mui/material/styles";
 export interface Theme {
     primary?: string;
     secondary?: string;

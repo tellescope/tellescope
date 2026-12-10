@@ -9,24 +9,24 @@ export type LoadedFile = {
 };
 export declare const useFileForSecureName: ({ secureName, onError, cacheKey, onLoad, preferInBrowser, }: {
     secureName: string;
-    onError?: APIErrorHandler | undefined;
-    cacheKey?: string | undefined;
-    onLoad?: ((f: LoadedFile) => void) | undefined;
-    preferInBrowser?: boolean | undefined;
+    onError?: APIErrorHandler;
+    cacheKey?: string;
+    onLoad?: (f: LoadedFile) => void;
+    preferInBrowser?: boolean;
 }) => string;
 export declare const SecureImage: ({ secureName, placeholder, onImageClick, ...props }: {
-    placeholder?: React.ReactElement<any, string | React.JSXElementConstructor<any>> | undefined;
+    placeholder?: React.ReactElement;
     secureName: string;
-    alt?: string | undefined;
-    onImageClick?: ((args: {
+    alt?: string;
+    onImageClick?: (args: {
         src: string;
-    }) => void) | undefined;
+    }) => void;
     crossOrigin?: ImageProps['crossOrigin'];
 } & ImageDimensions & Styled) => JSX.Element | null;
 export declare const SecureVideo: ({ secureName, placeholder, ...props }: {
-    placeholder?: React.ReactElement<any, string | React.JSXElementConstructor<any>> | undefined;
+    placeholder?: React.ReactElement;
     secureName: string;
-    alt?: string | undefined;
+    alt?: string;
 } & ImageDimensions) => JSX.Element | null;
 export interface DisplayPictureProps extends AvatarProps {
     user?: {
@@ -50,13 +50,13 @@ export declare const useUserForId: (userId: string) => (import("@tellescope/type
     createdAt: Date;
 }) | undefined;
 export declare const DisplayPictureForSelf: (props: Styled) => JSX.Element;
-export declare const DisplayPictureForEnduser: ({ id, ...props }: Omit<DisplayPictureProps, "user"> & {
+export declare const DisplayPictureForEnduser: ({ id, ...props }: Omit<DisplayPictureProps, 'user'> & {
     id: string;
 }) => JSX.Element;
-export declare const DisplayPictureForUser: ({ id, ...props }: Omit<DisplayPictureProps, "user"> & {
+export declare const DisplayPictureForUser: ({ id, ...props }: Omit<DisplayPictureProps, 'user'> & {
     id: string;
 }) => JSX.Element;
-export declare const ResolveDisplayPicture: ({ type, ...props }: Omit<DisplayPictureProps, "user"> & {
+export declare const ResolveDisplayPicture: ({ type, ...props }: Omit<DisplayPictureProps, 'user'> & {
     id: string;
     type: 'user' | 'enduser';
 }) => JSX.Element;

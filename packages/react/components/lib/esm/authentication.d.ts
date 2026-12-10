@@ -71,7 +71,7 @@ export declare const EnduserLogin: ({ onLogin, ...props }: AccountFill & Styled 
 }>) => JSX.Element;
 export declare const Logout: ({ onLogout, children }: {
     children?: React.ReactNode;
-    onLogout?: (() => void) | undefined;
+    onLogout?: () => void;
 }) => JSX.Element;
-export declare const useResolvedSession: (type?: SessionType) => Session | EnduserSession;
+export declare const useResolvedSession: (type?: SessionType) => EnduserSession | Session;
 //# sourceMappingURL=authentication.d.ts.map

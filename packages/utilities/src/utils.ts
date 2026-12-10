@@ -6,6 +6,7 @@ import { DateTime } from "luxon"
 import { ObjectId } from "./ObjectId/objectid";
 export { ObjectId }
 
+export * from "./ai_credits"
 export * from "./ai_summary"
 export * from "./translation"
 
@@ -3576,6 +3577,11 @@ export const replace_purchase_template_values = (s: string, purchase?: Omit<Purc
       : match === '{{purchase.externalId}}' ? (purchase.externalId || '')
       : match === '{{purchase.source}}' ? (purchase.source || '')
       : match === '{{purchase.cost.amount}}' ? purchase.cost.amount.toString()
+      // 0, not '', when never refunded: it is a number, and an empty value in an unquoted raw-JSON
+      // slot ("refunded": {{purchase.refundedAmount}}) would break the whole webhook body
+      : match === '{{purchase.refundedAmount}}' ? (
+          Number.isFinite(Number(purchase.refundedAmount ?? 0)) ? String(Number(purchase.refundedAmount ?? 0)) : '0'
+        )
         : ''
       )
     })
@@ -4014,6 +4020,12 @@ const escape_html_text = (s: string) => s
  */
 export const FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = '{{form_response.score.'
 
+/**
+ * Resolves to today's date (browser-local, MM-DD-YYYY) in form field text; see
+ * {@link replace_form_field_template_values}. Case-sensitive.
+ */
+export const CURRENT_DATE_TEMPLATE = '{{CURRENT_DATE}}'
+
 export const form_response_score_template = (title: string) => (
   `${FORM_RESPONSE_SCORE_TEMPLATE_PREFIX}${title}}}`
 )
@@ -4073,6 +4085,44 @@ export const replace_form_field_template_values = (
   let i = 0
   let start = 0
   let templates = [] as { match: string, replacement: string }[]
+
+  // {{CURRENT_DATE}} — today's date in the browser's local timezone, as MM-DD-YYYY (the format the
+  // "prefill current date" option on date questions produces). The same token name message templates
+  // use, though those resolve server-side to a different format and timezone.
+  //
+  // Collected BEFORE the {{enduser.*}} pass on purpose: the final splice replaces first occurrences in
+  // list order, so these entries are applied while the string still holds only the author's text. Run
+  // after the substituted values, a patient-entered value containing the token would be resolved
+  // instead of the author's.
+  if (s.indexOf(CURRENT_DATE_TEMPLATE) !== -1) {
+    // read per call, never at module scope, or a long-lived tab would show the day it was loaded
+    let replacement = mm_dd_yyyy(new Date())
+
+    // no-ops for a date; applied so this path cannot drift from the {{enduser.*}} path below
+    if (escapeHTMLValues) {
+      replacement = escape_html_text(replacement)
+    }
+    if (escapeNewlinesAsHTMLBreaks) {
+      replacement = replacement.replace(/\r\n|\r|\n|\\n/g, '<br />')
+    }
+
+    let dateIterations = 0
+    let dateStart = 0
+    while (dateIterations < 100) {
+      dateIterations++
+
+      dateStart = s.indexOf(CURRENT_DATE_TEMPLATE, dateStart)
+      if (dateStart === -1) break
+
+      // one entry per occurrence: the splice below is String.replace with a string (first match only)
+      templates.push({
+        match: CURRENT_DATE_TEMPLATE,
+        replacement,
+      })
+
+      dateStart += CURRENT_DATE_TEMPLATE.length
+    }
+  }
 
   while (i < 100) {
     i++

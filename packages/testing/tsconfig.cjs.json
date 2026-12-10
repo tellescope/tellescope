@@ -6,5 +6,8 @@
     "outDir": "lib/cjs",
     "tsBuildInfoFile": "lib/cjs/tsconfig.cjs.tsbuildinfo"
   },
-  "references": []
+  "references": [
+    { "path": "../types-utilities/tsconfig.cjs.json" },
+    { "path": "../types-utilities" }
+  ]
 }

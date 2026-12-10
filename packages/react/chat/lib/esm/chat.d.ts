@@ -37,7 +37,7 @@ export declare const SecureLinkText: ({ secureName }: {
 export declare const MessageAttachments: ({ message, chatUserId, imageDimensions }: {
     message: ChatMessage;
     chatUserId: string;
-    imageDimensions?: ImageDimensions | undefined;
+    imageDimensions?: ImageDimensions;
 }) => JSX.Element | null;
 export type MessageTheme = {
     theme?: string;
@@ -52,8 +52,8 @@ export interface Messages_T extends MessageStyles {
     showNames?: boolean;
 }
 /** @deprecated */
-export declare const MessagesWithHeader: ({ resolveSenderName, messages, chatUserId, Header, headerProps, style, imageDimensions, showNames, ...messageStyles }: Omit<Messages_T, "markRead"> & Styled & {
-    Header?: React.JSXElementConstructor<MessagesHeaderProps> | undefined;
+export declare const MessagesWithHeader: ({ resolveSenderName, messages, chatUserId, Header, headerProps, style, imageDimensions, showNames, ...messageStyles }: Omit<Messages_T, 'markRead'> & Styled & {
+    Header?: React.JSXElementConstructor<MessagesHeaderProps>;
 }) => JSX.Element;
 export declare const Messages: ({ resolveSenderName, messages, chatUserId, headerProps, style, imageDimensions, markRead, showNames, ...messageStyles }: Messages_T & Styled) => JSX.Element;
 export interface ConversationPreviewProps {
@@ -98,12 +98,12 @@ export declare const SplitChat: ({ session, type, style }: SplitChat_T & Styled)
 export declare const UserChatSplit: ({ style }: Styled) => JSX.Element;
 export declare const EnduserChatSplit: ({ style }: Styled) => JSX.Element;
 export declare const UserActiveBadge: ({ user, style, size, activeThresholdMS, inactiveThresholdMS }: {
-    user?: UserActivityInfo | undefined;
-    size?: number | undefined;
+    user?: UserActivityInfo;
+    size?: number;
 } & ActivityOptions & Styled) => JSX.Element | null;
 export declare const AttendeesList: ({ roomId, style, attendeeStyle }: {
     roomId: string;
-    attendeeStyle?: React.CSSProperties | undefined;
+    attendeeStyle?: React.CSSProperties;
 } & Styled) => JSX.Element | null;
 export interface CreateChatRoomProps extends Omit<UserAndEnduserSelectorProps, 'onSelect'> {
     onSuccess?: (c: ChatRoom) => void;

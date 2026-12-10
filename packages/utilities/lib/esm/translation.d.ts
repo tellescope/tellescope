@@ -44,10 +44,10 @@ type FormTranslationSourceField = {
 };
 export declare const collectFormTranslationSourceStrings: (form: FormTranslationSourceForm, fields: FormTranslationSourceField[]) => string[];
 export declare const translationLanguageCodeForLanguage: (language?: {
-    displayName?: string | undefined;
-    iso6391?: string | undefined;
-} | undefined, options?: {
-    fallback?: TranslationLanguageCode | undefined;
-} | undefined) => TranslationLanguageCode;
+    displayName?: string;
+    iso6391?: string;
+}, options?: {
+    fallback?: TranslationLanguageCode;
+}) => TranslationLanguageCode;
 export {};
 //# sourceMappingURL=translation.d.ts.map

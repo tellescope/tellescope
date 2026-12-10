@@ -103,7 +103,7 @@ export declare const usePagination: <T>({ paginated, items, pageMemoryId, pageSi
     mapSelectedItems: <R>(apply: (item: T, info: {
         index: number;
         isLast: boolean;
-    }) => R) => T[] | R[];
+    }) => R) => R[] | T[];
     previousDisabled: boolean;
     nextDisabled: boolean;
 };

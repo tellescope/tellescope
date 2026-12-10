@@ -4356,6 +4356,8 @@ export const automationActionValidator = orValidator<{ [K in AutomationActionTyp
     type: exactMatchValidator(['mdiTriggerRefill']),
     info: objectValidator<MdiTriggerRefillAutomationAction['info']>({
       onlySubmitWhenDue: booleanValidatorOptional,
+      // the list validator drops blank entries (the editor adds one per "Add"); the handler trims the rest
+      offeringIds: listValidatorOptionalOrEmptyOk(stringValidator100),
     }),
   }),
   sendChat: objectValidator<SendChatAutomationAction>({
@@ -5892,6 +5894,7 @@ export const organizationSettingsValidator = objectValidator<OrganizationSetting
     disableMultipleChatRooms: booleanValidatorOptional,
     disableCalendarEventAutoAssignment: booleanValidatorOptional,
     disableAdhocFields: booleanValidatorOptional,
+    disableAdhocTags: booleanValidatorOptional,
     autoReplyEnabled: booleanValidatorOptional,
     recordCalls: booleanValidatorOptional,
     transcribeCalls: booleanValidatorOptional,
@@ -6335,6 +6338,7 @@ export const automationTriggerEventValidator = orValidator<{ [K in AutomationTri
       units: listOfStringsValidatorEmptyOk,
       comparison: vitalComparisonValidator,
       periodInMS: numberValidator,
+      programs: listOfStringsValidatorOptionalOrEmptyOk,
     }),
     conditions: optionalEmptyObjectValidator,
   }), 

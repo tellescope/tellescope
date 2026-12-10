@@ -12,17 +12,6 @@
  *
  *   Default output: ./openapi.json
  */
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -39,63 +28,28 @@ var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (
 }) : function(o, v) {
     o["default"] = v;
 });
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (g && (g = 0, op[0] && (_ = 0)), _) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.generateOpenAPISpec = void 0;
-var fs = __importStar(require("fs"));
-var path = __importStar(require("path"));
-var schema_1 = require("./schema");
+exports.generateOpenAPISpec = generateOpenAPISpec;
+const fs = __importStar(require("fs"));
+const path = __importStar(require("path"));
+const schema_1 = require("./schema");
 // ============================================================================
 // Helper Functions
 // ============================================================================
@@ -105,7 +59,7 @@ var schema_1 = require("./schema");
 function pascalCase(str) {
     return str
         .split('_')
-        .map(function (s) { return s.charAt(0).toUpperCase() + s.slice(1); })
+        .map(s => s.charAt(0).toUpperCase() + s.slice(1))
         .join('');
 }
 /**
@@ -118,7 +72,7 @@ function urlSafePath(p) {
  * Get the singular form of a model name for URL paths
  */
 function getSingularName(modelName) {
-    var safeName = urlSafePath(modelName);
+    const safeName = urlSafePath(modelName);
     // Remove trailing 's' for singular
     return safeName.endsWith('s') ? safeName.slice(0, -1) : safeName;
 }
@@ -136,8 +90,8 @@ function getPluralName(modelName) {
  */
 function validatorToOpenAPIType(validator) {
     try {
-        var typeInfo = validator.getType();
-        var example = validator.getExample();
+        const typeInfo = validator.getType();
+        const example = validator.getExample();
         // Handle primitive string types
         if (typeInfo === 'string') {
             return { type: 'string', example: typeof example === 'string' ? example : undefined };
@@ -153,7 +107,7 @@ function validatorToOpenAPIType(validator) {
         }
         // Handle arrays - getType() returns [innerType] or [example]
         if (Array.isArray(typeInfo)) {
-            var innerExample = typeInfo[0];
+            const innerExample = typeInfo[0];
             // Check if it's a primitive array
             if (typeof innerExample === 'string') {
                 // It's an array of strings
@@ -207,9 +161,8 @@ function validatorToOpenAPIType(validator) {
  * Convert an object type definition to OpenAPI schema
  */
 function objectTypeToSchema(typeObj, example) {
-    var properties = {};
-    for (var _i = 0, _a = Object.entries(typeObj); _i < _a.length; _i++) {
-        var _b = _a[_i], key = _b[0], value = _b[1];
+    const properties = {};
+    for (const [key, value] of Object.entries(typeObj)) {
         if (typeof value === 'string') {
             // Direct type string
             if (value === 'string') {
@@ -237,7 +190,7 @@ function objectTypeToSchema(typeObj, example) {
         }
         else if (Array.isArray(value)) {
             // Array type
-            var innerType = value[0];
+            const innerType = value[0];
             if (typeof innerType === 'string') {
                 properties[key] = { type: 'array', items: { type: 'string' } };
             }
@@ -258,7 +211,7 @@ function objectTypeToSchema(typeObj, example) {
     }
     return {
         type: 'object',
-        properties: properties,
+        properties,
         example: typeof example === 'object' ? example : undefined
     };
 }
@@ -270,17 +223,16 @@ function objectTypeToSchema(typeObj, example) {
  */
 function generateModelSchema(modelName, fields) {
     var _a, _b;
-    var properties = {};
-    var required = [];
+    const properties = {};
+    const required = [];
     // Add id field
     properties['id'] = {
         type: 'string',
         description: 'Unique identifier',
         pattern: '^[0-9a-fA-F]{24}$'
     };
-    for (var _i = 0, _c = Object.entries(fields); _i < _c.length; _i++) {
-        var _d = _c[_i], fieldName = _d[0], fieldInfo = _d[1];
-        var info = fieldInfo;
+    for (const [fieldName, fieldInfo] of Object.entries(fields)) {
+        const info = fieldInfo;
         // Skip fields redacted for all users
         if ((_a = info.redactions) === null || _a === void 0 ? void 0 : _a.includes('all'))
             continue;
@@ -288,12 +240,12 @@ function generateModelSchema(modelName, fields) {
         if (fieldName === '_id')
             continue;
         try {
-            var schema_2 = validatorToOpenAPIType(info.validator);
+            const schema = validatorToOpenAPIType(info.validator);
             // Add description for redacted fields
             if ((_b = info.redactions) === null || _b === void 0 ? void 0 : _b.includes('enduser')) {
-                schema_2.description = 'Not visible to endusers';
+                schema.description = 'Not visible to endusers';
             }
-            properties[fieldName] = schema_2;
+            properties[fieldName] = schema;
             if (info.required) {
                 required.push(fieldName);
             }
@@ -305,7 +257,7 @@ function generateModelSchema(modelName, fields) {
     }
     return {
         type: 'object',
-        properties: properties,
+        properties,
         required: required.length > 0 ? required : undefined
     };
 }
@@ -314,11 +266,10 @@ function generateModelSchema(modelName, fields) {
  */
 function generateCreateSchema(modelName, fields) {
     var _a;
-    var properties = {};
-    var required = [];
-    for (var _i = 0, _b = Object.entries(fields); _i < _b.length; _i++) {
-        var _c = _b[_i], fieldName = _c[0], fieldInfo = _c[1];
-        var info = fieldInfo;
+    const properties = {};
+    const required = [];
+    for (const [fieldName, fieldInfo] of Object.entries(fields)) {
+        const info = fieldInfo;
         // Skip readonly fields for create
         if (info.readonly)
             continue;
@@ -340,7 +291,7 @@ function generateCreateSchema(modelName, fields) {
     }
     return {
         type: 'object',
-        properties: properties,
+        properties,
         required: required.length > 0 ? required : undefined
     };
 }
@@ -349,10 +300,9 @@ function generateCreateSchema(modelName, fields) {
  */
 function generateUpdateSchema(modelName, fields) {
     var _a;
-    var properties = {};
-    for (var _i = 0, _b = Object.entries(fields); _i < _b.length; _i++) {
-        var _c = _b[_i], fieldName = _c[0], fieldInfo = _c[1];
-        var info = fieldInfo;
+    const properties = {};
+    for (const [fieldName, fieldInfo] of Object.entries(fields)) {
+        const info = fieldInfo;
         // Skip readonly fields
         if (info.readonly)
             continue;
@@ -374,7 +324,7 @@ function generateUpdateSchema(modelName, fields) {
     }
     return {
         type: 'object',
-        properties: properties,
+        properties,
         description: 'Fields to update (all optional)'
     };
 }
@@ -382,17 +332,16 @@ function generateUpdateSchema(modelName, fields) {
  * Generate all schema components
  */
 function generateComponents() {
-    var schemas = {};
-    for (var _i = 0, _a = Object.entries(schema_1.schema); _i < _a.length; _i++) {
-        var _b = _a[_i], modelName = _b[0], modelDef = _b[1];
-        var model = modelDef;
-        var pascalName = pascalCase(modelName);
+    const schemas = {};
+    for (const [modelName, modelDef] of Object.entries(schema_1.schema)) {
+        const model = modelDef;
+        const pascalName = pascalCase(modelName);
         // Generate full model schema (for responses)
         schemas[pascalName] = generateModelSchema(modelName, model.fields);
         // Generate create schema
-        schemas["".concat(pascalName, "Create")] = generateCreateSchema(modelName, model.fields);
+        schemas[`${pascalName}Create`] = generateCreateSchema(modelName, model.fields);
         // Generate update schema
-        schemas["".concat(pascalName, "Update")] = generateUpdateSchema(modelName, model.fields);
+        schemas[`${pascalName}Update`] = generateUpdateSchema(modelName, model.fields);
     }
     // Add common schemas
     schemas['Error'] = {
@@ -493,36 +442,36 @@ function getReadManyParameters() {
  */
 function generateDefaultOperationPaths(modelName, model) {
     var _a, _b;
-    var paths = {};
-    var singular = getSingularName(modelName);
-    var plural = getPluralName(modelName);
-    var pascalName = pascalCase(modelName);
-    var defaultActions = model.defaultActions || {};
-    var description = ((_a = model.info) === null || _a === void 0 ? void 0 : _a.description) || "".concat(pascalName, " resource");
+    const paths = {};
+    const singular = getSingularName(modelName);
+    const plural = getPluralName(modelName);
+    const pascalName = pascalCase(modelName);
+    const defaultActions = model.defaultActions || {};
+    const description = ((_a = model.info) === null || _a === void 0 ? void 0 : _a.description) || `${pascalName} resource`;
     // CREATE: POST /v1/{singular}
     if (defaultActions.create !== undefined) {
-        var pathKey = "/v1/".concat(singular);
+        const pathKey = `/v1/${singular}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].post = {
-            summary: "Create ".concat(singular),
-            description: "Creates a new ".concat(singular, ". ").concat(description),
+            summary: `Create ${singular}`,
+            description: `Creates a new ${singular}. ${description}`,
             tags: [pascalName],
-            operationId: "create".concat(pascalName),
+            operationId: `create${pascalName}`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             requestBody: {
                 required: true,
                 content: {
                     'application/json': {
-                        schema: { $ref: "#/components/schemas/".concat(pascalName, "Create") }
+                        schema: { $ref: `#/components/schemas/${pascalName}Create` }
                     }
                 }
             },
             responses: {
                 '200': {
-                    description: "Created ".concat(singular),
+                    description: `Created ${singular}`,
                     content: {
                         'application/json': {
-                            schema: { $ref: "#/components/schemas/".concat(pascalName) }
+                            schema: { $ref: `#/components/schemas/${pascalName}` }
                         }
                     }
                 },
@@ -533,13 +482,13 @@ function generateDefaultOperationPaths(modelName, model) {
     }
     // CREATE_MANY: POST /v1/{plural}
     if (defaultActions.createMany !== undefined) {
-        var pathKey = "/v1/".concat(plural);
+        const pathKey = `/v1/${plural}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].post = {
-            summary: "Create multiple ".concat(plural),
-            description: "Creates multiple ".concat(plural, " in a single request"),
+            summary: `Create multiple ${plural}`,
+            description: `Creates multiple ${plural} in a single request`,
             tags: [pascalName],
-            operationId: "createMany".concat(pascalName),
+            operationId: `createMany${pascalName}`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             requestBody: {
                 required: true,
@@ -550,7 +499,7 @@ function generateDefaultOperationPaths(modelName, model) {
                             properties: {
                                 create: {
                                     type: 'array',
-                                    items: { $ref: "#/components/schemas/".concat(pascalName, "Create") },
+                                    items: { $ref: `#/components/schemas/${pascalName}Create` },
                                     description: 'Array of records to create'
                                 }
                             },
@@ -561,7 +510,7 @@ function generateDefaultOperationPaths(modelName, model) {
             },
             responses: {
                 '200': {
-                    description: "Created ".concat(plural),
+                    description: `Created ${plural}`,
                     content: {
                         'application/json': {
                             schema: {
@@ -569,7 +518,7 @@ function generateDefaultOperationPaths(modelName, model) {
                                 properties: {
                                     created: {
                                         type: 'array',
-                                        items: { $ref: "#/components/schemas/".concat(pascalName) }
+                                        items: { $ref: `#/components/schemas/${pascalName}` }
                                     },
                                     errors: {
                                         type: 'array',
@@ -593,13 +542,13 @@ function generateDefaultOperationPaths(modelName, model) {
     }
     // READ by ID: GET /v1/{singular}/{id}
     if (defaultActions.read !== undefined) {
-        var pathKey = "/v1/".concat(singular, "/{id}");
+        const pathKey = `/v1/${singular}/{id}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].get = {
-            summary: "Get ".concat(singular, " by ID"),
-            description: "Retrieves a single ".concat(singular, " by its ID"),
+            summary: `Get ${singular} by ID`,
+            description: `Retrieves a single ${singular} by its ID`,
             tags: [pascalName],
-            operationId: "get".concat(pascalName, "ById"),
+            operationId: `get${pascalName}ById`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             parameters: [
                 {
@@ -612,10 +561,10 @@ function generateDefaultOperationPaths(modelName, model) {
             ],
             responses: {
                 '200': {
-                    description: "".concat(pascalName, " record"),
+                    description: `${pascalName} record`,
                     content: {
                         'application/json': {
-                            schema: { $ref: "#/components/schemas/".concat(pascalName) }
+                            schema: { $ref: `#/components/schemas/${pascalName}` }
                         }
                     }
                 },
@@ -626,25 +575,25 @@ function generateDefaultOperationPaths(modelName, model) {
     }
     // READ_MANY: GET /v1/{plural}
     if (defaultActions.readMany !== undefined) {
-        var pathKey = "/v1/".concat(plural);
+        const pathKey = `/v1/${plural}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].get = {
-            summary: "List ".concat(plural),
-            description: "Retrieves a list of ".concat(plural, " with optional filtering and pagination"),
+            summary: `List ${plural}`,
+            description: `Retrieves a list of ${plural} with optional filtering and pagination`,
             tags: [pascalName],
-            operationId: "list".concat(pascalName),
+            operationId: `list${pascalName}`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             parameters: getReadManyParameters(),
             responses: {
                 '200': {
-                    description: "List of ".concat(plural),
+                    description: `List of ${plural}`,
                     content: {
                         'application/json': {
                             schema: {
                                 oneOf: [
                                     {
                                         type: 'array',
-                                        items: { $ref: "#/components/schemas/".concat(pascalName) }
+                                        items: { $ref: `#/components/schemas/${pascalName}` }
                                     },
                                     {
                                         type: 'object',
@@ -663,13 +612,13 @@ function generateDefaultOperationPaths(modelName, model) {
     }
     // UPDATE: PATCH /v1/{singular}/{id}
     if (defaultActions.update !== undefined) {
-        var pathKey = "/v1/".concat(singular, "/{id}");
+        const pathKey = `/v1/${singular}/{id}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].patch = {
-            summary: "Update ".concat(singular),
-            description: "Updates a ".concat(singular, " by ID"),
+            summary: `Update ${singular}`,
+            description: `Updates a ${singular} by ID`,
             tags: [pascalName],
-            operationId: "update".concat(pascalName),
+            operationId: `update${pascalName}`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             parameters: [
                 {
@@ -687,7 +636,7 @@ function generateDefaultOperationPaths(modelName, model) {
                         schema: {
                             type: 'object',
                             properties: {
-                                updates: { $ref: "#/components/schemas/".concat(pascalName, "Update") },
+                                updates: { $ref: `#/components/schemas/${pascalName}Update` },
                                 options: {
                                     type: 'object',
                                     properties: {
@@ -705,10 +654,10 @@ function generateDefaultOperationPaths(modelName, model) {
             },
             responses: {
                 '200': {
-                    description: "Updated ".concat(singular),
+                    description: `Updated ${singular}`,
                     content: {
                         'application/json': {
-                            schema: { $ref: "#/components/schemas/".concat(pascalName) }
+                            schema: { $ref: `#/components/schemas/${pascalName}` }
                         }
                     }
                 },
@@ -720,13 +669,13 @@ function generateDefaultOperationPaths(modelName, model) {
     }
     // DELETE: DELETE /v1/{singular}/{id}
     if (defaultActions.delete !== undefined) {
-        var pathKey = "/v1/".concat(singular, "/{id}");
+        const pathKey = `/v1/${singular}/{id}`;
         paths[pathKey] = paths[pathKey] || {};
         paths[pathKey].delete = {
-            summary: "Delete ".concat(singular),
-            description: "Deletes a ".concat(singular, " by ID"),
+            summary: `Delete ${singular}`,
+            description: `Deletes a ${singular} by ID`,
             tags: [pascalName],
-            operationId: "delete".concat(pascalName),
+            operationId: `delete${pascalName}`,
             security: [{ bearerAuth: [] }, { apiKey: [] }],
             parameters: [
                 {
@@ -748,27 +697,26 @@ function generateDefaultOperationPaths(modelName, model) {
     // actions. These flags ARE enforced at runtime (routing.ts reads model.defaultActions.<op>
     // .adminOnly directly), so leaving them out of the spec understated the real requirements —
     // e.g. users create/createMany/delete have always been admin-only.
-    var defaultOperationLocations = [
-        ['create', "/v1/".concat(singular), 'post'],
-        ['createMany', "/v1/".concat(plural), 'post'],
-        ['read', "/v1/".concat(singular, "/{id}"), 'get'],
-        ['readMany', "/v1/".concat(plural), 'get'],
-        ['update', "/v1/".concat(singular, "/{id}"), 'patch'],
-        ['delete', "/v1/".concat(singular, "/{id}"), 'delete'],
+    const defaultOperationLocations = [
+        ['create', `/v1/${singular}`, 'post'],
+        ['createMany', `/v1/${plural}`, 'post'],
+        ['read', `/v1/${singular}/{id}`, 'get'],
+        ['readMany', `/v1/${plural}`, 'get'],
+        ['update', `/v1/${singular}/{id}`, 'patch'],
+        ['delete', `/v1/${singular}/{id}`, 'delete'],
     ];
-    for (var _i = 0, defaultOperationLocations_1 = defaultOperationLocations; _i < defaultOperationLocations_1.length; _i++) {
-        var _c = defaultOperationLocations_1[_i], op = _c[0], pathKey = _c[1], method = _c[2];
-        var declaration = defaultActions[op];
+    for (const [op, pathKey, method] of defaultOperationLocations) {
+        const declaration = defaultActions[op];
         if (!declaration)
             continue;
-        var operation = (_b = paths[pathKey]) === null || _b === void 0 ? void 0 : _b[method];
+        const operation = (_b = paths[pathKey]) === null || _b === void 0 ? void 0 : _b[method];
         if (!operation)
             continue;
         if (declaration.rootAdminOnly) {
-            operation.description = "**Root admin only.** ".concat(operation.description || '');
+            operation.description = `**Root admin only.** ${operation.description || ''}`;
         }
         else if (declaration.adminOnly) {
-            operation.description = "**Admin only.** ".concat(operation.description || '');
+            operation.description = `**Admin only.** ${operation.description || ''}`;
         }
     }
     return paths;
@@ -789,31 +737,30 @@ function getDefaultMethodForAccess(access) {
  * Generate paths for custom actions
  */
 function generateCustomActionPaths(modelName, customActions) {
-    var paths = {};
-    var singular = getSingularName(modelName);
-    var pascalName = pascalCase(modelName);
-    for (var _i = 0, _a = Object.entries(customActions); _i < _a.length; _i++) {
-        var _b = _a[_i], actionName = _b[0], action = _b[1];
+    const paths = {};
+    const singular = getSingularName(modelName);
+    const pascalName = pascalCase(modelName);
+    for (const [actionName, action] of Object.entries(customActions)) {
         // Determine the path
-        var actionPath = void 0;
+        let actionPath;
         if (action.path) {
-            actionPath = action.path.startsWith('/v1') ? action.path : "/v1".concat(action.path);
+            actionPath = action.path.startsWith('/v1') ? action.path : `/v1${action.path}`;
         }
         else {
             // Generate path from action name
-            var safeName = actionName.replace(/_/g, '-');
-            actionPath = "/v1/".concat(singular, "/").concat(safeName);
+            const safeName = actionName.replace(/_/g, '-');
+            actionPath = `/v1/${singular}/${safeName}`;
         }
         // Determine HTTP method
-        var method = (action.method || getDefaultMethodForAccess(action.access)).toLowerCase();
+        const method = (action.method || getDefaultMethodForAccess(action.access)).toLowerCase();
         if (!['get', 'post', 'patch', 'put', 'delete'].includes(method))
             continue;
         // Build operation
-        var operation = {
+        const operation = {
             summary: action.name || actionName.replace(/_/g, ' '),
             description: buildActionDescription(action),
             tags: [pascalName],
-            operationId: "".concat(modelName, "_").concat(actionName),
+            operationId: `${modelName}_${actionName}`,
             security: action.enduserOnly
                 ? [{ enduserAuth: [] }]
                 : [{ bearerAuth: [] }, { apiKey: [] }],
@@ -821,15 +768,15 @@ function generateCustomActionPaths(modelName, customActions) {
         };
         // Add admin-only note
         if (action.adminOnly) {
-            operation.description = "**Admin only.** ".concat(operation.description || '');
+            operation.description = `**Admin only.** ${operation.description || ''}`;
         }
         if (action.rootAdminOnly) {
-            operation.description = "**Root admin only.** ".concat(operation.description || '');
+            operation.description = `**Root admin only.** ${operation.description || ''}`;
         }
         // Generate parameters
-        var _c = generateActionParameters(action, method, actionPath), pathParams = _c.pathParams, queryParams = _c.queryParams, bodySchema = _c.bodySchema;
+        const { pathParams, queryParams, bodySchema } = generateActionParameters(action, method, actionPath);
         if (pathParams.length > 0 || queryParams.length > 0) {
-            operation.parameters = __spreadArray(__spreadArray([], pathParams, true), queryParams, true);
+            operation.parameters = [...pathParams, ...queryParams];
         }
         if (bodySchema && ['post', 'patch', 'put'].includes(method)) {
             operation.requestBody = {
@@ -851,12 +798,12 @@ function generateCustomActionPaths(modelName, customActions) {
  * Build description for a custom action including warnings and notes
  */
 function buildActionDescription(action) {
-    var description = action.description || '';
+    let description = action.description || '';
     if (action.warnings && action.warnings.length > 0) {
-        description += '\n\n**Warnings:**\n' + action.warnings.map(function (w) { return "- ".concat(w); }).join('\n');
+        description += '\n\n**Warnings:**\n' + action.warnings.map(w => `- ${w}`).join('\n');
     }
     if (action.notes && action.notes.length > 0) {
-        description += '\n\n**Notes:**\n' + action.notes.map(function (n) { return "- ".concat(n); }).join('\n');
+        description += '\n\n**Notes:**\n' + action.notes.map(n => `- ${n}`).join('\n');
     }
     return description.trim();
 }
@@ -864,31 +811,42 @@ function buildActionDescription(action) {
  * Generate parameters for a custom action
  */
 function generateActionParameters(action, method, actionPath) {
-    var pathParams = [];
-    var queryParams = [];
-    var bodyProperties = {};
-    var requiredBody = [];
+    const pathParams = [];
+    const queryParams = [];
+    const bodyProperties = {};
+    const requiredBody = [];
     // Extract path parameters from the path
-    var pathParamMatches = actionPath.match(/\{(\w+)\}/g) || [];
-    var pathParamNames = pathParamMatches.map(function (m) { return m.slice(1, -1); });
+    const pathParamMatches = actionPath.match(/\{(\w+)\}/g) || [];
+    const pathParamNames = pathParamMatches.map(m => m.slice(1, -1));
     // Process action parameters
     if (action.parameters) {
-        for (var _i = 0, _a = Object.entries(action.parameters); _i < _a.length; _i++) {
-            var _b = _a[_i], paramName = _b[0], paramInfo = _b[1];
-            var info = paramInfo;
+        for (const [paramName, paramInfo] of Object.entries(action.parameters)) {
+            const info = paramInfo;
             try {
-                var schema_3 = validatorToOpenAPIType(info.validator);
-                var description = typeof info.description === 'string' && info.description ? { description: info.description } : {};
+                const schema = validatorToOpenAPIType(info.validator);
+                const description = typeof info.description === 'string' && info.description ? { description: info.description } : {};
                 if (pathParamNames.includes(paramName)) {
-                    pathParams.push(__assign({ name: paramName, in: 'path', required: true, schema: schema_3 }, description));
+                    pathParams.push({
+                        name: paramName,
+                        in: 'path',
+                        required: true,
+                        schema,
+                        ...description,
+                    });
                 }
                 else if (method === 'get' || method === 'delete') {
                     // GET/DELETE use query parameters
-                    queryParams.push(__assign({ name: paramName, in: 'query', required: !!info.required, schema: schema_3 }, description));
+                    queryParams.push({
+                        name: paramName,
+                        in: 'query',
+                        required: !!info.required,
+                        schema,
+                        ...description,
+                    });
                 }
                 else {
                     // POST/PATCH/PUT use request body
-                    bodyProperties[paramName] = __assign(__assign({}, schema_3), description);
+                    bodyProperties[paramName] = { ...schema, ...description };
                     if (info.required) {
                         requiredBody.push(paramName);
                     }
@@ -900,20 +858,20 @@ function generateActionParameters(action, method, actionPath) {
             }
         }
     }
-    var bodySchema = Object.keys(bodyProperties).length > 0
+    const bodySchema = Object.keys(bodyProperties).length > 0
         ? {
             type: 'object',
             properties: bodyProperties,
             required: requiredBody.length > 0 ? requiredBody : undefined
         }
         : null;
-    return { pathParams: pathParams, queryParams: queryParams, bodySchema: bodySchema };
+    return { pathParams, queryParams, bodySchema };
 }
 /**
  * Generate response schemas for a custom action
  */
 function generateActionResponses(action, pascalName) {
-    var responses = {
+    const responses = {
         '400': { $ref: '#/components/responses/BadRequest' },
         '401': { $ref: '#/components/responses/Unauthorized' }
     };
@@ -924,12 +882,12 @@ function generateActionResponses(action, pascalName) {
     }
     // Handle string reference to a model (e.g., returns: 'meeting')
     if (typeof action.returns === 'string') {
-        var modelRef = pascalCase(action.returns);
+        const modelRef = pascalCase(action.returns);
         responses['200'] = {
             description: 'Success',
             content: {
                 'application/json': {
-                    schema: { $ref: "#/components/schemas/".concat(modelRef) }
+                    schema: { $ref: `#/components/schemas/${modelRef}` }
                 }
             }
         };
@@ -942,7 +900,7 @@ function generateActionResponses(action, pascalName) {
     }
     // Check if returns has a 'validator' property directly (single field return type)
     if (typeof action.returns === 'object' && 'validator' in action.returns) {
-        var returnInfo = action.returns;
+        const returnInfo = action.returns;
         try {
             responses['200'] = {
                 description: 'Success',
@@ -959,14 +917,13 @@ function generateActionResponses(action, pascalName) {
         return responses;
     }
     // Returns is ModelFields (object with multiple fields)
-    var properties = {};
-    var required = [];
-    for (var _i = 0, _a = Object.entries(action.returns); _i < _a.length; _i++) {
-        var _b = _a[_i], fieldName = _b[0], fieldInfo = _b[1];
+    const properties = {};
+    const required = [];
+    for (const [fieldName, fieldInfo] of Object.entries(action.returns)) {
         // Skip if fieldInfo is not an object with validator
         if (typeof fieldInfo !== 'object' || fieldInfo === null)
             continue;
-        var info = fieldInfo;
+        const info = fieldInfo;
         // Check if this field has a validator
         if (!info.validator) {
             properties[fieldName] = { type: 'object', additionalProperties: true };
@@ -992,7 +949,7 @@ function generateActionResponses(action, pascalName) {
                 'application/json': {
                     schema: {
                         type: 'object',
-                        properties: properties,
+                        properties,
                         required: required.length > 0 ? required : undefined
                     }
                 }
@@ -1005,11 +962,10 @@ function generateActionResponses(action, pascalName) {
  * Merge path items, combining operations from multiple sources
  */
 function mergePaths(existing, newPaths) {
-    var result = __assign({}, existing);
-    for (var _i = 0, _a = Object.entries(newPaths); _i < _a.length; _i++) {
-        var _b = _a[_i], pathKey = _b[0], methods = _b[1];
+    const result = { ...existing };
+    for (const [pathKey, methods] of Object.entries(newPaths)) {
         if (result[pathKey]) {
-            result[pathKey] = __assign(__assign({}, result[pathKey]), methods);
+            result[pathKey] = { ...result[pathKey], ...methods };
         }
         else {
             result[pathKey] = methods;
@@ -1050,12 +1006,35 @@ function generateSecuritySchemes() {
  */
 function generateOpenAPISpec() {
     var _a;
-    var spec = {
+    const spec = {
         openapi: '3.0.3',
         info: {
             title: 'Tellescope API',
             version: '1.0.0',
-            description: "Healthcare platform API for patient management, communications, and automation.\n\n## Authentication\n\nThe API supports multiple authentication methods:\n\n- **Bearer Token (JWT)**: Obtain a token via login and pass as `Authorization: Bearer <token>`\n- **API Key**: Pass as header `Authorization: API_KEY <key>`\n\n## Pagination\n\nList endpoints use cursor-based pagination:\n- `limit`: Maximum records to return (default varies, max 1000)\n- `lastId`: ID of the last record from previous page\n\n## Filtering\n\nUse the `mdbFilter` query parameter with JSON-encoded MongoDB-style queries:\n```\n?mdbFilter={\"status\":\"active\",\"priority\":{\"$in\":[\"high\",\"urgent\"]}}\n```\n\nSupported operators: `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`, `$exists`, `$or`, `$and`\n",
+            description: `Healthcare platform API for patient management, communications, and automation.
+
+## Authentication
+
+The API supports multiple authentication methods:
+
+- **Bearer Token (JWT)**: Obtain a token via login and pass as \`Authorization: Bearer <token>\`
+- **API Key**: Pass as header \`Authorization: API_KEY <key>\`
+
+## Pagination
+
+List endpoints use cursor-based pagination:
+- \`limit\`: Maximum records to return (default varies, max 1000)
+- \`lastId\`: ID of the last record from previous page
+
+## Filtering
+
+Use the \`mdbFilter\` query parameter with JSON-encoded MongoDB-style queries:
+\`\`\`
+?mdbFilter={"status":"active","priority":{"$in":["high","urgent"]}}
+\`\`\`
+
+Supported operators: \`$eq\`, \`$ne\`, \`$gt\`, \`$gte\`, \`$lt\`, \`$lte\`, \`$in\`, \`$nin\`, \`$exists\`, \`$or\`, \`$and\`
+`,
             contact: {
                 email: 'support@tellescope.com',
                 url: 'https://tellescope.com'
@@ -1102,63 +1081,56 @@ function generateOpenAPISpec() {
     // Generate schemas
     spec.components.schemas = generateComponents();
     // Generate paths for each model
-    for (var _i = 0, _b = Object.entries(schema_1.schema); _i < _b.length; _i++) {
-        var _c = _b[_i], modelName = _c[0], modelDef = _c[1];
-        var model = modelDef;
+    for (const [modelName, modelDef] of Object.entries(schema_1.schema)) {
+        const model = modelDef;
         // Add tag for this model
         spec.tags.push({
             name: pascalCase(modelName),
-            description: ((_a = model.info) === null || _a === void 0 ? void 0 : _a.description) || "".concat(pascalCase(modelName), " resource operations")
+            description: ((_a = model.info) === null || _a === void 0 ? void 0 : _a.description) || `${pascalCase(modelName)} resource operations`
         });
         // Generate default CRUD paths
-        var crudPaths = generateDefaultOperationPaths(modelName, model);
+        const crudPaths = generateDefaultOperationPaths(modelName, model);
         spec.paths = mergePaths(spec.paths, crudPaths);
         // Generate custom action paths
         if (model.customActions && Object.keys(model.customActions).length > 0) {
-            var customPaths = generateCustomActionPaths(modelName, model.customActions);
+            const customPaths = generateCustomActionPaths(modelName, model.customActions);
             spec.paths = mergePaths(spec.paths, customPaths);
         }
     }
     // Sort tags alphabetically
-    spec.tags.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    spec.tags.sort((a, b) => a.name.localeCompare(b.name));
     // Sort paths alphabetically
-    var sortedPaths = {};
-    for (var _d = 0, _e = Object.keys(spec.paths).sort(); _d < _e.length; _d++) {
-        var key = _e[_d];
+    const sortedPaths = {};
+    for (const key of Object.keys(spec.paths).sort()) {
         sortedPaths[key] = spec.paths[key];
     }
     spec.paths = sortedPaths;
     return spec;
 }
-exports.generateOpenAPISpec = generateOpenAPISpec;
 // ============================================================================
 // CLI Execution
 // ============================================================================
-function main() {
-    return __awaiter(this, void 0, void 0, function () {
-        var spec, outputPath, absolutePath, pathCount, schemaCount, tagCount;
-        return __generator(this, function (_a) {
-            console.log('Generating OpenAPI specification from Tellescope schema...\n');
-            spec = generateOpenAPISpec();
-            outputPath = process.argv[2] || path.join(__dirname, '..', 'openapi.json');
-            absolutePath = path.isAbsolute(outputPath) ? outputPath : path.resolve(process.cwd(), outputPath);
-            // Write the spec
-            fs.writeFileSync(absolutePath, JSON.stringify(spec, null, 2), 'utf-8');
-            pathCount = Object.keys(spec.paths).length;
-            schemaCount = Object.keys(spec.components.schemas).length;
-            tagCount = spec.tags.length;
-            console.log('OpenAPI specification generated successfully!');
-            console.log("  Output: ".concat(absolutePath));
-            console.log("  Paths: ".concat(pathCount));
-            console.log("  Schemas: ".concat(schemaCount));
-            console.log("  Tags (models): ".concat(tagCount));
-            return [2 /*return*/];
-        });
-    });
+async function main() {
+    console.log('Generating OpenAPI specification from Tellescope schema...\n');
+    const spec = generateOpenAPISpec();
+    // Determine output path
+    const outputPath = process.argv[2] || path.join(__dirname, '..', 'openapi.json');
+    const absolutePath = path.isAbsolute(outputPath) ? outputPath : path.resolve(process.cwd(), outputPath);
+    // Write the spec
+    fs.writeFileSync(absolutePath, JSON.stringify(spec, null, 2), 'utf-8');
+    // Print summary
+    const pathCount = Object.keys(spec.paths).length;
+    const schemaCount = Object.keys(spec.components.schemas).length;
+    const tagCount = spec.tags.length;
+    console.log('OpenAPI specification generated successfully!');
+    console.log(`  Output: ${absolutePath}`);
+    console.log(`  Paths: ${pathCount}`);
+    console.log(`  Schemas: ${schemaCount}`);
+    console.log(`  Tags (models): ${tagCount}`);
 }
 // Run if executed directly
 if (require.main === module) {
-    main().catch(function (err) {
+    main().catch(err => {
         console.error('Error generating OpenAPI spec:', err);
         process.exit(1);
     });

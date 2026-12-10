@@ -1,4 +1,4 @@
-var SPANISH_TRANSLATIONS = {
+const SPANISH_TRANSLATIONS = {
     // Personal Information
     'First Name': 'Nombre',
     'Last Name': 'Apellido',
@@ -130,20 +130,20 @@ var SPANISH_TRANSLATIONS = {
 };
 // English source strings for form UI chrome (buttons, validation text, built-in labels). Included as
 // keys in AI-generated form translation maps so non-Spanish languages get fully translated chrome.
-export var FORM_CHROME_ENGLISH_STRINGS = Object.keys(SPANISH_TRANSLATIONS);
+export const FORM_CHROME_ENGLISH_STRINGS = Object.keys(SPANISH_TRANSLATIONS);
 // Display-only translation lookup for form text. `dynamicTranslations` is a per-form, per-language
 // AI-generated map (English source string -> translation) attached client-side to the form object for
 // rendering — it is never persisted on the form and never applied to stored response values.
 // Lookup order: dynamic map, then the static Spanish chrome dictionary, then placeholder/English.
-export var form_display_text_for_language = function (form, text, placeholder) {
+export const form_display_text_for_language = (form, text, placeholder) => {
     var _a;
     if (!form)
         return text;
-    var dynamicTranslation = (_a = form.dynamicTranslations) === null || _a === void 0 ? void 0 : _a[text];
+    const dynamicTranslation = (_a = form.dynamicTranslations) === null || _a === void 0 ? void 0 : _a[text];
     if (dynamicTranslation)
         return dynamicTranslation;
     if (form.language === 'Spanish' || form.language === 'Español' || form.language === 'es') {
-        var translation = SPANISH_TRANSLATIONS[text];
+        const translation = SPANISH_TRANSLATIONS[text];
         if (translation)
             return translation;
         if (typeof placeholder === 'string')
@@ -151,7 +151,7 @@ export var form_display_text_for_language = function (form, text, placeholder) {
     }
     return text;
 };
-var SPANISH_BOOKING_TRANSLATIONS = {
+const SPANISH_BOOKING_TRANSLATIONS = {
     // Event Selection
     'What would you like to schedule?': '¿Qué desea programar?',
     'Minute Appointment': 'Minutos de Cita',
@@ -212,7 +212,7 @@ var SPANISH_BOOKING_TRANSLATIONS = {
     'Your payment details have been saved!': '¡Sus datos de pago han sido guardados!',
     'Save Payment Details': 'Guardar Datos de Pago',
 };
-export var booking_display_text_for_language = function (bookingPage, text, placeholder) {
+export const booking_display_text_for_language = (bookingPage, text, placeholder) => {
     var _a, _b;
     if (!bookingPage)
         return text;

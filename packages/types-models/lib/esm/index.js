@@ -1,20 +1,8 @@
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var _a;
-export var SORT_BY_OPTIONS = ['updatedAt', 'dueDateInMS', 'closedAt', 'timestamp'];
-export var FilterKeys = ['_exists', '_gt', '_gte', '_lt', '_lte', '_all', "_ne", "_nin"];
-export var MFA_METHODS = ['email', 'authenticator'];
-export var FORM_INGESTION_API_KEY_SCOPE = 'form-ingestion';
-export var API_KEY_SCOPES = [FORM_INGESTION_API_KEY_SCOPE];
+export const SORT_BY_OPTIONS = ['updatedAt', 'dueDateInMS', 'closedAt', 'timestamp'];
+export const FilterKeys = ['_exists', '_gt', '_gte', '_lt', '_lte', '_all', "_ne", "_nin"];
+export const MFA_METHODS = ['email', 'authenticator'];
+export const FORM_INGESTION_API_KEY_SCOPE = 'form-ingestion';
+export const API_KEY_SCOPES = [FORM_INGESTION_API_KEY_SCOPE];
 /**
  * Confinement scopes for limited-purpose SESSIONS (video links, public forms, booking pages, ics
  * links). Each name resolves server-side to a fixed set of method+path grants.
@@ -23,7 +11,7 @@ export var API_KEY_SCOPES = [FORM_INGESTION_API_KEY_SCOPE];
  * semantics: `scopes: []` on an API key means unrestricted, whereas a session confined to no scopes
  * reaches nothing. The route table is intentionally backend-only; only the names are public.
  */
-export var SESSION_SCOPES = [
+export const SESSION_SCOPES = [
     'video-join-link',
     'video-start-link',
     'public-form',
@@ -37,27 +25,27 @@ export var SESSION_SCOPES = [
 // Reserved outcome for onAIDecision events: a child step listing this in its outcomes acts as the
 // fallback branch when the AI's answer matches no configured outcome. Never shown to users — the
 // Journey Editor renders it as a first-class "Fallback" option ("No Matching Outcome").
-export var AI_DECISION_NO_MATCH_OUTCOME = '____NO_MATCH____';
-export var TEXT_EMBEDDING_ADA_002 = "text-embedding-ada-002";
-export var EmbeddingInfo = (_a = {},
-    _a[TEXT_EMBEDDING_ADA_002] = {
+export const AI_DECISION_NO_MATCH_OUTCOME = '____NO_MATCH____';
+export const TEXT_EMBEDDING_ADA_002 = "text-embedding-ada-002";
+export const EmbeddingInfo = {
+    [TEXT_EMBEDDING_ADA_002]: {
         maxTokens: 8191,
-    },
-    _a);
-export var MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION = 1000;
-export var DEFAULT_PATIENT_PORTAL_BOTTOM_NAVIGATION_POSITIONS = {
+    }
+};
+export const MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION = 1000;
+export const DEFAULT_PATIENT_PORTAL_BOTTOM_NAVIGATION_POSITIONS = {
     'Home': 0,
     Communications: 1,
     Documents: 2,
     Education: 3,
-    Community: MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
+    Community: MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION, // ensure community is disabled by default
     "Care Plan": MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "Appointment Booking": MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "My Events": MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "Orders": MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
     "Vitals": MOBILE_BOTTOM_NAVIGATION_DISABLED_POSITION,
 };
-export var resource_to_modelName = {
+export const resource_to_modelName = {
     Endusers: 'endusers',
     "Calendar Events": 'calendar_events',
     "Form Responses": 'form_responses',
@@ -75,7 +63,7 @@ export var resource_to_modelName = {
     "Chat Rooms": "chat_rooms",
     "Chats": "chats",
 };
-export var DIAGNOSIS_TYPE_MAPPING = {
+export const DIAGNOSIS_TYPE_MAPPING = {
     "ABF": "ICD-10",
     "ABJ": "ICD-10 Admitting Diagnosis",
     "ABK": "ICD-10 Principal Diagnosis",
@@ -87,7 +75,7 @@ export var DIAGNOSIS_TYPE_MAPPING = {
     "DR": "Diagnosis Related Group (DRG)",
     "LOI": "LOINC<190>",
 };
-export var modelNameChecker = {
+export const modelNameChecker = {
     inbox_threads: true,
     ai_documents: true,
     ai_document_versions: true,
@@ -182,14 +170,14 @@ export var modelNameChecker = {
     email_sync_denials: true,
     time_tracks: true,
 };
-var WEBHOOK_MODELS = __assign({}, modelNameChecker);
+const WEBHOOK_MODELS = { ...modelNameChecker, };
 delete WEBHOOK_MODELS['api_keys'];
 delete WEBHOOK_MODELS['integrations'];
 export { WEBHOOK_MODELS };
-export var is_webhook_supported_model = function (m) { return (WEBHOOK_MODELS[m] !== undefined); };
-export var isModelName = function (s) { return modelNameChecker[s]; };
+export const is_webhook_supported_model = (m) => (WEBHOOK_MODELS[m] !== undefined);
+export const isModelName = (s) => modelNameChecker[s];
 // https://gist.github.com/aviflax/a4093965be1cd008f172/ 
-export var TIMEZONE_MAP = {
+export const TIMEZONE_MAP = {
     "Africa/Abidjan": "+00:00",
     "Africa/Accra": "+00:00",
     "Africa/Addis_Ababa": "+03:00",
@@ -729,8 +717,8 @@ export var TIMEZONE_MAP = {
     "W-SU": "+03:00",
     "Zulu": "+00:00"
 };
-export var TIMEZONES = Object.keys(TIMEZONE_MAP);
-export var TIMEZONES_USA = [
+export const TIMEZONES = Object.keys(TIMEZONE_MAP);
+export const TIMEZONES_USA = [
     "US/Hawaii",
     "US/Alaska",
     "US/Pacific",
@@ -740,7 +728,7 @@ export var TIMEZONES_USA = [
     "US/Eastern",
     "US/Samoa",
 ];
-export var VALID_STATES = [
+export const VALID_STATES = [
     "AK",
     "AL",
     "AR",
@@ -799,7 +787,7 @@ export var VALID_STATES = [
     "WV",
     "WY",
 ];
-export var USA_STATE_TO_TIMEZONE = {
+export const USA_STATE_TO_TIMEZONE = {
     "AK": 'US/Alaska',
     "AL": 'US/Central',
     "AR": 'US/Central',
@@ -827,7 +815,7 @@ export var USA_STATE_TO_TIMEZONE = {
     "MI": 'US/Eastern',
     "MN": 'US/Central',
     "MO": 'US/Central',
-    "MP": 'Pacific/Port_Moresby',
+    "MP": 'Pacific/Port_Moresby', // northern mariana islands, not exact, but same +10 UTC offset
     "MS": 'US/Central',
     "MT": 'US/Mountain',
     "NC": 'US/Eastern',

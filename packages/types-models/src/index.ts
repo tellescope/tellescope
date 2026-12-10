@@ -245,6 +245,7 @@ export type OrganizationSettings = {
     builtinFields?: EnduserBuiltInField[],
     customFields?: CustomEnduserField[],
     disableAdhocFields?: boolean,
+    disableAdhocTags?: boolean, // webapp only: manual Enduser tagging is restricted to `tags` below; API/automations are unaffected
     autoReplyEnabled?: boolean,
     disableAutoreplyForCustomEntities?: boolean,
     tags?: string[],
@@ -736,6 +737,29 @@ export interface Organization extends Organization_readonly, Organization_requir
   defaultSummaryJourneyId?: string,
   creditCount?: number,
   creditTrialStartedAt?: Date,
+  /* ---------------------- AI credit low-balance alerts ----------------------
+   * Warns an organization BEFORE its AI steps stop, instead of letting it find out at zero.
+   * Both surfaces (the nav-bar banner and the emails) read `creditCount` above; nothing here
+   * reports amount SPENT, which is a separate ticket.
+   */
+  // Alert threshold in CREDITS — the same unit as `creditCount` ($1 = 1,000,000). Unset means
+  // DEFAULT_AI_CREDIT_ALERT_THRESHOLD ($10), for existing and new organizations alike: there is
+  // no migration, and the default is resolved at read time.
+  aiCreditAlertThreshold?: number,
+  // Who the "running low" / "run out" emails go to. An organization-configured list rather than
+  // every Admin, because the billing contact is frequently not a Tellescope user at all. An
+  // EMPTY list alongside a stored threshold is refused by the 'AI credit alerts require at least
+  // one notification recipient' relationship constraint in schema.ts, so a threshold can never be
+  // silently inert. At most MAX_AI_CREDIT_ALERT_RECIPIENTS addresses (@tellescope/utilities).
+  aiCreditAlertEmails?: string[],
+  // Server-only "already told them about THIS episode" markers, one per level. Written only by
+  // the scheduled balance check in modules/ai_credit_alerts.ts: set by its atomic claim (so two
+  // checks running at once send once, not once each), BOTH cleared when a check finds the balance
+  // back above the threshold, and the zero one cleared as soon as the balance is positive again —
+  // which is what re-arms the alerts for the next drawdown. Root organizations only.
+  // `readonly: true` + `redactions: ['all']` in schema.ts: no session may read or write them.
+  aiCreditAlertLowSentAt?: Date,
+  aiCreditAlertZeroSentAt?: Date,
   hasIntegrations?: string[],
   outOfOfficeHours?: OutOfOfficeBlock[],
   incomingCallDisplayFields?: string[],
@@ -2649,6 +2673,8 @@ export interface Integration_readonly extends ClientRecord {
   lastSync?: number,
   lastSyncId?: string,
   historyId?: string,
+  // set on load_redacted / update_settings responses in place of webhooksSecret, which is never returned
+  hasWebhooksSecret?: boolean,
 }
 export interface Integration_required {}
 export interface Integration_updatesDisabled {}
@@ -2656,7 +2682,9 @@ export interface Integration_updatesDisabled {}
  * IMPORTANT: When adding new non-sensitive, user-configurable fields to this interface,
  * also add them to INTEGRATION_SETTINGS_ALLOWLIST in packages/private/api/api/v1/api.ts
  * so they can be updated via the update_settings endpoint.
- * Do NOT add sensitive fields (credentials, tokens, secrets) to the allowlist.
+ * Do NOT add sensitive fields (credentials, tokens, secrets) to the allowlist. The one sensitive
+ * field update_settings accepts, webhooksSecret, is handled outside the allowlist (Healthie only,
+ * Admins only) and is never returned: responses carry hasWebhooksSecret instead.
  */
 export interface Integration extends Integration_readonly, Integration_required, Integration_updatesDisabled {
   title: string,
@@ -3984,6 +4012,10 @@ export type BelugaTriggerRefillAutomationAction = AutomationActionBuilder<'belug
 }>
 export type MdiTriggerRefillAutomationAction = AutomationActionBuilder<'mdiTriggerRefill', {
   onlySubmitWhenDue?: boolean, // only submit orders whose scheduled date has arrived
+  // MDI offering IDs this step releases. When set, only orders that contain nothing but these offerings
+  // are approved, so a journey per medication releases only its own medication. Empty or absent: the
+  // next order of every refill sequence is released (the original behavior).
+  offeringIds?: string[],
 }>
 export type SendChatAutomationAction = AutomationActionBuilder<'sendChat', { 
   templateId: string, 
@@ -4727,6 +4759,7 @@ export interface PhoneCall extends PhoneCall_readonly, PhoneCall_required, Phone
   recordingId?: string,
   recordingDurationInSeconds?: number,
   recordingFileId?: string, // the files record a full-call recording was copied into; set without recordingURI once Twilio's copy is deleted
+  deletedRecordingId?: string, // server-only: the RecordingSid phone_calls.delete_recordings removed, so a copy still in progress does not link its file afterwards
   transcriptionId?: string,
   conferenceId?: string,
   externalConferenceId?: string,
@@ -5473,10 +5506,11 @@ export type AutomationTriggerEvents = {
   }, {}>,
   'On Birthday': AutomationTriggerEventBuilder<"On Birthday", { minutes: number }, {}>,
   'Has Not Engaged': AutomationTriggerEventBuilder<"Has Not Engaged", { intervalInMS: number }, {}>,
-  'Vital Count': AutomationTriggerEventBuilder<"Vital Count", { 
+  'Vital Count': AutomationTriggerEventBuilder<"Vital Count", {
     units?: string[], minutes: number,
     comparison: VitalComparison,
     periodInMS: number,
+    programs?: string[], // program names, matched against EnduserObservation.programs[].name
   }, {}>,
   'Vital Update': AutomationTriggerEventBuilder<"Vital Update", {
     configurationIds: string[],
@@ -6470,6 +6504,25 @@ export interface AIConversation extends AIConversation_readonly, AIConversation_
   callSid?: string, // voice agent: the Twilio call this usage-only conversation belongs to
   phoneTreeId?: string, // voice agent: tree containing the AI Agent node
   nodeId?: string, // voice agent: the AI Agent node id
+}
+
+export type AIConversationRunPhase = 'idle' | 'running' | 'awaiting_approval' | 'awaiting_answer' | 'error'
+/**
+ * The resumable run state of a server-side agent loop over one ai_conversation, returned by the
+ * claim_run / save_run / get_run / cancel_run custom actions. It is NOT a field of the
+ * ai_conversation record and never appears on one. A conversation with no saved run reads as
+ * phase 'idle', seq 0.
+ */
+export type AIConversationRun = {
+  conversationId: string,
+  phase: AIConversationRunPhase,
+  seq: number, // bumped by every write
+  leaseId?: string, // only in the claim_run and save_run responses, i.e. only to the holder
+  leaseExpiresAt?: Date, // present while a lease is held (it may have lapsed)
+  cancelRequestedAt?: Date, // set by cancel_run, cleared by the next claim_run
+  pause?: string, // opaque JSON string (<= 100,000 chars)
+  state?: string, // opaque JSON string (<= 2,000,000 chars); only from claim_run, or get_run with includeState
+  updatedAt?: Date,
 }
 
 export interface InboxThread_readonly extends ClientRecord {
