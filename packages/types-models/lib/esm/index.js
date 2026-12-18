@@ -156,7 +156,6 @@ export const modelNameChecker = {
     database_records: true,
     portal_customizations: true,
     care_plans: true,
-    enduser_tasks: true,
     role_based_access_permissions: true,
     appointment_booking_pages: true,
     appointment_locations: true,

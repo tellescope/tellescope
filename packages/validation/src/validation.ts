@@ -50,6 +50,7 @@ import {
   AtJourneyStateAutomationCondition,
   ChatRoomUserInfo,
   RelatedRecord,
+  FormResponseSignatureAudit,
   SearchOptions,
   WithAutomationStepId,
   AfterActionEventInfo,
@@ -120,7 +121,6 @@ import {
   PortalBlockType,
   PortalBlockForType,
   CareTeamMemberPortalCustomizationInfo,
-  EnduserTaskForEvent,
   EnduserFormResponseForEvent,
   StateCredentialInfo,
   BaseAvailabilityBlock,
@@ -319,6 +319,8 @@ import {
   EnduserProgram,
   RecordProgram,
   OrganizationProgram,
+  FromPhoneRule,
+  FromPhoneRuleUserCondition,
   SendChatAutomationAction,
   FormResponseAnswerAllergies,
   AllergyResponse,
@@ -391,6 +393,8 @@ import {
   AISummaryDataSourceConfig,
   LinkedAccountAccessEntry,
   StripeCheckoutItem,
+  ChargebeeCheckoutItem,
+  ChargebeeCustomerIdEntry,
 } from "@tellescope/types-models"
 import {
   AppointmentBookingPage,
@@ -418,6 +422,7 @@ import {
   is_defined,
   is_object,
   is_whitespace,
+  is_well_formed_compound_filter,
   object_is_empty,
   to_object_id,
 } from "@tellescope/utilities"
@@ -432,12 +437,10 @@ import {
   CANVAS_TITLE,
   DEFAULT_ACCESS,
   DEVELOP_HEALTH_TITLE,
-  DOCSUMO_TITLE,
   DOSESPOT_TITLE,
   EMOTII_TITLE,
   ENDUSER_FIELD_TYPES,
   FULLSCRIPT_INTEGRATIONS_TITLE,
-  GOGO_MEDS_TITLE,
   INSURANCE_RELATIONSHIPS,
   MFAX_TITLE,
   NO_ACCESS,
@@ -446,10 +449,10 @@ import {
   SELECTABLE_AI_MODELS,
   SelectableAIModel,
   SMART_METER_TITLE,
+  STEDI_TITLE,
   SQUARE_INTEGRATIONS_TITLE,
   STRIPE_TITLE,
   ZENDESK_INTEGRATIONS_TITLE,
-  ZOHO_TITLE,
   ZOOM_TITLE,
   ZUS_TITLE,
  } from "@tellescope/constants"
@@ -1512,6 +1515,25 @@ export const numberValidatorBuilder: ValidatorBuilder<number, { lower: number, u
 export const nonNegNumberValidator = numberValidatorBuilder({ lower: 0, upper: 10000000000000 }) // max is 2286 in UTC MS
 export const nonNegNumberValidatorOptional = numberValidatorBuilder({ lower: 0, upper: 10000000000000, isOptional: true }) // max is 2286 in UTC MS
 export const positiveNumberValidator = numberValidatorBuilder({ lower: 1, upper: 10000000000000 }) // max is 2286 in UTC MS
+export const STEDI_PATIENT_CHECK_LIMIT_MAX = 1_000_000
+const stediPatientCheckLimitRange = numberValidatorBuilder({ lower: 1, upper: STEDI_PATIENT_CHECK_LIMIT_MAX })
+// A whole number from 1: build_validator passes any number validator's 0 through before its bounds
+// check, so the lower bound and integrality are enforced here as well.
+export const stediPatientCheckLimitValidator: ValidatorDefinition<number> = {
+  validate: ((o: any = {}) => {
+    const inRange = stediPatientCheckLimitRange.validate(o) as EscapeFunction<number>
+    return (value: JSONType) => {
+      const n = inRange(value)
+      if (n === undefined || n === null || (n as any) === '') return n
+      if (!Number.isInteger(n) || n < 1) {
+        throw new Error(`Must be a whole number from 1 to ${STEDI_PATIENT_CHECK_LIMIT_MAX}`)
+      }
+      return n
+    }
+  }) as EscapeBuilder<number>,
+  getExample: () => 300,
+  getType: stediPatientCheckLimitRange.getType,
+}
 export const numberValidator = numberValidatorBuilder({ lower: -10000000000000, upper: 10000000000000 }) // max is 2286 in UTC MS
 export const numberValidatorOptional = numberValidatorBuilder({ lower: -10000000000000, upper: 10000000000000, isOptional: true, emptyStringOk: true }) // max is 2286 in UTC MS
 export const listOfNumbersValidatorUniqueOptionalOrEmptyOkay = listValidatorUniqueOptionalEmptyOkay(numberValidator, { isNumber: true })
@@ -1951,6 +1973,14 @@ export const stripeCheckoutItemValidator = objectValidator<StripeCheckoutItem>({
   quantity: stripeCheckoutQuantityValidator,
 })
 export const listOfStripeCheckoutItemsValidatorOptional = listValidator(stripeCheckoutItemValidator, { isOptional: true })
+
+// quantity's whole-number, at-least-1 and plan/flat-fee rules are enforced in the handler, for the same
+// reasons as stripeCheckoutQuantityValidator
+export const chargebeeCheckoutItemValidator = objectValidator<ChargebeeCheckoutItem>({
+  productId: mongoIdStringRequired,
+  quantity: stripeCheckoutQuantityValidator,
+})
+export const listOfChargebeeCheckoutItemsValidator = listValidator(chargebeeCheckoutItemValidator)
 
 
 const DEFAULT_ENDUSER_FIELDS = [
@@ -3420,6 +3450,25 @@ export const AIDecisionSourceValidator = objectValidator<AIContextSource>({
   type: stringValidator,
 })
 
+// A whole JSON number from `lower` to `upper`. Unlike numberValidatorBuilder, a fraction, a numeric
+// string or a boolean is refused (Number() would turn '1' and true into 1).
+export const integerValidatorBuilder = ({ lower, upper }: { lower: number, upper: number }): ValidatorDefinition<number> => ({
+  validate: (o={}) => {
+    o.isNumber = true
+    return build_validator(
+      (value: any) => {
+        if (typeof value !== 'number' || !Number.isInteger(value) || value < lower || value > upper) {
+          throw new Error(o.errorMessage || `Expecting an integer from ${lower} to ${upper}`)
+        }
+        return value
+      },
+      { ...optionsWithDefaults(o), listOf: false },
+    )
+  },
+  getExample: () => lower,
+  getType: getTypeNumber,
+})
+
 export const AIMessageInputValidator = objectValidator<{ role: 'user' | 'assistant', text: string }>({
   role: exactMatchValidator(['user', 'assistant']),
   text: stringValidator100000,
@@ -4560,6 +4609,7 @@ export const automationActionValidator = orValidator<{ [K in AutomationActionTyp
     type: exactMatchValidator(['chargebeeChargeCardOnFile']),
     info: objectValidator<ChargebeeChargeCardOnFileAutomationAction['info']>({
       chargebeeEnvironment: stringValidator,
+      chargebeeBusinessEntityId: stringValidator100Optional,
       chargeType: exactMatchValidator(['One-Time', 'Subscription']),
       itemPriceId: stringValidator,
       quantity: numberValidatorMin1Max100Optional,
@@ -4677,7 +4727,7 @@ export const journeyContextValidator = objectValidator<JourneyContext>({
   ticketThreadCommentId: mongoIdStringOptional,
   medicationId: mongoIdStringOptional,
   faxLogId: mongoIdStringOptional,
-  // Stripe subscription cancellation snapshot — a Stripe id (sub_...), not a Mongo id, and a
+  // Subscription cancellation snapshot (Stripe, or Chargebee despite the names) — a processor id, not a Mongo id, and a
   // millisecond timestamp. nonNegNumber's upper bound is year 2286, which covers any cancel date.
   stripeSubscriptionId: stringValidator100Optional,
   stripeSubscriptionCancelAt: nonNegNumberValidatorOptional,
@@ -4692,6 +4742,14 @@ export const relatedRecordValidator = objectValidator<RelatedRecord>({
 })
 export const listOfRelatedRecordsValidator = listValidatorEmptyOk(relatedRecordValidator)
 export const relatedRecordsValidatorOptional = listValidatorOptionalOrEmptyOk(relatedRecordValidator)
+
+// server-written by submit_form_response (readonly in the schema); see FormResponse.signatureAudits
+export const formResponseSignatureAuditsValidator = listValidatorOptionalOrEmptyOk(objectValidator<FormResponseSignatureAudit>({
+  fieldId: mongoIdStringRequired,
+  fullName: stringValidator1000,
+  ipAddress: stringValidator100,
+  signedAt: dateValidator,
+}))
 
 export const minimumShouldMatchValidatorOptional: ValidatorDefinition<number> = {
   validate: (o={}) => {
@@ -5642,12 +5700,6 @@ const _PORTAL_BLOCK_TYPES: { [K in PortalBlockType]: any } = {
 export const PORTAL_BLOCK_TYPES = Object.keys(_PORTAL_BLOCK_TYPES) as PortalBlockType[]
 export const portalTypeValidator = exactMatchValidator<PortalBlockType>(PORTAL_BLOCK_TYPES)
 
-
-export const enduserTaskForEventValidator = objectValidator<EnduserTaskForEvent>({
-  id: mongoIdStringRequired,
-  enduserId: mongoIdStringRequired,
-})
-export const enduserTasksForEventValidator = listValidatorEmptyOk(enduserTaskForEventValidator)
 
 export const enduserFormResponseForEventValidator = objectValidator<EnduserFormResponseForEvent>({
   enduserId: mongoIdStringRequired,
@@ -6826,7 +6878,6 @@ export const accessPermissionsValidator = objectValidator<AccessPermissions>({
   database_records: accessPermissionValidator,
   portal_customizations: accessPermissionValidator,
   care_plans: accessPermissionValidator,
-  enduser_tasks: accessPermissionValidator,
   role_based_access_permissions: accessPermissionValidator,
   appointment_booking_pages: accessPermissionValidator,
   appointment_locations: accessPermissionValidator,
@@ -6935,7 +6986,6 @@ export const organizationLimitsValidator = objectValidator<OrganizationLimits>({
   database_records: numberValidatorOptional,
   portal_customizations: numberValidatorOptional,
   care_plans: numberValidatorOptional,
-  enduser_tasks: numberValidatorOptional,
   role_based_access_permissions: numberValidatorOptional,
   appointment_booking_pages: numberValidatorOptional,
   appointment_locations: numberValidatorOptional,
@@ -6999,9 +7049,55 @@ export const currencyValidator = exactMatchValidator<Currency>(CURRENCIES)
 const _PAYMENT_PROCESSORS: { [K in PaymentProcessor]: any} = {
   Stripe: '',
   Square: '',
+  Chargebee: '',
 } 
 export const PAYMENT_PROCESSORS = Object.keys(_PAYMENT_PROCESSORS) as PaymentProcessor[]
 export const paymentProcessorValidator = exactMatchValidator<PaymentProcessor>(PAYMENT_PROCESSORS)
+
+// A Chargebee site URL in one canonical form: trimmed, lower case, https://, no trailing slash. The
+// integration's external_id (and so Organization.chargebeeEnvironments, form field options and the
+// legacy Enduser.chargebeeEnvironment) keep whatever was entered, often with a trailing slash, so every
+// comparison of two environments goes through this. '' for a blank or non-string value.
+export const normalize_chargebee_environment = (environment?: string | null) => {
+  if (typeof environment !== 'string') return ''
+
+  let s = environment.trim().toLowerCase().replace(/\/+$/, '')
+  if (!s) return ''
+  if (s.startsWith('http://')) s = 'https://' + s.slice('http://'.length)
+  if (!s.startsWith('https://')) s = 'https://' + s
+  return s
+}
+
+const validate_chargebee_environment = (s: any) => {
+  if (typeof s !== 'string') throw new Error("Chargebee environment must be a string")
+
+  const normalized = normalize_chargebee_environment(s)
+  if (!normalized) throw new Error("Chargebee environment is required")
+  if (normalized.length > 250) throw new Error("Chargebee environment is too long")
+  return normalized
+}
+
+// stores the canonical form, so uniqueness checks on stored values compare like with like
+export const chargebeeEnvironmentValidator: ValidatorDefinition<string> = {
+  validate: (o={}) => build_validator(validate_chargebee_environment, { ...o, listOf: false }),
+  getExample: () => '"https://example.chargebee.com"',
+  getType: getTypeString,
+}
+
+// as chargebeeEnvironmentValidator, for an optional field that '' clears (Product.chargebeeEnvironment)
+export const chargebeeEnvironmentValidatorOptional: ValidatorDefinition<string> = {
+  validate: (o={}) => build_validator(
+    validate_chargebee_environment, { ...o, listOf: false, isOptional: true, emptyStringOk: true }
+  ),
+  getExample: () => '"https://example.chargebee.com"',
+  getType: getTypeString,
+}
+
+export const chargebeeCustomerIdEntryValidator = objectValidator<ChargebeeCustomerIdEntry>({
+  environment: chargebeeEnvironmentValidator,
+  businessEntityId: stringValidator100Optional,
+  customerId: stringValidator100,
+})
 
 export const costValidator = objectValidator<Product['cost']>({
   amount: nonNegNumberValidator,
@@ -7025,48 +7121,44 @@ export const purchaseCreditValueValidator = orValidator<{ [K in PurcahseCreditTy
 export type IntegrationsTitleType = (
   typeof SQUARE_INTEGRATIONS_TITLE
 | typeof OUTLOOK_INTEGRATIONS_TITLE
-| typeof ZOHO_TITLE
 | typeof ZOOM_TITLE
 | typeof ZENDESK_INTEGRATIONS_TITLE
 | typeof FULLSCRIPT_INTEGRATIONS_TITLE
 | typeof ZUS_TITLE
 | typeof CANVAS_TITLE
 | typeof CANDID_TITLE
-| typeof GOGO_MEDS_TITLE
 | typeof PAGER_DUTY_TITLE
 | typeof SMART_METER_TITLE
 | typeof MFAX_TITLE
 | typeof ATHENA_TITLE
 | typeof DOSESPOT_TITLE
-| typeof DOCSUMO_TITLE
 | typeof ACTIVE_CAMPAIGN_TITLE
 | typeof STRIPE_TITLE
 | typeof EMOTII_TITLE
 | typeof DEVELOP_HEALTH_TITLE
 | typeof BRIDGE_TITLE
+| typeof STEDI_TITLE
 )
 export const integrationTitleValidator = exactMatchValidator<IntegrationsTitleType>([
   SQUARE_INTEGRATIONS_TITLE,
   OUTLOOK_INTEGRATIONS_TITLE,
-  ZOHO_TITLE,
   ZOOM_TITLE,
   ZENDESK_INTEGRATIONS_TITLE,
   FULLSCRIPT_INTEGRATIONS_TITLE,
   ZUS_TITLE,
   CANVAS_TITLE,
   CANDID_TITLE,
-  GOGO_MEDS_TITLE,
   PAGER_DUTY_TITLE,
   SMART_METER_TITLE,
   MFAX_TITLE,
   ATHENA_TITLE,
   DOSESPOT_TITLE,
-  DOCSUMO_TITLE,
   ACTIVE_CAMPAIGN_TITLE,
   STRIPE_TITLE,
   EMOTII_TITLE,
   DEVELOP_HEALTH_TITLE,
   BRIDGE_TITLE,
+  STEDI_TITLE,
 ])
 
 const _VIDEO_INTEGRATION_TYPES: { [K in VideoIntegrationType]: any} = {
@@ -8366,6 +8458,60 @@ export const enduserProgramsValidator = listValidatorOptionalOrEmptyOk(
     status: stringValidator100Optional,
   })
 )
+
+// Organization.fromPhoneRules. phoneNumber is checked as a phone number only: whether it is one of
+// the organization's shared numbers is decided when a rule is evaluated (a number released later
+// simply stops applying), not here. The patient condition is stored as authored, but must be blank
+// ({} or unset: matches any patient) or a compound filter that is well-formed at every depth, because
+// evaluate_conditional_logic treats an unrecognised node anywhere in the tree as a match and first-match
+// routing would then send everyone from that rule's number. resolve_from_phone_rule applies the same
+// check to rules already stored.
+export const MAX_FROM_PHONE_RULES = 100
+const fromPhoneRuleEnduserConditionValidator: ValidatorDefinition<object> = {
+  // '' (build_validator's optional-field passthrough) is stored as unset, i.e. blank: the resolver treats
+  // only unset and {} as blank, and anything else that is not a well-formed filter as matching nobody
+  validate: ((o={}) => {
+    const validate = build_validator(
+      (condition: any) => {
+        if (typeof condition !== 'object' || condition === null || Array.isArray(condition)) {
+          throw new Error("Patient condition must be an object")
+        }
+        if (object_is_empty(condition)) return condition
+        if (!is_well_formed_compound_filter(condition)) {
+          throw new Error("Invalid patient condition: every group must be a non-empty $and / $or list, and every condition a single field")
+        }
+        return condition
+      },
+      { ...o, isOptional: true, isObject: true, listOf: false }
+    ) as (v: any) => any
+    return (value: any) => value === '' ? undefined : validate(value)
+  }) as ValidatorDefinition<object>['validate'],
+  getExample: () => `{ "$and": [{ "condition": { "fname": "Jane" } }] }`,
+  getType: () => `{ }`,
+}
+const fromPhoneRulesListValidator = listValidatorOptionalOrEmptyOk(
+  objectValidator<FromPhoneRule>({
+    phoneNumber: phoneValidator,
+    userCondition: objectValidator<FromPhoneRuleUserCondition>({
+      tags: listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay,
+    }, { isOptional: true }),
+    enduserCondition: fromPhoneRuleEnduserConditionValidator,
+  })
+)
+// every Journey / reminder SMS walks the list, and it travels with the organization record
+export const fromPhoneRulesValidator: ValidatorDefinition<FromPhoneRule[]> = {
+  validate: ((o?: any) => {
+    const validate = fromPhoneRulesListValidator.validate(o) as (v: any) => FromPhoneRule[]
+    return (value: any) => {
+      if (Array.isArray(value) && value.length > MAX_FROM_PHONE_RULES) {
+        throw new Error(`At most ${MAX_FROM_PHONE_RULES} phone number routing rules are allowed`)
+      }
+      return validate(value)
+    }
+  }) as ValidatorDefinition<FromPhoneRule[]>['validate'],
+  getExample: fromPhoneRulesListValidator.getExample,
+  getType: fromPhoneRulesListValidator.getType,
+}
 
 export const recentViewerValidator = objectValidator<RecentViewer>({
   id: stringValidator100,

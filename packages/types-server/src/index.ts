@@ -52,7 +52,6 @@ export type Integration = ServerModelForName['integrations']
 export type Database = ServerModelForName['databases']
 export type DatabaseRecord = ServerModelForName['database_records']
 export type PortalCustomization = ServerModelForName['portal_customizations']
-export type EnduserTask = ServerModelForName['enduser_tasks']
 export type CarePlan = ServerModelForName['care_plans']
 export type RoleBasedAccessPermission = ServerModelForName['role_based_access_permissions']
 export type AppointmentLocation = ServerModelForName['appointment_locations']
@@ -163,10 +162,6 @@ export interface ZendeskConfig extends InternalBusinessRecord {
   adminAPIKey: string,
   apiKeyEmail: string,
   priorityGroups?: string[],
-}
-
-export interface ZohoConfig extends InternalBusinessRecord, EnduserEngagementTimestamps {
-  secret: string,
 }
 
 export interface SalesforceConfig extends InternalBusinessRecord, EnduserEngagementTimestamps {
@@ -305,20 +300,25 @@ export interface OktaSSOConfiguration extends InternalBusinessRecord {
   clientSecret: string,
   oktaBaseUrl: string, // e.g., https://dev-12345678.okta.com
   jitRole?: string,    // when set, JIT-provisions users on first SSO login with this (non-admin) role as roles[0]
+  // Internal: exact, lower-case email domains for plus-address account linking at sign-in. Not API-writable.
+  plusAddressAutoLinkDomains?: string[],
+  // Internal: shared secret for this configuration's Okta Event Hook. Not API-writable.
+  eventHookSecret?: string,
+}
+
+// Internal: the Okta user (id_token `sub`) a Tellescope user last signed in as, per Okta SSO configuration.
+// One document per configuration and user; _id is `${configurationId}:${userId}`.
+export interface OktaUserLink {
+  _id: string,
+  businessId: string,
+  configurationId: string,
+  userId: string,
+  oktaUserId: string,
+  lastSignInAt: Date,
 }
 
 export interface InternalSecret extends InternalBusinessRecord {
-  type: 'twilio-ios' | 'twilio-android' | 'customer-usage-data' | 'beluga-sandbox' | 'beluga-production' | 'beluga-webhooks-staging' | 'beluga-webhooks-production' | 'scriptsure-sandbox' | 'scriptsure-production' | 'scriptsure-webhooks' | 'stripe-platform-webhook' | 'usda' | 'stedi-sandbox' | 'stedi-production'
+  type: 'twilio-ios' | 'twilio-android' | 'customer-usage-data' | 'beluga-sandbox' | 'beluga-production' | 'beluga-webhooks-staging' | 'beluga-webhooks-production' | 'scriptsure-sandbox' | 'scriptsure-production' | 'scriptsure-webhooks' | 'stripe-platform-webhook' | 'usda'
   publicKey: string,
   secretKey: string,
-}
-
-// Ledger of organization credit consumption for non-AI features (AI usage is recorded on
-// ai_conversations messages). Internal-only for now; businessId enables per-tenant grouping
-// and potential future exposure via the public API. Timestamp is encoded in _id.
-export interface CreditUsageLog extends InternalBusinessRecord {
-  type: 'stedi-eligibility-check', // union will grow as more features consume credits
-  credits: number, // credits deducted (positive)
-  enduserId?: string,
-  formResponseId?: string,
 }

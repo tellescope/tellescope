@@ -1,9 +1,9 @@
 import { ObjectId } from "@tellescope/utilities";
 import { CUD as CUDType, CustomUpdateOptions, Indexable, JSONType } from "@tellescope/types-utilities";
-import { FilterType, CustomField, Preference, JourneyState, JourneyStatePriority, EmailEncoding, ChatRoomType, AccountType, MessageTemplateType, MeetingStatus, SessionType, AttendeeInfo, MeetingInfo, VideoCallParticipantEvent, CUDSubscription, FormField, AutomationEventType, AutomationActionType, FormResponseAutomationEvent, AutomationForMessage, AutomatedActionStatus, ChatAttachment, FormFieldType, FormResponseValue, MessageTemplateMode, AtJourneyStateAutomationCondition, ChatRoomUserInfo, RelatedRecord, SearchOptions, AfterActionAutomationEvent, OnJourneyStartAutomationEvent, UnitOfTime, FormUnsubmittedEvent, CancelCondition, FormSubmitCancellationConditionInfo, NotificationPreference, ObservationCategory, ObservationStatusCode, ObservationValue, ObservationComponent, TicketCompletedAutomationEvent, FormResponseValueAnswer, PreviousFormFieldAfter, PreviousFormFieldRoot, FormResponseAnswerEmail, FormResponseAnswerFile, FormResponseAnswerMultipleChoice, FormResponseAnswerNumber, FormResponseAnswerPhone, FormResponseAnswerString, FormResponseAnswerSignature, OrganizationTheme, ManagedContentRecordType, FlowchartUI, PreviousFormFieldEquals, IntegrationAuthentication, FormResponseAnswerRating, FormResponseAnswerDate, FormResponseAnswerRanking, FormFieldOptions, BlockType, Block, PortalSettings, DatabaseRecordFieldType, OrganizationAccess, CalendarEventReminderNotificationInfo, PortalPage, PortalBlockType, PortalBlockForType, EnduserTaskForEvent, EnduserFormResponseForEvent, StateCredentialInfo, BaseAvailabilityBlock, CalendarEventLimit, WeeklyAvailability, MonthlyRestriction, Timezone, FormType, FormResponseAnswerStringLong, ManagedContentRecordAssignmentType, GenericAttachment, CommunicationsChannel, AccessPermissions, AccessForResource, AccessType, OrganizationLimits, OrganizationSettings, GenericQuantityWithUnit, CustomEnduserFieldType, CustomEnduserFields, FormResponseAnswerDateString, TellescopeGender, AppointmentTerm, Currency, PaymentProcessor, FormsUnsubmittedEvent, FormResponsesAutomationEvent, JourneyContext, AnalyticsQueryType, AnalyticsQueryForType, DateRange, FormResponseAnswerGroup, FormResponseAnswerDescription, FormResponseAnswerTable, TableInputChoices, TableInputChoiceType, CalendarEventPortalSettings, AvailabilityBlock, IndexUpdate, FormResponseAnswerAddress, ListQueryQualifier, AutomationTriggerEventType, AutomationTriggerActionType, EnduserListField, ListItemMutation, AutomationTriggerStatus, EnduserBuiltInField, AnalyticsQueryResultValue, AnalyticsQueryRange, SuperbillPatientInfo, SuperbillLineItem, AnalyticsFrameType, VideoIntegrationType, VALID_STATES, ScheduledJourney, FormScoring, EmbeddingType, UserCallRoutingBehavior, UserUIRestrictions, PortalSchemaRestrictions, ExternalChatGPTMessage, FormResponseAnswerTime, CustomDashboardBlock, Insurance, EnduserFieldSetter, PhoneTreeNode, Enduser, FormResponseAnswerStripe, PhoneTreeEnduserCondition, WaitForTriggerAutomationEvent, FormResponseAnswerDropdown, ListOfStringsWithQualifier, FormResponseAnswerFiles, FormResponseAnswerDatabaseSelect, FormResponseAnswerMedications, Language, TableViewColumn, FormFieldCalloutCondition, EnduserReportQuery, FormResponsesReportQuery, TicketSnooze, FormResponseAnswerRelatedContacts, PreviousFormCompoundLogic, GroupMMSMessage, GroupMMSUserState, ImageAttachment, SortingField, TicketReminder, EnduserInsurance, Pharmacy, FormResponseAnswerInsurance, FormResponseAnswerBridgeEligibility, FormResponseAnswerCandidEligibility, FormResponseAnswerStediEligibility, FormResponseAnswerPharmacySearch, DiagnosisType, Diagnosis, FormResponseAnswerAppointmentBooking, CanvasCoding, VitalConfigurationRange, SenderAssignmentStrategy, SmartMeterOrderLineItem, FormFieldFeedback, FormFieldOptionDetails, CandidProcedureCode, BasicWebhook, SyncDirection, AthenaFieldSync, AthenaSubscription, FormResponseAnswerHeight, FormResponseAnswerRedirect, FormResponseAnswerHiddenValue, LabeledField, FieldMapping, AnalyticsFrameGroupingCategory, FormResponseAnswerEmotii, BookingRestrictions, EnduserDiagnosis, EnduserProgram, RecordProgram, OrganizationProgram, FormResponseAnswerAllergies, FormResponseAnswerConditions, FormResponseAnswerRichText, FormResponseAnswerChargebee, FormResponseAnswerBelugaPatientPreference, RecentViewer, OnCallOutcomeAutomationEvent, FormResponseAnswerTimezone, OutOfOfficeBlock, UserOutOfOffice, OnAIDecisionAutomationEvent, OnAIConversationOutcomeAutomationEvent, OnErrorAutomationEvent, AIContextSource, AgentMessageInput, AgentToolChoice, AgentToolInput, AgentTextBlock, AISummaryConfiguration, AISummaryDataSource, AISummaryDataSourceConfig, LinkedAccountAccessEntry, StripeCheckoutItem } from "@tellescope/types-models";
+import { FilterType, CustomField, Preference, JourneyState, JourneyStatePriority, EmailEncoding, ChatRoomType, AccountType, MessageTemplateType, MeetingStatus, SessionType, AttendeeInfo, MeetingInfo, VideoCallParticipantEvent, CUDSubscription, FormField, AutomationEventType, AutomationActionType, FormResponseAutomationEvent, AutomationForMessage, AutomatedActionStatus, ChatAttachment, FormFieldType, FormResponseValue, MessageTemplateMode, AtJourneyStateAutomationCondition, ChatRoomUserInfo, RelatedRecord, FormResponseSignatureAudit, SearchOptions, AfterActionAutomationEvent, OnJourneyStartAutomationEvent, UnitOfTime, FormUnsubmittedEvent, CancelCondition, FormSubmitCancellationConditionInfo, NotificationPreference, ObservationCategory, ObservationStatusCode, ObservationValue, ObservationComponent, TicketCompletedAutomationEvent, FormResponseValueAnswer, PreviousFormFieldAfter, PreviousFormFieldRoot, FormResponseAnswerEmail, FormResponseAnswerFile, FormResponseAnswerMultipleChoice, FormResponseAnswerNumber, FormResponseAnswerPhone, FormResponseAnswerString, FormResponseAnswerSignature, OrganizationTheme, ManagedContentRecordType, FlowchartUI, PreviousFormFieldEquals, IntegrationAuthentication, FormResponseAnswerRating, FormResponseAnswerDate, FormResponseAnswerRanking, FormFieldOptions, BlockType, Block, PortalSettings, DatabaseRecordFieldType, OrganizationAccess, CalendarEventReminderNotificationInfo, PortalPage, PortalBlockType, PortalBlockForType, EnduserFormResponseForEvent, StateCredentialInfo, BaseAvailabilityBlock, CalendarEventLimit, WeeklyAvailability, MonthlyRestriction, Timezone, FormType, FormResponseAnswerStringLong, ManagedContentRecordAssignmentType, GenericAttachment, CommunicationsChannel, AccessPermissions, AccessForResource, AccessType, OrganizationLimits, OrganizationSettings, GenericQuantityWithUnit, CustomEnduserFieldType, CustomEnduserFields, FormResponseAnswerDateString, TellescopeGender, AppointmentTerm, Currency, PaymentProcessor, FormsUnsubmittedEvent, FormResponsesAutomationEvent, JourneyContext, AnalyticsQueryType, AnalyticsQueryForType, DateRange, FormResponseAnswerGroup, FormResponseAnswerDescription, FormResponseAnswerTable, TableInputChoices, TableInputChoiceType, CalendarEventPortalSettings, AvailabilityBlock, IndexUpdate, FormResponseAnswerAddress, ListQueryQualifier, AutomationTriggerEventType, AutomationTriggerActionType, EnduserListField, ListItemMutation, AutomationTriggerStatus, EnduserBuiltInField, AnalyticsQueryResultValue, AnalyticsQueryRange, SuperbillPatientInfo, SuperbillLineItem, AnalyticsFrameType, VideoIntegrationType, VALID_STATES, ScheduledJourney, FormScoring, EmbeddingType, UserCallRoutingBehavior, UserUIRestrictions, PortalSchemaRestrictions, ExternalChatGPTMessage, FormResponseAnswerTime, CustomDashboardBlock, Insurance, EnduserFieldSetter, PhoneTreeNode, Enduser, FormResponseAnswerStripe, PhoneTreeEnduserCondition, WaitForTriggerAutomationEvent, FormResponseAnswerDropdown, ListOfStringsWithQualifier, FormResponseAnswerFiles, FormResponseAnswerDatabaseSelect, FormResponseAnswerMedications, Language, TableViewColumn, FormFieldCalloutCondition, EnduserReportQuery, FormResponsesReportQuery, TicketSnooze, FormResponseAnswerRelatedContacts, PreviousFormCompoundLogic, GroupMMSMessage, GroupMMSUserState, ImageAttachment, SortingField, TicketReminder, EnduserInsurance, Pharmacy, FormResponseAnswerInsurance, FormResponseAnswerBridgeEligibility, FormResponseAnswerCandidEligibility, FormResponseAnswerStediEligibility, FormResponseAnswerPharmacySearch, DiagnosisType, Diagnosis, FormResponseAnswerAppointmentBooking, CanvasCoding, VitalConfigurationRange, SenderAssignmentStrategy, SmartMeterOrderLineItem, FormFieldFeedback, FormFieldOptionDetails, CandidProcedureCode, BasicWebhook, SyncDirection, AthenaFieldSync, AthenaSubscription, FormResponseAnswerHeight, FormResponseAnswerRedirect, FormResponseAnswerHiddenValue, LabeledField, FieldMapping, AnalyticsFrameGroupingCategory, FormResponseAnswerEmotii, BookingRestrictions, EnduserDiagnosis, EnduserProgram, RecordProgram, OrganizationProgram, FromPhoneRule, FormResponseAnswerAllergies, FormResponseAnswerConditions, FormResponseAnswerRichText, FormResponseAnswerChargebee, FormResponseAnswerBelugaPatientPreference, RecentViewer, OnCallOutcomeAutomationEvent, FormResponseAnswerTimezone, OutOfOfficeBlock, UserOutOfOffice, OnAIDecisionAutomationEvent, OnAIConversationOutcomeAutomationEvent, OnErrorAutomationEvent, AIContextSource, AgentMessageInput, AgentToolChoice, AgentToolInput, AgentTextBlock, AISummaryConfiguration, AISummaryDataSource, AISummaryDataSourceConfig, LinkedAccountAccessEntry, StripeCheckoutItem, ChargebeeCheckoutItem, ChargebeeCustomerIdEntry } from "@tellescope/types-models";
 import { UserDisplayInfo } from "@tellescope/types-client";
 export declare const { isDate, isEmail, isMobilePhone, isSlug, isMongoId, isMimeType, isURL, }: typeof import("validator");
-import { ACTIVE_CAMPAIGN_TITLE, ATHENA_TITLE, BRIDGE_TITLE, CANDID_TITLE, CANVAS_TITLE, DEVELOP_HEALTH_TITLE, DOCSUMO_TITLE, DOSESPOT_TITLE, EMOTII_TITLE, FULLSCRIPT_INTEGRATIONS_TITLE, GOGO_MEDS_TITLE, MFAX_TITLE, OUTLOOK_INTEGRATIONS_TITLE, PAGER_DUTY_TITLE, SMART_METER_TITLE, SQUARE_INTEGRATIONS_TITLE, STRIPE_TITLE, ZENDESK_INTEGRATIONS_TITLE, ZOHO_TITLE, ZOOM_TITLE, ZUS_TITLE } from "@tellescope/constants";
+import { ACTIVE_CAMPAIGN_TITLE, ATHENA_TITLE, BRIDGE_TITLE, CANDID_TITLE, CANVAS_TITLE, DEVELOP_HEALTH_TITLE, DOSESPOT_TITLE, EMOTII_TITLE, FULLSCRIPT_INTEGRATIONS_TITLE, MFAX_TITLE, OUTLOOK_INTEGRATIONS_TITLE, PAGER_DUTY_TITLE, SMART_METER_TITLE, STEDI_TITLE, SQUARE_INTEGRATIONS_TITLE, STRIPE_TITLE, ZENDESK_INTEGRATIONS_TITLE, ZOOM_TITLE, ZUS_TITLE } from "@tellescope/constants";
 export interface ValidatorOptions {
     maxLength?: number;
     minLength?: number;
@@ -302,6 +302,8 @@ export declare const numberValidatorBuilder: ValidatorBuilder<number, {
 export declare const nonNegNumberValidator: ValidatorDefinition<number>;
 export declare const nonNegNumberValidatorOptional: ValidatorDefinition<number>;
 export declare const positiveNumberValidator: ValidatorDefinition<number>;
+export declare const STEDI_PATIENT_CHECK_LIMIT_MAX = 1000000;
+export declare const stediPatientCheckLimitValidator: ValidatorDefinition<number>;
 export declare const numberValidator: ValidatorDefinition<number>;
 export declare const numberValidatorOptional: ValidatorDefinition<number>;
 export declare const listOfNumbersValidatorUniqueOptionalOrEmptyOkay: ValidatorDefinition<number[]>;
@@ -359,6 +361,8 @@ export declare const linkedAccountAccessValidator: ValidatorDefinition<LinkedAcc
 export declare const stripeCheckoutQuantityValidator: ValidatorDefinition<number>;
 export declare const stripeCheckoutItemValidator: ValidatorDefinition<StripeCheckoutItem>;
 export declare const listOfStripeCheckoutItemsValidatorOptional: ValidatorDefinition<StripeCheckoutItem[]>;
+export declare const chargebeeCheckoutItemValidator: ValidatorDefinition<ChargebeeCheckoutItem>;
+export declare const listOfChargebeeCheckoutItemsValidator: ValidatorDefinition<ChargebeeCheckoutItem[]>;
 export declare const FORM_FIELD_TYPES: FormFieldType[];
 export declare const formFieldTypeValidator: ValidatorDefinition<FormFieldType>;
 export declare const FORM_FIELD_VALIDATORS_BY_TYPE: {
@@ -559,7 +563,6 @@ export declare const WebhookSubscriptionValidator: ValidatorDefinition<{
     enduser_problems: CUDSubscription;
     enduser_profile_views: CUDSubscription;
     enduser_status_updates: CUDSubscription;
-    enduser_tasks: CUDSubscription;
     enduser_views: CUDSubscription;
     endusers: CUDSubscription;
     engagement_events: CUDSubscription;
@@ -949,6 +952,10 @@ export declare const aiSummaryDataSourceConfigValidator: ValidatorDefinition<AIS
 export declare const selectableAIModelValidator: ValidatorDefinition<"Claude Opus 4.8" | "Claude Opus 5" | "Claude Opus 5.5" | "Claude Sonnet 5" | "Claude Sonnet 5.5">;
 export declare const aiSummaryConfigurationValidator: ValidatorDefinition<AISummaryConfiguration>;
 export declare const AIDecisionSourceValidator: ValidatorDefinition<AIContextSource>;
+export declare const integerValidatorBuilder: ({ lower, upper }: {
+    lower: number;
+    upper: number;
+}) => ValidatorDefinition<number>;
 export declare const AIMessageInputValidator: ValidatorDefinition<{
     role: 'user' | 'assistant';
     text: string;
@@ -1113,6 +1120,7 @@ export declare const journeyContextValidator: ValidatorDefinition<JourneyContext
 export declare const relatedRecordValidator: ValidatorDefinition<RelatedRecord>;
 export declare const listOfRelatedRecordsValidator: ValidatorDefinition<RelatedRecord[]>;
 export declare const relatedRecordsValidatorOptional: ValidatorDefinition<RelatedRecord[]>;
+export declare const formResponseSignatureAuditsValidator: ValidatorDefinition<FormResponseSignatureAudit[]>;
 export declare const minimumShouldMatchValidatorOptional: ValidatorDefinition<number>;
 export declare const searchOptionsValidator: ValidatorDefinition<SearchOptions>;
 export declare const notificationPreferenceValidator: ValidatorDefinition<NotificationPreference>;
@@ -1630,8 +1638,6 @@ export declare const portalBlocksValidator: ValidatorDefinition<({
 })[]>;
 export declare const PORTAL_BLOCK_TYPES: PortalBlockType[];
 export declare const portalTypeValidator: ValidatorDefinition<keyof PortalBlockForType>;
-export declare const enduserTaskForEventValidator: ValidatorDefinition<EnduserTaskForEvent>;
-export declare const enduserTasksForEventValidator: ValidatorDefinition<EnduserTaskForEvent[]>;
 export declare const enduserFormResponseForEventValidator: ValidatorDefinition<EnduserFormResponseForEvent>;
 export declare const enduserFormResponsesForEventValidator: ValidatorDefinition<EnduserFormResponseForEvent[]>;
 export declare const genericUnitWithQuantityValidator: ValidatorDefinition<GenericQuantityWithUnit>;
@@ -2108,6 +2114,10 @@ export declare const CURRENCIES: Currency[];
 export declare const currencyValidator: ValidatorDefinition<"USD">;
 export declare const PAYMENT_PROCESSORS: PaymentProcessor[];
 export declare const paymentProcessorValidator: ValidatorDefinition<PaymentProcessor>;
+export declare const normalize_chargebee_environment: (environment?: string | null) => string;
+export declare const chargebeeEnvironmentValidator: ValidatorDefinition<string>;
+export declare const chargebeeEnvironmentValidatorOptional: ValidatorDefinition<string>;
+export declare const chargebeeCustomerIdEntryValidator: ValidatorDefinition<ChargebeeCustomerIdEntry>;
 export declare const costValidator: ValidatorDefinition<{
     amount: number;
     currency: Currency;
@@ -2119,7 +2129,7 @@ export declare const purchaseCreditValueValidator: ValidatorDefinition<{
         currency: Currency;
     };
 }>;
-export type IntegrationsTitleType = (typeof SQUARE_INTEGRATIONS_TITLE | typeof OUTLOOK_INTEGRATIONS_TITLE | typeof ZOHO_TITLE | typeof ZOOM_TITLE | typeof ZENDESK_INTEGRATIONS_TITLE | typeof FULLSCRIPT_INTEGRATIONS_TITLE | typeof ZUS_TITLE | typeof CANVAS_TITLE | typeof CANDID_TITLE | typeof GOGO_MEDS_TITLE | typeof PAGER_DUTY_TITLE | typeof SMART_METER_TITLE | typeof MFAX_TITLE | typeof ATHENA_TITLE | typeof DOSESPOT_TITLE | typeof DOCSUMO_TITLE | typeof ACTIVE_CAMPAIGN_TITLE | typeof STRIPE_TITLE | typeof EMOTII_TITLE | typeof DEVELOP_HEALTH_TITLE | typeof BRIDGE_TITLE);
+export type IntegrationsTitleType = (typeof SQUARE_INTEGRATIONS_TITLE | typeof OUTLOOK_INTEGRATIONS_TITLE | typeof ZOOM_TITLE | typeof ZENDESK_INTEGRATIONS_TITLE | typeof FULLSCRIPT_INTEGRATIONS_TITLE | typeof ZUS_TITLE | typeof CANVAS_TITLE | typeof CANDID_TITLE | typeof PAGER_DUTY_TITLE | typeof SMART_METER_TITLE | typeof MFAX_TITLE | typeof ATHENA_TITLE | typeof DOSESPOT_TITLE | typeof ACTIVE_CAMPAIGN_TITLE | typeof STRIPE_TITLE | typeof EMOTII_TITLE | typeof DEVELOP_HEALTH_TITLE | typeof BRIDGE_TITLE | typeof STEDI_TITLE);
 export declare const integrationTitleValidator: ValidatorDefinition<IntegrationsTitleType>;
 export declare const VIDEO_INTEGRATION_TYPES: VideoIntegrationType[];
 export declare const videoIntegrationTypesValidator: ValidatorDefinition<VideoIntegrationType>;
@@ -2917,6 +2927,8 @@ export declare const enduserDiagnosisValidator: ValidatorDefinition<EnduserDiagn
 export declare const recordProgramsValidator: ValidatorDefinition<RecordProgram[]>;
 export declare const organizationProgramsValidator: ValidatorDefinition<OrganizationProgram[]>;
 export declare const enduserProgramsValidator: ValidatorDefinition<EnduserProgram[]>;
+export declare const MAX_FROM_PHONE_RULES = 100;
+export declare const fromPhoneRulesValidator: ValidatorDefinition<FromPhoneRule[]>;
 export declare const recentViewerValidator: ValidatorDefinition<RecentViewer>;
 export declare const recentViewersValidator: ValidatorDefinition<RecentViewer[]>;
 export declare const outOfOfficeBlockValidator: ValidatorDefinition<OutOfOfficeBlock>;

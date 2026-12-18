@@ -41,7 +41,6 @@ const loadDefaultQueries = (s) => ({
     calendar_event_RSVPs: defaultQueries(s, 'calendar_event_RSVPs'),
     portal_customizations: defaultQueries(s, 'portal_customizations'),
     care_plans: defaultQueries(s, 'care_plans'),
-    enduser_tasks: defaultQueries(s, 'enduser_tasks'),
     products: defaultQueries(s, 'products'),
     purchase_credits: defaultQueries(s, 'purchase_credits'),
     purchases: defaultQueries(s, 'purchases'),
@@ -169,6 +168,8 @@ export class EnduserSession extends Session {
         this.api.appointment_booking_pages.validate_access_token = args => this._GET(`/v1${schema.appointment_booking_pages.publicActions.validate_access_token.path}`, args);
         this.api.products.prepare_stripe_checkout = args => this._POST(`/v1${schema.products.customActions.prepare_stripe_checkout.path}`, args);
         this.api.products.get_stripe_portal_session = args => this._GET(`/v1${schema.products.customActions.get_stripe_portal_session.path}`, args);
+        this.api.products.prepare_chargebee_checkout = args => this._POST(`/v1${schema.products.customActions.prepare_chargebee_checkout.path}`, args);
+        this.api.products.complete_chargebee_checkout = args => this._POST(`/v1${schema.products.customActions.complete_chargebee_checkout.path}`, args);
         this.api.integrations.proxy_read = args => this._GET(`/v1${schema.integrations.customActions.proxy_read.path}`, args);
         this.api.integrations.proxy_write = args => this._POST(`/v1${schema.integrations.customActions.proxy_write.path}`, args);
         this.api.enduser_observations.load = args => this._GET(`/v1${schema.enduser_observations.customActions.load.path}`, args);

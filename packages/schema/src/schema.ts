@@ -58,7 +58,6 @@ import {
   Report,
   ReportQueries,
   ListOfStringsWithQualifier,
-  GoGoMedsPet,
   InsuranceType,
   SmartMeterOrderLineItem,
   PhoneCallsReport,
@@ -86,6 +85,7 @@ import {
   EnduserDevice,
   AIConversationMessage,
   AICOnversationMessageContent,
+  AIConversationFeedback,
   AttendeeStatus,
   InboxThread,
   AIDecisionAutomationAction,
@@ -111,6 +111,8 @@ import {
   API_KEY_SCOPES,
   UserOutOfOffice,
   StripeCheckoutItem,
+  ChargebeeCheckoutItem,
+  ChargebeeHostedPageSummary,
   AutomationTriggerActionType,
 } from "@tellescope/types-models"
 
@@ -176,6 +178,7 @@ import {
   listOfMongoIdStringValidator,
   listOfMongoIdStringValidatorOptional,
   listOfStripeCheckoutItemsValidatorOptional,
+  listOfChargebeeCheckoutItemsValidator,
   preferenceValidator,
   objectAnyFieldsAnyValuesValidator,
   stringValidator,
@@ -220,6 +223,7 @@ import {
   chatRoomUserInfoValidator,
   CUDStringValidator,
   listOfRelatedRecordsValidator,
+  formResponseSignatureAuditsValidator,
   cancelConditionsValidator,
   notificationPreferencesValidator,
   userPortalSettingsValidator,
@@ -252,7 +256,6 @@ import {
   portalPageValidator,
   portalBlocksValidator,
   enduserFormResponsesForEventValidator,
-  enduserTasksForEventValidator,
   stateCredentialsValidator,
   stateValidator,
   weeklyAvailabilitiesValidator,
@@ -277,6 +280,8 @@ import {
   tellescopeGenderValidator,
   appointmentTermsValidator,
   paymentProcessorValidator,
+  chargebeeCustomerIdEntryValidator,
+  chargebeeEnvironmentValidatorOptional,
   purchaseCreditValueValidator,
   costValidator,
   integrationTitleValidator,
@@ -339,6 +344,7 @@ import {
   phoneTreeEnduserConditionValidator,
   orValidator,
   optionalAnyObjectValidator,
+  fromPhoneRulesValidator,
   listValidatorOptionalOrEmptyOk,
   formCustomizationValidator,
   aiSummaryConfigurationValidator,
@@ -399,6 +405,7 @@ import {
   developHealthDiagnosesValidator,
   developHealthMockResultValidator,
   positiveNumberValidator,
+  stediPatientCheckLimitValidator,
   listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay,
   recentViewersValidator,
   stringValidator100000OptionalEmptyOkayEscapeHTML,
@@ -415,6 +422,7 @@ import {
   AUTOMATION_TRIGGER_ACTION_EVENT_RESTRICTIONS,
   list_item_mutation_error,
   compoundFilterValidator,
+  integerValidatorBuilder,
 } from "@tellescope/validation"
 
 import {
@@ -436,6 +444,8 @@ import {
   DEVELOP_HEALTH_TITLE,
   MDI_FILE_TYPES,
   MDIFileType,
+  ORGANIZATION_WIDE_INTEGRATION_TITLES,
+  ORGANIZATION_WIDE_INTEGRATION_ADMIN_FIELDS,
 } from "@tellescope/constants"
 
 export const get_next_reminder_timestamp_for_ticket = ({ dueDateInMS, reminders, closedAt } : Pick<Ticket, 'dueDateInMS' | 'reminders' | 'closedAt'>): number => {
@@ -475,7 +485,10 @@ export type AccessConstraint <T> = { type: 'creatorOnly' }
   | DependencyAccessConstraint<T>
   | VisibleToAllUsersAccessConstraint<T>
 
-export type UniqueArrayConstraint <T> = { array: keyof T, itemKey?: string, compareToOtherRecords?: boolean, }
+// itemKeys: uniqueness of several fields of an item taken together (e.g. site + customer id). A blank
+// value ('', null or missing) counts as one value, so two items blank in the same field collide.
+// When itemKeys is set, itemKey is ignored.
+export type UniqueArrayConstraint <T> = { array: keyof T, itemKey?: string, itemKeys?: string[], compareToOtherRecords?: boolean, }
 export type AndConstraint <T> = (keyof T)[]
 export type UniqueConstraint<T> = (keyof T & string | AndConstraint<T> | UniqueArrayConstraint<T>)
 
@@ -626,6 +639,11 @@ export const UNIQUE_LIST_FIELDS = ['assignedTo', 'tags', 'closeReasons']
 // replaces by stripeKey rather than appending).
 export const MAX_STRIPE_CUSTOMER_IDS = 20
 
+// Bound on Enduser.chargebeeCustomerIds — one entry per (Chargebee site, business entity). Same reasoning
+// and enforcement as MAX_STRIPE_CUSTOMER_IDS; the server-side $push (ensureChargebeeCustomer) is
+// conditional on no entry existing for its site and entity, so it is self-bounding.
+export const MAX_CHARGEBEE_CUSTOMER_IDS = 20
+
 // Organization fields that only a Tellescope super admin may change, enforced by the
 // 'Subscription date, period, and feature enablement cannot be updated' relationship constraint below.
 // These stay readable by any user session — the webapp gates features on them client-side.
@@ -671,6 +689,10 @@ const sideEffects = {
   handleTicketClosed: {
     name: "handleTicketClosed",
     description: "Handles automated actions based on a closed ticket",
+  },
+  notifyAIConversationFeedback: {
+    name: "notifyAIConversationFeedback",
+    description: "Posts a notice to the AI feedback Slack channel for each feedback entry added to an AI conversation",
   },
   incrementFieldCount: {
     name: "incrementFieldCount",
@@ -873,7 +895,6 @@ export type CustomActions = {
       { presignedUpload: object, file: File }
     >,
     file_download_URL: CustomAction<{ secureName: string, preferInBrowser?: boolean, }, { downloadURL: string, name: string }>,
-    run_ocr: CustomAction<{ id: string, type: string }, { file: File }>,
     confirm_file_upload: CustomAction<{ id: string, syncToBeluga?: boolean, syncToMDI?: boolean, formResponseId?: string, mdiFileType?: MDIFileType }, { }>,
     send_fax: CustomAction<{ id: string, recipientFaxNumber: string }, { }>,
     push: CustomAction<{ id: string, destination: string, type?: string, typeId?: string, canvasCategory?: string, canvasType?: CanvasCoding, canvasReviewMode?: string, canvasComment?: string }, { file?: File }>,
@@ -948,7 +969,7 @@ export type CustomActions = {
     >,
     chargebee_details: CustomAction<{ fieldId: string, enduserId?: string, billingAddress?: { addressLineOne?: string, addressLineTwo?: string, city?: string, state?: string, zipCode?: string }, verify?: boolean }, { url?: string, hasPaymentMethod?: boolean }>,
     generate_pdf: CustomAction<
-      { id: string }, 
+      { id: string, version?: 'v1' | 'v2' }, 
       {  }
     >,
     push_to_EHR: CustomAction<
@@ -1330,7 +1351,15 @@ export type CustomActions = {
       stripeKey?: string,
       stripeCustomerId?: string,
       return_url: string 
-    }, { url: string }>
+    }, { url: string }>,
+    prepare_chargebee_checkout: CustomAction<
+      { items: ChargebeeCheckoutItem[], environment?: string, businessEntityId?: string, formResponseIds?: string[], returnUrl?: string },
+      { hostedPage: ChargebeeHostedPageSummary, site: string, environment: string, businessEntityId?: string, businessName: string }
+    >,
+    complete_chargebee_checkout: CustomAction<
+      { environment: string, businessEntityId?: string, hostedPageId: string },
+      { status: string, invoiceId?: string, subscriptionId?: string }
+    >,
   },
   purchases: {
     charge_card_on_file: CustomAction<
@@ -1338,7 +1367,7 @@ export type CustomActions = {
       { }
     >,
     chargebee_charge_card_on_file: CustomAction<
-      { enduserId: string, chargebeeEnvironment: string, chargeType: string, itemPriceId?: string, quantity?: number, couponIds?: string[], cost?: Purchase['cost'], description?: string },
+      { enduserId: string, chargebeeEnvironment: string, chargebeeBusinessEntityId?: string, chargeType: string, itemPriceId?: string, quantity?: number, couponIds?: string[], cost?: Purchase['cost'], description?: string },
       { }
     >,
   },
@@ -1370,11 +1399,6 @@ export type CustomActions = {
       aoe_answers?: VitalAOEAnswer[]
     }, { order: EnduserOrder }>,
     cancel_order: CustomAction<{ orderId: string }, { order?: EnduserOrder }>,
-    create_go_go_meds_order: CustomAction<{
-      enduserId: string,
-      PrescriptionImage: string,
-      title?: string,
-    } & GoGoMedsPet, { order: EnduserOrder }>,
   },
   enduser_medications: {
     create_scriptsure_order: CustomAction<{ id: string }, { orderId: string, sessionToken: string, patientId: string, widgetUrl: string }>,
@@ -1664,6 +1688,20 @@ const aiConversationRunValidator = objectValidator<AIConversationRun>({
   updatedAt: dateValidatorOptional,
 })
 
+// ai_conversations.feedback. Entries are appended only (the model disallows replaceObjectFields), so
+// an entry's index never changes. Who may add one, and on which message, is the relationship rule
+// "Feedback is added by the conversation's creator ..." in the ai_conversations block.
+const AI_CONVERSATION_FEEDBACK_MAX_MESSAGE_INDEX = 1000000
+// Each added entry is posted to an internal Slack channel on its own, so one write may add only a few.
+const AI_CONVERSATION_FEEDBACK_MAX_PER_UPDATE = 20
+const aiConversationFeedbackValidator = listValidatorEmptyOk(objectValidator<AIConversationFeedback>({
+  messageIndex: integerValidatorBuilder({ lower: 0, upper: AI_CONVERSATION_FEEDBACK_MAX_MESSAGE_INDEX }),
+  score: integerValidatorBuilder({ lower: -1, upper: 1 }), // -1 bad, 1 good, 0 reserved
+  text: stringValidator5000Optional,
+  userId: mongoIdStringRequired,
+  timestamp: dateValidator, // client-supplied, may be in the past
+}))
+
 export const schema: SchemaV1 = build_schema({
   endusers: {
     info: {
@@ -1684,6 +1722,11 @@ export const schema: SchemaV1 = build_schema({
         { array: 'stripeCustomerIds', itemKey: 'customerId', compareToOtherRecords: true },
         // ...and at most one entry per Stripe account within a patient, so resolution has one answer.
         { array: 'stripeCustomerIds', itemKey: 'stripeKey' },
+        // Chargebee customer ids are unique within a site, and the Chargebee webhook resolves the patient
+        // by (site, customer id): one patient per pair, across records...
+        { array: 'chargebeeCustomerIds', itemKeys: ['environment', 'customerId'], compareToOtherRecords: true },
+        // ...and one customer per site and business entity within a patient (a blank entity is one value)
+        { array: 'chargebeeCustomerIds', itemKeys: ['environment', 'businessEntityId'] },
       ],
       relationship: [
         // {
@@ -1721,6 +1764,16 @@ export const schema: SchemaV1 = build_schema({
             if (!Array.isArray(stripeCustomerIds)) return // shape is the validator's job
             if (stripeCustomerIds.length > MAX_STRIPE_CUSTOMER_IDS) {
               return `An enduser can be linked to at most ${MAX_STRIPE_CUSTOMER_IDS} Stripe accounts`
+            }
+          }
+        }, {
+          explanation: `An enduser can be linked to at most ${MAX_CHARGEBEE_CUSTOMER_IDS} Chargebee customers`,
+          // same post-update check as the Stripe cap above
+          evaluate: ({ chargebeeCustomerIds }) => {
+            if (chargebeeCustomerIds === undefined) return // not part of this write
+            if (!Array.isArray(chargebeeCustomerIds)) return // shape is the validator's job
+            if (chargebeeCustomerIds.length > MAX_CHARGEBEE_CUSTOMER_IDS) {
+              return `An enduser can be linked to at most ${MAX_CHARGEBEE_CUSTOMER_IDS} Chargebee customers`
             }
           }
         }, {
@@ -2017,6 +2070,16 @@ export const schema: SchemaV1 = build_schema({
       chargebeeId: { validator: stringValidatorOptionalEmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
       chargebeeEnvironment: { validator: stringValidatorOptionalEmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
       chargebeeBusinessEntityId: { validator: stringValidatorOptionalEmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
+      // One Chargebee customer per (site, business entity), so a patient can buy on more than one site
+      // or entity (a customer id belongs to one site and one entity). Written server-side when a customer
+      // is created (ensureChargebeeCustomer) and staff/API writable for manual correction; never readable
+      // or writable by a patient session. The triple above is frozen on the first customer linked and is
+      // NOT mirrored here. Environments are stored normalized (normalize_chargebee_environment).
+      chargebeeCustomerIds: {
+        validator: listValidatorOptionalOrEmptyOk(chargebeeCustomerIdEntryValidator),
+        redactions: ['enduser'],
+        enduserUpdatesDisabled: true,
+      },
       diagnoses: {
         validator: listValidatorOptionalOrEmptyOk(enduserDiagnosisValidator),
         redactions: ['enduser'],
@@ -2603,7 +2666,50 @@ export const schema: SchemaV1 = build_schema({
   integrations: {
     info: {},
     constraints: { 
-      unique: [], relationship: [], access: [{ type: CREATOR_ONLY_ACCESS }] 
+      unique: [],
+      relationship: [
+        {
+          explanation: "Only admin users can create an integration with an organization-wide title, or rename one to it",
+          // Titles match exactly
+          evaluate: (document, _, session, method, { updates, original }) => {
+            const incoming = (
+              method === 'create'
+                ? (document as Partial<Integration>).title
+                : (updates as Partial<Integration> | undefined)?.title
+            )
+            if (typeof incoming !== 'string') return
+            // a no-op re-send of the stored title is not a rename; settings editors re-PATCH it
+            if (method === 'update' && incoming === (original as Partial<Integration> | undefined)?.title) return
+            if (!ORGANIZATION_WIDE_INTEGRATION_TITLES.includes(incoming)) return
+
+            if (session.type === USER_SESSION_TYPE && (session as UserSession).roles?.includes('Admin')) return
+
+            throw { code: 403, message: `Only admin users can give an integration the title "${incoming}"` }
+          },
+        },
+        {
+          explanation: "Only admin users can change the title, credentials or connection settings of an integration with an organization-wide title",
+          // Judged on the merged record against the stored one, so a field re-sent with its stored
+          // value (or merged into an unchanged value) is not a change; webhooksSecret is never read
+          // back, so any write of it counts. Other settings stay editable.
+          evaluate: (document, _, session, method, { updates, original }) => {
+            if (method !== 'update' || !updates) return
+
+            const storedTitle = (original as Partial<Integration> | undefined)?.title
+            if (typeof storedTitle !== 'string' || !ORGANIZATION_WIDE_INTEGRATION_TITLES.includes(storedTitle)) return
+            if (session.type === USER_SESSION_TYPE && (session as UserSession).roles?.includes('Admin')) return
+
+            const changed = ORGANIZATION_WIDE_INTEGRATION_ADMIN_FIELDS.filter(f => (
+              (updates as Indexable)[f] !== undefined
+              && (f === 'webhooksSecret' || !Utilities.objects_equivalent((document as Indexable)[f], (original as Indexable)[f]))
+            ))
+            if (changed.length === 0) return
+
+            throw { code: 403, message: `Only admin users can change ${changed.join(', ')} on an integration titled "${storedTitle}"` }
+          },
+        },
+      ],
+      access: [{ type: CREATOR_ONLY_ACCESS }] 
     },
     defaultActions: DEFAULT_OPERATIONS,
     enduserActions: { proxy_read: {}, proxy_write: {} },
@@ -2679,7 +2785,15 @@ export const schema: SchemaV1 = build_schema({
           + "Pass query: JSON.stringify({ stripeKey }) to limit either to one account. "
           + "Without a key, an account that fails is skipped and the request fails only if every account does. "
           + "type 'setup-intent' returns { data: { clientSecret, publishableKey } } for one account: the one named by query: JSON.stringify({ stripeKey }), or else the account of the enduser's stripeKey/stripeCustomerId pair (400 if that pair isn't set). "
-          + "Its payment method can only be used with subscriptions on that same account."
+          + "Its payment method can only be used with subscriptions on that same account. "
+          + "Chargebee billing for enduser sessions (integration: 'Chargebee') covers every site and business entity the enduser has a customer on; "
+          + "query: JSON.stringify({ environment, businessEntityId }) narrows it. Items are tagged with environment and businessEntityId, and a site that fails is skipped. "
+          + "type 'chargebee-accounts' returns { data: { accounts: [{ environment, businessEntityId }] } }, never customer ids. "
+          + "type 'subscriptions' returns { data: { subscriptions } }, each with items (item and item price names, the item's metadata), renewalEstimate and paymentSource ({ brand, last4 }). "
+          + "type 'invoices' returns { data: { invoices } }, newest first. type 'invoice-pdf' (id: the invoice id) returns a short-lived { download_url, valid_till }. "
+          + "type 'manage-payment-sources' returns { data: { hostedPage } } for Chargebee.js, and type 'portal' returns { data: { portal_session } }; both act on one account (the one the query selects, or the only one). "
+          + "Staff sessions (integration: 'Chargebee'): types 'shop-items' / 'shop-item' (active plans and charges) and 'shop-item-prices' / 'shop-item-price' (active prices), "
+          + "with query: JSON.stringify({ environment, businessEntityId?, search?, limit?, cursor?, itemId?, currency? }); lists return { data: { data, hasMore, nextCursor } }. search is a name prefix."
         ),
         parameters: {
           integration: { validator: stringValidator, required: true },
@@ -2702,7 +2816,11 @@ export const schema: SchemaV1 = build_schema({
           + "The type is one of 'subscription-cancel', 'subscription-undo-cancel', 'subscription-pause', 'subscription-resume' or 'subscription-update-payment-method', with id set to the subscription id. "
           + "query.stripeKey (optional) names the account the subscription is on. Without it, every account the enduser is linked to is checked. "
           + "The subscription must belong to the enduser's customer on that account. "
-          + "For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account."
+          + "For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account. "
+          + "Chargebee (integration: 'Chargebee', enduser sessions): types 'subscription-cancel' (query.cancelImmediately, else at the end of the term), "
+          + "'subscription-undo-cancel', 'subscription-pause' (immediately; 400 unless the subscription is active or non-renewing with no contract term) and 'subscription-resume'. "
+          + "Optional query.environment / query.businessEntityId narrow the sites searched. Returns { data: { subscription, environment, businessEntityId } }; "
+          + "403 when the subscription belongs to another customer."
         ),
         parameters: {
           integration: { validator: stringValidator, required: true },
@@ -3592,6 +3710,14 @@ export const schema: SchemaV1 = build_schema({
             if (method === 'create' && doc.aboutEnduserId !== undefined) return "aboutEnduserId cannot be set by endusers"
           }
         },
+        {
+          // discussionRoomId links a record to its staff timeline discussion, so only staff and API keys set it.
+          explanation: 'Endusers cannot set discussionRoomId on chat rooms',
+          evaluate: (doc, _, session, method) => {
+            if (session.type !== ENDUSER_SESSION_TYPE) return
+            if (method === 'create' && doc.discussionRoomId !== undefined) return "discussionRoomId cannot be set by endusers"
+          }
+        },
       ],
       access: [
         { type: 'filter', field: 'userIds' },
@@ -3685,7 +3811,7 @@ export const schema: SchemaV1 = build_schema({
       // this staff-facing draft must be redacted — a patient should never see an unsent reply.
       suggestedReply: { validator: stringValidator5000EmptyOkay, redactions: ['enduser'], enduserUpdatesDisabled: true },
       suggestedReplyIsAIGenerated: { validator: booleanValidator, redactions: ['enduser'], enduserUpdatesDisabled: true },
-      discussionRoomId: { validator: mongoIdStringValidator },
+      discussionRoomId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       identifier: { validator: stringValidator100 },
       externalId: { validator: stringValidator100, enduserUpdatesDisabled: true },
       emoji: { validator: stringValidator100 },
@@ -4788,7 +4914,7 @@ export const schema: SchemaV1 = build_schema({
     info: {},
     constraints: { unique: [], relationship: [] },
     defaultActions: { read: {}, readMany: {}, update: {}, delete: {} },
-    enduserActions: { prepare_file_upload: {}, confirm_file_upload: {}, file_download_URL: {}, read: {}, readMany: {}, delete: {}, update: { } /* allow to hide from client side */ },
+    enduserActions: { prepare_file_upload: {}, confirm_file_upload: {}, file_download_URL: {}, read: {}, readMany: {}, delete: { creatorOnly: true }, update: { } /* allow to hide from client side */ },
     fields: {
       ...BuiltInFields,
       accessTags: { redactions: ['enduser'], validator: listOfStringsValidatorEmptyOk },
@@ -4885,19 +5011,6 @@ export const schema: SchemaV1 = build_schema({
         returns: { 
           downloadURL: { validator: stringValidator250, required: true },
           name: { validator: stringValidator100, required: true },
-        },
-      },
-      run_ocr: {
-        op: "custom", access: 'read', method: "post",
-        name: 'Run OCR (Docsumo)',
-        path: '/files/ocr',
-        description: "Runs optical character recognition on a document (currently Docsumo when integrated)",
-        parameters: { 
-          id: { validator: mongoIdStringRequired, required: true },
-          type: { validator: stringValidator100, required: true },
-        },
-        returns: { 
-          file: { validator: 'file' as any, required: true },
         },
       },
       confirm_file_upload: {
@@ -5061,7 +5174,7 @@ export const schema: SchemaV1 = build_schema({
         },
       },
       close_ticket: {
-        op: "custom", access: 'read', method: "post",
+        op: "custom", access: 'update', method: "post",
         name: 'Close Ticket',
         path: '/tickets/close',
         description: "Closes a ticket and returns any resulting tickets for a current journey",
@@ -5650,7 +5763,7 @@ export const schema: SchemaV1 = build_schema({
     },
     fields: {
       ...BuiltInFields, 
-      discussionRoomId: { validator: mongoIdStringValidator },
+      discussionRoomId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       hiddenFromTimeline: { validator: booleanValidator, enduserUpdatesDisabled: true },
       lockedAt: { validator: dateValidator, enduserUpdatesDisabled: true },
       formId: {
@@ -5731,6 +5844,8 @@ export const schema: SchemaV1 = build_schema({
       calendarEventId: { validator: mongoIdStringValidator, enduserUpdatesDisabled: true },
       references: { validator: listOfRelatedRecordsValidator, readonly: true },
       releasedAfterPaymentAt: { validator: dateValidator, readonly: true },
+      // written only by submit_form_response; staff-only, so the portal never receives submitter IPs
+      signatureAudits: { validator: formResponseSignatureAuditsValidator, readonly: true, redactions: ['enduser'] },
       groupId: { validator: mongoIdStringValidator },
       groupInstance: { validator: stringValidator100 },
       groupPosition: { validator: nonNegNumberValidator },
@@ -5837,9 +5952,10 @@ export const schema: SchemaV1 = build_schema({
         op: "custom", access: 'read', method: "get",
         name: 'Generate PDF',
         path: '/form-responses/generate-pdf',
-        description: "Get a PDF document generated for a given form response",
+        description: "Get a PDF document generated for a given form response. version 'v2' returns a paginated, formatted document (logo, header, rich text, images, grouped questions); omitted or 'v1' returns the original single-page document.",
         parameters: { 
           id: { validator: mongoIdStringValidator, required: true },
+          version: { validator: exactMatchValidatorOptional<'v1' | 'v2'>(['v1', 'v2']) },
         },
         returns: {},
       },
@@ -6210,11 +6326,11 @@ export const schema: SchemaV1 = build_schema({
           }
         }
       }, {
-        // An enduser may change only its own entry in joinedVideoCall, enduserTasks and
-        // enduserFormResponses; every other entry (staff entries included) must be unchanged, as for
-        // attendeeStatuses above. Appending its own joinedVideoCall entry is unaffected. Staff
-        // sessions are unrestricted.
-        explanation: 'enduser may only update their own video call, task and form entries',
+        // An enduser may change only its own entry in joinedVideoCall and enduserFormResponses;
+        // every other entry (staff entries included) must be unchanged, as for attendeeStatuses
+        // above. Appending its own joinedVideoCall entry is unaffected. Staff sessions are
+        // unrestricted.
+        explanation: 'enduser may only update their own video call and form entries',
         evaluate: (r, t, s, method, options) => {
           if (s.type === 'user') return
           const enduserId = s.id
@@ -6234,13 +6350,6 @@ export const schema: SchemaV1 = build_schema({
           )
           if (!unchanged(joined(options?.original?.joinedVideoCall), joined(r.joinedVideoCall))) {
             return "Endusers may only update their own video call entry"
-          }
-
-          const tasks = (entries: { id?: string, enduserId?: string }[] | undefined) => othersKey(
-            entries, e => e?.enduserId, e => `${e?.enduserId ?? ''}|${e?.id ?? ''}`,
-          )
-          if (!unchanged(tasks(options?.original?.enduserTasks), tasks(r.enduserTasks))) {
-            return "Endusers may only update their own task entry"
           }
 
           const forms = (entries: { formId?: string, enduserId?: string, accessCode?: string }[] | undefined) => othersKey(
@@ -6726,7 +6835,6 @@ export const schema: SchemaV1 = build_schema({
       // staff share content with an event's attendees through this list; an attendee must not add to it
       sharedContentIds: { validator: listOfMongoIdStringValidatorEmptyOk, enduserUpdatesDisabled: true },
       enduserFormResponses: { validator: enduserFormResponsesForEventValidator },
-      enduserTasks: { validator: enduserTasksForEventValidator },
       color: { validator: stringValidator1000 },
       location: { validator: stringValidator1000, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
       locationURL: { validator: stringValidator1000, enduserUpdatesDisabled: true }, // event-wide staff/server state, see completedAt
@@ -6881,7 +6989,6 @@ export const schema: SchemaV1 = build_schema({
       carePlanForms: { validator: listOfMongoIdStringValidatorOptionalOrEmptyOk },
       carePlanContent: { validator: listOfMongoIdStringValidatorOptionalOrEmptyOk },
       carePlanFiles: { validator: listOfMongoIdStringValidatorOptionalOrEmptyOk },
-      carePlanTasks: { validator: listOfStringsValidatorOptionalOrEmptyOk },
       videoIntegration: { validator: videoIntegrationTypesValidator },
       generateZoomLinkWhenBooked: { validator: booleanValidator },
       color: { validator: stringValidator1000 },
@@ -8007,6 +8114,29 @@ export const schema: SchemaV1 = build_schema({
             if (resulting.length !== new Set(resulting).size) return 'Duplicate value in messagingTags'
           }
         },
+        {
+          explanation: 'Each form id may appear only once in healthieAnswersToSync',
+          // The same shape as the messagingTags rule above: what must be free of repeats is the
+          // RESULTING list (replace mode stores the submitted list, merge mode pushes onto the stored
+          // one), so a same-length replacement holding a repeat is refused too. Ids compare trimmed,
+          // as they do when a synced note is matched to an entry; blank ids are ignored.
+          evaluate: (updated, lookup, session, type, options) => {
+            if (type !== 'update') return
+
+            const updates = options.updates as Partial<Organization> | undefined
+            if (updates?.healthieAnswersToSync === undefined) return
+
+            const newEntries = updates.healthieAnswersToSync
+            if (!Array.isArray(newEntries)) return // a non-array is rejected by the validator already
+
+            const oldEntries = (options.original as Organization | undefined)?.healthieAnswersToSync ?? []
+            const resulting = options.replaceObjectFields ? newEntries : [...oldEntries, ...newEntries]
+            const ids = resulting
+              .map(e => (typeof e?.id === 'string' ? e.id.trim() : ''))
+              .filter(id => id !== '')
+            if (ids.length !== new Set(ids).size) return 'Duplicate form id in healthieAnswersToSync'
+          }
+        },
       ],
     },
     defaultActions: { read: { }, readMany: { }, update: { }, 
@@ -8122,6 +8252,9 @@ export const schema: SchemaV1 = build_schema({
       outOfOfficeHours: { validator: outOfOfficeBlocksValidator },
       bedrockAIAllowed: { validator: booleanValidator }, // restricted to Telescope super admin only
       stediAllowed: { validator: booleanValidator }, // restricted to Telescope super admin only
+      // ceilings on patient-started eligibility checks; billing configuration, so hidden from patients
+      stediPatientChecksPerHour: { validator: stediPatientCheckLimitValidator, redactions: ['enduser'] },
+      stediPatientChecksPerDay: { validator: stediPatientCheckLimitValidator, redactions: ['enduser'] },
       plan: { // restricted to Telescope super admin only (enforced via relationship constraint below)
         validator: objectValidator<{ type?: string }>({
           type: stringValidatorOptional,
@@ -8174,6 +8307,9 @@ export const schema: SchemaV1 = build_schema({
         }))
       },
       healthieIntegrationIds: { validator: listOfStringsValidatorOptionalOrEmptyOk, readonly: true }, // tenantIds of additional Healthie integrations; maintained by integrations create/delete side effects
+      // the site URLs (Integration.authentication.info.external_id) of the organization's Chargebee
+      // integrations, as entered; maintained by integrations add/remove_api_key_integration
+      chargebeeEnvironments: { validator: listOfStringsValidatorOptionalOrEmptyOk, readonly: true },
       chargebeeBusinessEntities: {
         validator: listValidatorOptionalOrEmptyOk(objectValidator<ChargebeeBusinessEntity>({
           environment: stringValidator1000,
@@ -8297,6 +8433,16 @@ export const schema: SchemaV1 = build_schema({
           questions: listValidatorEmptyOk(stringValidator1000),
         }))
       },
+      // Per Healthie form type id, the question labels whose answers are stored when a locked chart
+      // note syncs in. A repeated form id is rejected by the 'Each form id may appear only once in
+      // healthieAnswersToSync' relationship constraint above.
+      healthieAnswersToSync: {
+        validator: listValidatorOptionalOrEmptyOk(objectValidator<{ id: string, questions: string[] }>({
+          id: stringValidator100,
+          questions: listValidatorEmptyOk(stringValidator1000),
+        })),
+        redactions: ['enduser'],
+      },
       externalFormIdsToSync: { validator: listOfStringsValidatorOptionalOrEmptyOk },
       healthieImportLockedNotesFromTellescope: { validator: booleanValidator },
       healthieMatchAcrossIntegrations: { validator: booleanValidator },
@@ -8369,6 +8515,10 @@ export const schema: SchemaV1 = build_schema({
           })),
           pharmacyId: stringValidator,
         }))
+      },
+      fromPhoneRules: {
+        validator: fromPhoneRulesValidator,
+        redactions: ['enduser'],
       },
     },
   },
@@ -8482,38 +8632,6 @@ export const schema: SchemaV1 = build_schema({
       brandId: { validator: mongoIdStringValidator, examples: [PLACEHOLDER_ID] }
     },
   }, 
-  enduser_tasks: {
-    info: {},
-    constraints: {
-      unique: [], 
-      relationship: [],
-      access: []
-    },
-    defaultActions: DEFAULT_OPERATIONS,
-    customActions: { },
-    enduserActions: { update: {}, read: {}, readMany: {} },
-    fields: {
-      ...BuiltInFields, 
-      title: {
-        validator: stringValidator1000,
-        required: true,
-        examples: ['Example Title']
-      },
-      enduserId: { 
-        validator: mongoIdStringValidator,
-        examples: [PLACEHOLDER_ID],
-        required: true,
-        dependencies: [{
-          dependsOn: ['endusers'],
-          dependencyField: '_id',
-          relationship: 'foreignKey',
-          onDependencyDelete: 'delete',
-        }]
-      },
-      completedAt: { validator: dateValidator },
-      description: { validator: stringValidator1000 },
-    },
-  },
   care_plans: {
     info: {},
     constraints: {
@@ -8793,11 +8911,58 @@ export const schema: SchemaV1 = build_schema({
           url: { validator: stringValidator, required: true },
         },
       }, 
+      prepare_chargebee_checkout: {
+        op: "custom", access: 'create', method: "post",
+        name: 'Prepare Chargebee Checkout (Enduser Only)',
+        path: '/products/prepare-chargebee-checkout',
+        description: (
+          "Opens a Chargebee hosted checkout for the patient's cart of Products priced in Chargebee (chargebeeItemPriceId). "
+          + "A cart holds at most one plan, at quantity 1, plus one-time charges; a charge may exceed quantity 1 only with per-unit pricing. "
+          + "environment selects the Chargebee site and may be omitted when the organization has only one. "
+          + "formResponseIds names submitted intake responses that are released once the checkout is paid. "
+          + "returnUrl, when given, must be on one of the organization's portal domains."
+        ),
+        parameters: {
+          items: { validator: listOfChargebeeCheckoutItemsValidator, required: true },
+          environment: { validator: stringValidator250 },
+          businessEntityId: { validator: stringValidator250 },
+          formResponseIds: { validator: listOfMongoIdStringValidatorOptional },
+          returnUrl: { validator: stringValidator1000Optional },
+        },
+        returns: {
+          hostedPage: { validator: objectAnyFieldsAnyValuesValidator as any, required: true },
+          site: { validator: stringValidator, required: true },
+          environment: { validator: stringValidator, required: true },
+          businessEntityId: { validator: stringValidator },
+          businessName: { validator: stringValidator, required: true },
+        },
+      },
+      complete_chargebee_checkout: {
+        op: "custom", access: 'create', method: "post",
+        name: 'Complete Chargebee Checkout (Enduser Only)',
+        path: '/products/complete-chargebee-checkout',
+        description: (
+          "Reports the state of a hosted checkout opened by prepare_chargebee_checkout. Once it has succeeded, "
+          + "the intake responses it paid for are released and the page is acknowledged. Safe to call more than once."
+        ),
+        parameters: {
+          environment: { validator: stringValidator250, required: true },
+          businessEntityId: { validator: stringValidator250 },
+          hostedPageId: { validator: stringValidator250, required: true },
+        },
+        returns: {
+          status: { validator: stringValidator, required: true },
+          invoiceId: { validator: stringValidator },
+          subscriptionId: { validator: stringValidator },
+        },
+      },
     },
     enduserActions: {
       read: {}, readMany: {}, 
       prepare_stripe_checkout: {}, 
       get_stripe_portal_session: {},
+      prepare_chargebee_checkout: {},
+      complete_chargebee_checkout: {},
     },
     fields: {
       ...BuiltInFields, 
@@ -8827,6 +8992,8 @@ export const schema: SchemaV1 = build_schema({
       stripePriceId: { validator: stringValidator100 },
       additionalStripePriceIds: { validator: listOfStringsValidatorEmptyOk },
       chargebeeItemPriceId: { validator: stringValidator100 },
+      // the site chargebeeItemPriceId belongs to; blank matches it on every site (stored normalized)
+      chargebeeEnvironment: { validator: chargebeeEnvironmentValidatorOptional },
     }
   },
   purchases: {
@@ -8860,6 +9027,9 @@ export const schema: SchemaV1 = build_schema({
         parameters: {
           enduserId: { validator: mongoIdStringValidator, required: true },
           chargebeeEnvironment: { validator: stringValidator, required: true },
+          // optional: without it, the patient's only customer on the site is charged, and a patient with
+          // customers in several business entities is refused
+          chargebeeBusinessEntityId: { validator: stringValidator100Optional },
           chargeType: { validator: stringValidator, required: true },
           itemPriceId: { validator: stringValidator100 },
           quantity: { validator: numberValidator },
@@ -8925,6 +9095,13 @@ export const schema: SchemaV1 = build_schema({
       // publishable key of the Stripe Custom account charged; written only by the Stripe Custom webhook.
       // Hidden from patient sessions, like Enduser.stripeKey and Enduser.stripeCustomerIds.
       stripeKey: { validator: stringValidator, readonly: true, redactions: ['enduser'] },
+      // the Chargebee site and business entity charged; written only by the Chargebee webhook, and
+      // hidden from patients like stripeKey
+      chargebeeEnvironment: { validator: stringValidator, readonly: true, redactions: ['enduser'] },
+      chargebeeBusinessEntityId: { validator: stringValidator, readonly: true, redactions: ['enduser'] },
+      // the Chargebee payment a payment_succeeded Purchase records, so a resent event records it once;
+      // written only by the Chargebee webhook
+      chargebeeTransactionId: { validator: stringValidator, readonly: true, redactions: ['enduser'] },
     }
   },
   purchase_credits: {
@@ -10468,33 +10645,12 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
           order: { validator: 'enduser_order' as any },
         } 
       },
-      create_go_go_meds_order: {
-        op: "custom", access: 'create', method: "post",
-        name: 'Create Prescription Vet Order (GoGoMeds)',
-        path: '/enduser-orders/create-gogomeds-order',
-        description: "Creates a vet order via GoGoMeds",
-        parameters: { 
-          enduserId: { validator: mongoIdStringValidator, required: true },
-          PrescriptionImage: { validator: stringValidator, required: true },
-          title: { validator: stringValidator },
-          PetName: { validator: stringValidator, required: true },
-          PetTypeId: { validator: numberValidator, required: true },
-          OtherPetType: { validator: stringValidator },
-          PetWeight: { validator: stringValidator },
-          AllergyText: { validator: stringValidator },
-          CurrentMedications: { validator: stringValidator },
-          Gender: { validator: stringValidator as any, required: true },
-          MedicalConditionText: { validator: stringValidator },
-        },
-        returns: { 
-          order: { validator: 'enduser_order' as any, required: true },
-        } 
-      },
     },
     fields: {
       ...BuiltInFields, 
       externalId: { validator: stringValidator100, examples: ['externalId'], required: true },
       source: { validator: stringValidator100, examples: ['source'], required: true },
+      transactionId: { validator: stringValidator100 }, // Junction (Vital) order transaction id: links a redraw to its original order
       enduserId: { 
         validator: mongoIdStringValidator,
         examples: [PLACEHOLDER_ID],
@@ -10953,8 +11109,68 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
     }
   },
   ai_conversations: {
-    info: { description: '' },
-    constraints: { unique: [], relationship: [], access: [] },
+    info: {
+      description: '',
+      sideEffects: {
+        update: [sideEffects.notifyAIConversationFeedback],
+      },
+    },
+    constraints: {
+      unique: [],
+      relationship: [
+        {
+          explanation: "Only the creator of an ai_conversation can update it",
+          // Applies to admins and update 'All' as well. A write rule, not an access constraint, so
+          // reads are unaffected. Thrown rather than returned so the status is 404, as in
+          // send_message / agent_message.
+          evaluate: (_, __, session, method, { original }) => {
+            if (method !== 'update') return
+
+            const creator = (original as Partial<AIConversation> | undefined)?.creator
+            if (creator && creator.toString() === session.id) return
+
+            throw { code: 404, message: "Conversation not found" }
+          },
+        },
+        {
+          explanation: "Feedback is added by the conversation's creator, as themselves, on an existing assistant message, only with an update, and at most 20 entries per update",
+          // Runs after the creator rule above, so a non-creator is already refused with its 404.
+          // The entries this write adds are `updates.feedback` (appended to the stored list, since
+          // replaceObjectFields is refused for this model), judged against the stored messages.
+          evaluate: (conversation, _, session, method, { updates, original }) => {
+            if (method === 'create') {
+              if ((conversation as Partial<AIConversation>).feedback?.length) {
+                return 'Feedback can only be added to an existing conversation, with an update'
+              }
+              return
+            }
+
+            const added = (updates as Partial<AIConversation> | undefined)?.feedback
+            if (added === undefined) return // not part of this write
+            if (!Array.isArray(added)) return 'Feedback must be a list of entries' // the validator only yields lists
+
+            if (added.length > AI_CONVERSATION_FEEDBACK_MAX_PER_UPDATE) {
+              return `At most ${AI_CONVERSATION_FEEDBACK_MAX_PER_UPDATE} feedback entries can be added in one update`
+            }
+
+            const messages = (original as Partial<AIConversation> | undefined)?.messages ?? []
+            for (const entry of added) {
+              if (entry?.userId !== session.id) {
+                return 'Feedback userId must be the id of the user giving the feedback'
+              }
+              const index = entry.messageIndex
+              if (
+                typeof index !== 'number' || !Number.isInteger(index) || index < 0 || index >= messages.length
+                || messages[index]?.role !== 'assistant'
+              ) {
+                return 'Feedback messageIndex must be the index of an assistant message in this conversation'
+              }
+            }
+          },
+        },
+      ],
+      access: [],
+    },
     defaultActions: { create: {}, read: {}, readMany: {}, update: { disallowReplaceObjectFields: true } },
     customActions: {
       send_message: {
@@ -11177,7 +11393,8 @@ If a voicemail is left, it is indicated by recordingURI, transcription, or recor
           ratedAt: dateValidatorOptional,
           creditsCharged: nonNegNumberValidatorOptional,
         }))
-      }
+      },
+      feedback: { validator: aiConversationFeedbackValidator },
     }
   },
   /**

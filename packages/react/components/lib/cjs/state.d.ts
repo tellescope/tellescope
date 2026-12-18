@@ -2,7 +2,7 @@ import React from 'react';
 import { ReactReduxContextValue } from 'react-redux';
 import { Action, EnhancedStore, PayloadAction, Slice } from '@reduxjs/toolkit';
 import { APIError, Indexable, LoadingStatus, LoadedData, CustomUpdateOptions, SortOption } from "@tellescope/types-utilities";
-import { ChatRoom, ChatMessage, EngagementEvent, UserDisplayInfo, CalendarEvent, Email, SMSMessage, UserNotification, Enduser, TimeTrack, Ticket, Meeting, Note, File, Template, Form, FormResponse, Journey, User, AutomationStep, EnduserObservation, Forum, ForumPost, ManagedContentRecord, PostComment, PostLike, FormField, Integration, Organization, CalendarEventRSVP, CommentLike, DatabaseRecord, Database, CalendarEventTemplate, PortalCustomization, CarePlan, EnduserTask, ManagedContentRecordAssignment, AppointmentBookingPage, AppointmentLocation, Product, Purchase, PurchaseCredit, PhoneCall, AnalyticsFrame, AvailabilityBlock, BackgroundError, EnduserView, AutomationTrigger, SuperbillProvider, Superbill, EnduserProfileView, EnduserMedication, PhoneTree, EnduserCustomType, UserLog, TableView, EmailSyncDenial, TicketThread, TicketThreadComment, AutomatedAction, Configuration, TicketQueue, TicketTemplate, GroupMMSConversation, EnduserOrder, EnduserEncounter, VitalConfiguration, BlockedPhone, PrescriptionRoute, EnduserProblem, FlowchartNote, WebhookLog, FormGroup, PortalBranding, MessageTemplateSnippet, FaxLog, CallHoldQueue, SuggestedContact, DiagnosisCode, AllergyCode, IntegrationLog, OrganizationPayment, EnduserEligibilityResult, Waitlist, AIConversation } from "@tellescope/types-client";
+import { ChatRoom, ChatMessage, EngagementEvent, UserDisplayInfo, CalendarEvent, Email, SMSMessage, UserNotification, Enduser, TimeTrack, Ticket, Meeting, Note, File, Template, Form, FormResponse, Journey, User, AutomationStep, EnduserObservation, Forum, ForumPost, ManagedContentRecord, PostComment, PostLike, FormField, Integration, Organization, CalendarEventRSVP, CommentLike, DatabaseRecord, Database, CalendarEventTemplate, PortalCustomization, CarePlan, ManagedContentRecordAssignment, AppointmentBookingPage, AppointmentLocation, Product, Purchase, PurchaseCredit, PhoneCall, AnalyticsFrame, AvailabilityBlock, BackgroundError, EnduserView, AutomationTrigger, SuperbillProvider, Superbill, EnduserProfileView, EnduserMedication, PhoneTree, EnduserCustomType, UserLog, TableView, EmailSyncDenial, TicketThread, TicketThreadComment, AutomatedAction, Configuration, TicketQueue, TicketTemplate, GroupMMSConversation, EnduserOrder, EnduserEncounter, VitalConfiguration, BlockedPhone, PrescriptionRoute, EnduserProblem, FlowchartNote, WebhookLog, FormGroup, PortalBranding, MessageTemplateSnippet, FaxLog, CallHoldQueue, SuggestedContact, DiagnosisCode, AllergyCode, IntegrationLog, OrganizationPayment, EnduserEligibilityResult, Waitlist, AIConversation } from "@tellescope/types-client";
 import { LoadFunction, Session, EnduserSession } from '@tellescope/sdk';
 import { ReadFilter, SortBy } from '@tellescope/types-models';
 export declare const resetStateAction: import("@reduxjs/toolkit").ActionCreatorWithoutPayload<"cache/reset">;
@@ -194,10 +194,6 @@ export declare const TellescopeStoreContext: React.Context<ReactReduxContextValu
         createdAt: Date;
     })[]>;
     portal_customizations: LoadedData<(import("@tellescope/types-models").PortalCustomization & {
-        id: string;
-        createdAt: Date;
-    })[]>;
-    enduser_tasks: LoadedData<(import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
     })[]>;
@@ -542,10 +538,6 @@ export declare const createTellescopeSelector: () => <Selected extends unknown>(
         createdAt: Date;
     })[]>;
     portal_customizations: LoadedData<(import("@tellescope/types-models").PortalCustomization & {
-        id: string;
-        createdAt: Date;
-    })[]>;
-    enduser_tasks: LoadedData<(import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
     })[]>;
@@ -996,10 +988,6 @@ export declare const sharedConfig: {
             id: string;
             createdAt: Date;
         })[]>>;
-        enduser_tasks: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").EnduserTask & {
-            id: string;
-            createdAt: Date;
-        })[]>>;
         care_plans: import("redux").Reducer<LoadedData<(import("@tellescope/types-models").CarePlan & {
             id: string;
             createdAt: Date;
@@ -1321,9 +1309,6 @@ export declare const useDataSync____internal: () => {
     }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserTask & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
@@ -1600,9 +1585,6 @@ export declare const useDataSync____internal: () => {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserView & {
@@ -1891,9 +1873,6 @@ export declare const useSyncContext: () => {
     }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
         id: string;
         createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserTask & {
-        id: string;
-        createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserView & {
         id: string;
         createdAt: Date;
@@ -2170,9 +2149,6 @@ export declare const useSyncContext: () => {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserStatusUpdate & {
-        id: string;
-        createdAt: Date;
-    }) | (import("@tellescope/types-models").EnduserTask & {
         id: string;
         createdAt: Date;
     }) | (import("@tellescope/types-models").EnduserView & {
@@ -2991,14 +2967,6 @@ export declare const useCarePlans: (options?: HookOptions<CarePlan>) => ListStat
     id: string;
     createdAt: Date;
 }, import("@tellescope/types-client").CreateFields<"care_plans"> & {
-    sharedWithOrganizations?: string[][];
-    _overrideUnique?: boolean;
-    _copyCredentialsFrom?: string;
-}>;
-export declare const useEnduserTasks: (options?: HookOptions<EnduserTask>) => ListStateReturnType<import("@tellescope/types-models").EnduserTask & {
-    id: string;
-    createdAt: Date;
-}, import("@tellescope/types-client").CreateFields<"enduser_tasks"> & {
     sharedWithOrganizations?: string[][];
     _overrideUnique?: boolean;
     _copyCredentialsFrom?: string;

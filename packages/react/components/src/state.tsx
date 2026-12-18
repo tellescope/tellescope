@@ -50,7 +50,6 @@ import {
   CalendarEventTemplate,
   PortalCustomization,
   CarePlan,
-  EnduserTask,
   ManagedContentRecordAssignment,
   RoleBasedAccessPermission,
   AppointmentBookingPage,
@@ -307,7 +306,6 @@ const databasesSlice = createSliceForList<Database, 'databases'>('databases')
 const databaseRecordsSlice = createSliceForList<DatabaseRecord, 'database_records'>('database_records')
 const portalCustomizationsSlice = createSliceForList<PortalCustomization, 'portal_customizations'>('portal_customizations')
 const carePlansSlice = createSliceForList<CarePlan, 'care_plans'>('care_plans')
-const enduserTasksSlice = createSliceForList<EnduserTask, 'enduser_tasks'>('enduser_tasks')
 const productsSlice = createSliceForList<Product, 'products'>('products')
 const purchasesSlice = createSliceForList<Purchase, 'purchases'>('purchases')
 const purchaseCreditsSlice = createSliceForList<PurchaseCredit, 'purchase_credits'>('purchase_credits')
@@ -420,7 +418,6 @@ export const sharedConfig = {
     databases: databasesSlice.reducer,
     database_records: databaseRecordsSlice.reducer,
     portal_customizations: portalCustomizationsSlice.reducer,
-    enduser_tasks: enduserTasksSlice.reducer,
     care_plans: carePlansSlice.reducer,
     role_based_access_permissions: roleBasedAccessPermissionsSlice.reducer,
     appointment_booking_pages: appointmentBookingPagesSlice.reducer,
@@ -2683,23 +2680,6 @@ export const useCarePlans = (options={} as HookOptions<CarePlan>) => {
       addSome: session.api.care_plans.createSome,
       deleteOne: session.api.care_plans.deleteOne,
       updateOne: session.api.care_plans.updateOne,
-    }, 
-    {...options}
-  )
-}
-
-export const useEnduserTasks = (options={} as HookOptions<EnduserTask>) => {
-  const session = useResolvedSession()
-  return useListStateHook(
-    'enduser_tasks', useTypedSelector(s => s.enduser_tasks), session, enduserTasksSlice, 
-    { 
-      loadQuery: session.api.enduser_tasks.getSome,
-      findOne: session.api.enduser_tasks.getOne,
-      findByIds: session.api.enduser_tasks.getByIds,
-      addOne: session.api.enduser_tasks.createOne,
-      addSome: session.api.enduser_tasks.createSome,
-      deleteOne: session.api.enduser_tasks.deleteOne,
-      updateOne: session.api.enduser_tasks.updateOne,
     }, 
     {...options}
   )

@@ -14,6 +14,16 @@ const answerStyles = {
     width: '375px',
     borderBottom: '1px solid black',
 };
+// the submitter's IP and the submission time, recorded by submit_form_response for each signed
+// signature answer (staff-only: redacted for patient sessions, so the portal keeps the name-only text)
+const SignatureAnswer = ({ formResponse, fieldId, fullName }) => {
+    // only while the answer still carries the name typed at submission (see signature_audit_for_answer)
+    const audit = (0, utilities_1.signature_audit_for_answer)({ audits: formResponse === null || formResponse === void 0 ? void 0 : formResponse.signatureAudits, fieldId, fullName });
+    if (!audit)
+        return (0, jsx_runtime_1.jsxs)("span", { children: ["Electronically signed as ", (0, jsx_runtime_1.jsx)("em", { children: fullName })] });
+    // signedAt arrives as a JSON string here, which signature_audit_line accepts
+    return (0, jsx_runtime_1.jsx)("span", { children: (0, utilities_1.signature_audit_line)({ fullName, ipAddress: audit.ipAddress, signedAt: audit.signedAt }) });
+};
 const AddressDisplay = ({ value }) => ((0, jsx_runtime_1.jsxs)(material_1.Grid, { container: true, direction: "column", children: [(0, jsx_runtime_1.jsxs)(material_1.Typography, { sx: { ...answerStyles, mb: 1 }, children: [value.addressLineOne, " ", value.addressLineTwo] }), (0, jsx_runtime_1.jsxs)(material_1.Typography, { sx: answerStyles, children: [value.city, " ", value.state, ", ", value.zipCode] })] }));
 exports.AddressDisplay = AddressDisplay;
 const HistoricalDataSnapshotDisplay = ({ snapshot }) => {
@@ -63,7 +73,7 @@ const ResponseAnswer = ({ formResponse, fieldId, isHTML, answer: a, printing, on
                                             ? (0, jsx_runtime_1.jsx)(index_1.DownloadFileIconButton, { secureName: file.secureName, onDownload: url => window.open(url, '_blank') })
                                             : ((0, jsx_runtime_1.jsx)(index_1.SecureImage, { secureName: file.secureName, style: { maxHeight: 400, maxWidth: 400 } })), (0, jsx_runtime_1.jsx)("em", { children: file.name || 'Attachment' })] }, file.secureName)))
                                 : a.type === 'signature'
-                                    ? (0, jsx_runtime_1.jsx)(material_1.Typography, { style: answerStyles, children: a.value.signed ? (0, jsx_runtime_1.jsxs)("span", { children: ["Electronically signed as ", (0, jsx_runtime_1.jsx)("em", { children: a.value.fullName })] }) : 'Unsigned' })
+                                    ? (0, jsx_runtime_1.jsx)(material_1.Typography, { style: answerStyles, children: a.value.signed ? (0, jsx_runtime_1.jsx)(SignatureAnswer, { formResponse: formResponse, fieldId: fieldId, fullName: a.value.fullName }) : 'Unsigned' })
                                     : a.type === 'stringLong'
                                         ? ((0, jsx_runtime_1.jsx)(material_1.Grid, { container: true, direction: "column", children: a.value.split('\n').map((line, i) => ((0, jsx_runtime_1.jsx)(material_1.Typography, { style: answerStyles, children: line || (0, jsx_runtime_1.jsx)("br", {}) }, i))) }))
                                         : (a.type === 'Address' && a.value)

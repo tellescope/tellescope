@@ -4,15 +4,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.stringValidator25000EmptyOkay = exports.stringValidator30000RichTextHTML = exports.stringValidator25000OptionalEmptyOkay = exports.stringValidator100000OptionalEmptyOkayEscapeHTML = exports.stringValidator100000OptionalEmptyOkay = exports.stringValidator100000EmptyOkay = exports.stringValidator100000 = exports.stringValidator25000 = exports.stringValidator5000Optional = exports.stringValidator5000EmptyOkay = exports.stringValidator20000ptional = exports.stringValidator5000 = exports.stringValidator1000Optional = exports.stringValidator1000 = exports.stringValidator250 = exports.stringValidator210 = exports.stringValidator105 = exports.stringValidator100EscapeHTML = exports.stringValidator100Optional = exports.stringValidator100 = exports.stringValidator5000OptionalEmptyOkay = exports.stringValidatorOptionalEmptyOkay = exports.stringValidatorOptional = exports.stringValidator = exports.escapeString = exports.optionalAnyObjectValidator = exports.optionalEmptyObjectValidator = exports.compoundFilterValidator = exports.basicFilterValidator = exports.objectAnyFieldsAnyValuesValidator = exports.objectAnyFieldsValidator = exports.listOfObjectsValidator = exports.objectValidator = exports.listValidatorOld = exports.objectValidatorOld = exports.convertCommands = exports.convertCommand = exports.filterCommandsValidator = exports.orValidator = exports.binaryOrValidator = exports.fieldsToValidationOld = exports.build_validator = exports.MAX_FILE_SIZE = exports.isURL = exports.isMimeType = exports.isMongoId = exports.isSlug = exports.isMobilePhone = exports.isEmail = exports.isDate = void 0;
-exports.numberValidatorOptional = exports.numberValidator = exports.positiveNumberValidator = exports.nonNegNumberValidatorOptional = exports.nonNegNumberValidator = exports.numberValidatorBuilder = exports.emailValidatorEmptyOkay = exports.listOfEmailsValidatorUniqueOptionalOrEmptyOkay = exports.emailValidatorOptional = exports.emailValidator = exports.nameValidator = exports.escape_name = exports.first_letter_capitalized = exports.slugValidator = exports.SUBDOMAIN_SLUG_REGEX = exports.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk = exports.sharedWithOrganizationIdsValidator = exports.listOfMongoIdStringValidatorOptionalOrEmptyOk = exports.listOfMongoIdStringValidatorEmptyOk = exports.listOfMongoIdStringValidatorOptional = exports.listOfMongoIdStringValidator = exports.mongoIdStringOptional = exports.mongoIdStringRequired = exports.listOfMongoIdValidator = exports.mongoIdOptional = exports.mongoIdRequired = exports.stringReadonlyValidator = exports.nullValidator = exports.buildMongoIdStringValidator = exports.mongoIdValidator = exports.escapeMongoId = exports.booleanValidatorOptional = exports.booleanValidator = exports.booleanValidatorBuilder = exports.listOfUniqueStringsValidatorEmptyOk = exports.listOfObjectAnyFieldsAnyValuesValidator = exports.listOfStringsValidatorUniqueOptionalOrEmptyOkay = exports.listOfStringsValidatorEmptyOk = exports.listOfStringsValidatorOptionalOrEmptyOk = exports.listOfStringsValidator = exports.listValidatorUniqueOptionalEmptyOkay = exports.listValidatorUniqueEmptyOkay = exports.listValidatorUnique = exports.listValidatorOptionalOrEmptyOk = exports.listValidatorEmptyOk = exports.listValidator = exports.aiDocumentKindValidator = exports.AI_DOCUMENT_KIND_REGEX = exports.jsonStringValidator = exports.SMSMessageValidator = void 0;
-exports.preferenceValidator = exports.fieldsValidator = exports.FORM_FIELD_VALIDATORS_BY_TYPE = exports.formFieldTypeValidator = exports.FORM_FIELD_TYPES = exports.listOfStripeCheckoutItemsValidatorOptional = exports.stripeCheckoutItemValidator = exports.stripeCheckoutQuantityValidator = exports.linkedAccountAccessValidator = exports.linkedAccountAccessEntryValidator = exports.labeledFieldsValidator = exports.signatureResponseValidator = exports.fileResponseValidator = exports.subdomainValidator = exports.safeBase64Validator = exports.sipUrlValidatorOptional = exports.sipUrlValidator = exports.httpsEmbedLinkValidatorOptional = exports.httpsEmbedLinkValidatorEmptyOkay = exports.HTTPS_LINK_ERROR_MESSAGE = exports.urlValidator = exports.fileTypeValidator = exports.parse_phone_number = exports.phoneValidatorOptional = exports.phoneValidator = exports.escape_phone_number = exports.journeysValidator = exports.stateValidatorOptional = exports.stateValidator = exports.VALID_STATES = exports.exactMatchListValidator = exports.exactMatchValidatorOptional = exports.exactMatchValidator = exports.dateRangeOptionalValidator = exports.dateRangeValidator = exports.dateValidatorOptional = exports.dateOptionalOrEmptyStringValidator = exports.dateValidator = exports.numberOrStringValidatorOptional = exports.numberOrStringValidatorEmptyOkay = exports.automatedActionCancelReasonValidator = exports.numberValidatorMin1Max100Optional = exports.fileSizeValidator = exports.externalIdNumberValidatorOptional = exports.externalIdNumberValidator = exports.numberValidatorMin0Max59Optional = exports.numberValidatorMin0Max23Optional = exports.numberValidatorMin1Max31 = exports.inclusionProjectionValidator = exports.listOfNumbersValidatorUniqueOptionalOrEmptyOkay = void 0;
-exports.sessionTypeOrAnyoneValidatorOptional = exports.sessionTypeValidator = exports.WebhookSubscriptionValidator = exports.UnitOfTimeValidator = exports.UNITS_OF_TIME = exports.CUDValidator = exports.CUDStringValidator = exports.CUD = exports.meetingStatusValidator = exports.MEETING_STATUSES = exports.messageTemplateTypeValidator = exports.MESSAGE_TEMPLATE_TYPES = exports.accountTypeValidator = exports.ACCOUNT_TYPES = exports.chatRoomTypeValidator = exports.CHAT_ROOM_TYPES = exports.listOfFormFieldsValidator = exports.formFieldValidator = exports.intakeDateOfBirthValidator = exports.intakePhoneValidator = exports.formResponsesValidator = exports.formResponseValidator = exports.canvasCodingValidatorOptional = exports.canvasCodingValidator = exports.fullscriptDisabledForEnduser = exports.photonDisabledForEnduser = exports.mmddyyyyRegex = exports.formResponseAnswerValidator = exports.pharmacyValidator = exports.insuranceOptionalValidator = exports.tellescopeGenderOptionalValidator = exports.tellescopeGenderValidator = exports.TELLESCOPE_GENDER = exports.addressOptionalValidator = exports.addressValidator = exports.INTERNAL_NAME_TO_DISPLAY_FIELD = exports.RESERVED_INTAKE_FIELDS = exports.translationsValidator = exports.fieldTranslationsValidator = exports.idStringToDateValidator = exports.numberToDateValidator = exports.rejectionWithMessage = exports.indexableNumberValidator = exports.indexableValidator = exports.validateIndexable = exports.emailEncodingValidator = exports.journeyStatesValidator = exports.journeyStateValidator = exports.journeyStatePriorityValidator = exports.updateOptionsValidator = void 0;
-exports.smartMeterLinesValidator = exports.senderAssignmentStrategyValidatorOptional = exports.ticketActionsValidator = exports.ticketActionValidator = exports.ticketReminderValidator = exports.listOfAutomationConditionsValidator = exports.automationConditionValidator = exports.automationEventsValidator = exports.automationEventValidator = exports.coldTransfersValidator = exports.cancelConditionsValidatorOptional = exports.cancelConditionsValidator = exports.cancelConditionValidator = exports.listOfCalendarEventRemindersValidator = exports.calendarEventReminderValidator = exports.messageTemplateModeValidator = exports.MESSAGE_TEMPLATE_MODES = exports.communicationsChannelValidatorOptional = exports.communicationsChannelValidator = exports.COMMUNICATIONS_CHANNELS = exports.automationActionTypeValidator = exports.AUTOMATION_ACTIONS = exports.automationEventTypeValidator = exports.AUTOMATION_EVENTS = exports.automatedActionStatusValidator = exports.AUTOMATION_ENDUSER_STATUS = exports.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay = exports.listOfStringsWithQualifierValidatorOptional = exports.listOfStringsWithQualifierValidator = exports.listQueryQualifiersValidator = exports.LIST_QUERY_QUALIFIERS = exports.chatRoomUserInfoValidator = exports.meetingDisplayInfoValidator = exports.userDisplayInfoValidator = exports.meetingsListValidator = exports.listOfGenericAttachmentsValidator = exports.genericAttachmentValidator = exports.listOfChatAttachmentsValidator = exports.chatAttachmentValidator = exports.calendarEventAttendeesValidator = exports.calendarEventAttendeeValidator = exports.listOfUserIndentitiesValidator = exports.userIdentityValidator = exports.meetingInfoValidator = exports.listOfVideoCallParticipantEventsValidator = exports.videoCallParticipantEventValidator = exports.listOfAttendeesValidator = exports.attendeeValidator = exports.attendeeInfoValidator = exports.listOfDisplayNameInfo = void 0;
-exports.userPreferencesValidator = exports.userPortalSettingsValidator = exports.notificationPreferencesValidator = exports.notificationPreferenceValidator = exports.searchOptionsValidator = exports.minimumShouldMatchValidatorOptional = exports.relatedRecordsValidatorOptional = exports.listOfRelatedRecordsValidator = exports.relatedRecordValidator = exports.journeyContextValidator = exports.automationActionValidator = exports.list_item_mutation_error = exports.is_list_mutation_action = exports.LIST_MUTATION_ACTION_KINDS = exports.LIST_MUTATION_ACTION_DISPLAY_NAMES = exports.LIST_MUTATION_ACTION_TYPES = exports.ENDUSER_LIST_FIELDS = exports.ENDUSER_LIST_FIELD_CONFIG = exports.phoneTreeAgentToolValidator = exports.agentToolChoiceValidator = exports.agentToolsValidator = exports.agentSystemValidator = exports.agentMessagesValidator = exports.AGENT_SUPPORTED_BLOCK_TYPES = exports.ATTACHMENT_TOKENS_PER_IMAGE = exports.ATTACHMENT_TOKENS_PER_PDF_PAGE = exports.AGENT_IMAGE_MEDIA_TYPES = exports.AGENT_DOCUMENT_MEDIA_TYPES = exports.AGENT_MAX_PDF_PAGES = exports.AGENT_MAX_ATTACHMENT_BYTES = exports.AGENT_MAX_ATTACHMENTS = exports.AGENT_ATTACHMENT_BLOCK_TYPES = exports.AI_CONVERSATION_MAX_STORED_MESSAGES = exports.AGENT_MAX_MAX_TOKENS = exports.AGENT_DEFAULT_MAX_TOKENS = exports.AGENT_MAX_CACHE_CONTROL_MARKERS = exports.AGENT_MAX_MESSAGES = exports.AGENT_MAX_REQUEST_CHARS = exports.AGENT_MAX_BLOCK_CHARS = exports.AIMessageInputValidator = exports.AIDecisionSourceValidator = exports.aiSummaryConfigurationValidator = exports.selectableAIModelValidator = exports.aiSummaryDataSourceConfigValidator = exports.aiSummaryDataSourceTypeValidator = exports.AI_SUMMARY_DATA_SOURCES = exports.developHealthMockResultValidator = exports.developHealthDiagnosesValidator = exports.developHealthDrugsValidator = exports.automationForMessageValidator = void 0;
-exports.enduserFormResponsesForEventValidator = exports.enduserFormResponseForEventValidator = exports.enduserTasksForEventValidator = exports.enduserTaskForEventValidator = exports.portalTypeValidator = exports.PORTAL_BLOCK_TYPES = exports.portalBlocksValidator = exports.portalBlockValidator = exports.formTypeValidator = exports.FORM_TYPES = exports.portalPageValidator = exports.PORTAL_PAGES = exports.organizationAccessValidator = exports.databaseRecordValuesValidator = exports.databaseRecordValueValidator = exports.databaseFieldsValidator = exports.databaseFieldValidator = exports.is_database_record_field_type = exports.databaseRecordFieldTypeValidator = exports.DATABASE_RECORD_FIELD_TYPES = exports.blocksValidator = exports.is_block_type = exports.blockTypeValidator = exports.BLOCK_TYPES = exports.blockValidator = exports.blockStyleValidator = exports.formFieldOptionsValidator = exports.formFieldOptionDetailsValidator = exports.formFieldFeedbackValidator = exports.tableInputChoiceValidator = exports.tableInputTypesValidator = exports.TABLE_INPUT_TYPES = exports.integrationAuthenticationsValidator = exports.flowchartUIValidator = exports.passwordValidator = exports.managedContentRecordAssignmentTypeValidator = exports.MANAGED_CONTENT_RECORD_ASSIGNMENT_TYPES = exports.managedContentRecordTypeValidator = exports.MANAGED_CONTENT_RECORD_TYPES = exports.organizationThemeValidator = exports.customPoliciesValidator = exports.portalSettingsValidator = exports.previousFormFieldsValidator = exports.previousFormFieldValidator = exports.observationComponentsValidator = exports.FHIRObservationValueValidator = exports.FHIRObservationStatusCodeValidator = exports.FHIR_OBSERVATION_STATUS_CODES = exports.FHIRObservationCategoryValidator = exports.formFieldSettingsValidator = void 0;
-exports.LOGIN_FLOW_RESULTS = exports.organizationLimitsValidator = exports.accessPermissionsValidator = exports.accessPermissionValidator = exports.ticketSnoozesValidator = exports.superbillLineItemsValidator = exports.billingCodeValidatorOptional = exports.billingCodeValidator = exports.superbillProviderInfoValidator = exports.superbillPatientInfoValidator = exports.embeddingTypeValidator = exports.EMBEDDING_TYPES = exports.automatioNTriggerStatusValidator = exports.AUTOMATION_TRIGGER_STATUSES = exports.automationTriggerActionValidator = exports.AUTOMATION_TRIGGER_ACTION_EVENT_RESTRICTIONS = exports.AUTOMATION_TRIGGER_ACTION_TYPES = exports.automationTriggerEventValidator = exports.ACTIVE_AUTOMATION_TRIGGER_EVENT_TYPES = exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES = exports.AUTOMATION_TRIGGER_EVENT_TYPES = exports.vitalConfigurationRangesValidator = exports.vitalConfigurationRangeValidator = exports.vitalComparisonValidator = exports.calendarEventPortalSettingsValidator = exports.organizationSettingsValidator = exports.customDashboardViewValidator = exports.buildInFieldsValidator = exports.customEnduserFieldsValidatorOptionalOrEmpty = exports.customEnduserFieldValidator = exports.indexUpdatesValidator = exports.indexUpdateValidator = exports.availabilityEntitiesValidator = exports.AVAILABILITY_BLOCK_ENTITIES = exports.customEnduserFieldTypeValidator = exports.CUSTOM_ENDUSER_FIELD_TYPES = exports.accessValidator = exports.timezoneValidatorOptional = exports.timezoneValidator = exports.calendarEventLimitsValidator = exports.calendarEventLimitValidator = exports.weeklyAvailabilitiesValidator = exports.weeklyAvailabilityValidator = exports.monthlyRestrictionOptionalValidator = exports.monthlyRestrictionValidator = exports.baseAvailabilityBlocksValidator = exports.baseAvailabilityBlockValidator = exports.stateCredentialsValidator = exports.stateCredentialValidator = exports.genericUnitWithQuantityValidator = void 0;
-exports.is_valid_mm_dd_yyyy = exports.isDateString = exports.phoneCallsReportQueriesValidator = exports.formResponsesReportQueriesValidator = exports.endusersReportQueriesValidator = exports.formFieldCalloutConditionsValidator = exports.tableViewColumnsValidator = exports.languageValidator = exports.formCustomizationValidator = exports.phoneTreeEnduserConditionValidator = exports.PHONE_TREE_ENDUSER_CONDITIONS = exports.phoneTreeNodesValidator = exports.phoneTreeNodeValidator = exports.phoneTreeActionValidator = exports.phonePlaybackValidatorOptional = exports.phonePlaybackValidator = exports.phoneTreeEventsValidator = exports.phoneTreeEventValidator = exports.insurancesValidator = exports.customDashboardBlocksValidator = exports.customDashboardBlockValidator = exports.enduserProfileViewBlocksValidator = exports.enduserProfileViewBlockValidator = exports.sharedEnduserProfileViewBlockFields = exports.externalChatGPTMessagesValidator = exports.portalSchemaRestrictionsValidator = exports.userUIRestrictionsValidator = exports.userFieldRedactionsValidator = exports.userCallRoutingBehaviorValidator = exports.USER_CALL_ROUTING_BEHAVIORS = exports.analyticsQueryTypeValidator = exports.ANALYTICS_QUERY_TYPES = exports.analyticsFrameTypeValidator = exports.ANALYTICS_FRAME_TYPES = exports.analyticsQueriesValidatorOptional = exports.analyticsQueryValidator = exports.formScoringValidator = exports.scheduledJourneysValidator = exports.analyticsQueryResultsValidator = exports.videoIntegrationTypesValidator = exports.VIDEO_INTEGRATION_TYPES = exports.integrationTitleValidator = exports.purchaseCreditValueValidator = exports.costValidator = exports.paymentProcessorValidator = exports.PAYMENT_PROCESSORS = exports.currencyValidator = exports.CURRENCIES = exports.appointmentTermsValidator = exports.loginFlowResultValidator = void 0;
-exports.listOfEmailCCsValidator = exports.emailCCValidator = exports.userOutOfOfficesValidator = exports.userOutOfOfficeValidator = exports.outOfOfficeBlocksValidator = exports.outOfOfficeBlockValidator = exports.recentViewersValidator = exports.recentViewerValidator = exports.enduserProgramsValidator = exports.organizationProgramsValidator = exports.recordProgramsValidator = exports.enduserDiagnosisValidator = exports.bookingRestrictionsByTemplateValidator = exports.analyticsFrameGroupingCategoriesValidator = exports.analyticsFrameGroupingCategoryValidator = exports.fieldMappingsValidator = exports.fieldMappingValidator = exports.athenaSubscriptionsValidator = exports.athenaSubscriptionValidator = exports.athenaSubscriptionTypeValidator = exports.fieldsSyncValidator = exports.fieldSyncValidator = exports.syncDirectionValidator = exports.enduserProfileWebhooksValidator = exports.diagnosesValidator = exports.diagnosisValidator = exports.candidProcedureCodeValidator = exports.diagnosisTypeValidator = exports.DIAGNOSIS_TYPES = exports.sortingFieldsValidator = exports.groupMMSUserStatesValidator = exports.groupMMSUserStateValidator = exports.mmsMessagesValidator = exports.mmsMessageValidator = exports.imageAttachmentValidator = void 0;
+exports.stediPatientCheckLimitValidator = exports.STEDI_PATIENT_CHECK_LIMIT_MAX = exports.positiveNumberValidator = exports.nonNegNumberValidatorOptional = exports.nonNegNumberValidator = exports.numberValidatorBuilder = exports.emailValidatorEmptyOkay = exports.listOfEmailsValidatorUniqueOptionalOrEmptyOkay = exports.emailValidatorOptional = exports.emailValidator = exports.nameValidator = exports.escape_name = exports.first_letter_capitalized = exports.slugValidator = exports.SUBDOMAIN_SLUG_REGEX = exports.listOfListsOfMongoIdStringsValidatorOptionalOrEmptyOk = exports.sharedWithOrganizationIdsValidator = exports.listOfMongoIdStringValidatorOptionalOrEmptyOk = exports.listOfMongoIdStringValidatorEmptyOk = exports.listOfMongoIdStringValidatorOptional = exports.listOfMongoIdStringValidator = exports.mongoIdStringOptional = exports.mongoIdStringRequired = exports.listOfMongoIdValidator = exports.mongoIdOptional = exports.mongoIdRequired = exports.stringReadonlyValidator = exports.nullValidator = exports.buildMongoIdStringValidator = exports.mongoIdValidator = exports.escapeMongoId = exports.booleanValidatorOptional = exports.booleanValidator = exports.booleanValidatorBuilder = exports.listOfUniqueStringsValidatorEmptyOk = exports.listOfObjectAnyFieldsAnyValuesValidator = exports.listOfStringsValidatorUniqueOptionalOrEmptyOkay = exports.listOfStringsValidatorEmptyOk = exports.listOfStringsValidatorOptionalOrEmptyOk = exports.listOfStringsValidator = exports.listValidatorUniqueOptionalEmptyOkay = exports.listValidatorUniqueEmptyOkay = exports.listValidatorUnique = exports.listValidatorOptionalOrEmptyOk = exports.listValidatorEmptyOk = exports.listValidator = exports.aiDocumentKindValidator = exports.AI_DOCUMENT_KIND_REGEX = exports.jsonStringValidator = exports.SMSMessageValidator = void 0;
+exports.FORM_FIELD_TYPES = exports.listOfChargebeeCheckoutItemsValidator = exports.chargebeeCheckoutItemValidator = exports.listOfStripeCheckoutItemsValidatorOptional = exports.stripeCheckoutItemValidator = exports.stripeCheckoutQuantityValidator = exports.linkedAccountAccessValidator = exports.linkedAccountAccessEntryValidator = exports.labeledFieldsValidator = exports.signatureResponseValidator = exports.fileResponseValidator = exports.subdomainValidator = exports.safeBase64Validator = exports.sipUrlValidatorOptional = exports.sipUrlValidator = exports.httpsEmbedLinkValidatorOptional = exports.httpsEmbedLinkValidatorEmptyOkay = exports.HTTPS_LINK_ERROR_MESSAGE = exports.urlValidator = exports.fileTypeValidator = exports.parse_phone_number = exports.phoneValidatorOptional = exports.phoneValidator = exports.escape_phone_number = exports.journeysValidator = exports.stateValidatorOptional = exports.stateValidator = exports.VALID_STATES = exports.exactMatchListValidator = exports.exactMatchValidatorOptional = exports.exactMatchValidator = exports.dateRangeOptionalValidator = exports.dateRangeValidator = exports.dateValidatorOptional = exports.dateOptionalOrEmptyStringValidator = exports.dateValidator = exports.numberOrStringValidatorOptional = exports.numberOrStringValidatorEmptyOkay = exports.automatedActionCancelReasonValidator = exports.numberValidatorMin1Max100Optional = exports.fileSizeValidator = exports.externalIdNumberValidatorOptional = exports.externalIdNumberValidator = exports.numberValidatorMin0Max59Optional = exports.numberValidatorMin0Max23Optional = exports.numberValidatorMin1Max31 = exports.inclusionProjectionValidator = exports.listOfNumbersValidatorUniqueOptionalOrEmptyOkay = exports.numberValidatorOptional = exports.numberValidator = void 0;
+exports.UNITS_OF_TIME = exports.CUDValidator = exports.CUDStringValidator = exports.CUD = exports.meetingStatusValidator = exports.MEETING_STATUSES = exports.messageTemplateTypeValidator = exports.MESSAGE_TEMPLATE_TYPES = exports.accountTypeValidator = exports.ACCOUNT_TYPES = exports.chatRoomTypeValidator = exports.CHAT_ROOM_TYPES = exports.listOfFormFieldsValidator = exports.formFieldValidator = exports.intakeDateOfBirthValidator = exports.intakePhoneValidator = exports.formResponsesValidator = exports.formResponseValidator = exports.canvasCodingValidatorOptional = exports.canvasCodingValidator = exports.fullscriptDisabledForEnduser = exports.photonDisabledForEnduser = exports.mmddyyyyRegex = exports.formResponseAnswerValidator = exports.pharmacyValidator = exports.insuranceOptionalValidator = exports.tellescopeGenderOptionalValidator = exports.tellescopeGenderValidator = exports.TELLESCOPE_GENDER = exports.addressOptionalValidator = exports.addressValidator = exports.INTERNAL_NAME_TO_DISPLAY_FIELD = exports.RESERVED_INTAKE_FIELDS = exports.translationsValidator = exports.fieldTranslationsValidator = exports.idStringToDateValidator = exports.numberToDateValidator = exports.rejectionWithMessage = exports.indexableNumberValidator = exports.indexableValidator = exports.validateIndexable = exports.emailEncodingValidator = exports.journeyStatesValidator = exports.journeyStateValidator = exports.journeyStatePriorityValidator = exports.updateOptionsValidator = exports.preferenceValidator = exports.fieldsValidator = exports.FORM_FIELD_VALIDATORS_BY_TYPE = exports.formFieldTypeValidator = void 0;
+exports.ticketReminderValidator = exports.listOfAutomationConditionsValidator = exports.automationConditionValidator = exports.automationEventsValidator = exports.automationEventValidator = exports.coldTransfersValidator = exports.cancelConditionsValidatorOptional = exports.cancelConditionsValidator = exports.cancelConditionValidator = exports.listOfCalendarEventRemindersValidator = exports.calendarEventReminderValidator = exports.messageTemplateModeValidator = exports.MESSAGE_TEMPLATE_MODES = exports.communicationsChannelValidatorOptional = exports.communicationsChannelValidator = exports.COMMUNICATIONS_CHANNELS = exports.automationActionTypeValidator = exports.AUTOMATION_ACTIONS = exports.automationEventTypeValidator = exports.AUTOMATION_EVENTS = exports.automatedActionStatusValidator = exports.AUTOMATION_ENDUSER_STATUS = exports.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay = exports.listOfStringsWithQualifierValidatorOptional = exports.listOfStringsWithQualifierValidator = exports.listQueryQualifiersValidator = exports.LIST_QUERY_QUALIFIERS = exports.chatRoomUserInfoValidator = exports.meetingDisplayInfoValidator = exports.userDisplayInfoValidator = exports.meetingsListValidator = exports.listOfGenericAttachmentsValidator = exports.genericAttachmentValidator = exports.listOfChatAttachmentsValidator = exports.chatAttachmentValidator = exports.calendarEventAttendeesValidator = exports.calendarEventAttendeeValidator = exports.listOfUserIndentitiesValidator = exports.userIdentityValidator = exports.meetingInfoValidator = exports.listOfVideoCallParticipantEventsValidator = exports.videoCallParticipantEventValidator = exports.listOfAttendeesValidator = exports.attendeeValidator = exports.attendeeInfoValidator = exports.listOfDisplayNameInfo = exports.sessionTypeOrAnyoneValidatorOptional = exports.sessionTypeValidator = exports.WebhookSubscriptionValidator = exports.UnitOfTimeValidator = void 0;
+exports.formResponseSignatureAuditsValidator = exports.relatedRecordsValidatorOptional = exports.listOfRelatedRecordsValidator = exports.relatedRecordValidator = exports.journeyContextValidator = exports.automationActionValidator = exports.list_item_mutation_error = exports.is_list_mutation_action = exports.LIST_MUTATION_ACTION_KINDS = exports.LIST_MUTATION_ACTION_DISPLAY_NAMES = exports.LIST_MUTATION_ACTION_TYPES = exports.ENDUSER_LIST_FIELDS = exports.ENDUSER_LIST_FIELD_CONFIG = exports.phoneTreeAgentToolValidator = exports.agentToolChoiceValidator = exports.agentToolsValidator = exports.agentSystemValidator = exports.agentMessagesValidator = exports.AGENT_SUPPORTED_BLOCK_TYPES = exports.ATTACHMENT_TOKENS_PER_IMAGE = exports.ATTACHMENT_TOKENS_PER_PDF_PAGE = exports.AGENT_IMAGE_MEDIA_TYPES = exports.AGENT_DOCUMENT_MEDIA_TYPES = exports.AGENT_MAX_PDF_PAGES = exports.AGENT_MAX_ATTACHMENT_BYTES = exports.AGENT_MAX_ATTACHMENTS = exports.AGENT_ATTACHMENT_BLOCK_TYPES = exports.AI_CONVERSATION_MAX_STORED_MESSAGES = exports.AGENT_MAX_MAX_TOKENS = exports.AGENT_DEFAULT_MAX_TOKENS = exports.AGENT_MAX_CACHE_CONTROL_MARKERS = exports.AGENT_MAX_MESSAGES = exports.AGENT_MAX_REQUEST_CHARS = exports.AGENT_MAX_BLOCK_CHARS = exports.AIMessageInputValidator = exports.integerValidatorBuilder = exports.AIDecisionSourceValidator = exports.aiSummaryConfigurationValidator = exports.selectableAIModelValidator = exports.aiSummaryDataSourceConfigValidator = exports.aiSummaryDataSourceTypeValidator = exports.AI_SUMMARY_DATA_SOURCES = exports.developHealthMockResultValidator = exports.developHealthDiagnosesValidator = exports.developHealthDrugsValidator = exports.automationForMessageValidator = exports.smartMeterLinesValidator = exports.senderAssignmentStrategyValidatorOptional = exports.ticketActionsValidator = exports.ticketActionValidator = void 0;
+exports.portalBlocksValidator = exports.portalBlockValidator = exports.formTypeValidator = exports.FORM_TYPES = exports.portalPageValidator = exports.PORTAL_PAGES = exports.organizationAccessValidator = exports.databaseRecordValuesValidator = exports.databaseRecordValueValidator = exports.databaseFieldsValidator = exports.databaseFieldValidator = exports.is_database_record_field_type = exports.databaseRecordFieldTypeValidator = exports.DATABASE_RECORD_FIELD_TYPES = exports.blocksValidator = exports.is_block_type = exports.blockTypeValidator = exports.BLOCK_TYPES = exports.blockValidator = exports.blockStyleValidator = exports.formFieldOptionsValidator = exports.formFieldOptionDetailsValidator = exports.formFieldFeedbackValidator = exports.tableInputChoiceValidator = exports.tableInputTypesValidator = exports.TABLE_INPUT_TYPES = exports.integrationAuthenticationsValidator = exports.flowchartUIValidator = exports.passwordValidator = exports.managedContentRecordAssignmentTypeValidator = exports.MANAGED_CONTENT_RECORD_ASSIGNMENT_TYPES = exports.managedContentRecordTypeValidator = exports.MANAGED_CONTENT_RECORD_TYPES = exports.organizationThemeValidator = exports.customPoliciesValidator = exports.portalSettingsValidator = exports.previousFormFieldsValidator = exports.previousFormFieldValidator = exports.observationComponentsValidator = exports.FHIRObservationValueValidator = exports.FHIRObservationStatusCodeValidator = exports.FHIR_OBSERVATION_STATUS_CODES = exports.FHIRObservationCategoryValidator = exports.formFieldSettingsValidator = exports.userPreferencesValidator = exports.userPortalSettingsValidator = exports.notificationPreferencesValidator = exports.notificationPreferenceValidator = exports.searchOptionsValidator = exports.minimumShouldMatchValidatorOptional = void 0;
+exports.ticketSnoozesValidator = exports.superbillLineItemsValidator = exports.billingCodeValidatorOptional = exports.billingCodeValidator = exports.superbillProviderInfoValidator = exports.superbillPatientInfoValidator = exports.embeddingTypeValidator = exports.EMBEDDING_TYPES = exports.automatioNTriggerStatusValidator = exports.AUTOMATION_TRIGGER_STATUSES = exports.automationTriggerActionValidator = exports.AUTOMATION_TRIGGER_ACTION_EVENT_RESTRICTIONS = exports.AUTOMATION_TRIGGER_ACTION_TYPES = exports.automationTriggerEventValidator = exports.ACTIVE_AUTOMATION_TRIGGER_EVENT_TYPES = exports.DEPRECATED_AUTOMATION_TRIGGER_EVENT_TYPES = exports.AUTOMATION_TRIGGER_EVENT_TYPES = exports.vitalConfigurationRangesValidator = exports.vitalConfigurationRangeValidator = exports.vitalComparisonValidator = exports.calendarEventPortalSettingsValidator = exports.organizationSettingsValidator = exports.customDashboardViewValidator = exports.buildInFieldsValidator = exports.customEnduserFieldsValidatorOptionalOrEmpty = exports.customEnduserFieldValidator = exports.indexUpdatesValidator = exports.indexUpdateValidator = exports.availabilityEntitiesValidator = exports.AVAILABILITY_BLOCK_ENTITIES = exports.customEnduserFieldTypeValidator = exports.CUSTOM_ENDUSER_FIELD_TYPES = exports.accessValidator = exports.timezoneValidatorOptional = exports.timezoneValidator = exports.calendarEventLimitsValidator = exports.calendarEventLimitValidator = exports.weeklyAvailabilitiesValidator = exports.weeklyAvailabilityValidator = exports.monthlyRestrictionOptionalValidator = exports.monthlyRestrictionValidator = exports.baseAvailabilityBlocksValidator = exports.baseAvailabilityBlockValidator = exports.stateCredentialsValidator = exports.stateCredentialValidator = exports.genericUnitWithQuantityValidator = exports.enduserFormResponsesForEventValidator = exports.enduserFormResponseForEventValidator = exports.portalTypeValidator = exports.PORTAL_BLOCK_TYPES = void 0;
+exports.formCustomizationValidator = exports.phoneTreeEnduserConditionValidator = exports.PHONE_TREE_ENDUSER_CONDITIONS = exports.phoneTreeNodesValidator = exports.phoneTreeNodeValidator = exports.phoneTreeActionValidator = exports.phonePlaybackValidatorOptional = exports.phonePlaybackValidator = exports.phoneTreeEventsValidator = exports.phoneTreeEventValidator = exports.insurancesValidator = exports.customDashboardBlocksValidator = exports.customDashboardBlockValidator = exports.enduserProfileViewBlocksValidator = exports.enduserProfileViewBlockValidator = exports.sharedEnduserProfileViewBlockFields = exports.externalChatGPTMessagesValidator = exports.portalSchemaRestrictionsValidator = exports.userUIRestrictionsValidator = exports.userFieldRedactionsValidator = exports.userCallRoutingBehaviorValidator = exports.USER_CALL_ROUTING_BEHAVIORS = exports.analyticsQueryTypeValidator = exports.ANALYTICS_QUERY_TYPES = exports.analyticsFrameTypeValidator = exports.ANALYTICS_FRAME_TYPES = exports.analyticsQueriesValidatorOptional = exports.analyticsQueryValidator = exports.formScoringValidator = exports.scheduledJourneysValidator = exports.analyticsQueryResultsValidator = exports.videoIntegrationTypesValidator = exports.VIDEO_INTEGRATION_TYPES = exports.integrationTitleValidator = exports.purchaseCreditValueValidator = exports.costValidator = exports.chargebeeCustomerIdEntryValidator = exports.chargebeeEnvironmentValidatorOptional = exports.chargebeeEnvironmentValidator = exports.normalize_chargebee_environment = exports.paymentProcessorValidator = exports.PAYMENT_PROCESSORS = exports.currencyValidator = exports.CURRENCIES = exports.appointmentTermsValidator = exports.loginFlowResultValidator = exports.LOGIN_FLOW_RESULTS = exports.organizationLimitsValidator = exports.accessPermissionsValidator = exports.accessPermissionValidator = void 0;
+exports.listOfEmailCCsValidator = exports.emailCCValidator = exports.userOutOfOfficesValidator = exports.userOutOfOfficeValidator = exports.outOfOfficeBlocksValidator = exports.outOfOfficeBlockValidator = exports.recentViewersValidator = exports.recentViewerValidator = exports.fromPhoneRulesValidator = exports.MAX_FROM_PHONE_RULES = exports.enduserProgramsValidator = exports.organizationProgramsValidator = exports.recordProgramsValidator = exports.enduserDiagnosisValidator = exports.bookingRestrictionsByTemplateValidator = exports.analyticsFrameGroupingCategoriesValidator = exports.analyticsFrameGroupingCategoryValidator = exports.fieldMappingsValidator = exports.fieldMappingValidator = exports.athenaSubscriptionsValidator = exports.athenaSubscriptionValidator = exports.athenaSubscriptionTypeValidator = exports.fieldsSyncValidator = exports.fieldSyncValidator = exports.syncDirectionValidator = exports.enduserProfileWebhooksValidator = exports.diagnosesValidator = exports.diagnosisValidator = exports.candidProcedureCodeValidator = exports.diagnosisTypeValidator = exports.DIAGNOSIS_TYPES = exports.sortingFieldsValidator = exports.groupMMSUserStatesValidator = exports.groupMMSUserStateValidator = exports.mmsMessagesValidator = exports.mmsMessageValidator = exports.imageAttachmentValidator = exports.is_valid_mm_dd_yyyy = exports.isDateString = exports.phoneCallsReportQueriesValidator = exports.formResponsesReportQueriesValidator = exports.endusersReportQueriesValidator = exports.formFieldCalloutConditionsValidator = exports.tableViewColumnsValidator = exports.languageValidator = void 0;
 const utilities_1 = require("@tellescope/utilities");
 const types_models_1 = require("@tellescope/types-models");
 Object.defineProperty(exports, "VALID_STATES", { enumerable: true, get: function () { return types_models_1.VALID_STATES; } });
@@ -900,6 +900,26 @@ exports.numberValidatorBuilder = numberValidatorBuilder;
 exports.nonNegNumberValidator = (0, exports.numberValidatorBuilder)({ lower: 0, upper: 10000000000000 }); // max is 2286 in UTC MS
 exports.nonNegNumberValidatorOptional = (0, exports.numberValidatorBuilder)({ lower: 0, upper: 10000000000000, isOptional: true }); // max is 2286 in UTC MS
 exports.positiveNumberValidator = (0, exports.numberValidatorBuilder)({ lower: 1, upper: 10000000000000 }); // max is 2286 in UTC MS
+exports.STEDI_PATIENT_CHECK_LIMIT_MAX = 1000000;
+const stediPatientCheckLimitRange = (0, exports.numberValidatorBuilder)({ lower: 1, upper: exports.STEDI_PATIENT_CHECK_LIMIT_MAX });
+// A whole number from 1: build_validator passes any number validator's 0 through before its bounds
+// check, so the lower bound and integrality are enforced here as well.
+exports.stediPatientCheckLimitValidator = {
+    validate: ((o = {}) => {
+        const inRange = stediPatientCheckLimitRange.validate(o);
+        return (value) => {
+            const n = inRange(value);
+            if (n === undefined || n === null || n === '')
+                return n;
+            if (!Number.isInteger(n) || n < 1) {
+                throw new Error(`Must be a whole number from 1 to ${exports.STEDI_PATIENT_CHECK_LIMIT_MAX}`);
+            }
+            return n;
+        };
+    }),
+    getExample: () => 300,
+    getType: stediPatientCheckLimitRange.getType,
+};
 exports.numberValidator = (0, exports.numberValidatorBuilder)({ lower: -10000000000000, upper: 10000000000000 }); // max is 2286 in UTC MS
 exports.numberValidatorOptional = (0, exports.numberValidatorBuilder)({ lower: -10000000000000, upper: 10000000000000, isOptional: true, emptyStringOk: true }); // max is 2286 in UTC MS
 exports.listOfNumbersValidatorUniqueOptionalOrEmptyOkay = (0, exports.listValidatorUniqueOptionalEmptyOkay)(exports.numberValidator, { isNumber: true });
@@ -1263,6 +1283,13 @@ exports.stripeCheckoutItemValidator = (0, exports.objectValidator)({
     quantity: exports.stripeCheckoutQuantityValidator,
 });
 exports.listOfStripeCheckoutItemsValidatorOptional = (0, exports.listValidator)(exports.stripeCheckoutItemValidator, { isOptional: true });
+// quantity's whole-number, at-least-1 and plan/flat-fee rules are enforced in the handler, for the same
+// reasons as stripeCheckoutQuantityValidator
+exports.chargebeeCheckoutItemValidator = (0, exports.objectValidator)({
+    productId: exports.mongoIdStringRequired,
+    quantity: exports.stripeCheckoutQuantityValidator,
+});
+exports.listOfChargebeeCheckoutItemsValidator = (0, exports.listValidator)(exports.chargebeeCheckoutItemValidator);
 const DEFAULT_ENDUSER_FIELDS = [
     '_id', 'email', 'phone', 'fname', 'lname', 'journeys', 'tags', 'preference'
 ];
@@ -2594,6 +2621,22 @@ exports.AIDecisionSourceValidator = (0, exports.objectValidator)({
     limit: exports.numberValidator,
     type: exports.stringValidator,
 });
+// A whole JSON number from `lower` to `upper`. Unlike numberValidatorBuilder, a fraction, a numeric
+// string or a boolean is refused (Number() would turn '1' and true into 1).
+const integerValidatorBuilder = ({ lower, upper }) => ({
+    validate: (o = {}) => {
+        o.isNumber = true;
+        return (0, exports.build_validator)((value) => {
+            if (typeof value !== 'number' || !Number.isInteger(value) || value < lower || value > upper) {
+                throw new Error(o.errorMessage || `Expecting an integer from ${lower} to ${upper}`);
+            }
+            return value;
+        }, { ...optionsWithDefaults(o), listOf: false });
+    },
+    getExample: () => lower,
+    getType: getTypeNumber,
+});
+exports.integerValidatorBuilder = integerValidatorBuilder;
 exports.AIMessageInputValidator = (0, exports.objectValidator)({
     role: (0, exports.exactMatchValidator)(['user', 'assistant']),
     text: exports.stringValidator100000,
@@ -3657,6 +3700,7 @@ exports.automationActionValidator = (0, exports.orValidator)({
         type: (0, exports.exactMatchValidator)(['chargebeeChargeCardOnFile']),
         info: (0, exports.objectValidator)({
             chargebeeEnvironment: exports.stringValidator,
+            chargebeeBusinessEntityId: exports.stringValidator100Optional,
             chargeType: (0, exports.exactMatchValidator)(['One-Time', 'Subscription']),
             itemPriceId: exports.stringValidator,
             quantity: exports.numberValidatorMin1Max100Optional,
@@ -3770,7 +3814,7 @@ exports.journeyContextValidator = (0, exports.objectValidator)({
     ticketThreadCommentId: exports.mongoIdStringOptional,
     medicationId: exports.mongoIdStringOptional,
     faxLogId: exports.mongoIdStringOptional,
-    // Stripe subscription cancellation snapshot — a Stripe id (sub_...), not a Mongo id, and a
+    // Subscription cancellation snapshot (Stripe, or Chargebee despite the names) — a processor id, not a Mongo id, and a
     // millisecond timestamp. nonNegNumber's upper bound is year 2286, which covers any cancel date.
     stripeSubscriptionId: exports.stringValidator100Optional,
     stripeSubscriptionCancelAt: exports.nonNegNumberValidatorOptional,
@@ -3784,6 +3828,13 @@ exports.relatedRecordValidator = (0, exports.objectValidator)({
 });
 exports.listOfRelatedRecordsValidator = (0, exports.listValidatorEmptyOk)(exports.relatedRecordValidator);
 exports.relatedRecordsValidatorOptional = (0, exports.listValidatorOptionalOrEmptyOk)(exports.relatedRecordValidator);
+// server-written by submit_form_response (readonly in the schema); see FormResponse.signatureAudits
+exports.formResponseSignatureAuditsValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
+    fieldId: exports.mongoIdStringRequired,
+    fullName: exports.stringValidator1000,
+    ipAddress: exports.stringValidator100,
+    signedAt: exports.dateValidator,
+}));
 exports.minimumShouldMatchValidatorOptional = {
     validate: (o = {}) => {
         o.isNumber = true;
@@ -4672,11 +4723,6 @@ const _PORTAL_BLOCK_TYPES = {
 };
 exports.PORTAL_BLOCK_TYPES = Object.keys(_PORTAL_BLOCK_TYPES);
 exports.portalTypeValidator = (0, exports.exactMatchValidator)(exports.PORTAL_BLOCK_TYPES);
-exports.enduserTaskForEventValidator = (0, exports.objectValidator)({
-    id: exports.mongoIdStringRequired,
-    enduserId: exports.mongoIdStringRequired,
-});
-exports.enduserTasksForEventValidator = (0, exports.listValidatorEmptyOk)(exports.enduserTaskForEventValidator);
 exports.enduserFormResponseForEventValidator = (0, exports.objectValidator)({
     enduserId: exports.mongoIdStringRequired,
     formId: exports.mongoIdStringRequired,
@@ -5813,7 +5859,6 @@ exports.accessPermissionsValidator = (0, exports.objectValidator)({
     database_records: exports.accessPermissionValidator,
     portal_customizations: exports.accessPermissionValidator,
     care_plans: exports.accessPermissionValidator,
-    enduser_tasks: exports.accessPermissionValidator,
     role_based_access_permissions: exports.accessPermissionValidator,
     appointment_booking_pages: exports.accessPermissionValidator,
     appointment_locations: exports.accessPermissionValidator,
@@ -5920,7 +5965,6 @@ exports.organizationLimitsValidator = (0, exports.objectValidator)({
     database_records: exports.numberValidatorOptional,
     portal_customizations: exports.numberValidatorOptional,
     care_plans: exports.numberValidatorOptional,
-    enduser_tasks: exports.numberValidatorOptional,
     role_based_access_permissions: exports.numberValidatorOptional,
     appointment_booking_pages: exports.numberValidatorOptional,
     appointment_locations: exports.numberValidatorOptional,
@@ -5979,9 +6023,54 @@ exports.currencyValidator = (0, exports.exactMatchValidator)(exports.CURRENCIES)
 const _PAYMENT_PROCESSORS = {
     Stripe: '',
     Square: '',
+    Chargebee: '',
 };
 exports.PAYMENT_PROCESSORS = Object.keys(_PAYMENT_PROCESSORS);
 exports.paymentProcessorValidator = (0, exports.exactMatchValidator)(exports.PAYMENT_PROCESSORS);
+// A Chargebee site URL in one canonical form: trimmed, lower case, https://, no trailing slash. The
+// integration's external_id (and so Organization.chargebeeEnvironments, form field options and the
+// legacy Enduser.chargebeeEnvironment) keep whatever was entered, often with a trailing slash, so every
+// comparison of two environments goes through this. '' for a blank or non-string value.
+const normalize_chargebee_environment = (environment) => {
+    if (typeof environment !== 'string')
+        return '';
+    let s = environment.trim().toLowerCase().replace(/\/+$/, '');
+    if (!s)
+        return '';
+    if (s.startsWith('http://'))
+        s = 'https://' + s.slice('http://'.length);
+    if (!s.startsWith('https://'))
+        s = 'https://' + s;
+    return s;
+};
+exports.normalize_chargebee_environment = normalize_chargebee_environment;
+const validate_chargebee_environment = (s) => {
+    if (typeof s !== 'string')
+        throw new Error("Chargebee environment must be a string");
+    const normalized = (0, exports.normalize_chargebee_environment)(s);
+    if (!normalized)
+        throw new Error("Chargebee environment is required");
+    if (normalized.length > 250)
+        throw new Error("Chargebee environment is too long");
+    return normalized;
+};
+// stores the canonical form, so uniqueness checks on stored values compare like with like
+exports.chargebeeEnvironmentValidator = {
+    validate: (o = {}) => (0, exports.build_validator)(validate_chargebee_environment, { ...o, listOf: false }),
+    getExample: () => '"https://example.chargebee.com"',
+    getType: getTypeString,
+};
+// as chargebeeEnvironmentValidator, for an optional field that '' clears (Product.chargebeeEnvironment)
+exports.chargebeeEnvironmentValidatorOptional = {
+    validate: (o = {}) => (0, exports.build_validator)(validate_chargebee_environment, { ...o, listOf: false, isOptional: true, emptyStringOk: true }),
+    getExample: () => '"https://example.chargebee.com"',
+    getType: getTypeString,
+};
+exports.chargebeeCustomerIdEntryValidator = (0, exports.objectValidator)({
+    environment: exports.chargebeeEnvironmentValidator,
+    businessEntityId: exports.stringValidator100Optional,
+    customerId: exports.stringValidator100,
+});
 exports.costValidator = (0, exports.objectValidator)({
     amount: exports.nonNegNumberValidator,
     currency: exports.currencyValidator,
@@ -6002,25 +6091,23 @@ exports.purchaseCreditValueValidator = (0, exports.orValidator)({
 exports.integrationTitleValidator = (0, exports.exactMatchValidator)([
     constants_1.SQUARE_INTEGRATIONS_TITLE,
     constants_1.OUTLOOK_INTEGRATIONS_TITLE,
-    constants_1.ZOHO_TITLE,
     constants_1.ZOOM_TITLE,
     constants_1.ZENDESK_INTEGRATIONS_TITLE,
     constants_1.FULLSCRIPT_INTEGRATIONS_TITLE,
     constants_1.ZUS_TITLE,
     constants_1.CANVAS_TITLE,
     constants_1.CANDID_TITLE,
-    constants_1.GOGO_MEDS_TITLE,
     constants_1.PAGER_DUTY_TITLE,
     constants_1.SMART_METER_TITLE,
     constants_1.MFAX_TITLE,
     constants_1.ATHENA_TITLE,
     constants_1.DOSESPOT_TITLE,
-    constants_1.DOCSUMO_TITLE,
     constants_1.ACTIVE_CAMPAIGN_TITLE,
     constants_1.STRIPE_TITLE,
     constants_1.EMOTII_TITLE,
     constants_1.DEVELOP_HEALTH_TITLE,
     constants_1.BRIDGE_TITLE,
+    constants_1.STEDI_TITLE,
 ]);
 const _VIDEO_INTEGRATION_TYPES = {
     Zoom: '',
@@ -7258,6 +7345,55 @@ exports.enduserProgramsValidator = (0, exports.listValidatorOptionalOrEmptyOk)((
     deviceIds: exports.listOfStringsValidatorOptionalOrEmptyOk,
     status: exports.stringValidator100Optional,
 }));
+// Organization.fromPhoneRules. phoneNumber is checked as a phone number only: whether it is one of
+// the organization's shared numbers is decided when a rule is evaluated (a number released later
+// simply stops applying), not here. The patient condition is stored as authored, but must be blank
+// ({} or unset: matches any patient) or a compound filter that is well-formed at every depth, because
+// evaluate_conditional_logic treats an unrecognised node anywhere in the tree as a match and first-match
+// routing would then send everyone from that rule's number. resolve_from_phone_rule applies the same
+// check to rules already stored.
+exports.MAX_FROM_PHONE_RULES = 100;
+const fromPhoneRuleEnduserConditionValidator = {
+    // '' (build_validator's optional-field passthrough) is stored as unset, i.e. blank: the resolver treats
+    // only unset and {} as blank, and anything else that is not a well-formed filter as matching nobody
+    validate: ((o = {}) => {
+        const validate = (0, exports.build_validator)((condition) => {
+            if (typeof condition !== 'object' || condition === null || Array.isArray(condition)) {
+                throw new Error("Patient condition must be an object");
+            }
+            if ((0, utilities_2.object_is_empty)(condition))
+                return condition;
+            if (!(0, utilities_2.is_well_formed_compound_filter)(condition)) {
+                throw new Error("Invalid patient condition: every group must be a non-empty $and / $or list, and every condition a single field");
+            }
+            return condition;
+        }, { ...o, isOptional: true, isObject: true, listOf: false });
+        return (value) => value === '' ? undefined : validate(value);
+    }),
+    getExample: () => `{ "$and": [{ "condition": { "fname": "Jane" } }] }`,
+    getType: () => `{ }`,
+};
+const fromPhoneRulesListValidator = (0, exports.listValidatorOptionalOrEmptyOk)((0, exports.objectValidator)({
+    phoneNumber: exports.phoneValidator,
+    userCondition: (0, exports.objectValidator)({
+        tags: exports.listOfStringsWithQualifierValidatorOptionalValuesEmptyOkay,
+    }, { isOptional: true }),
+    enduserCondition: fromPhoneRuleEnduserConditionValidator,
+}));
+// every Journey / reminder SMS walks the list, and it travels with the organization record
+exports.fromPhoneRulesValidator = {
+    validate: ((o) => {
+        const validate = fromPhoneRulesListValidator.validate(o);
+        return (value) => {
+            if (Array.isArray(value) && value.length > exports.MAX_FROM_PHONE_RULES) {
+                throw new Error(`At most ${exports.MAX_FROM_PHONE_RULES} phone number routing rules are allowed`);
+            }
+            return validate(value);
+        };
+    }),
+    getExample: fromPhoneRulesListValidator.getExample,
+    getType: fromPhoneRulesListValidator.getType,
+};
 exports.recentViewerValidator = (0, exports.objectValidator)({
     id: exports.stringValidator100,
     at: exports.dateValidator,

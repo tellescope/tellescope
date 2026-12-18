@@ -132,8 +132,6 @@ export const OUTLOOK_REDIRECT_URI_ENDING = "/outlook-oauth2-verify";
 export const MICROSOFT_OIDC_URI_ENDING = "/microsoft-oidc-verify";
 export const OKTA_OIDC_URI_ENDING = "/okta-oidc-verify";
 export const OKTA_INTEGRATIONS_TITLE = "Okta";
-export const ZOHO_TITLE = "Zoho";
-export const ZOHO_URI_ENDING = "/zoho-oauth2-verify";
 export const ZOOM_TITLE = "Zoom";
 export const ZOOM_URI_ENDING = "/zoom-oauth2-verify";
 export const OPENAI_TITLE = "OpenAI";
@@ -151,13 +149,12 @@ export const CANVAS_TITLE = "Canvas";
 export const MFAX_TITLE = "mFax";
 export const CANDID_TITLE = "Candid";
 export const STEDI_TITLE = "Stedi";
-export const GOGO_MEDS_TITLE = "GoGoMeds";
+export const STEDI_REDIRECT_URI_ENDING = "/stedi-oauth2-verify";
 export const ATHENA_TITLE = "athenahealth";
 export const SUPERDIAL_TITLE = "SuperDial";
 export const DOSESPOT_TITLE = "DoseSpot";
 export const SCRIPTSURE_TITLE = "ScriptSure";
 export const USDA_TITLE = "USDA";
-export const DOCSUMO_TITLE = "Docsumo";
 export const ACTIVE_CAMPAIGN_TITLE = "ActiveCampaign";
 export const ZENDESK_INTEGRATIONS_TITLE = "Zendesk";
 export const INTEGRATION_SENSITIVE_FIELDS = ['authentication', 'webhooksSecret', 'fhirClientId', 'fhirClientSecret', 'fhirAccessToken'];
@@ -197,7 +194,6 @@ export const ORGANIZATION_WIDE_INTEGRATIONS = [
     OPENAI_TITLE,
     ATHENA_TITLE,
     DOSESPOT_TITLE,
-    DOCSUMO_TITLE,
     ZUS_TITLE,
     ELATION_TITLE,
     HEALTHIE_TITLE,
@@ -207,7 +203,6 @@ export const ORGANIZATION_WIDE_INTEGRATIONS = [
     SMART_METER_TITLE,
     // ITERABLE_TITLE, // we now support multiple Iterable connections
     CANDID_TITLE,
-    GOGO_MEDS_TITLE,
     PHOTON_TITLE,
     MFAX_TITLE,
     MEDPLUM_TITLE,
@@ -221,6 +216,50 @@ export const ORGANIZATION_WIDE_INTEGRATIONS = [
     VITL_TITLE,
     OPEN_LOOP_TITLE,
 ];
+// Integration titles that apply to a whole organization. Only admin users may give an integration
+// one of these titles. Each is also listed with a " Sandbox" suffix. Keep in step with the
+// organization-level integrations; distinct from ORGANIZATION_WIDE_INTEGRATIONS above.
+const ORGANIZATION_WIDE_INTEGRATION_BASE_TITLES = [
+    ACTIVE_CAMPAIGN_TITLE,
+    ATHENA_TITLE,
+    BELUGA_TITLE,
+    BRIDGE_TITLE,
+    CANDID_TITLE,
+    CANVAS_TITLE,
+    CHARGEBEE_TITLE,
+    CUSTOMER_IO_TITLE,
+    DEVELOP_HEALTH_TITLE,
+    DOSESPOT_TITLE,
+    ELATION_TITLE,
+    EMOTII_TITLE,
+    GOOGLE_INTEGRATIONS_TITLE,
+    HEALTHIE_TITLE,
+    ITERABLE_TITLE,
+    MD_INTEGRATIONS_TITLE,
+    MEDPLUM_TITLE,
+    METRIPORT_TITLE,
+    MFAX_TITLE,
+    OPEN_LOOP_TITLE,
+    PAGER_DUTY_TITLE,
+    PHOTON_TITLE,
+    SEASON_TITLE,
+    SMART_METER_TITLE,
+    SQUARE_INTEGRATIONS_TITLE,
+    STEDI_TITLE,
+    STRIPE_TITLE,
+    SUPERDIAL_TITLE,
+    VITAL_TITLE,
+    VITL_TITLE,
+    WELLE_TITLE,
+    ZENDESK_INTEGRATIONS_TITLE,
+    ZUS_TITLE,
+];
+export const ORGANIZATION_WIDE_INTEGRATION_TITLES = [
+    ...ORGANIZATION_WIDE_INTEGRATION_BASE_TITLES,
+    ...ORGANIZATION_WIDE_INTEGRATION_BASE_TITLES.map(title => `${title} Sandbox`),
+];
+// Fields of such an integration that only admin users may change
+export const ORGANIZATION_WIDE_INTEGRATION_ADMIN_FIELDS = ['title', 'authentication', 'webhooksSecret', 'environment', 'tenantId'];
 export const ONE_MINUTE_IN_MS = 1000 * 60;
 export const ONE_HOUR_IN_MS = 60 * ONE_MINUTE_IN_MS; // 1hr
 export const ONE_DAY_IN_MS = 24 * ONE_HOUR_IN_MS;
@@ -442,7 +481,6 @@ export const PROVIDER_PERMISSIONS = {
     },
     portal_customizations: INACCESSIBLE,
     care_plans: ASSIGNED_AND_DEFAULT_ACCESS,
-    enduser_tasks: ASSIGNED_AND_DEFAULT_ACCESS,
     role_based_access_permissions: READ_ONLY_ALL, // also controlled by adminOnly in schema
     products: READ_ONLY_ALL,
     purchases: ASSIGNED_AND_DEFAULT_ACCESS,
@@ -552,7 +590,6 @@ export const ADMIN_PERMISSIONS = {
     database_records: FULL_ACCESS,
     portal_customizations: FULL_ACCESS,
     care_plans: FULL_ACCESS,
-    enduser_tasks: FULL_ACCESS,
     managed_content_record_assignments: FULL_ACCESS,
     role_based_access_permissions: FULL_ACCESS,
     products: FULL_ACCESS,

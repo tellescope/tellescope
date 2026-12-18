@@ -1,4 +1,4 @@
-import { AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, Form, FormField, FormFieldType, FormResponse, FormResponseValue, FormResponseValueAnswer, FormScoring, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, Organization, OutOfOfficeBlock, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Timezone, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models";
+import { AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, Form, FormField, FormFieldType, FormResponse, FormResponseValue, FormResponseValueAnswer, FormScoring, FromPhoneRule, FromPhoneRuleUserCondition, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, Organization, OutOfOfficeBlock, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Timezone, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models";
 import { DateTime } from "luxon";
 import { ObjectId } from "./ObjectId/objectid";
 export { ObjectId };
@@ -339,6 +339,22 @@ export declare const user_has_record_access: (user: User, record: {
     sharedWithOrganizations?: string[][];
 }) => boolean;
 export declare const is_table_input_response: (v: any) => v is TableInputCell[][];
+export declare const signature_audit_line: ({ fullName, ipAddress, signedAt }: {
+    fullName: string;
+    ipAddress: string;
+    signedAt: Date | string;
+}) => string;
+type SignatureAuditEntry = {
+    fieldId: string;
+    fullName?: string;
+    ipAddress: string;
+    signedAt: Date | string;
+};
+export declare const signature_audit_for_answer: <T extends SignatureAuditEntry>({ audits, fieldId, fullName }: {
+    audits?: T[];
+    fieldId: string;
+    fullName?: string;
+}) => T | undefined;
 export declare const form_response_value_to_string: (value: FormResponseValueAnswer['value'] | string | boolean | number | null | undefined | object, options?: {
     convertISODate?: boolean;
     returnRawCheckbox?: boolean;
@@ -380,9 +396,52 @@ type EnduserAugmentations = {
     _upcomingEvents?: Pick<CalendarEvent, 'startTimeInMS' | "templateId">[];
 };
 export declare const UPCOMING_EVENT_COUNT_KEY = "__upcomingEvents__";
+/**
+ * Patient fields no session may read (`redactions: ['all']` in the endusers schema). A condition on
+ * one of them never matches, under any operator, so a condition's outcome (a trigger firing, a
+ * journey branch, a routing rule's From number) cannot disclose the stored value. Kept equal to the
+ * schema by packages/public/sdk/src/tests/unit_tests/from_phone_rules.test.ts.
+ */
+export declare const ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS: readonly string[];
 export declare const evaluate_conditional_logic_for_enduser_fields: (enduser: Omit<Enduser, 'id'> & EnduserAugmentations, conditions: Record<string, any>, o?: {
     ignoreUpcomingEvents?: boolean;
 }) => boolean;
+/** The organization's shared numbers (primary + alternates), excluding staff personal lines. */
+export declare const organization_shared_phone_numbers: (organization?: Pick<Organization, 'twilioNumber' | 'twilioNumbers'> | null) => string[];
+/**
+ * The single place a FromPhoneRule's sender condition is evaluated, so further sender conditions can
+ * be added to FromPhoneRuleUserCondition without migrating stored rules. A blank condition (unset,
+ * or a tag list with no values) matches any sender.
+ */
+export declare const from_phone_rule_user_condition_matches: (condition: FromPhoneRuleUserCondition | undefined | null, user: Pick<User, 'tags'> | undefined | null) => boolean;
+/**
+ * Whether `c` is a compound filter at EVERY depth: each node has exactly one key, `$and` / `$or` hold a
+ * non-empty list of such nodes, and `condition` holds an object with exactly one field. This matters
+ * because evaluate_conditional_logic treats any other node (an unrecognised key, `{}`, an empty `$and`)
+ * as a match wherever it appears, so a malformed child would make the whole condition match everyone.
+ * `{}` is not well-formed here: whether a blank condition means "match all" is the caller's decision.
+ * Nesting deeper than COMPOUND_FILTER_MAX_DEPTH groups is refused, rather than left to overflow the stack.
+ */
+export declare const COMPOUND_FILTER_MAX_DEPTH = 100;
+export declare const is_well_formed_compound_filter: (c: unknown, depth?: number) => boolean;
+/**
+ * Organization.fromPhoneRules, first match wins: the default From number for a new outbound SMS or
+ * call, or undefined when no rule applies (the caller then keeps its own existing fallback order).
+ *
+ * A rule applies when its number is in `allowedNumbers`, its sender condition matches `user`, and its
+ * patient condition matches `enduser`; a rule failing any of the three is skipped and evaluation
+ * continues with the next. A blank patient condition matches any patient (including none); a set one
+ * needs an enduser. A condition that is not a well-formed compound filter at every depth
+ * (is_well_formed_compound_filter), or that cannot be evaluated, counts as no match rather than
+ * matching everyone or throwing, so one malformed stored rule cannot redirect or break every send.
+ * Save-time validation refuses the same shapes; this is the backstop for anything already stored.
+ */
+export declare const resolve_from_phone_rule: ({ rules, user, enduser, allowedNumbers }: {
+    rules: FromPhoneRule[] | undefined | null;
+    user: Pick<User, 'tags'> | undefined | null;
+    enduser: (Omit<Enduser, 'id'> & EnduserAugmentations) | undefined | null;
+    allowedNumbers: (string | undefined | null)[];
+}) => string | undefined;
 export declare const string_matches_key_or_value: <T>(value: T, match: string) => boolean;
 export declare const getLocalTimezone: () => Timezone;
 export declare const YYYY_MM_DD_to_MM_DD_YYYY: (yyyyMmDd: string, delimiter?: string) => string;
@@ -433,7 +492,6 @@ export declare const validate_organization_for_candid: (organization?: Omit<Orga
 export declare const validate_provider_for_candid: (user?: Omit<User, 'id'> | null) => "User NPI is required" | "User first name is required" | "User is required" | "User last name is required" | undefined;
 export declare const validate_enduser_for_candid: (enduser?: Omit<Enduser, 'id'> | null) => "Address is required (City)" | "Address is required (Line One)" | "Address is required (State)" | "Address is required (ZIP)" | "Date of birth is required in MM-DD-YYYY format" | "Enduser is required" | "First name is required" | "Gender is required" | "Last name is required" | undefined;
 export declare const json_error_string: (s: string) => string;
-export declare const validate_enduser_for_gogo: (enduser?: Omit<Enduser, 'id'> | null) => "Address is required (City)" | "Address is required (Line One)" | "Address is required (State)" | "Address is required (ZIP)" | "Enduser is required" | "First name is required" | "Last name is required" | "Phone is required" | undefined;
 export declare const validate_enduser_for_smart_meter: (enduser?: Omit<Enduser, 'id'> | null) => "Address is required (City)" | "Address is required (Line One)" | "Address is required (State)" | "Address is required (ZIP)" | "Enduser is required" | "First name is required" | "Last name is required" | undefined;
 export declare const validate_enduser_for_dose_spot: (enduser?: Omit<Enduser, 'id'> | null) => "Address is required (City)" | "Address is required (Line One)" | "Address is required (State)" | "Address is required (ZIP)" | "Date of Birth is required" | "Enduser is required" | "First name is required" | "Gender is required" | "Height is required for patients under 19" | "Last name is required" | "Phone is required" | "Weight is required for patients under 19" | undefined;
 export declare const validate_enduser_for_script_sure: (enduser?: Omit<Enduser, 'id'> | null) => "Address is required (City)" | "Address is required (Line One)" | "Address is required (State)" | "Address is required (ZIP)" | "Date of Birth is required" | "Enduser is required" | "First name is required" | "Gender is required" | "Last name is required" | "Phone is required" | undefined;

@@ -1,4 +1,4 @@
-import { AllergyResponse, AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, EnduserRelationship, File, Form, FormField, FormFieldType, FormResponse, FormResponseAnswerAddress, FormResponseAnswerNumber, FormResponseAnswerString, FormResponseValue, FormResponseValueAnswer, FormScoring, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, MedicationResponse, Organization, OutOfOfficeBlock, Product, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Ticket, Timezone, TIMEZONES, USA_STATE_TO_TIMEZONE, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models"
+import { AllergyResponse, AvailabilityBlock, CalendarEvent, CalendarEventLimit, CompoundFilter, Enduser, EnduserInsurance, EnduserMedication, EnduserObservation, EnduserOrder, EnduserRelationship, File, Form, FormField, FormFieldType, FormResponse, FormResponseAnswerAddress, FormResponseAnswerNumber, FormResponseAnswerString, FormResponseValue, FormResponseValueAnswer, FormScoring, FromPhoneRule, FromPhoneRuleUserCondition, Integration, InsuranceRelationship, LabeledField, ManagedContentRecord, MedicationResponse, Organization, OutOfOfficeBlock, Product, Purchase, RoundRobinAssignmentInfo, SMSMessage, TableInputCell, Ticket, Timezone, TIMEZONES, USA_STATE_TO_TIMEZONE, User, UserActivityInfo, UserActivityStatus, VitalComparison, VitalConfiguration } from "@tellescope/types-models"
 import { ADMIN_ROLE, ALL_ENDUSER_FIELDS_TO_DISPLAY_NAME, CANVAS_TITLE, INSURANCE_RELATIONSHIPS, INSURANCE_RELATIONSHIPS_CANVAS, ENDUSER_FIELDS_WITH_NESTED_PATHS_DISPLAY_NAME, get_inverse_relationship_type, HEALTHIE_TITLE, MM_DD_YYYY_REGEX, READONLY_ENDUSER_FIELDS_TO_DISPLAY_NAME } from "@tellescope/constants"
 import sanitizeHtml from 'sanitize-html';
 import { DateTime } from "luxon"
@@ -1125,6 +1125,32 @@ export const is_table_input_response = (v: any): v is TableInputCell[][] => (
   !!(Array.isArray(v) && Array.isArray(v[0]) && v[0][0].label)
 )
 
+// The e-signature audit line printed under a signed signature answer in generated PDFs, identical in
+// the API's generate-pdf output and the webapp's FormResponseView. signedAt arrives as a Date on the
+// server and as a JSON string in a browser, so it is re-parsed rather than calling .toISOString() on it.
+// An unparseable value is printed as given instead of throwing, so one bad record cannot break a render.
+// Without a recorded IP address (ipAddress ''), the "from" part is left out rather than shown empty.
+export const signature_audit_line = ({ fullName, ipAddress, signedAt }: { fullName: string, ipAddress: string, signedAt: Date | string }) => {
+  const date = new Date(signedAt)
+  const at = isNaN(date.getTime()) ? String(signedAt) : date.toISOString()
+
+  return `Electronically signed by ${fullName}${ipAddress ? ` from ${ipAddress}` : ''} at ${at}`
+}
+
+type SignatureAuditEntry = { fieldId: string, fullName?: string, ipAddress: string, signedAt: Date | string }
+
+// The recorded audit (FormResponse.signatureAudits) for a signature answer, for both PDF renderers.
+// Returned only while the answer still carries the exact name typed at submission: once the name is
+// edited, the recorded IP address and time no longer attest to it, and the answer renders name-only.
+export const signature_audit_for_answer = <T extends SignatureAuditEntry>({ audits, fieldId, fullName }: { audits?: T[], fieldId: string, fullName?: string }): T | undefined => {
+  if (!fullName) return undefined
+
+  const audit = audits?.find(a => a.fieldId === fieldId)
+  if (!audit || typeof audit.fullName !== 'string' || audit.fullName !== fullName) return undefined
+
+  return audit
+}
+
 export const form_response_value_to_string = (value: FormResponseValueAnswer['value'] | string | boolean | number | null | undefined | object, options?: { convertISODate?: boolean, returnRawCheckbox?: boolean }): string => {
   if (value === null || value === undefined) return ''
 
@@ -1562,13 +1588,23 @@ type EnduserAugmentations = {
 
 export const UPCOMING_EVENT_COUNT_KEY = '__upcomingEvents__'
 
+/**
+ * Patient fields no session may read (`redactions: ['all']` in the endusers schema). A condition on
+ * one of them never matches, under any operator, so a condition's outcome (a trigger firing, a
+ * journey branch, a routing rule's From number) cannot disclose the stored value. Kept equal to the
+ * schema by packages/public/sdk/src/tests/unit_tests/from_phone_rules.test.ts.
+ */
+export const ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS: readonly string[] = ['hashedPassword']
+
 export const evaluate_conditional_logic_for_enduser_fields = (enduser: Omit<Enduser, 'id'> & EnduserAugmentations, conditions: Record<string, any>, o?: {
   ignoreUpcomingEvents?: boolean, // if this condition type should not be evaluated
 }) => (
   evaluate_conditional_logic(
     conditions, 
     (key, value: string | Record<string, any>) => (
-      (key === 'Age' && typeof value === 'object')
+      ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS.includes(key)
+        ? false
+      : (key === 'Age' && typeof value === 'object')
         ? (() => {
           if (!enduser.dateOfBirth) return false
 
@@ -1837,9 +1873,112 @@ export const evaluate_conditional_logic_for_enduser_fields = (enduser: Omit<Endu
             )
             )
           : false
-    )  
+    )
   )
 )
+
+/** The organization's shared numbers (primary + alternates), excluding staff personal lines. */
+export const organization_shared_phone_numbers = (organization?: Pick<Organization, 'twilioNumber' | 'twilioNumbers'> | null): string[] => (
+  Array.from(new Set([
+    ...(organization?.twilioNumber ? [organization.twilioNumber] : []),
+    ...(organization?.twilioNumbers ?? []).filter(n => !!n),
+  ]))
+)
+
+/**
+ * The single place a FromPhoneRule's sender condition is evaluated, so further sender conditions can
+ * be added to FromPhoneRuleUserCondition without migrating stored rules. A blank condition (unset,
+ * or a tag list with no values) matches any sender.
+ */
+export const from_phone_rule_user_condition_matches = (
+  condition: FromPhoneRuleUserCondition | undefined | null,
+  user: Pick<User, 'tags'> | undefined | null,
+): boolean => {
+  const tags = condition?.tags
+  if (!tags?.values?.length) return true
+
+  const userTags = user?.tags ?? []
+  return (
+    tags.qualifier === 'All Of'
+      ? tags.values.every(t => userTags.includes(t))
+      : tags.values.some(t => userTags.includes(t))
+  )
+}
+
+const is_plain_object = (v: unknown): v is Record<string, unknown> => (
+  !!v && typeof v === 'object' && !Array.isArray(v)
+)
+
+/**
+ * Whether `c` is a compound filter at EVERY depth: each node has exactly one key, `$and` / `$or` hold a
+ * non-empty list of such nodes, and `condition` holds an object with exactly one field. This matters
+ * because evaluate_conditional_logic treats any other node (an unrecognised key, `{}`, an empty `$and`)
+ * as a match wherever it appears, so a malformed child would make the whole condition match everyone.
+ * `{}` is not well-formed here: whether a blank condition means "match all" is the caller's decision.
+ * Nesting deeper than COMPOUND_FILTER_MAX_DEPTH groups is refused, rather than left to overflow the stack.
+ */
+export const COMPOUND_FILTER_MAX_DEPTH = 100
+export const is_well_formed_compound_filter = (c: unknown, depth = 0): boolean => {
+  if (depth > COMPOUND_FILTER_MAX_DEPTH) return false
+  if (!is_plain_object(c)) return false
+
+  const keys = Object.keys(c)
+  if (keys.length !== 1) return false
+
+  const [key] = keys
+  const value = c[key]
+  if (key === '$and' || key === '$or') {
+    return Array.isArray(value) && value.length > 0 && value.every(child => is_well_formed_compound_filter(child, depth + 1))
+  }
+  if (key === 'condition') {
+    return is_plain_object(value) && Object.keys(value).length === 1 && !!Object.keys(value)[0]
+  }
+  return false
+}
+
+/**
+ * Organization.fromPhoneRules, first match wins: the default From number for a new outbound SMS or
+ * call, or undefined when no rule applies (the caller then keeps its own existing fallback order).
+ *
+ * A rule applies when its number is in `allowedNumbers`, its sender condition matches `user`, and its
+ * patient condition matches `enduser`; a rule failing any of the three is skipped and evaluation
+ * continues with the next. A blank patient condition matches any patient (including none); a set one
+ * needs an enduser. A condition that is not a well-formed compound filter at every depth
+ * (is_well_formed_compound_filter), or that cannot be evaluated, counts as no match rather than
+ * matching everyone or throwing, so one malformed stored rule cannot redirect or break every send.
+ * Save-time validation refuses the same shapes; this is the backstop for anything already stored.
+ */
+export const resolve_from_phone_rule = ({ rules, user, enduser, allowedNumbers } : {
+  rules: FromPhoneRule[] | undefined | null,
+  user: Pick<User, 'tags'> | undefined | null,
+  enduser: (Omit<Enduser, 'id'> & EnduserAugmentations) | undefined | null,
+  allowedNumbers: (string | undefined | null)[],
+}): string | undefined => {
+  if (!rules?.length) return undefined
+
+  for (const rule of rules) {
+    try {
+      if (!rule?.phoneNumber) continue
+      if (!allowedNumbers.includes(rule.phoneNumber)) continue
+      if (!from_phone_rule_user_condition_matches(rule.userCondition, user)) continue
+
+      const condition = rule.enduserCondition
+      // only unset and {} are blank; any other value ('', 0, false, an array) must be a well-formed filter
+      const conditionIsBlank = condition === undefined || condition === null || (is_plain_object(condition) && object_is_empty(condition))
+      if (!conditionIsBlank) {
+        if (!is_well_formed_compound_filter(condition)) continue
+        if (!enduser) continue
+        if (!evaluate_conditional_logic_for_enduser_fields(enduser, condition as Record<string, any>)) continue
+      }
+
+      return rule.phoneNumber
+    } catch(err) {
+      continue
+    }
+  }
+
+  return undefined
+}
 
 export const string_matches_key_or_value = <T>(value: T, match: string): boolean => {
   if (typeof value === 'string') {
@@ -2876,18 +3015,6 @@ export const json_error_string = (s: string) => {
   } catch(err) { return s }
 }
 
-export const validate_enduser_for_gogo = (enduser?: Omit<Enduser, 'id'> | null) => {
-  if (!enduser) return "Enduser is required"
-  if (!enduser.fname) return "First name is required"
-  if (!enduser.lname) return "Last name is required"
-  if (!enduser.phone) return "Phone is required"
-
-  if (!enduser.addressLineOne) return "Address is required (Line One)"
-  if (!enduser.city) return "Address is required (City)"
-  if (!enduser.state) return "Address is required (State)"
-  if (!enduser.zipCode) return "Address is required (ZIP)"
-}
-
 export const validate_enduser_for_smart_meter = (enduser?: Omit<Enduser, 'id'> | null) => {
   if (!enduser) return "Enduser is required"
   if (!enduser.fname) return "First name is required"
@@ -3529,10 +3656,18 @@ export const replace_tag_template_values_for_enduser = (tags: string[], enduser:
       if (tagField === 'weight.value') return enduser?.weight?.value?.toString() ?? ''
       if (tagField === 'weight.unit') return enduser?.weight?.unit ?? ''
 
+      // "No value" is undefined, null or '' only: a stored 0 or false must render as itself
+      const has_value = (v: unknown) => v !== undefined && v !== null && v !== ''
+      const fromFields = enduser.fields?.[tagField]
+      const fromKey = (
+        has_value(fromFields)
+          ? undefined
+          : get_enduser_field_value_for_key(enduser, tagField) // accounts for dotted fields like insurance.payerName
+      )
       const value = (
-           enduser.fields?.[tagField]
-        || get_enduser_field_value_for_key(enduser, tagField) // accounts for dotted fields like insurance.payerName
-        || t
+          has_value(fromFields) ? fromFields
+        : has_value(fromKey)    ? fromKey
+        : t
       )
 
       if (value && typeof value === 'object') {

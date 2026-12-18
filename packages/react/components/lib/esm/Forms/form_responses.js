@@ -1,12 +1,22 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Divider, Grid, Typography } from "@mui/material";
-import { form_response_value_to_string, formatted_date, getOrgnizationLogoURL, sanitize_user_html, user_display_name } from "@tellescope/utilities";
+import { form_response_value_to_string, formatted_date, getOrgnizationLogoURL, sanitize_user_html, signature_audit_for_answer, signature_audit_line, user_display_name } from "@tellescope/utilities";
 import { DownloadFileIconButton, LabeledIconButton, SecureImage, useEnduserMedications, useEnduserObservations, useOrganization, useResolvedSession, useUsers, value_is_loaded } from "../index";
 import CloseIcon from '@mui/icons-material/Close';
 import { Image } from "../layout";
 const answerStyles = {
     width: '375px',
     borderBottom: '1px solid black',
+};
+// the submitter's IP and the submission time, recorded by submit_form_response for each signed
+// signature answer (staff-only: redacted for patient sessions, so the portal keeps the name-only text)
+const SignatureAnswer = ({ formResponse, fieldId, fullName }) => {
+    // only while the answer still carries the name typed at submission (see signature_audit_for_answer)
+    const audit = signature_audit_for_answer({ audits: formResponse === null || formResponse === void 0 ? void 0 : formResponse.signatureAudits, fieldId, fullName });
+    if (!audit)
+        return _jsxs("span", { children: ["Electronically signed as ", _jsx("em", { children: fullName })] });
+    // signedAt arrives as a JSON string here, which signature_audit_line accepts
+    return _jsx("span", { children: signature_audit_line({ fullName, ipAddress: audit.ipAddress, signedAt: audit.signedAt }) });
 };
 export const AddressDisplay = ({ value }) => (_jsxs(Grid, { container: true, direction: "column", children: [_jsxs(Typography, { sx: { ...answerStyles, mb: 1 }, children: [value.addressLineOne, " ", value.addressLineTwo] }), _jsxs(Typography, { sx: answerStyles, children: [value.city, " ", value.state, ", ", value.zipCode] })] }));
 export const HistoricalDataSnapshotDisplay = ({ snapshot }) => {
@@ -55,7 +65,7 @@ export const ResponseAnswer = ({ formResponse, fieldId, isHTML, answer: a, print
                                             ? _jsx(DownloadFileIconButton, { secureName: file.secureName, onDownload: url => window.open(url, '_blank') })
                                             : (_jsx(SecureImage, { secureName: file.secureName, style: { maxHeight: 400, maxWidth: 400 } })), _jsx("em", { children: file.name || 'Attachment' })] }, file.secureName)))
                                 : a.type === 'signature'
-                                    ? _jsx(Typography, { style: answerStyles, children: a.value.signed ? _jsxs("span", { children: ["Electronically signed as ", _jsx("em", { children: a.value.fullName })] }) : 'Unsigned' })
+                                    ? _jsx(Typography, { style: answerStyles, children: a.value.signed ? _jsx(SignatureAnswer, { formResponse: formResponse, fieldId: fieldId, fullName: a.value.fullName }) : 'Unsigned' })
                                     : a.type === 'stringLong'
                                         ? (_jsx(Grid, { container: true, direction: "column", children: a.value.split('\n').map((line, i) => (_jsx(Typography, { style: answerStyles, children: line || _jsx("br", {}) }, i))) }))
                                         : (a.type === 'Address' && a.value)

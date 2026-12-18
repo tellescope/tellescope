@@ -194,7 +194,6 @@ const loadDefaultQueries = (s: Session): { [K in keyof ClientModelForName] : API
   databases: defaultQueries(s, 'databases'),
   database_records: defaultQueries(s, 'database_records'),
   care_plans: defaultQueries(s, 'care_plans'),
-  enduser_tasks: defaultQueries(s, 'enduser_tasks'),
   role_based_access_permissions: defaultQueries(s, 'role_based_access_permissions'),
   products: defaultQueries(s, 'products'),
   purchase_credits: defaultQueries(s, 'purchase_credits'),
@@ -301,9 +300,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     ),
     cancel_order: (args: extractFields<CustomActions['enduser_orders']['cancel_order']['parameters']>) => (
       Promise<extractFields<CustomActions['enduser_orders']['cancel_order']['returns']>>
-    ),
-    create_go_go_meds_order: (args: extractFields<CustomActions['enduser_orders']['create_go_go_meds_order']['parameters']>) => (
-      Promise<extractFields<CustomActions['enduser_orders']['create_go_go_meds_order']['returns']>>
     ),
     create_smart_meter_order: (args: extractFields<CustomActions['enduser_orders']['create_smart_meter_order']['parameters']>) => (
       Promise<extractFields<CustomActions['enduser_orders']['create_smart_meter_order']['returns']>>
@@ -496,9 +492,6 @@ type Queries = { [K in keyof ClientModelForName]: APIQuery<K> } & {
     ),
     file_download_URL: (args: extractFields<CustomActions['files']['file_download_URL']['parameters']>) => (
       Promise<extractFields<CustomActions['files']['file_download_URL']['returns']>>
-    ),
-    run_ocr: (args: extractFields<CustomActions['files']['run_ocr']['parameters']>) => (
-      Promise<extractFields<CustomActions['files']['run_ocr']['returns']>>
     ),
     push: (args: extractFields<CustomActions['files']['push']['parameters']>) => (
       Promise<extractFields<CustomActions['files']['push']['returns']>>
@@ -991,7 +984,6 @@ export class Session extends SessionManager {
     queries.enduser_orders.get_available_tests = a => this._GET(`/v1${schema.enduser_orders.customActions.get_available_tests.path}`, a)
     queries.enduser_orders.create_lab_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_lab_order.path}`, a)
     queries.enduser_orders.cancel_order = a => this._POST(`/v1${schema.enduser_orders.customActions.cancel_order.path}`, a)
-    queries.enduser_orders.create_go_go_meds_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_go_go_meds_order.path}`, a)
     queries.enduser_orders.create_smart_meter_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_smart_meter_order.path}`, a)
 
     queries.endusers.set_password = args => this._POST(`/v1/set-enduser-password`, args)
@@ -1070,7 +1062,6 @@ export class Session extends SessionManager {
     queries.files.confirm_file_upload = a => this._POST(`/v1${schema.files.customActions.confirm_file_upload.path}`, a)
     queries.files.send_fax = a => this._POST(`/v1${schema.files.customActions.send_fax.path}`, a)
     queries.files.file_download_URL = a => this._GET('/v1/file-download-URL', a)
-    queries.files.run_ocr = a => this._POST(`/v1${schema.files.customActions.run_ocr.path}`, a)
     queries.files.push = a => this._POST(`/v1${schema.files.customActions.push.path}`, a)
 
     queries.chat_rooms.display_info = a => this._GET(`/v1${schema.chat_rooms.customActions.display_info.path}`, a)

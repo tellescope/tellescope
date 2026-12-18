@@ -2,7 +2,7 @@ import { ServerModelForName, DatabaseModel, DatabaseRecord, ObjectId, ModelName,
 import { ErrorInfo, Indexable, Operation, JSONType, CRUD, HTTPMethod, UserIdentity, SessionType } from "@tellescope/types-utilities";
 import * as Utilities from "@tellescope/utilities";
 import type { Filter } from "mongodb";
-import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, Report, ListOfStringsWithQualifier, GoGoMedsPet, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AIConversationRun, AIConversationRunPhase, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem } from "@tellescope/types-models";
+import { EnduserSession, ChatRoom, UserSession, MeetingStatus, WebhookSubscriptionsType, Attendee, FormResponseValue, MeetingInfo, OrganizationTheme, WithLinkOpenTrackingIds, CommunicationsChannel, AppointmentTerm, JourneyContext, AnalyticsQuery, AnalyticsQueryResult, AnalyticsAggregationRequest, DateRange, BaseAvailabilityBlock, IndexUpdate, Timezone, UserCallRoutingBehavior, StripeCheckoutInfo, StripeCountryCode, JourneyStatistics, JourneyStatisticsMetric, FormStatistics, CustomFields, TicketsReport, Report, ListOfStringsWithQualifier, InsuranceType, SmartMeterOrderLineItem, PhoneCallsReport, AthenaSubscription, TellescopeGender, LabeledField, HealthieSendChatAutomationAction, TwilioQueue, SendWebhookAutomationAction, FormResponseProcedureCode, FormResponseDiagnosisCode, DevelopHealthRunBenefitVerificationBaseArguments, WeeklyAvailability, CanvasCreateNoteAutomationAction, CanvasCoding, InboxThread, AIDecisionAutomationAction, AgentMessageInput, AgentReply, AIConversationRun, AIConversationRunPhase, AgentTextBlock, AgentToolChoice, AgentToolInput, LinkedAccount, MFAMethod, APIKeyScope, UserOutOfOffice, StripeCheckoutItem, ChargebeeCheckoutItem, ChargebeeHostedPageSummary } from "@tellescope/types-models";
 import { AppointmentBookingPage as AppointmentBookingPageClient, UserDisplayInfo, Enduser, Journey, FormResponse, FormField, Form, Meeting, Email, File, CalendarEvent, Organization, User as UserClient, EnduserObservation as EnduserObservationClient, AppointmentLocation, CalendarEventTemplate, Product, ManagedContentRecord, DatabaseRecord as DatabaseRecordClient, Ticket, GroupMMSConversation, EnduserOrder, EnduserEncounter, Purchase, Integration, TicketQueue, SMSMessage, EnduserEligibilityResult, Waitlist, PhoneCall, TicketThreadComment, ChatRoom as ChatRoomClient, AIConversation, AIDocument, AIDocumentVersion } from "@tellescope/types-client";
 import { ValidatorDefinition, LoginFlowResult, IntegrationsTitleType } from "@tellescope/validation";
 import { MDIFileType } from "@tellescope/constants";
@@ -36,6 +36,7 @@ export type AccessConstraint<T> = {
 export type UniqueArrayConstraint<T> = {
     array: keyof T;
     itemKey?: string;
+    itemKeys?: string[];
     compareToOtherRecords?: boolean;
 };
 export type AndConstraint<T> = (keyof T)[];
@@ -171,6 +172,7 @@ export type Schema = {
 };
 export declare const UNIQUE_LIST_FIELDS: string[];
 export declare const MAX_STRIPE_CUSTOMER_IDS = 20;
+export declare const MAX_CHARGEBEE_CUSTOMER_IDS = 20;
 declare const sideEffects: {
     handleJourneyStateChange: {
         name: string;
@@ -197,6 +199,10 @@ declare const sideEffects: {
         description: string;
     };
     handleTicketClosed: {
+        name: string;
+        description: string;
+    };
+    notifyAIConversationFeedback: {
         name: string;
         description: string;
     };
@@ -422,12 +428,6 @@ export type CustomActions = {
             downloadURL: string;
             name: string;
         }>;
-        run_ocr: CustomAction<{
-            id: string;
-            type: string;
-        }, {
-            file: File;
-        }>;
         confirm_file_upload: CustomAction<{
             id: string;
             syncToBeluga?: boolean;
@@ -593,6 +593,7 @@ export type CustomActions = {
         }>;
         generate_pdf: CustomAction<{
             id: string;
+            version?: 'v1' | 'v2';
         }, {}>;
         push_to_EHR: CustomAction<{
             id: string;
@@ -1612,6 +1613,28 @@ export type CustomActions = {
         }, {
             url: string;
         }>;
+        prepare_chargebee_checkout: CustomAction<{
+            items: ChargebeeCheckoutItem[];
+            environment?: string;
+            businessEntityId?: string;
+            formResponseIds?: string[];
+            returnUrl?: string;
+        }, {
+            hostedPage: ChargebeeHostedPageSummary;
+            site: string;
+            environment: string;
+            businessEntityId?: string;
+            businessName: string;
+        }>;
+        complete_chargebee_checkout: CustomAction<{
+            environment: string;
+            businessEntityId?: string;
+            hostedPageId: string;
+        }, {
+            status: string;
+            invoiceId?: string;
+            subscriptionId?: string;
+        }>;
     };
     purchases: {
         charge_card_on_file: CustomAction<{
@@ -1626,6 +1649,7 @@ export type CustomActions = {
         chargebee_charge_card_on_file: CustomAction<{
             enduserId: string;
             chargebeeEnvironment: string;
+            chargebeeBusinessEntityId?: string;
             chargeType: string;
             itemPriceId?: string;
             quantity?: number;
@@ -1682,13 +1706,6 @@ export type CustomActions = {
             orderId: string;
         }, {
             order?: EnduserOrder;
-        }>;
-        create_go_go_meds_order: CustomAction<{
-            enduserId: string;
-            PrescriptionImage: string;
-            title?: string;
-        } & GoGoMedsPet, {
-            order: EnduserOrder;
         }>;
     };
     enduser_medications: {

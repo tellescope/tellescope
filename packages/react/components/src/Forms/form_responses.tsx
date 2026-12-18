@@ -1,7 +1,7 @@
 import React, { useEffect } from "react"
 import { Divider, Grid, Typography } from "@mui/material"
 import { Enduser, FormResponse } from "@tellescope/types-client"
-import { form_response_value_to_string, formatted_date, getOrgnizationLogoURL, sanitize_user_html, user_display_name } from "@tellescope/utilities"
+import { form_response_value_to_string, formatted_date, getOrgnizationLogoURL, sanitize_user_html, signature_audit_for_answer, signature_audit_line, user_display_name } from "@tellescope/utilities"
 import { DownloadFileIconButton, ImageProps, LabeledIconButton, SecureImage, useEndusers, useEnduserMedications, useEnduserObservations, useOrganization, useResolvedSession, useSession, useUsers, value_is_loaded } from "../index"
 import CloseIcon from '@mui/icons-material/Close';
 import { DatabaseSelectResponse, FormResponseAnswerAddress, FormResponseValueAnswer } from "@tellescope/types-models"
@@ -10,6 +10,17 @@ import { Image } from "../layout"
 const answerStyles: React.CSSProperties = {
   width: '375px',
   borderBottom: '1px solid black',
+}
+
+// the submitter's IP and the submission time, recorded by submit_form_response for each signed
+// signature answer (staff-only: redacted for patient sessions, so the portal keeps the name-only text)
+const SignatureAnswer = ({ formResponse, fieldId, fullName } : { formResponse?: FormResponse, fieldId: string, fullName: string }) => {
+  // only while the answer still carries the name typed at submission (see signature_audit_for_answer)
+  const audit = signature_audit_for_answer({ audits: formResponse?.signatureAudits, fieldId, fullName })
+  if (!audit) return <span>Electronically signed as <em>{fullName}</em></span>
+
+  // signedAt arrives as a JSON string here, which signature_audit_line accepts
+  return <span>{signature_audit_line({ fullName, ipAddress: audit.ipAddress, signedAt: audit.signedAt })}</span>
 }
 
 export const AddressDisplay = ({ value } : { value: Required<FormResponseAnswerAddress>['value'] }) => (
@@ -216,7 +227,7 @@ export const ResponseAnswer = ({ formResponse, fieldId, isHTML, answer: a, print
         ))
       : a.type === 'signature'
         ? <Typography style={answerStyles}>
-            {a.value.signed ? <span>Electronically signed as <em>{a.value.fullName}</em></span> : 'Unsigned'}
+            {a.value.signed ? <SignatureAnswer formResponse={formResponse} fieldId={fieldId} fullName={a.value.fullName} /> : 'Unsigned'}
           </Typography>
       : a.type === 'stringLong'
         ? (

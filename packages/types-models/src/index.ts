@@ -476,6 +476,17 @@ export type StripeCustomerIdEntry = {
   customerId: string,
 }
 
+// One Chargebee customer id per (site, business entity) — Enduser.chargebeeCustomerIds. A Chargebee
+// customer exists on one site and belongs to one business entity, so a patient who buys on two sites,
+// or from two entities of one Multi-Business-Entity site, needs one id for each. The legacy
+// Enduser.chargebeeId/chargebeeEnvironment/chargebeeBusinessEntityId triple is kept alongside (it
+// freezes on the first customer linked), so existing readers are unchanged.
+export type ChargebeeCustomerIdEntry = {
+  environment: string, // the Chargebee site URL, as in Organization.chargebeeEnvironments
+  businessEntityId?: string, // blank for the site's default entity (or a site without entities)
+  customerId: string,
+}
+
 export type MetriportIntegrationDetail = {
   title: string,
   environment?: string,
@@ -576,6 +587,10 @@ export interface Organization extends Organization_readonly, Organization_requir
   inboxThreadsBuiltTo?: Date | '',
   bedrockAIAllowed?: boolean,
   stediAllowed?: boolean, // super-admin editable only (enforced via relationship constraint); readable by all
+  // Organization-wide ceilings on Stedi eligibility checks started from patient sessions (form
+  // links, public forms); unset means the default. Checks run by staff are not counted.
+  stediPatientChecksPerHour?: number,
+  stediPatientChecksPerDay?: number,
   plan?: OrganizationPlan, // super-admin editable only (enforced via relationship constraint); readable by all
   onboardingStatus?: { [key: string]: string | boolean },
   subdomains?: string[],
@@ -631,7 +646,6 @@ export interface Organization extends Organization_readonly, Organization_requir
   canvasURL?: string,
   healthiePortalURL?: string,
   hasConnectedCandid?: boolean,
-  hasConnectedGoGoMeds?: boolean,
   hasScriptSure?: boolean,
   hasConnectedVITL?: boolean, // VITL eRx — set server-side on connect; not the tryvital.io "Vital" integration
   hasConnectedPagerDuty?: boolean,
@@ -640,7 +654,6 @@ export interface Organization extends Organization_readonly, Organization_requir
   hasConnectedSmartMeter?: boolean,
   hasConnectedAthena?: boolean,
   hasConnectedActiveCampaign?: boolean,
-  hasConnectedDocsumo?: boolean,
   hasConnectedEmotii?: boolean,
   hasConnectedDevelopHealth?: boolean,
   hasConnectedCustomerIO?: boolean,
@@ -693,6 +706,9 @@ export interface Organization extends Organization_readonly, Organization_requir
   canvasStateToLocationId?: { [state: string]: string },
   dosespotClinics?: { id: string, name: string }[],
   answersSyncToPortal?: { id: string, questions: string[] }[]
+  // per Healthie form type id: the question labels whose answers are stored when a locked chart
+  // note syncs in. A form type with no entry stores every answer; an entry with no questions stores none.
+  healthieAnswersToSync?: { id: string, questions: string[] }[]
   externalFormIdsToSync?: string[],
   // opt-in: when a Healthie note that originated as a Tellescope form is signed + locked in Healthie,
   // import the locked version as a net-new Healthie form response (capturing answers the provider
@@ -771,6 +787,22 @@ export interface Organization extends Organization_readonly, Organization_requir
    *  Unrelated to timeTrackingPrograms, which are billing programs. */
   programs?: OrganizationProgram[],
   belugaAutomationMappings?: BelugaAutomationMappingEntry[],
+  /** Ordered routing rules for the default From number of a new outbound SMS or call; first match
+   *  wins (resolve_from_phone_rule in @tellescope/utilities). Read from the ROOT organization only. */
+  fromPhoneRules?: FromPhoneRule[],
+}
+/** Conditions on the SENDER of a message or call. An object (not a bare tag list) so further sender
+ *  conditions can be added without migrating stored rules; matched only through
+ *  from_phone_rule_user_condition_matches in @tellescope/utilities. */
+export type FromPhoneRuleUserCondition = {
+  /** blank (unset or no values) matches any sender */
+  tags?: ListOfStringsWithQualifier,
+}
+export type FromPhoneRule = {
+  phoneNumber: string,
+  userCondition?: FromPhoneRuleUserCondition,
+  /** blank (unset or {}) matches any patient */
+  enduserCondition?: CompoundFilter<string>,
 }
 export type OrganizationTheme = {
   name: string,
@@ -1043,7 +1075,7 @@ export interface User extends User_required, User_readonly, User_updatesDisabled
   // charge larger than the remaining balance drains it and bills the remainder to the
   // organization. Super-admin-only to write (users relationship constraint in schema.ts), never
   // included in the JWT (it changes on every call — always read it from the database).
-  // Other spend paths (voice/SMS agent, transcription, Stedi eligibility) ignore it entirely.
+  // Other spend paths (voice/SMS agent, transcription) ignore it entirely.
   creditCount?: number,
   // Forbids the organization fallback above: when true, a charge this user's own `creditCount`
   // cannot cover is rejected (or, mid-charge, absorbed) rather than billed to the organization.
@@ -1413,6 +1445,7 @@ export interface Enduser extends Enduser_readonly, Enduser_required, Enduser_upd
   chargebeeEnvironment?: string,
   chargebeeId?: string,
   chargebeeBusinessEntityId?: string,
+  chargebeeCustomerIds?: ChargebeeCustomerIdEntry[],
   healthieSyncError?: string,
   lastSuperdialEligibilityCheckAt?: Date,
   superdialEligibilityResponse?: string,
@@ -2675,6 +2708,10 @@ export interface Integration_readonly extends ClientRecord {
   historyId?: string,
   // set on load_redacted / update_settings responses in place of webhooksSecret, which is never returned
   hasWebhooksSecret?: boolean,
+  // set on load_redacted / update_settings responses for integrations whose authentication is never
+  // returned to any session: whether a live connection is stored, and the vendor account it is bound to
+  isConnected?: boolean,
+  connectedAccountId?: string,
 }
 export interface Integration_required {}
 export interface Integration_updatesDisabled {}
@@ -2898,10 +2935,10 @@ export type FormResponseAnswerCandidEligibility = FormResponseValueAnswerBuilder
   planMetadata?: object, // Plan metadata from eligibility check
 }>
 export type FormResponseAnswerStediEligibility = FormResponseValueAnswerBuilder<'Stedi Eligibility', {
-  payerId?: string, // tradingPartnerServiceId used for this eligibility check
+  payerId?: string, // payer ID used for this eligibility check
   status?: string, // derived eligibility status: ACTIVE | INACTIVE | UNKNOWN
   eligibilityStatus?: string, // explicit alias for clarity (optional, can fold into status)
-  benefits?: object, // benefitsInformation data from eligibility check
+  benefits?: object, // plans from the eligibility check
   planMetadata?: object, // Plan metadata from eligibility check
 }>
 export type FormResponseAnswerHeight = FormResponseValueAnswerBuilder<'Height', { feet: number, inches: number }>
@@ -3070,6 +3107,18 @@ export interface FormResponse_readonly extends ClientRecord {
   // set by the Stripe Custom webhook when a paid shop checkout releases this response to Healthie /
   // OpenLoop; doubles as the claim that keeps a redelivered webhook from pushing it twice
   releasedAfterPaymentAt?: Date,
+  // set by submit_form_response: the submitter's IP and the server's submission time, one entry per
+  // signed signature answer (keyed by fieldId); printed under the signature in generated PDFs
+  signatureAudits?: FormResponseSignatureAudit[],
+  // Backend-managed: the Chargebee hosted checkouts paying for this response (see
+  // ChargebeeCheckoutMarker). Intentionally absent from schema.ts, so the API can't set it.
+  chargebeeCheckouts?: ChargebeeCheckoutMarker[],
+}
+export type FormResponseSignatureAudit = {
+  fieldId: string,
+  fullName: string, // the name typed when signing; the PDFs print the audit only while the answer still carries it
+  ipAddress: string, // '' when the request's address was not an IP literal
+  signedAt: Date,
 }
 export interface FormResponse_required {
   formId: string,
@@ -3226,10 +3275,6 @@ export type CalendarEventReminderInfoForType = {
 export type CalendarEventReminderType = keyof CalendarEventReminderInfoForType
 export type CalendarEventReminder = CalendarEventReminderInfoForType[CalendarEventReminderType]
 
-export type EnduserTaskForEvent = {
-  id: string,
-  enduserId: string,
-}
 export type EnduserFormResponseForEvent = {
   formId: string,
   enduserId: string,
@@ -3296,7 +3341,6 @@ export interface CalendarEvent extends CalendarEvent_readonly, CalendarEvent_req
   templateId?: string,
   carePlanId?: string,
   carePlanNote?: string,
-  enduserTasks?: EnduserTaskForEvent[],
   enduserFormResponses?: EnduserFormResponseForEvent[],
   sharedContentIds?: string[],
   attachments?: GenericAttachment[]
@@ -3374,7 +3418,7 @@ export interface CalendarEvent extends CalendarEvent_readonly, CalendarEvent_req
   // isAllDay?: boolean,
 }
 
-export type PaymentProcessor = 'Square' | 'Stripe'
+export type PaymentProcessor = 'Square' | 'Stripe' | 'Chargebee'
 export interface Product_readonly extends ClientRecord { }
 export interface Product_required {
   title: string,
@@ -3398,6 +3442,9 @@ export interface Product extends Product_readonly, Product_required, Product_upd
   stripePriceId?: string,
   additionalStripePriceIds?: string[],
   chargebeeItemPriceId?: string,
+  // the Chargebee site (as in Organization.chargebeeEnvironments) chargebeeItemPriceId belongs to. Blank:
+  // the product matches that item price on every site, so set it when sites reuse an item price id
+  chargebeeEnvironment?: string,
 }
 
 // One line of a products/prepare-stripe-checkout cart, naming either a Tellescope Product or a raw
@@ -3411,12 +3458,53 @@ export type StripeCheckoutItem = {
   quantity: number,
 }
 
+// One line of a products/prepare-chargebee-checkout cart. Products only: a patient can't name a raw
+// Chargebee item price, so every line is priced from a Product's chargebeeItemPriceId.
+export type ChargebeeCheckoutItem = {
+  productId: string,
+  quantity: number,
+}
+
+// A Chargebee hosted checkout page as products/prepare-chargebee-checkout returns it, for Chargebee.js.
+// Times are Chargebee's, in seconds.
+export type ChargebeeHostedPageSummary = {
+  id: string,
+  type: string,
+  url: string,
+  state: string,
+  embed: boolean,
+  created_at?: number,
+  expires_at?: number,
+}
+
+// Backend-managed, on FormResponse.chargebeeCheckouts: a Chargebee hosted checkout that pays for this
+// intake response. products/prepare-chargebee-checkout adds one per hosted page (up to 20 are kept,
+// since a patient may open several and pay any of them); once the page has succeeded, checkout
+// completion, the webhooks and the sweep release the response, set the invoice and subscription ids,
+// and set finalizedAt last. Ids only.
+export type ChargebeeCheckoutMarker = {
+  environment: string, // the Chargebee site URL, as in Organization.chargebeeEnvironments
+  businessEntityId?: string,
+  hostedPageId: string,
+  createdAt: Date,
+  expiresAt: Date,
+  finalizedAt?: Date,
+  invoiceId?: string,
+  subscriptionId?: string,
+}
+
 export interface Purchase_readonly extends ClientRecord {
   // intake responses the shop checkout behind this purchase was paid for (set by the Stripe Custom webhook)
   formResponseIds?: string[],
   // publishable key of the Stripe Custom account that was charged (set by the Stripe Custom webhook) —
   // the same key as Enduser.stripeCustomerIds[].stripeKey, so staff know which Stripe dashboard to use
   stripeKey?: string,
+  // the Chargebee site (as in Organization.chargebeeEnvironments) and business entity charged, set by
+  // the Chargebee webhook — the equivalent of stripeKey, so staff know which site to look in
+  chargebeeEnvironment?: string,
+  chargebeeBusinessEntityId?: string,
+  // the Chargebee payment (transaction) a payment_succeeded Purchase records, so a resent event records it once
+  chargebeeTransactionId?: string,
 }
 export interface Purchase_required {
   title: string,
@@ -3495,7 +3583,6 @@ export interface CalendarEventTemplate extends CalendarEventTemplate_readonly, C
   confirmationSMSDisabled?: boolean,
   color?: string,
 
-  carePlanTasks?: string[],
   carePlanForms?: string[],
   carePlanContent?: string[],
   carePlanFiles?: string[]
@@ -4132,6 +4219,9 @@ export type StripeCancelSubscriptionAutomationAction = AutomationActionBuilder<'
 }>
 export type ChargebeeChargeCardOnFileAutomationAction = AutomationActionBuilder<'chargebeeChargeCardOnFile', {
   chargebeeEnvironment: string,  // Which Chargebee environment to use
+  // Which business entity's customer to charge. Optional: without it the patient's only customer on
+  // the site is charged, and a patient with customers in several entities is refused.
+  chargebeeBusinessEntityId?: string,
   chargeType: 'One-Time' | 'Subscription',  // Branching between one-time invoice vs subscription
   itemPriceId: string,           // Chargebee item_price_id
   quantity?: number,             // Quantity (default 1)
@@ -4644,17 +4734,6 @@ export interface UserLog extends UserLog_readonly, UserLog_required, UserLog_upd
   // Set on logs emitted during a switched-in session; reflects the user who initiated the switch.
   // userId on the same row is the acted-as user (target). See UserSession.actorUserId.
   actorUserId?: string,
-}
-
-export interface EnduserTask_readonly extends ClientRecord {}
-export interface EnduserTask_required {
-  title: string,
-}
-export interface EnduserTask_updatesDisabled {}
-export interface EnduserTask extends EnduserTask_readonly, EnduserTask_required, EnduserTask_updatesDisabled {
-  enduserId: string,
-  description?: string
-  completedAt?: Date;
 }
 
 export interface FaxLog_readonly extends ClientRecord {}
@@ -6022,6 +6101,7 @@ export interface EnduserOrder extends EnduserOrder_readonly, EnduserOrder_requir
   protocol?: string,
   programs?: RecordProgram[],
   references?: RelatedRecord[],
+  transactionId?: string, // Junction (Vital) order transaction id, shared by an order and its redraws
 }
 
 export interface EnduserProblem_readonly extends ClientRecord {}
@@ -6489,6 +6569,15 @@ export type AIConversationMessage = {
   ratedAt?: Date, // set once when credits were deducted for this pair (assistant entry)
   creditsCharged?: number, // credits actually deducted (assistant entry) — raw tokens above are never rewritten
 }
+// A score (and optional comment) the conversation's creator left on one assistant message.
+// Entries are append-only, so an entry's position in `feedback` is a stable index.
+export type AIConversationFeedback = {
+  messageIndex: number, // index into `messages`; must be an assistant message
+  score: number, // integer in [-1, 1]: -1 bad, 1 good (0 reserved)
+  text?: string, // optional written feedback
+  userId: string, // the user who left the feedback (the conversation's creator)
+  timestamp: Date, // when the feedback was given (client-supplied, may be in the past)
+}
 export interface AIConversation_readonly extends ClientRecord {}
 export interface AIConversation_required {
   type: string,
@@ -6504,6 +6593,7 @@ export interface AIConversation extends AIConversation_readonly, AIConversation_
   callSid?: string, // voice agent: the Twilio call this usage-only conversation belongs to
   phoneTreeId?: string, // voice agent: tree containing the AI Agent node
   nodeId?: string, // voice agent: the AI Agent node id
+  feedback?: AIConversationFeedback[], // append-only; added through an update by the conversation's creator
 }
 
 export type AIConversationRunPhase = 'idle' | 'running' | 'awaiting_approval' | 'awaiting_answer' | 'error'
@@ -6723,7 +6813,6 @@ export type ModelForName_required = {
   databases: Database_required;
   database_records: DatabaseRecord_required;
   portal_customizations: PortalCustomization_required;
-  enduser_tasks: EnduserTask_required;
   care_plans: CarePlan_required;
   role_based_access_permissions: RoleBasedAccessPermission_required;
   appointment_booking_pages: AppointmentBookingPage_required;
@@ -6820,7 +6909,6 @@ export interface ModelForName_readonly {
   databases: Database_readonly;
   database_records: DatabaseRecord_readonly;
   portal_customizations: PortalCustomization_readonly;
-  enduser_tasks: EnduserTask_readonly;
   care_plans: CarePlan_readonly;
   role_based_access_permissions: RoleBasedAccessPermission_readonly;
   appointment_booking_pages: AppointmentBookingPage_readonly;
@@ -6917,7 +7005,6 @@ export interface ModelForName_updatesDisabled {
   databases: Database_updatesDisabled;
   database_records: DatabaseRecord_updatesDisabled;
   portal_customizations: PortalCustomization_updatesDisabled;
-  enduser_tasks: EnduserTask_updatesDisabled;
   care_plans: CarePlan_updatesDisabled;
   role_based_access_permissions: RoleBasedAccessPermission_updatesDisabled;
   appointment_booking_pages: AppointmentBookingPage_updatesDisabled;
@@ -7014,7 +7101,6 @@ export interface ModelForName extends ModelForName_required, ModelForName_readon
   databases: Database;
   database_records: DatabaseRecord;
   portal_customizations: PortalCustomization;
-  enduser_tasks: EnduserTask;
   care_plans: CarePlan;
   role_based_access_permissions: RoleBasedAccessPermission;
   appointment_booking_pages: AppointmentBookingPage;
@@ -7122,7 +7208,6 @@ export const modelNameChecker: { [K in ModelName] : true } = {
   database_records: true,
   portal_customizations: true,
   care_plans: true,
-  enduser_tasks: true,
   role_based_access_permissions: true,
   appointment_booking_pages: true,
   appointment_locations: true,
@@ -7178,9 +7263,10 @@ export type JourneyContext = {
   ticketThreadCommentId?: string,
   medicationId?: string,
   faxLogId?: string,
-  // Snapshot of a Stripe subscription cancellation, taken at webhook time by the custom Stripe
-  // integration for the Subscription Cancellation Scheduled trigger. Rendered by the
-  // {{subscription.*}} message-template tokens, which are the only readers.
+  // Snapshot of a subscription cancellation, taken at webhook time by the custom Stripe integration
+  // (and, despite the names, the Chargebee webhook, with a Chargebee subscription id) for the
+  // Subscription Cancellation Scheduled trigger. Rendered by the {{subscription.*}} message-template
+  // tokens, which are the only readers.
   stripeSubscriptionId?: string,
   // the effective cancellation date in MS (Stripe sends seconds): cancel_at when set, otherwise the
   // end of the current billing period, which is what a "cancel at period end" cancellation means
@@ -7895,18 +7981,6 @@ export type CanvasEligibility = {
     },
     benefit: CanvasBenefit[],
   }[]
-}
-
-// simplified, removes fields we can always provide or can infer
-export type GoGoMedsPet = {
-  PetName: string,
-  PetTypeId: number, // 1 dog, 2 cat, 3 other
-  OtherPetType?: string,
-  PetWeight: string, // numberic, string length 5 max, ounces?
-  Gender: "M" | "F" | "U" | "P",
-  AllergyText?: string,
-  MedicalConditionText?: string,
-  CurrentMedications?: string,
 }
 
 export type DataSyncRecord = {

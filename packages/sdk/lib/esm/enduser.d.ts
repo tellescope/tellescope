@@ -8,7 +8,7 @@ export interface EnduserSessionOptions extends SessionOptions {
     enduser?: Enduser;
     businessId: string;
 }
-type EnduserAccessibleModels = ('endusers' | 'appointment_booking_pages' | 'users' | 'form_responses' | "chat_rooms" | 'chats' | 'files' | 'form_fields' | 'tickets' | 'calendar_events' | 'calendar_event_templates' | 'engagement_events' | "enduser_observations" | "forum_posts" | "forums" | "managed_content_records" | "managed_content_record_assignments" | "post_comments" | "post_likes" | "comment_likes" | 'meetings' | 'portal_customizations' | "calendar_event_RSVPs" | "care_plans" | "enduser_tasks" | 'integrations' | 'products' | 'purchases' | 'purchase_credits' | 'appointment_locations' | 'enduser_medications' | 'enduser_orders' | 'enduser_problems' | 'diagnosis_codes' | 'allergy_codes' | 'forms' | 'enduser_eligibility_results' | 'configurations');
+type EnduserAccessibleModels = ('endusers' | 'appointment_booking_pages' | 'users' | 'form_responses' | "chat_rooms" | 'chats' | 'files' | 'form_fields' | 'tickets' | 'calendar_events' | 'calendar_event_templates' | 'engagement_events' | "enduser_observations" | "forum_posts" | "forums" | "managed_content_records" | "managed_content_record_assignments" | "post_comments" | "post_likes" | "comment_likes" | 'meetings' | 'portal_customizations' | "calendar_event_RSVPs" | "care_plans" | 'integrations' | 'products' | 'purchases' | 'purchase_credits' | 'appointment_locations' | 'enduser_medications' | 'enduser_orders' | 'enduser_problems' | 'diagnosis_codes' | 'allergy_codes' | 'forms' | 'enduser_eligibility_results' | 'configurations');
 export declare const defaultQueries: <N extends keyof ClientModelForName>(s: EnduserSession, n: keyof ClientModelForName_required) => APIQuery<N>;
 type EnduserQueries = {
     [K in EnduserAccessibleModels]: APIQuery<K>;
@@ -95,6 +95,8 @@ type EnduserQueries = {
     products: {
         prepare_stripe_checkout: (args: extractFields<CustomActions['products']['prepare_stripe_checkout']['parameters']>) => (Promise<extractFields<CustomActions['products']['prepare_stripe_checkout']['returns']>>);
         get_stripe_portal_session: (args: extractFields<CustomActions['products']['get_stripe_portal_session']['parameters']>) => (Promise<extractFields<CustomActions['products']['get_stripe_portal_session']['returns']>>);
+        prepare_chargebee_checkout: (args: extractFields<CustomActions['products']['prepare_chargebee_checkout']['parameters']>) => (Promise<extractFields<CustomActions['products']['prepare_chargebee_checkout']['returns']>>);
+        complete_chargebee_checkout: (args: extractFields<CustomActions['products']['complete_chargebee_checkout']['parameters']>) => (Promise<extractFields<CustomActions['products']['complete_chargebee_checkout']['returns']>>);
     };
     integrations: {
         proxy_read: (args: extractFields<CustomActions['integrations']['proxy_read']['parameters']>) => (Promise<extractFields<CustomActions['integrations']['proxy_read']['returns']>>);

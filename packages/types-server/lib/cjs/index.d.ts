@@ -45,7 +45,6 @@ export type Integration = ServerModelForName['integrations'];
 export type Database = ServerModelForName['databases'];
 export type DatabaseRecord = ServerModelForName['database_records'];
 export type PortalCustomization = ServerModelForName['portal_customizations'];
-export type EnduserTask = ServerModelForName['enduser_tasks'];
 export type CarePlan = ServerModelForName['care_plans'];
 export type RoleBasedAccessPermission = ServerModelForName['role_based_access_permissions'];
 export type AppointmentLocation = ServerModelForName['appointment_locations'];
@@ -143,9 +142,6 @@ export interface ZendeskConfig extends InternalBusinessRecord {
     adminAPIKey: string;
     apiKeyEmail: string;
     priorityGroups?: string[];
-}
-export interface ZohoConfig extends InternalBusinessRecord, EnduserEngagementTimestamps {
-    secret: string;
 }
 export interface SalesforceConfig extends InternalBusinessRecord, EnduserEngagementTimestamps {
     url: string;
@@ -268,16 +264,20 @@ export interface OktaSSOConfiguration extends InternalBusinessRecord {
     clientSecret: string;
     oktaBaseUrl: string;
     jitRole?: string;
+    plusAddressAutoLinkDomains?: string[];
+    eventHookSecret?: string;
+}
+export interface OktaUserLink {
+    _id: string;
+    businessId: string;
+    configurationId: string;
+    userId: string;
+    oktaUserId: string;
+    lastSignInAt: Date;
 }
 export interface InternalSecret extends InternalBusinessRecord {
-    type: 'twilio-ios' | 'twilio-android' | 'customer-usage-data' | 'beluga-sandbox' | 'beluga-production' | 'beluga-webhooks-staging' | 'beluga-webhooks-production' | 'scriptsure-sandbox' | 'scriptsure-production' | 'scriptsure-webhooks' | 'stripe-platform-webhook' | 'usda' | 'stedi-sandbox' | 'stedi-production';
+    type: 'twilio-ios' | 'twilio-android' | 'customer-usage-data' | 'beluga-sandbox' | 'beluga-production' | 'beluga-webhooks-staging' | 'beluga-webhooks-production' | 'scriptsure-sandbox' | 'scriptsure-production' | 'scriptsure-webhooks' | 'stripe-platform-webhook' | 'usda';
     publicKey: string;
     secretKey: string;
-}
-export interface CreditUsageLog extends InternalBusinessRecord {
-    type: 'stedi-eligibility-check';
-    credits: number;
-    enduserId?: string;
-    formResponseId?: string;
 }
 //# sourceMappingURL=index.d.ts.map

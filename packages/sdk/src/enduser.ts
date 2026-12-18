@@ -43,7 +43,6 @@ type EnduserAccessibleModels = (
   | 'portal_customizations'
   | "calendar_event_RSVPs"
   | "care_plans"
-  | "enduser_tasks"
   | 'integrations' // may want OAuth2 support in future
   | 'products'
   | 'purchases'
@@ -221,6 +220,12 @@ type EnduserQueries = { [K in EnduserAccessibleModels]: APIQuery<K> } & {
     get_stripe_portal_session: (args: extractFields<CustomActions['products']['get_stripe_portal_session']['parameters']>) => (
       Promise<extractFields<CustomActions['products']['get_stripe_portal_session']['returns']>>
     ),
+    prepare_chargebee_checkout: (args: extractFields<CustomActions['products']['prepare_chargebee_checkout']['parameters']>) => (
+      Promise<extractFields<CustomActions['products']['prepare_chargebee_checkout']['returns']>>
+    ),
+    complete_chargebee_checkout: (args: extractFields<CustomActions['products']['complete_chargebee_checkout']['parameters']>) => (
+      Promise<extractFields<CustomActions['products']['complete_chargebee_checkout']['returns']>>
+    ),
   },
   integrations: {
     proxy_read: (args: extractFields<CustomActions['integrations']['proxy_read']['parameters']>) => (
@@ -265,7 +270,6 @@ const loadDefaultQueries = (s: EnduserSession): { [K in EnduserAccessibleModels]
   calendar_event_RSVPs: defaultQueries(s, 'calendar_event_RSVPs'),
   portal_customizations: defaultQueries(s, 'portal_customizations'),
   care_plans: defaultQueries(s, 'care_plans'),
-  enduser_tasks: defaultQueries(s, 'enduser_tasks'),
   products: defaultQueries(s, 'products'),
   purchase_credits: defaultQueries(s, 'purchase_credits'),
   purchases: defaultQueries(s, 'purchases'),
@@ -356,6 +360,8 @@ export class EnduserSession extends Session {
 
     this.api.products.prepare_stripe_checkout = args => this._POST(`/v1${schema.products.customActions.prepare_stripe_checkout.path}`, args)
     this.api.products.get_stripe_portal_session = args => this._GET(`/v1${schema.products.customActions.get_stripe_portal_session.path}`, args)
+    this.api.products.prepare_chargebee_checkout = args => this._POST(`/v1${schema.products.customActions.prepare_chargebee_checkout.path}`, args)
+    this.api.products.complete_chargebee_checkout = args => this._POST(`/v1${schema.products.customActions.complete_chargebee_checkout.path}`, args)
 
     this.api.integrations.proxy_read = args => this._GET(`/v1${schema.integrations.customActions.proxy_read.path}`, args)
     this.api.integrations.proxy_write = args => this._POST(`/v1${schema.integrations.customActions.proxy_write.path}`, args)

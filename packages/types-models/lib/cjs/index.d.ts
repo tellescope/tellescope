@@ -432,6 +432,11 @@ export type StripeCustomerIdEntry = {
     stripeKey: string;
     customerId: string;
 };
+export type ChargebeeCustomerIdEntry = {
+    environment: string;
+    businessEntityId?: string;
+    customerId: string;
+};
 export type MetriportIntegrationDetail = {
     title: string;
     environment?: string;
@@ -518,6 +523,8 @@ export interface Organization extends Organization_readonly, Organization_requir
     inboxThreadsBuiltTo?: Date | '';
     bedrockAIAllowed?: boolean;
     stediAllowed?: boolean;
+    stediPatientChecksPerHour?: number;
+    stediPatientChecksPerDay?: number;
     plan?: OrganizationPlan;
     onboardingStatus?: {
         [key: string]: string | boolean;
@@ -567,7 +574,6 @@ export interface Organization extends Organization_readonly, Organization_requir
     canvasURL?: string;
     healthiePortalURL?: string;
     hasConnectedCandid?: boolean;
-    hasConnectedGoGoMeds?: boolean;
     hasScriptSure?: boolean;
     hasConnectedVITL?: boolean;
     hasConnectedPagerDuty?: boolean;
@@ -576,7 +582,6 @@ export interface Organization extends Organization_readonly, Organization_requir
     hasConnectedSmartMeter?: boolean;
     hasConnectedAthena?: boolean;
     hasConnectedActiveCampaign?: boolean;
-    hasConnectedDocsumo?: boolean;
     hasConnectedEmotii?: boolean;
     hasConnectedDevelopHealth?: boolean;
     hasConnectedCustomerIO?: boolean;
@@ -654,6 +659,10 @@ export interface Organization extends Organization_readonly, Organization_requir
         id: string;
         questions: string[];
     }[];
+    healthieAnswersToSync?: {
+        id: string;
+        questions: string[];
+    }[];
     externalFormIdsToSync?: string[];
     healthieImportLockedNotesFromTellescope?: boolean;
     healthieMatchAcrossIntegrations?: boolean;
@@ -707,7 +716,23 @@ export interface Organization extends Organization_readonly, Organization_requir
      *  Unrelated to timeTrackingPrograms, which are billing programs. */
     programs?: OrganizationProgram[];
     belugaAutomationMappings?: BelugaAutomationMappingEntry[];
+    /** Ordered routing rules for the default From number of a new outbound SMS or call; first match
+     *  wins (resolve_from_phone_rule in @tellescope/utilities). Read from the ROOT organization only. */
+    fromPhoneRules?: FromPhoneRule[];
 }
+/** Conditions on the SENDER of a message or call. An object (not a bare tag list) so further sender
+ *  conditions can be added without migrating stored rules; matched only through
+ *  from_phone_rule_user_condition_matches in @tellescope/utilities. */
+export type FromPhoneRuleUserCondition = {
+    /** blank (unset or no values) matches any sender */
+    tags?: ListOfStringsWithQualifier;
+};
+export type FromPhoneRule = {
+    phoneNumber: string;
+    userCondition?: FromPhoneRuleUserCondition;
+    /** blank (unset or {}) matches any patient */
+    enduserCondition?: CompoundFilter<string>;
+};
 export type OrganizationTheme = {
     name: string;
     businessId: string;
@@ -1237,6 +1262,7 @@ export interface Enduser extends Enduser_readonly, Enduser_required, Enduser_upd
     chargebeeEnvironment?: string;
     chargebeeId?: string;
     chargebeeBusinessEntityId?: string;
+    chargebeeCustomerIds?: ChargebeeCustomerIdEntry[];
     healthieSyncError?: string;
     lastSuperdialEligibilityCheckAt?: Date;
     superdialEligibilityResponse?: string;
@@ -2445,6 +2471,8 @@ export interface Integration_readonly extends ClientRecord {
     lastSyncId?: string;
     historyId?: string;
     hasWebhooksSecret?: boolean;
+    isConnected?: boolean;
+    connectedAccountId?: string;
 }
 export interface Integration_required {
 }
@@ -2785,7 +2813,15 @@ export interface FormResponse_readonly extends ClientRecord {
     references?: RelatedRecord[];
     triggerIds?: string[];
     releasedAfterPaymentAt?: Date;
+    signatureAudits?: FormResponseSignatureAudit[];
+    chargebeeCheckouts?: ChargebeeCheckoutMarker[];
 }
+export type FormResponseSignatureAudit = {
+    fieldId: string;
+    fullName: string;
+    ipAddress: string;
+    signedAt: Date;
+};
 export interface FormResponse_required {
     formId: string;
     enduserId: string;
@@ -2946,10 +2982,6 @@ export type CalendarEventReminderInfoForType = {
 };
 export type CalendarEventReminderType = keyof CalendarEventReminderInfoForType;
 export type CalendarEventReminder = CalendarEventReminderInfoForType[CalendarEventReminderType];
-export type EnduserTaskForEvent = {
-    id: string;
-    enduserId: string;
-};
 export type EnduserFormResponseForEvent = {
     formId: string;
     enduserId: string;
@@ -3018,7 +3050,6 @@ export interface CalendarEvent extends CalendarEvent_readonly, CalendarEvent_req
     templateId?: string;
     carePlanId?: string;
     carePlanNote?: string;
-    enduserTasks?: EnduserTaskForEvent[];
     enduserFormResponses?: EnduserFormResponseForEvent[];
     sharedContentIds?: string[];
     attachments?: GenericAttachment[];
@@ -3094,7 +3125,7 @@ export interface CalendarEvent extends CalendarEvent_readonly, CalendarEvent_req
     healthieInsuranceBillingEnabled?: boolean;
     resendRemindersOnAttendeeAdd?: boolean;
 }
-export type PaymentProcessor = 'Square' | 'Stripe';
+export type PaymentProcessor = 'Square' | 'Stripe' | 'Chargebee';
 export interface Product_readonly extends ClientRecord {
 }
 export interface Product_required {
@@ -3120,6 +3151,7 @@ export interface Product extends Product_readonly, Product_required, Product_upd
     stripePriceId?: string;
     additionalStripePriceIds?: string[];
     chargebeeItemPriceId?: string;
+    chargebeeEnvironment?: string;
 }
 export type StripeCheckoutItem = {
     productId?: string;
@@ -3127,9 +3159,35 @@ export type StripeCheckoutItem = {
     subscriptionPriceId?: string;
     quantity: number;
 };
+export type ChargebeeCheckoutItem = {
+    productId: string;
+    quantity: number;
+};
+export type ChargebeeHostedPageSummary = {
+    id: string;
+    type: string;
+    url: string;
+    state: string;
+    embed: boolean;
+    created_at?: number;
+    expires_at?: number;
+};
+export type ChargebeeCheckoutMarker = {
+    environment: string;
+    businessEntityId?: string;
+    hostedPageId: string;
+    createdAt: Date;
+    expiresAt: Date;
+    finalizedAt?: Date;
+    invoiceId?: string;
+    subscriptionId?: string;
+};
 export interface Purchase_readonly extends ClientRecord {
     formResponseIds?: string[];
     stripeKey?: string;
+    chargebeeEnvironment?: string;
+    chargebeeBusinessEntityId?: string;
+    chargebeeTransactionId?: string;
 }
 export interface Purchase_required {
     title: string;
@@ -3212,7 +3270,6 @@ export interface CalendarEventTemplate extends CalendarEventTemplate_readonly, C
     confirmationEmailDisabled?: boolean;
     confirmationSMSDisabled?: boolean;
     color?: string;
-    carePlanTasks?: string[];
     carePlanForms?: string[];
     carePlanContent?: string[];
     carePlanFiles?: string[];
@@ -3892,6 +3949,7 @@ export type StripeCancelSubscriptionAutomationAction = AutomationActionBuilder<'
 }>;
 export type ChargebeeChargeCardOnFileAutomationAction = AutomationActionBuilder<'chargebeeChargeCardOnFile', {
     chargebeeEnvironment: string;
+    chargebeeBusinessEntityId?: string;
     chargeType: 'One-Time' | 'Subscription';
     itemPriceId: string;
     quantity?: number;
@@ -4385,18 +4443,6 @@ export interface UserLog extends UserLog_readonly, UserLog_required, UserLog_upd
     enduserId?: string;
     note?: string;
     actorUserId?: string;
-}
-export interface EnduserTask_readonly extends ClientRecord {
-}
-export interface EnduserTask_required {
-    title: string;
-}
-export interface EnduserTask_updatesDisabled {
-}
-export interface EnduserTask extends EnduserTask_readonly, EnduserTask_required, EnduserTask_updatesDisabled {
-    enduserId: string;
-    description?: string;
-    completedAt?: Date;
 }
 export interface FaxLog_readonly extends ClientRecord {
 }
@@ -5870,6 +5916,7 @@ export interface EnduserOrder extends EnduserOrder_readonly, EnduserOrder_requir
     protocol?: string;
     programs?: RecordProgram[];
     references?: RelatedRecord[];
+    transactionId?: string;
 }
 export interface EnduserProblem_readonly extends ClientRecord {
 }
@@ -6367,6 +6414,13 @@ export type AIConversationMessage = {
     ratedAt?: Date;
     creditsCharged?: number;
 };
+export type AIConversationFeedback = {
+    messageIndex: number;
+    score: number;
+    text?: string;
+    userId: string;
+    timestamp: Date;
+};
 export interface AIConversation_readonly extends ClientRecord {
 }
 export interface AIConversation_required {
@@ -6384,6 +6438,7 @@ export interface AIConversation extends AIConversation_readonly, AIConversation_
     callSid?: string;
     phoneTreeId?: string;
     nodeId?: string;
+    feedback?: AIConversationFeedback[];
 }
 export type AIConversationRunPhase = 'idle' | 'running' | 'awaiting_approval' | 'awaiting_answer' | 'error';
 /**
@@ -6582,7 +6637,6 @@ export type ModelForName_required = {
     databases: Database_required;
     database_records: DatabaseRecord_required;
     portal_customizations: PortalCustomization_required;
-    enduser_tasks: EnduserTask_required;
     care_plans: CarePlan_required;
     role_based_access_permissions: RoleBasedAccessPermission_required;
     appointment_booking_pages: AppointmentBookingPage_required;
@@ -6678,7 +6732,6 @@ export interface ModelForName_readonly {
     databases: Database_readonly;
     database_records: DatabaseRecord_readonly;
     portal_customizations: PortalCustomization_readonly;
-    enduser_tasks: EnduserTask_readonly;
     care_plans: CarePlan_readonly;
     role_based_access_permissions: RoleBasedAccessPermission_readonly;
     appointment_booking_pages: AppointmentBookingPage_readonly;
@@ -6774,7 +6827,6 @@ export interface ModelForName_updatesDisabled {
     databases: Database_updatesDisabled;
     database_records: DatabaseRecord_updatesDisabled;
     portal_customizations: PortalCustomization_updatesDisabled;
-    enduser_tasks: EnduserTask_updatesDisabled;
     care_plans: CarePlan_updatesDisabled;
     role_based_access_permissions: RoleBasedAccessPermission_updatesDisabled;
     appointment_booking_pages: AppointmentBookingPage_updatesDisabled;
@@ -6870,7 +6922,6 @@ export interface ModelForName extends ModelForName_required, ModelForName_readon
     databases: Database;
     database_records: DatabaseRecord;
     portal_customizations: PortalCustomization;
-    enduser_tasks: EnduserTask;
     care_plans: CarePlan;
     role_based_access_permissions: RoleBasedAccessPermission;
     appointment_booking_pages: AppointmentBookingPage;
@@ -7535,16 +7586,6 @@ export type CanvasEligibility = {
         };
         benefit: CanvasBenefit[];
     }[];
-};
-export type GoGoMedsPet = {
-    PetName: string;
-    PetTypeId: number;
-    OtherPetType?: string;
-    PetWeight: string;
-    Gender: "M" | "F" | "U" | "P";
-    AllergyText?: string;
-    MedicalConditionText?: string;
-    CurrentMedications?: string;
 };
 export type DataSyncRecord = {
     businessId: string;

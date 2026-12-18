@@ -35,7 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.useEnduserProfileViews = exports.useGroupMMSConversations = exports.useEngagementEvents = exports.useCalendarEvents = exports.useVitalConfigurations = exports.useEnduserEncounters = exports.useFlowchartNotes = exports.useFormGroups = exports.useWebhookLogs = exports.useOrganizationPayments = exports.useIntegrationLogs = exports.useEnduserOrders = exports.useEnduserMedications = exports.useEnduserProblems = exports.useDiagnosisCodes = exports.useAllergyCodes = exports.usePortalBrandings = exports.useMessageTemplateSnippets = exports.useFaxLogs = exports.useSuggestedContacts = exports.useAIConversations = exports.useEnduserEligibilityResults = exports.useUserAndEnduserDisplayInfo = exports.useChatRoomDisplayInfo = exports.useListStateHook = exports.useSyncContext = exports.WithDataSync = exports.useDataSync____internal = exports.lastDataSync = exports.lastActiveForSync = exports.FAST_SYNC_INTERVAL = exports.MEDIUM_SYNC_INTERAVL = exports.DEFAULT_SYNC_INTERVAL_IN_MS = exports.INACTIVE_SYNC_INTERVAL_IN_MS = exports.ExtendedEnduserProvider = exports.EnduserProvider = exports.ExtendedUserProvider = exports.UserProvider = exports.useResetState = exports.sharedConfig = exports.createSliceForList = exports.remove_elements_in_array = exports.replace_elements_in_array = exports.update_elements_in_array = exports.add_elements_to_array = exports.toLoadedData = exports.WithFetchContext = exports.createTellescopeSelector = exports.TellescopeStoreContext = exports.resetStateAction = void 0;
 exports.useIntegrations = exports.useOrganization = exports.useOrganizations = exports.usePhoneCalls = exports.useEmailSyncDenials = exports.useTableViews = exports.useSuperbillProviders = exports.useSuperbills = exports.useTicketThreadComments = exports.useTicketThreads = exports.useRoleBasedAccessPermissions = exports.useCalendarEventRSVPs = exports.useCommentLikes = exports.usePostLikes = exports.usePostComments = exports.useForumPosts = exports.useForums = exports.useManagedContentRecordAssignments = exports.useManagedContentRecords = exports.useEnduserObservations = exports.useUserDisplayInfo = exports.useFormResponses = exports.useFormFields = exports.useForms = exports.useTemplates = exports.useAvailabilityBlocks = exports.useNotes = exports.useAutomationSteps = exports.useUsers = exports.useJourneys = exports.useFiles = exports.useMeetings = exports.useTickets = exports.useTimeTracks = exports.useEndusers = exports.useChats = exports.useChatRooms = exports.useEnduserCustomTypes = exports.useAnalyticsFrames = exports.useUserLogs = exports.useNotifications = exports.useSmsMessages = exports.useEmails = exports.useAutomatedActions = exports.useAutomationTriggers = exports.usePhoneTrees = exports.useConfigurations = exports.useTicketTemplates = exports.useTicketQueues = exports.useCallHoldQueues = void 0;
-exports.useWaitlists = exports.useCalendarEventsForUser = exports.usePrescriptionRoutes = exports.useBlockedPhones = exports.usePurchaseCredits = exports.usePurchases = exports.useProducts = exports.useDatabaseRecords = exports.useDatabases = exports.useAppointmentLocations = exports.useBackgroundErrors = exports.useEnduserViews = exports.useAppointmentBookingPages = exports.useCalendarEventTemplates = exports.useEnduserTasks = exports.useCarePlans = exports.usePortalCustomizations = exports.useRedactedIntegrations = void 0;
+exports.useWaitlists = exports.useCalendarEventsForUser = exports.usePrescriptionRoutes = exports.useBlockedPhones = exports.usePurchaseCredits = exports.usePurchases = exports.useProducts = exports.useDatabaseRecords = exports.useDatabases = exports.useAppointmentLocations = exports.useBackgroundErrors = exports.useEnduserViews = exports.useAppointmentBookingPages = exports.useCalendarEventTemplates = exports.useCarePlans = exports.usePortalCustomizations = exports.useRedactedIntegrations = void 0;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const react_1 = __importStar(require("react"));
 const react_redux_1 = require("react-redux");
@@ -201,7 +201,6 @@ const databasesSlice = (0, exports.createSliceForList)('databases');
 const databaseRecordsSlice = (0, exports.createSliceForList)('database_records');
 const portalCustomizationsSlice = (0, exports.createSliceForList)('portal_customizations');
 const carePlansSlice = (0, exports.createSliceForList)('care_plans');
-const enduserTasksSlice = (0, exports.createSliceForList)('enduser_tasks');
 const productsSlice = (0, exports.createSliceForList)('products');
 const purchasesSlice = (0, exports.createSliceForList)('purchases');
 const purchaseCreditsSlice = (0, exports.createSliceForList)('purchase_credits');
@@ -310,7 +309,6 @@ exports.sharedConfig = {
         databases: databasesSlice.reducer,
         database_records: databaseRecordsSlice.reducer,
         portal_customizations: portalCustomizationsSlice.reducer,
-        enduser_tasks: enduserTasksSlice.reducer,
         care_plans: carePlansSlice.reducer,
         role_based_access_permissions: roleBasedAccessPermissionsSlice.reducer,
         appointment_booking_pages: appointmentBookingPagesSlice.reducer,
@@ -2144,19 +2142,6 @@ const useCarePlans = (options = {}) => {
     }, { ...options });
 };
 exports.useCarePlans = useCarePlans;
-const useEnduserTasks = (options = {}) => {
-    const session = (0, index_1.useResolvedSession)();
-    return (0, exports.useListStateHook)('enduser_tasks', useTypedSelector(s => s.enduser_tasks), session, enduserTasksSlice, {
-        loadQuery: session.api.enduser_tasks.getSome,
-        findOne: session.api.enduser_tasks.getOne,
-        findByIds: session.api.enduser_tasks.getByIds,
-        addOne: session.api.enduser_tasks.createOne,
-        addSome: session.api.enduser_tasks.createSome,
-        deleteOne: session.api.enduser_tasks.deleteOne,
-        updateOne: session.api.enduser_tasks.updateOne,
-    }, { ...options });
-};
-exports.useEnduserTasks = useEnduserTasks;
 const useCalendarEventTemplates = (options = {}) => {
     const session = (0, index_1.useResolvedSession)();
     return (0, exports.useListStateHook)('calendar_event_templates', useTypedSelector(s => s.calendar_event_templates), session, calendarEventTemplatesSlice, {

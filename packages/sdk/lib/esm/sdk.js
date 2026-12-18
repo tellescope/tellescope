@@ -95,7 +95,6 @@ const loadDefaultQueries = (s) => ({
     databases: defaultQueries(s, 'databases'),
     database_records: defaultQueries(s, 'database_records'),
     care_plans: defaultQueries(s, 'care_plans'),
-    enduser_tasks: defaultQueries(s, 'enduser_tasks'),
     role_based_access_permissions: defaultQueries(s, 'role_based_access_permissions'),
     products: defaultQueries(s, 'products'),
     purchase_credits: defaultQueries(s, 'purchase_credits'),
@@ -237,7 +236,6 @@ export class Session extends SessionManager {
         queries.enduser_orders.get_available_tests = a => this._GET(`/v1${schema.enduser_orders.customActions.get_available_tests.path}`, a);
         queries.enduser_orders.create_lab_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_lab_order.path}`, a);
         queries.enduser_orders.cancel_order = a => this._POST(`/v1${schema.enduser_orders.customActions.cancel_order.path}`, a);
-        queries.enduser_orders.create_go_go_meds_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_go_go_meds_order.path}`, a);
         queries.enduser_orders.create_smart_meter_order = a => this._POST(`/v1${schema.enduser_orders.customActions.create_smart_meter_order.path}`, a);
         queries.endusers.set_password = args => this._POST(`/v1/set-enduser-password`, args);
         queries.endusers.add_to_healthie_course = a => this._POST(`/v1${schema.endusers.customActions.add_to_healthie_course.path}`, a);
@@ -307,7 +305,6 @@ export class Session extends SessionManager {
         queries.files.confirm_file_upload = a => this._POST(`/v1${schema.files.customActions.confirm_file_upload.path}`, a);
         queries.files.send_fax = a => this._POST(`/v1${schema.files.customActions.send_fax.path}`, a);
         queries.files.file_download_URL = a => this._GET('/v1/file-download-URL', a);
-        queries.files.run_ocr = a => this._POST(`/v1${schema.files.customActions.run_ocr.path}`, a);
         queries.files.push = a => this._POST(`/v1${schema.files.customActions.push.path}`, a);
         queries.chat_rooms.display_info = a => this._GET(`/v1${schema.chat_rooms.customActions.display_info.path}`, a);
         queries.chat_rooms.mark_read = a => this._POST(`/v1${schema.chat_rooms.customActions.mark_read.path}`, a);

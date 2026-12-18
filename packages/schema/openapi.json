@@ -13628,20 +13628,6 @@
                           }
                         }
                       },
-                      "enduser_tasks": {
-                        "type": "object",
-                        "properties": {
-                          "create": {
-                            "type": "boolean"
-                          },
-                          "update": {
-                            "type": "boolean"
-                          },
-                          "delete": {
-                            "type": "boolean"
-                          }
-                        }
-                      },
                       "role_based_access_permissions": {
                         "type": "object",
                         "properties": {
@@ -14198,11 +14184,6 @@
                         "delete": true
                       },
                       "care_plans": {
-                        "create": true,
-                        "update": true,
-                        "delete": true
-                      },
-                      "enduser_tasks": {
                         "create": true,
                         "update": true,
                         "delete": true
@@ -20504,114 +20485,6 @@
         }
       }
     },
-    "/v1/enduser-orders/create-gogomeds-order": {
-      "post": {
-        "summary": "Create Prescription Vet Order (GoGoMeds)",
-        "description": "Creates a vet order via GoGoMeds",
-        "tags": [
-          "EnduserOrders"
-        ],
-        "operationId": "enduser_orders_create_go_go_meds_order",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "order": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "order"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "enduserId": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  },
-                  "PrescriptionImage": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "title": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "PetName": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "PetTypeId": {
-                    "type": "number",
-                    "example": -10000000000000
-                  },
-                  "OtherPetType": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "PetWeight": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "AllergyText": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "CurrentMedications": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "Gender": {
-                    "type": "string",
-                    "example": "example string"
-                  },
-                  "MedicalConditionText": {
-                    "type": "string",
-                    "example": "example string"
-                  }
-                },
-                "required": [
-                  "enduserId",
-                  "PrescriptionImage",
-                  "PetName",
-                  "PetTypeId",
-                  "Gender"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/enduser-orders/create-lab-order": {
       "post": {
         "summary": "Create Lab Order (Vital)",
@@ -22128,441 +22001,6 @@
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/EnduserStatusUpdates"
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "count": {
-                          "type": "integer",
-                          "description": "Total count when returnCount=true"
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/enduser-task": {
-      "post": {
-        "summary": "Create enduser-task",
-        "description": "Creates a new enduser-task. EnduserTasks resource",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "createEnduserTasks",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EnduserTasksCreate"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Created enduser-task",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnduserTasks"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/enduser-task/{id}": {
-      "get": {
-        "summary": "Get enduser-task by ID",
-        "description": "Retrieves a single enduser-task by its ID",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "getEnduserTasksById",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "EnduserTasks record",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnduserTasks"
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      },
-      "patch": {
-        "summary": "Update enduser-task",
-        "description": "Updates a enduser-task by ID",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "updateEnduserTasks",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record to update"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "updates": {
-                    "$ref": "#/components/schemas/EnduserTasksUpdate"
-                  },
-                  "options": {
-                    "type": "object",
-                    "properties": {
-                      "replaceObjectFields": {
-                        "type": "boolean",
-                        "description": "If true, replace object fields entirely instead of merging"
-                      }
-                    }
-                  }
-                },
-                "required": [
-                  "updates"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Updated enduser-task",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnduserTasks"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete enduser-task",
-        "description": "Deletes a enduser-task by ID",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "deleteEnduserTasks",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "The unique identifier of the record to delete"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successfully deleted"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        }
-      }
-    },
-    "/v1/enduser-tasks": {
-      "post": {
-        "summary": "Create multiple enduser-tasks",
-        "description": "Creates multiple enduser-tasks in a single request",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "createManyEnduserTasks",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/EnduserTasksCreate"
-                    },
-                    "description": "Array of records to create"
-                  }
-                },
-                "required": [
-                  "create"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Created enduser-tasks",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "created": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/EnduserTasks"
-                      }
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "index": {
-                            "type": "integer"
-                          },
-                          "error": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      },
-      "get": {
-        "summary": "List enduser-tasks",
-        "description": "Retrieves a list of enduser-tasks with optional filtering and pagination",
-        "tags": [
-          "EnduserTasks"
-        ],
-        "operationId": "listEnduserTasks",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000
-            },
-            "description": "Maximum number of records to return (default varies by model, max 1000)"
-          },
-          {
-            "name": "lastId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$"
-            },
-            "description": "Cursor for pagination - ID of the last record from previous page"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "oldFirst",
-                "newFirst"
-              ]
-            },
-            "description": "Sort order by creation date"
-          },
-          {
-            "name": "sortBy",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field to sort by"
-          },
-          {
-            "name": "mdbFilter",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "JSON-encoded MongoDB-style filter object"
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Text search query"
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter records created after this date"
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter records created before this date"
-          },
-          {
-            "name": "fromToField",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field to use for date range filtering (default: createdAt)"
-          },
-          {
-            "name": "ids",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Comma-separated list of IDs to filter by"
-          },
-          {
-            "name": "returnCount",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            },
-            "description": "If true, return only the count of matching records"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of enduser-tasks",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/EnduserTasks"
                       }
                     },
                     {
@@ -25964,75 +25402,6 @@
         }
       }
     },
-    "/v1/files/ocr": {
-      "post": {
-        "summary": "Run OCR (Docsumo)",
-        "description": "Runs optical character recognition on a document (currently Docsumo when integrated)",
-        "tags": [
-          "Files"
-        ],
-        "operationId": "files_run_ocr",
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "file": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "required": [
-                    "file"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "example": "60398b0231a295e64f084fd9"
-                  },
-                  "type": {
-                    "type": "string",
-                    "example": "example string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "type"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/files/push": {
       "post": {
         "summary": "Push File",
@@ -28430,7 +27799,7 @@
     "/v1/form-responses/generate-pdf": {
       "get": {
         "summary": "Generate PDF",
-        "description": "Get a PDF document generated for a given form response",
+        "description": "Get a PDF document generated for a given form response. version 'v2' returns a paginated, formatted document (logo, header, rich text, images, grouped questions); omitted or 'v1' returns the original single-page document.",
         "tags": [
           "FormResponses"
         ],
@@ -28462,6 +27831,15 @@
             "schema": {
               "type": "string",
               "example": "60398b0231a295e64f084fd9"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "v1"
             }
           }
         ]
@@ -32963,7 +32341,7 @@
     "/v1/integrations/proxy-read": {
       "get": {
         "summary": "Proxies a request for a given integration and returns the result",
-        "description": "Stripe billing for enduser sessions (integration: 'Stripe') covers every Stripe account the enduser is linked to. type 'stripe-accounts' returns { data: { accounts: [{ stripeKey }] } }: the publishable keys of those accounts, never customer ids. type 'subscriptions' returns { data: { subscriptions } } and type 'invoices' returns { data: { invoices } }, each item tagged with the stripeKey of its account and sorted newest first across accounts. Pass query: JSON.stringify({ stripeKey }) to limit either to one account. Without a key, an account that fails is skipped and the request fails only if every account does. type 'setup-intent' returns { data: { clientSecret, publishableKey } } for one account: the one named by query: JSON.stringify({ stripeKey }), or else the account of the enduser's stripeKey/stripeCustomerId pair (400 if that pair isn't set). Its payment method can only be used with subscriptions on that same account.",
+        "description": "Stripe billing for enduser sessions (integration: 'Stripe') covers every Stripe account the enduser is linked to. type 'stripe-accounts' returns { data: { accounts: [{ stripeKey }] } }: the publishable keys of those accounts, never customer ids. type 'subscriptions' returns { data: { subscriptions } } and type 'invoices' returns { data: { invoices } }, each item tagged with the stripeKey of its account and sorted newest first across accounts. Pass query: JSON.stringify({ stripeKey }) to limit either to one account. Without a key, an account that fails is skipped and the request fails only if every account does. type 'setup-intent' returns { data: { clientSecret, publishableKey } } for one account: the one named by query: JSON.stringify({ stripeKey }), or else the account of the enduser's stripeKey/stripeCustomerId pair (400 if that pair isn't set). Its payment method can only be used with subscriptions on that same account. Chargebee billing for enduser sessions (integration: 'Chargebee') covers every site and business entity the enduser has a customer on; query: JSON.stringify({ environment, businessEntityId }) narrows it. Items are tagged with environment and businessEntityId, and a site that fails is skipped. type 'chargebee-accounts' returns { data: { accounts: [{ environment, businessEntityId }] } }, never customer ids. type 'subscriptions' returns { data: { subscriptions } }, each with items (item and item price names, the item's metadata), renewalEstimate and paymentSource ({ brand, last4 }). type 'invoices' returns { data: { invoices } }, newest first. type 'invoice-pdf' (id: the invoice id) returns a short-lived { download_url, valid_till }. type 'manage-payment-sources' returns { data: { hostedPage } } for Chargebee.js, and type 'portal' returns { data: { portal_session } }; both act on one account (the one the query selects, or the only one). Staff sessions (integration: 'Chargebee'): types 'shop-items' / 'shop-item' (active plans and charges) and 'shop-item-prices' / 'shop-item-price' (active prices), with query: JSON.stringify({ environment, businessEntityId?, search?, limit?, cursor?, itemId?, currency? }); lists return { data: { data, hasMore, nextCursor } }. search is a name prefix.",
         "tags": [
           "Integrations"
         ],
@@ -33064,7 +32442,7 @@
     "/v1/integrations/proxy-write": {
       "post": {
         "summary": "Proxies a write request to a given integration and returns the result",
-        "description": "Stripe subscription management for enduser sessions (integration: 'Stripe'). The type is one of 'subscription-cancel', 'subscription-undo-cancel', 'subscription-pause', 'subscription-resume' or 'subscription-update-payment-method', with id set to the subscription id. query.stripeKey (optional) names the account the subscription is on. Without it, every account the enduser is linked to is checked. The subscription must belong to the enduser's customer on that account. For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account.",
+        "description": "Stripe subscription management for enduser sessions (integration: 'Stripe'). The type is one of 'subscription-cancel', 'subscription-undo-cancel', 'subscription-pause', 'subscription-resume' or 'subscription-update-payment-method', with id set to the subscription id. query.stripeKey (optional) names the account the subscription is on. Without it, every account the enduser is linked to is checked. The subscription must belong to the enduser's customer on that account. For 'subscription-update-payment-method', query.paymentMethodId must come from a 'setup-intent' read on the same account. Chargebee (integration: 'Chargebee', enduser sessions): types 'subscription-cancel' (query.cancelImmediately, else at the end of the term), 'subscription-undo-cancel', 'subscription-pause' (immediately; 400 unless the subscription is active or non-renewing with no contract term) and 'subscription-resume'. Optional query.environment / query.businessEntityId narrow the sites searched. Returns { data: { subscription, environment, businessEntityId } }; 403 when the subscription belongs to another customer.",
         "tags": [
           "Integrations"
         ],
@@ -41806,6 +41184,208 @@
         }
       }
     },
+    "/v1/products/complete-chargebee-checkout": {
+      "post": {
+        "summary": "Complete Chargebee Checkout (Enduser Only)",
+        "description": "Reports the state of a hosted checkout opened by prepare_chargebee_checkout. Once it has succeeded, the intake responses it paid for are released and the page is acknowledged. Safe to call more than once.",
+        "tags": [
+          "Products"
+        ],
+        "operationId": "products_complete_chargebee_checkout",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "example string"
+                    },
+                    "invoiceId": {
+                      "type": "string",
+                      "example": "example string"
+                    },
+                    "subscriptionId": {
+                      "type": "string",
+                      "example": "example string"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "businessEntityId": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "hostedPageId": {
+                    "type": "string",
+                    "example": "example string"
+                  }
+                },
+                "required": [
+                  "environment",
+                  "hostedPageId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/products/prepare-chargebee-checkout": {
+      "post": {
+        "summary": "Prepare Chargebee Checkout (Enduser Only)",
+        "description": "Opens a Chargebee hosted checkout for the patient's cart of Products priced in Chargebee (chargebeeItemPriceId). A cart holds at most one plan, at quantity 1, plus one-time charges; a charge may exceed quantity 1 only with per-unit pricing. environment selects the Chargebee site and may be omitted when the organization has only one. formResponseIds names submitted intake responses that are released once the checkout is paid. returnUrl, when given, must be on one of the organization's portal domains.",
+        "tags": [
+          "Products"
+        ],
+        "operationId": "products_prepare_chargebee_checkout",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hostedPage": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "site": {
+                      "type": "string",
+                      "example": "example string"
+                    },
+                    "environment": {
+                      "type": "string",
+                      "example": "example string"
+                    },
+                    "businessEntityId": {
+                      "type": "string",
+                      "example": "example string"
+                    },
+                    "businessName": {
+                      "type": "string",
+                      "example": "example string"
+                    }
+                  },
+                  "required": [
+                    "hostedPage",
+                    "site",
+                    "environment",
+                    "businessName"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "example": 1
+                        }
+                      }
+                    },
+                    "example": [
+                      {
+                        "productId": "60398b0231a295e64f084fd9",
+                        "quantity": 1
+                      }
+                    ]
+                  },
+                  "environment": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "businessEntityId": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "formResponseIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "60398b0231a295e64f084fd9"
+                    ]
+                  },
+                  "returnUrl": {
+                    "type": "string",
+                    "example": "example string"
+                  }
+                },
+                "required": [
+                  "items"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/products/prepare-stripe-checkout": {
       "post": {
         "summary": "Prepare Stripe Checkout",
@@ -43013,6 +42593,10 @@
                     "example": "60398b0231a295e64f084fd9"
                   },
                   "chargebeeEnvironment": {
+                    "type": "string",
+                    "example": "example string"
+                  },
+                  "chargebeeBusinessEntityId": {
                     "type": "string",
                     "example": "example string"
                   },
@@ -55334,20 +54918,6 @@
                           }
                         }
                       },
-                      "enduser_tasks": {
-                        "type": "object",
-                        "properties": {
-                          "create": {
-                            "type": "boolean"
-                          },
-                          "update": {
-                            "type": "boolean"
-                          },
-                          "delete": {
-                            "type": "boolean"
-                          }
-                        }
-                      },
                       "role_based_access_permissions": {
                         "type": "object",
                         "properties": {
@@ -55904,11 +55474,6 @@
                         "delete": true
                       },
                       "care_plans": {
-                        "create": true,
-                        "update": true,
-                        "delete": true
-                      },
-                      "enduser_tasks": {
                         "create": true,
                         "update": true,
                         "delete": true
@@ -59098,7 +58663,7 @@
     "/v1/webhook": {
       "post": {
         "summary": "Create webhook",
-        "description": "Creates a new webhook. Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      ",
+        "description": "Creates a new webhook. Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      ",
         "tags": [
           "Webhooks"
         ],
@@ -60260,20 +59825,6 @@
                             }
                           }
                         },
-                        "enduser_tasks": {
-                          "type": "object",
-                          "properties": {
-                            "create": {
-                              "type": "boolean"
-                            },
-                            "update": {
-                              "type": "boolean"
-                            },
-                            "delete": {
-                              "type": "boolean"
-                            }
-                          }
-                        },
                         "role_based_access_permissions": {
                           "type": "object",
                           "properties": {
@@ -60830,11 +60381,6 @@
                           "delete": true
                         },
                         "care_plans": {
-                          "create": true,
-                          "update": true,
-                          "delete": true
-                        },
-                        "enduser_tasks": {
                           "create": true,
                           "update": true,
                           "delete": true
@@ -62486,6 +62032,31 @@
             "example": "example string",
             "description": "Not visible to endusers"
           },
+          "chargebeeCustomerIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "environment": {
+                  "type": "string"
+                },
+                "businessEntityId": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "environment": "\"https://example.chargebee.com\"",
+                "businessEntityId": "example string",
+                "customerId": "example string"
+              }
+            ],
+            "description": "Not visible to endusers"
+          },
           "diagnoses": {
             "type": "array",
             "items": {
@@ -63583,6 +63154,30 @@
             "type": "string",
             "example": "example string"
           },
+          "chargebeeCustomerIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "environment": {
+                  "type": "string"
+                },
+                "businessEntityId": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "environment": "\"https://example.chargebee.com\"",
+                "businessEntityId": "example string",
+                "customerId": "example string"
+              }
+            ]
+          },
           "diagnoses": {
             "type": "array",
             "items": {
@@ -64674,6 +64269,30 @@
           "chargebeeBusinessEntityId": {
             "type": "string",
             "example": "example string"
+          },
+          "chargebeeCustomerIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "environment": {
+                  "type": "string"
+                },
+                "businessEntityId": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "environment": "\"https://example.chargebee.com\"",
+                "businessEntityId": "example string",
+                "customerId": "example string"
+              }
+            ]
           },
           "diagnoses": {
             "type": "array",
@@ -79743,6 +79362,35 @@
             "format": "date-time",
             "example": "2024-01-01T00:00:00.000Z"
           },
+          "signatureAudits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fieldId": {
+                  "type": "string"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "ipAddress": {
+                  "type": "string"
+                },
+                "signedAt": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "fieldId": "60398b0231a295e64f084fd9",
+                "fullName": "example string",
+                "ipAddress": "example string",
+                "signedAt": "2024-01-01T00:00:00.000Z"
+              }
+            ],
+            "description": "Not visible to endusers"
+          },
           "groupId": {
             "type": "string",
             "example": "60398b0231a295e64f084fd9"
@@ -82121,20 +81769,6 @@
                   }
                 }
               },
-              "enduser_tasks": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "role_based_access_permissions": {
                 "type": "object",
                 "properties": {
@@ -82691,11 +82325,6 @@
                 "delete": true
               },
               "care_plans": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
-              "enduser_tasks": {
                 "create": true,
                 "update": true,
                 "delete": true
@@ -83903,20 +83532,6 @@
                   }
                 }
               },
-              "enduser_tasks": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "role_based_access_permissions": {
                 "type": "object",
                 "properties": {
@@ -84473,11 +84088,6 @@
                 "delete": true
               },
               "care_plans": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
-              "enduser_tasks": {
                 "create": true,
                 "update": true,
                 "delete": true
@@ -85681,20 +85291,6 @@
                   }
                 }
               },
-              "enduser_tasks": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "boolean"
-                  },
-                  "update": {
-                    "type": "boolean"
-                  },
-                  "delete": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "role_based_access_permissions": {
                 "type": "object",
                 "properties": {
@@ -86255,11 +85851,6 @@
                 "update": true,
                 "delete": true
               },
-              "enduser_tasks": {
-                "create": true,
-                "update": true,
-                "delete": true
-              },
               "role_based_access_permissions": {
                 "create": true,
                 "update": true,
@@ -86720,26 +86311,6 @@
                 "enduserId": "60398b0231a295e64f084fd9",
                 "formId": "60398b0231a295e64f084fd9",
                 "accessCode": "example string"
-              }
-            ]
-          },
-          "enduserTasks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "enduserId": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              {
-                "id": "60398b0231a295e64f084fd9",
-                "enduserId": "60398b0231a295e64f084fd9"
               }
             ]
           },
@@ -87423,26 +86994,6 @@
               }
             ]
           },
-          "enduserTasks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "enduserId": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              {
-                "id": "60398b0231a295e64f084fd9",
-                "enduserId": "60398b0231a295e64f084fd9"
-              }
-            ]
-          },
           "color": {
             "type": "string",
             "example": "example string"
@@ -88121,26 +87672,6 @@
               }
             ]
           },
-          "enduserTasks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "enduserId": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              {
-                "id": "60398b0231a295e64f084fd9",
-                "enduserId": "60398b0231a295e64f084fd9"
-              }
-            ]
-          },
           "color": {
             "type": "string",
             "example": "example string"
@@ -88750,15 +88281,6 @@
               "60398b0231a295e64f084fd9"
             ]
           },
-          "carePlanTasks": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
-            ]
-          },
           "videoIntegration": {
             "type": "string",
             "example": "Zoom"
@@ -89135,15 +88657,6 @@
               "60398b0231a295e64f084fd9"
             ]
           },
-          "carePlanTasks": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
-            ]
-          },
           "videoIntegration": {
             "type": "string",
             "example": "Zoom"
@@ -89518,15 +89031,6 @@
             },
             "example": [
               "60398b0231a295e64f084fd9"
-            ]
-          },
-          "carePlanTasks": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "example string"
             ]
           },
           "videoIntegration": {
@@ -92271,6 +91775,9 @@
                       "type": "object",
                       "properties": {
                         "chargebeeEnvironment": {
+                          "type": "string"
+                        },
+                        "chargebeeBusinessEntityId": {
                           "type": "string"
                         },
                         "chargeType": {
@@ -95342,6 +94849,9 @@
                         "chargebeeEnvironment": {
                           "type": "string"
                         },
+                        "chargebeeBusinessEntityId": {
+                          "type": "string"
+                        },
                         "chargeType": {
                           "type": "string"
                         },
@@ -98409,6 +97919,9 @@
                       "type": "object",
                       "properties": {
                         "chargebeeEnvironment": {
+                          "type": "string"
+                        },
+                        "chargebeeBusinessEntityId": {
                           "type": "string"
                         },
                         "chargeType": {
@@ -101875,6 +101388,9 @@
                       "type": "object",
                       "properties": {
                         "chargebeeEnvironment": {
+                          "type": "string"
+                        },
+                        "chargebeeBusinessEntityId": {
                           "type": "string"
                         },
                         "chargeType": {
@@ -105397,6 +104913,9 @@
                         "chargebeeEnvironment": {
                           "type": "string"
                         },
+                        "chargebeeBusinessEntityId": {
+                          "type": "string"
+                        },
                         "chargeType": {
                           "type": "string"
                         },
@@ -108915,6 +108434,9 @@
                       "type": "object",
                       "properties": {
                         "chargebeeEnvironment": {
+                          "type": "string"
+                        },
+                        "chargebeeBusinessEntityId": {
                           "type": "string"
                         },
                         "chargeType": {
@@ -112903,6 +112425,16 @@
             "type": "boolean",
             "example": true
           },
+          "stediPatientChecksPerHour": {
+            "type": "number",
+            "example": 300,
+            "description": "Not visible to endusers"
+          },
+          "stediPatientChecksPerDay": {
+            "type": "number",
+            "example": 300,
+            "description": "Not visible to endusers"
+          },
           "plan": {
             "type": "object",
             "properties": {
@@ -112978,6 +112510,15 @@
             ]
           },
           "healthieIntegrationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example string"
+            ]
+          },
+          "chargebeeEnvironments": {
             "type": "array",
             "items": {
               "type": "string"
@@ -113308,9 +112849,6 @@
               "care_plans": {
                 "type": "number"
               },
-              "enduser_tasks": {
-                "type": "number"
-              },
               "role_based_access_permissions": {
                 "type": "number"
               },
@@ -113519,7 +113057,6 @@
               "database_records": -10000000000000,
               "portal_customizations": -10000000000000,
               "care_plans": -10000000000000,
-              "enduser_tasks": -10000000000000,
               "role_based_access_permissions": -10000000000000,
               "appointment_booking_pages": -10000000000000,
               "appointment_locations": -10000000000000,
@@ -114901,6 +114438,32 @@
               }
             ]
           },
+          "healthieAnswersToSync": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "example": [
+              {
+                "id": "example string",
+                "questions": [
+                  "example string"
+                ]
+              }
+            ],
+            "description": "Not visible to endusers"
+          },
           "externalFormIdsToSync": {
             "type": "array",
             "items": {
@@ -115207,6 +114770,54 @@
                 "pharmacyId": "example string"
               }
             ]
+          },
+          "fromPhoneRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phoneNumber": {
+                  "type": "string"
+                },
+                "userCondition": {
+                  "type": "object",
+                  "properties": {
+                    "tags": {
+                      "type": "object",
+                      "properties": {
+                        "qualifier": {
+                          "type": "string"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "enduserCondition": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "phoneNumber": "+15555555555",
+                "userCondition": {
+                  "tags": {
+                    "qualifier": "One Of",
+                    "values": [
+                      "example string"
+                    ]
+                  }
+                },
+                "enduserCondition": "{ \"$and\": [{ \"condition\": { \"fname\": \"Jane\" } }] }"
+              }
+            ],
+            "description": "Not visible to endusers"
           }
         },
         "required": [
@@ -115287,6 +114898,14 @@
           "stediAllowed": {
             "type": "boolean",
             "example": true
+          },
+          "stediPatientChecksPerHour": {
+            "type": "number",
+            "example": 300
+          },
+          "stediPatientChecksPerDay": {
+            "type": "number",
+            "example": 300
           },
           "plan": {
             "type": "object",
@@ -116726,6 +116345,31 @@
               }
             ]
           },
+          "healthieAnswersToSync": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "example": [
+              {
+                "id": "example string",
+                "questions": [
+                  "example string"
+                ]
+              }
+            ]
+          },
           "externalFormIdsToSync": {
             "type": "array",
             "items": {
@@ -117030,6 +116674,53 @@
                   }
                 ],
                 "pharmacyId": "example string"
+              }
+            ]
+          },
+          "fromPhoneRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phoneNumber": {
+                  "type": "string"
+                },
+                "userCondition": {
+                  "type": "object",
+                  "properties": {
+                    "tags": {
+                      "type": "object",
+                      "properties": {
+                        "qualifier": {
+                          "type": "string"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "enduserCondition": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "phoneNumber": "+15555555555",
+                "userCondition": {
+                  "tags": {
+                    "qualifier": "One Of",
+                    "values": [
+                      "example string"
+                    ]
+                  }
+                },
+                "enduserCondition": "{ \"$and\": [{ \"condition\": { \"fname\": \"Jane\" } }] }"
               }
             ]
           }
@@ -117112,6 +116803,14 @@
             "type": "boolean",
             "example": true
           },
+          "stediPatientChecksPerHour": {
+            "type": "number",
+            "example": 300
+          },
+          "stediPatientChecksPerDay": {
+            "type": "number",
+            "example": 300
+          },
           "plan": {
             "type": "object",
             "properties": {
@@ -118550,6 +118249,31 @@
               }
             ]
           },
+          "healthieAnswersToSync": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "example": [
+              {
+                "id": "example string",
+                "questions": [
+                  "example string"
+                ]
+              }
+            ]
+          },
           "externalFormIdsToSync": {
             "type": "array",
             "items": {
@@ -118854,6 +118578,53 @@
                   }
                 ],
                 "pharmacyId": "example string"
+              }
+            ]
+          },
+          "fromPhoneRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phoneNumber": {
+                  "type": "string"
+                },
+                "userCondition": {
+                  "type": "object",
+                  "properties": {
+                    "tags": {
+                      "type": "object",
+                      "properties": {
+                        "qualifier": {
+                          "type": "string"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "enduserCondition": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "phoneNumber": "+15555555555",
+                "userCondition": {
+                  "tags": {
+                    "qualifier": "One Of",
+                    "values": [
+                      "example string"
+                    ]
+                  }
+                },
+                "enduserCondition": "{ \"$and\": [{ \"condition\": { \"fname\": \"Jane\" } }] }"
               }
             ]
           }
@@ -119805,186 +119576,6 @@
           "brandId": {
             "type": "string",
             "example": "60398b0231a295e64f084fd9"
-          }
-        },
-        "description": "Fields to update (all optional)"
-      },
-      "EnduserTasks": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier",
-            "pattern": "^[0-9a-fA-F]{24}$"
-          },
-          "businessId": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "creator": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "enduserId": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
-          }
-        },
-        "required": [
-          "title",
-          "enduserId"
-        ]
-      },
-      "EnduserTasksCreate": {
-        "type": "object",
-        "properties": {
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "enduserId": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
-          }
-        },
-        "required": [
-          "title",
-          "enduserId"
-        ]
-      },
-      "EnduserTasksUpdate": {
-        "type": "object",
-        "properties": {
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "60398b0231a295e64f084fd9"
-            ]
-          },
-          "sharedWithOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "0": {
-                  "type": "string"
-                }
-              }
-            },
-            "example": [
-              [
-                "60398b0231a295e64f084fd9"
-              ]
-            ]
-          },
-          "originalId": {
-            "type": "string",
-            "example": "example string"
-          },
-          "title": {
-            "type": "string",
-            "example": "example string"
-          },
-          "enduserId": {
-            "type": "string",
-            "example": "60398b0231a295e64f084fd9"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "description": {
-            "type": "string",
-            "example": "example string"
           }
         },
         "description": "Fields to update (all optional)"
@@ -121229,26 +120820,6 @@
                 }
               },
               "care_plans": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
-              "enduser_tasks": {
                 "type": "object",
                 "properties": {
                   "create": {
@@ -122526,13 +122097,6 @@
                 "showInSidebar": true
               },
               "care_plans": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "enduser_tasks": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -123998,26 +123562,6 @@
                   }
                 }
               },
-              "enduser_tasks": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "role_based_access_permissions": {
                 "type": "object",
                 "properties": {
@@ -125276,13 +124820,6 @@
                 "showInSidebar": true
               },
               "care_plans": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "enduser_tasks": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -126748,26 +126285,6 @@
                   }
                 }
               },
-              "enduser_tasks": {
-                "type": "object",
-                "properties": {
-                  "create": {
-                    "type": "string"
-                  },
-                  "delete": {
-                    "type": "string"
-                  },
-                  "read": {
-                    "type": "string"
-                  },
-                  "update": {
-                    "type": "string"
-                  },
-                  "showInSidebar": {
-                    "type": "boolean"
-                  }
-                }
-              },
               "role_based_access_permissions": {
                 "type": "object",
                 "properties": {
@@ -128026,13 +127543,6 @@
                 "showInSidebar": true
               },
               "care_plans": {
-                "create": "All",
-                "delete": "All",
-                "read": "All",
-                "update": "All",
-                "showInSidebar": true
-              },
-              "enduser_tasks": {
                 "create": "All",
                 "delete": "All",
                 "read": "All",
@@ -129983,6 +129493,10 @@
           "chargebeeItemPriceId": {
             "type": "string",
             "example": "example string"
+          },
+          "chargebeeEnvironment": {
+            "type": "string",
+            "example": "\"https://example.chargebee.com\""
           }
         },
         "required": [
@@ -130113,6 +129627,10 @@
           "chargebeeItemPriceId": {
             "type": "string",
             "example": "example string"
+          },
+          "chargebeeEnvironment": {
+            "type": "string",
+            "example": "\"https://example.chargebee.com\""
           }
         },
         "required": [
@@ -130243,6 +129761,10 @@
           "chargebeeItemPriceId": {
             "type": "string",
             "example": "example string"
+          },
+          "chargebeeEnvironment": {
+            "type": "string",
+            "example": "\"https://example.chargebee.com\""
           }
         },
         "description": "Fields to update (all optional)"
@@ -130400,6 +129922,21 @@
             ]
           },
           "stripeKey": {
+            "type": "string",
+            "example": "example string",
+            "description": "Not visible to endusers"
+          },
+          "chargebeeEnvironment": {
+            "type": "string",
+            "example": "example string",
+            "description": "Not visible to endusers"
+          },
+          "chargebeeBusinessEntityId": {
+            "type": "string",
+            "example": "example string",
+            "description": "Not visible to endusers"
+          },
+          "chargebeeTransactionId": {
             "type": "string",
             "example": "example string",
             "description": "Not visible to endusers"
@@ -151543,6 +151080,10 @@
             "type": "string",
             "example": "example string"
           },
+          "transactionId": {
+            "type": "string",
+            "example": "example string"
+          },
           "enduserId": {
             "type": "string",
             "example": "60398b0231a295e64f084fd9"
@@ -151736,6 +151277,10 @@
             "type": "string",
             "example": "example string"
           },
+          "transactionId": {
+            "type": "string",
+            "example": "example string"
+          },
           "enduserId": {
             "type": "string",
             "example": "60398b0231a295e64f084fd9"
@@ -151898,6 +151443,10 @@
             "example": "example string"
           },
           "source": {
+            "type": "string",
+            "example": "example string"
+          },
+          "transactionId": {
             "type": "string",
             "example": "example string"
           },
@@ -156372,6 +155921,40 @@
                 "creditsCharged": 0
               }
             ]
+          },
+          "feedback": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "messageIndex": {
+                  "type": "number",
+                  "example": 0
+                },
+                "score": {
+                  "type": "number",
+                  "example": -1
+                },
+                "text": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "messageIndex": 0,
+                "score": -1,
+                "text": "example string",
+                "userId": "60398b0231a295e64f084fd9",
+                "timestamp": "2024-01-01T00:00:00.000Z"
+              }
+            ]
           }
         },
         "required": [
@@ -156587,6 +156170,40 @@
                 "creditsCharged": 0
               }
             ]
+          },
+          "feedback": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "messageIndex": {
+                  "type": "number",
+                  "example": 0
+                },
+                "score": {
+                  "type": "number",
+                  "example": -1
+                },
+                "text": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "messageIndex": 0,
+                "score": -1,
+                "text": "example string",
+                "userId": "60398b0231a295e64f084fd9",
+                "timestamp": "2024-01-01T00:00:00.000Z"
+              }
+            ]
           }
         },
         "required": [
@@ -156800,6 +156417,40 @@
                 "cacheWriteInputTokens": 0,
                 "ratedAt": "2024-01-01T00:00:00.000Z",
                 "creditsCharged": 0
+              }
+            ]
+          },
+          "feedback": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "messageIndex": {
+                  "type": "number",
+                  "example": 0
+                },
+                "score": {
+                  "type": "number",
+                  "example": -1
+                },
+                "text": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                }
+              }
+            },
+            "example": [
+              {
+                "messageIndex": 0,
+                "score": -1,
+                "text": "example string",
+                "userId": "60398b0231a295e64f084fd9",
+                "timestamp": "2024-01-01T00:00:00.000Z"
               }
             ]
           }
@@ -158109,10 +157760,6 @@
       "description": "EnduserStatusUpdates resource operations"
     },
     {
-      "name": "EnduserTasks",
-      "description": "EnduserTasks resource operations"
-    },
-    {
       "name": "EnduserViews",
       "description": "EnduserViews resource operations"
     },
@@ -158322,7 +157969,7 @@
     },
     {
       "name": "Webhooks",
-      "description": "Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, enduser_tasks, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      "
+      "description": "Allows you to subscribe to Webhooks when models in Tellescope are created, updated, and deleted.\n\n        <strong style=\"font-size: 25px\">\n        To avoid echo (receiving webhooks when updating records with an API Key), pass the use { dontSendWebhook: true } in the \"options\" parameter to update (PATCH) requests\n        We rate limit requests which perform the same update to the same record to help you detect echo during development\n        </strong>\n\n        Each webhook is a POST request to the given URL, of the form <pre>{ \n          model: string, \n          type: 'create' | 'update' | 'delete', \n          records: object[], \n          timestamp: string, \n          integrity: string, \n          relatedRecords: { [id: string]: object } \n}</pre>\n        This includes the name of the model, the type of operation performed, and an array of the new, updated, or deleted model(s).\n\n        <strong>Each 'create' webhook may include more than one record (e.g. when records are created as part of a bulk POST) </strong>\n\n        The integrity field is a sha256 hash of (record ids concatenated from index 0 to the end, with the timestamp and then secret appended)\n        For example hook: { records: [{ id: '1', ... }, { id: '4', ... }], timestamp: \"1029358\" } with secret set as \"secret\",\n        integrity = sha256('141029358secret')\n        Each time you handle a webhook, you should verify the integrity field is correct to ensure that the request is actually coming from Tellescope. \n\n        For performance, a relatedRecords object is provided as a cache. This object maps some ids referenced in the webhook records to the corresponding models in Tellescope. \n        For a given webhook, relatedRecords may be empty, or may not include all related ids. In such cases, you'll need to query against the Tellescope API for an up-to-date reference.\n\n        Currently supported models for Webhooks: inbox_threads, ai_documents, ai_document_versions, ai_conversations, waitlists, enduser_eligibility_results, integration_logs, organization_payments, allergy_codes, diagnosis_codes, suggested_contacts, call_hold_queues, fax_logs, message_template_snippets, portal_brandings, form_groups, webhook_logs, flowchart_notes, enduser_problems, prescription_routes, blocked_phones, vital_configurations, enduser_encounters, enduser_orders, group_mms_conversations, ticket_queues, configurations, ticket_thread_comments, ticket_threads, enduser_custom_types, phone_trees, enduser_medications, superbill_providers, superbills, automation_triggers, background_errors, enduser_views, availability_blocks, analytics_frames, endusers, enduser_status_updates, engagement_events, journeys, emails, sms_messages, chat_rooms, chats, users, templates, files, tickets, ticket_templates, meetings, notes, forms, form_fields, form_responses, calendar_events, calendar_event_templates, calendar_event_RSVPs, automation_steps, automated_actions, webhooks, user_logs, user_notifications, enduser_observations, managed_content_records, managed_content_record_assignments, forums, forum_posts, post_likes, comment_likes, post_comments, organizations, databases, database_records, portal_customizations, care_plans, role_based_access_permissions, appointment_booking_pages, appointment_locations, products, purchases, purchase_credits, phone_calls, enduser_profile_views, custom_dashboards, table_views, email_sync_denials, time_tracks\n\n        You can handle webhooks from automations in Tellescope, which have a simpler format: <pre>{ \n          type: 'automation'\n          message: string,\n          timestamp: string, \n          integrity: string, \n          enduserId: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of message + timestamp + secret\n\n        You can also handle calendar event reminders as webhooks, which have the format: <pre>{ \n          type: 'calendar_event_reminder'\n          event: CalendarEvent,\n          timestamp: string, \n          integrity: string, \n}</pre>\n        In this case, integrity is a simple sha256 hash of event.id + timestamp + secret\n      "
     }
   ],
   "security": [

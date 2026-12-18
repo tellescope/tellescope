@@ -18,10 +18,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.calculate_days_between_dates = exports.parse_date_string = exports.yyyy_mm_dd_padded = exports.mm_dd_yyyy = exports.yyyy_mm_dd_numeric = exports.yyyy_mm_dd = exports.formatted_date_hh_mm = exports.get_add_to_gcal_link = exports.formatted_date = exports.get_time_values = exports.MONTHS = exports.MONTHS_FULL = exports.sorted_records = exports.wait = exports.findFirstUnansweredField = exports.throwFunction = exports.ensure_https_url = exports.is_https_embed_url = exports.HTTPS_EMBED_URL_PATTERN = exports.to_absolute_url = exports.build_portal_link_string = exports.build_content_link_string = exports.build_shared_file_link_string = exports.build_file_link_string = exports.build_form_group_link_string = exports.build_form_link_string = exports.build_link_string = exports.getTemplatedData = exports.parse_link_template = exports.map_object = exports.format_stripe_subscription_interval = exports.truncate_string = exports.defined_fields = exports.user_is_active = exports.user_display_name = exports.objects_equivalent = exports.to_object_id = exports.url_safe_path = exports.is_whitespace = exports.matching_fields = exports.is_object = exports.filter_object = exports.is_defined = exports.is_truthy = exports.object_is_empty = exports.first_letter_lowercase = exports.first_letter_capitalized = exports.user_is_locked_out = exports.user_is_admin = exports.ObjectId = void 0;
-exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = void 0;
-exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.validate_enduser_for_gogo = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = exports.evaluate_conditional_logic_for_enduser_fields = exports.UPCOMING_EVENT_COUNT_KEY = void 0;
-exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.CURRENT_DATE_TEMPLATE = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = exports.PUBLIC_FORM_RESTART_URL_KEY = exports.sanitized_page_location = exports.reset_captured_url_credentials = exports.get_captured_url_param = exports.scrub_url_credentials = exports.remove_query_params = exports.WEBAPP_URL_CREDENTIAL_RULES = exports.PORTAL_URL_CREDENTIAL_RULES = exports.append_current_utm_params = void 0;
-exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = void 0;
+exports.replace_keys_and_values_in_object = exports.get_conditional_logic_values = exports.evaluate_conditional_logic_for_medication_title = exports.title_matches_partials = exports.evaluate_string_field_comparison = exports.evaluate_conditional_logic = exports.shuffle_array_in_place = exports.plaintext_for_managed_content_record = exports.sanitize_html = exports.timezone_for_enduser = exports.safeJSONParseTemplate = exports.safeJSONParse = exports.payment_cost_to_string = exports.read_local_storage = exports.update_local_storage = exports.is_organization_owner = exports.form_response_value_to_string = exports.signature_audit_for_answer = exports.signature_audit_line = exports.is_table_input_response = exports.user_has_record_access = exports.is_suborganization = exports.matches_organization = exports.getDefaultPortalURL = exports.getPublicFileURL = exports.getOrgnizationFaviconURL = exports.getOrgnizationLogoURL = exports.getBuiltInPublicFileName = exports.getApiURL = exports.getEnvironment = exports.setLocalPortalURL = exports.setLocalApiURL = exports.isLocalDevOrigin = exports.TEST_API_URL = exports.STAGING_API_URL = exports.PROD_API_URL = exports.query_string_for_object = exports.sanitize_user_html_with_iframes = exports.DEFAULT_IFRAME_SANDBOX = exports.sanitize_user_html = exports.sanitize_html_for_cms = exports.sanitize_html_with_links = exports.remove_image_tags = exports.remove_style_tags = exports.remove_script_tags = exports.time_for_calendar_event = exports.fullMonth_day_year = exports.calculate_date_difference_for_set_fields = exports.calculate_days_between_dates_from_enduser = exports.resolve_date_value = void 0;
+exports.chargebee_answer_is_confirmed = exports.field_can_autosubmit = exports.field_can_autoadvance = exports.decodeJWT = exports.validate_organization_for_develop_health = exports.validate_user_for_develop_health = exports.validate_enduser_for_develop_health = exports.vitl_gender = exports.vitl_date_of_birth = exports.vitl_zipcode = exports.five_digit_zipcode = exports.validate_enduser_for_vitl = exports.validate_enduser_for_script_sure = exports.validate_enduser_for_dose_spot = exports.validate_enduser_for_smart_meter = exports.json_error_string = exports.validate_enduser_for_candid = exports.validate_provider_for_candid = exports.validate_organization_for_candid = exports.validate_insurance_for_eligibility = exports.insurance_relationships_for_field = exports.weighted_round_robin = exports.responses_satisfy_conditions = exports.calculate_bmi_from_responses = exports.calculate_bmi = exports.FORM_LOGIC_URL_PARAMETER = exports.FORM_LOGIC_CALCULATED_FIELDS = exports.calculate_form_scoring = exports.batch_array = exports.capture_is_supported = exports.get_next_reminder_timestamp = exports.mfa_is_enabled = exports.decode_email_for_display = exports.URIDecodeEmail = exports.get_recent_outbound_communication_date = exports.get_recent_engagement_date = exports.MM_DD_YYYY_to_YYYY_MM_DD = exports.YYYY_MM_DD_to_MM_DD_YYYY = exports.getLocalTimezone = exports.string_matches_key_or_value = exports.resolve_from_phone_rule = exports.is_well_formed_compound_filter = exports.COMPOUND_FILTER_MAX_DEPTH = exports.from_phone_rule_user_condition_matches = exports.organization_shared_phone_numbers = exports.evaluate_conditional_logic_for_enduser_fields = exports.ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS = exports.UPCOMING_EVENT_COUNT_KEY = exports.get_enduser_field_value_for_key = exports.age_for_dob_mmddyyyy = void 0;
+exports.get_canvas_id = exports.should_show_unsubmitted_form_response_for_interval = exports.enduser_insurance_string = exports.enduser_address_string = exports.is_timezone = exports.downloadFile = exports.get_prepopulated_responses = exports.INVALID_PREPOPULATION_TYPES = exports.add_value_for_dotted_key = exports.value_for_dotted_key = exports.get_flattened_fields = exports.skip_due_date_as_needed = exports.is_full_iso_string_heuristic = exports.display_time_for_seconds = exports.replace_enduser_template_values = exports.replace_secret_values = exports.get_secret_names = exports.replace_sms_template_values = exports.replace_form_field_template_values = exports.form_response_score_template = exports.CURRENT_DATE_TEMPLATE = exports.FORM_RESPONSE_SCORE_TEMPLATE_PREFIX = exports.replace_order_template_values = exports.replace_medication_template_values = exports.replace_calendar_event_template_values = exports.field_value_sentinels = exports.replace_purchase_template_values = exports.replace_tag_template_values_for_enduser = exports.read_public_form_restart_url = exports.save_public_form_restart_url = exports.remove_legacy_public_form_restart_url = exports.public_form_restart_url = exports.PUBLIC_FORM_INTAKE_URL_PARAMS = exports.LEGACY_PUBLIC_FORM_RESTART_URL_KEY = exports.PUBLIC_FORM_RESTART_URL_KEY = exports.sanitized_page_location = exports.reset_captured_url_credentials = exports.get_captured_url_param = exports.scrub_url_credentials = exports.remove_query_params = exports.WEBAPP_URL_CREDENTIAL_RULES = exports.PORTAL_URL_CREDENTIAL_RULES = exports.append_current_utm_params = exports.get_utm_params = exports.TRACKED_URL_PARAMS = exports.is_out_of_office = exports.color_for_classification = exports.classification_for_vital = exports.SMS_UNSUBSCRIBE_KEYWORDS = exports.satisfies_vital_comparison = void 0;
+exports.validate_custom_field_references = exports.slot_violates_calendar_event_limits = exports.find_conflicting_upcoming_event = exports.BOOKING_RESOLVED_ATTENDEE_STATUSES = exports.replace_form_response_template_values = exports.resolve_integration_id = exports.replace_snippet_template_values = exports.get_snippet_keys = exports.emit_gtm_event = exports.get_care_team_primary = exports.is_checkbox_custom_field_value = exports.enrich_doxy_url = exports.to_human_readable_phone_number = void 0;
 exports.calculateTimeTrackDuration = calculateTimeTrackDuration;
 exports.formatDuration = formatDuration;
 exports.constructT2BaseURL = constructT2BaseURL;
@@ -1103,6 +1103,29 @@ const user_has_record_access = (user, record) => {
 exports.user_has_record_access = user_has_record_access;
 const is_table_input_response = (v) => (!!(Array.isArray(v) && Array.isArray(v[0]) && v[0][0].label));
 exports.is_table_input_response = is_table_input_response;
+// The e-signature audit line printed under a signed signature answer in generated PDFs, identical in
+// the API's generate-pdf output and the webapp's FormResponseView. signedAt arrives as a Date on the
+// server and as a JSON string in a browser, so it is re-parsed rather than calling .toISOString() on it.
+// An unparseable value is printed as given instead of throwing, so one bad record cannot break a render.
+// Without a recorded IP address (ipAddress ''), the "from" part is left out rather than shown empty.
+const signature_audit_line = ({ fullName, ipAddress, signedAt }) => {
+    const date = new Date(signedAt);
+    const at = isNaN(date.getTime()) ? String(signedAt) : date.toISOString();
+    return `Electronically signed by ${fullName}${ipAddress ? ` from ${ipAddress}` : ''} at ${at}`;
+};
+exports.signature_audit_line = signature_audit_line;
+// The recorded audit (FormResponse.signatureAudits) for a signature answer, for both PDF renderers.
+// Returned only while the answer still carries the exact name typed at submission: once the name is
+// edited, the recorded IP address and time no longer attest to it, and the answer renders name-only.
+const signature_audit_for_answer = ({ audits, fieldId, fullName }) => {
+    if (!fullName)
+        return undefined;
+    const audit = audits === null || audits === void 0 ? void 0 : audits.find(a => a.fieldId === fieldId);
+    if (!audit || typeof audit.fullName !== 'string' || audit.fullName !== fullName)
+        return undefined;
+    return audit;
+};
+exports.signature_audit_for_answer = signature_audit_for_answer;
 const form_response_value_to_string = (value, options) => {
     var _a, _b, _d, _e, _f;
     var _g;
@@ -1508,224 +1531,336 @@ const get_enduser_field_value_for_key = (enduser, key) => {
 };
 exports.get_enduser_field_value_for_key = get_enduser_field_value_for_key;
 exports.UPCOMING_EVENT_COUNT_KEY = '__upcomingEvents__';
+/**
+ * Patient fields no session may read (`redactions: ['all']` in the endusers schema). A condition on
+ * one of them never matches, under any operator, so a condition's outcome (a trigger firing, a
+ * journey branch, a routing rule's From number) cannot disclose the stored value. Kept equal to the
+ * schema by packages/public/sdk/src/tests/unit_tests/from_phone_rules.test.ts.
+ */
+exports.ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS = ['hashedPassword'];
 const evaluate_conditional_logic_for_enduser_fields = (enduser, conditions, o) => ((0, exports.evaluate_conditional_logic)(conditions, (key, value) => {
     var _a, _b, _d, _e, _f;
     var _g, _h;
-    return ((key === 'Age' && typeof value === 'object')
-        ? (() => {
-            if (!enduser.dateOfBirth)
-                return false;
-            const age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
-            if (age === '')
-                return false;
-            const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
-                ? (age < parseInt(value['$lt']))
-                : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
-                    ? (age > parseInt(value['$gt']))
-                    : false);
-            return result;
-        })()
-        // : (key === 'Tags' && typeof value === 'object')
-        //   ? (() => {
-        //     if (!(value as ListOfStringsWithQualifier)?.values?.length) return true
-        //     return (
-        //       (value as ListOfStringsWithQualifier)?.qualifier === 'All Of'
-        //         ? (
-        //             !!enduser.tags?.length
-        //           && enduser.tags?.filter(t => (value as ListOfStringsWithQualifier)?.values?.includes(t)).length === (value as ListOfStringsWithQualifier)?.values?.length
-        //         )
-        //         : !!enduser.tags?.find(t => (value as ListOfStringsWithQualifier)?.values?.includes(t))
-        //     )
-        //   })()
-        : (key === exports.UPCOMING_EVENT_COUNT_KEY && typeof value === 'object')
+    return (exports.ENDUSER_FIELDS_HIDDEN_FROM_CONDITIONS.includes(key)
+        ? false
+        : (key === 'Age' && typeof value === 'object')
             ? (() => {
-                var _a, _b;
-                if (o === null || o === void 0 ? void 0 : o.ignoreUpcomingEvents)
-                    return true;
-                const templateIds = (_a = value === null || value === void 0 ? void 0 : value['$templateIds']) !== null && _a !== void 0 ? _a : [];
-                const fromOffset = value === null || value === void 0 ? void 0 : value['$fromOffset'];
-                const toOffset = value === null || value === void 0 ? void 0 : value['$toOffset'];
-                const upcomingEventCount = (_b = ((enduser._upcomingEvents || [])
-                    .filter(e => templateIds.length === 0 || templateIds.includes(e.templateId))
-                    .filter(e => e.startTimeInMS >= (Date.now() + (fromOffset || 0))) // by default, from offset should be zero, as this used to be limited to "upcoming events"
-                    .filter(e => !toOffset || (e.startTimeInMS <= (Date.now() + toOffset)))
-                    .length)) !== null && _b !== void 0 ? _b : 0;
+                if (!enduser.dateOfBirth)
+                    return false;
+                const age = (0, exports.age_for_dob_mmddyyyy)(enduser.dateOfBirth);
+                if (age === '')
+                    return false;
                 const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
-                    ? (upcomingEventCount < parseInt(value['$lt']))
+                    ? (age < parseInt(value['$lt']))
                     : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
-                        ? (upcomingEventCount > parseInt(value['$gt']))
+                        ? (age > parseInt(value['$gt']))
                         : false);
                 return result;
             })()
-            : key === 'BMI' && typeof value === 'object'
+            // : (key === 'Tags' && typeof value === 'object')
+            //   ? (() => {
+            //     if (!(value as ListOfStringsWithQualifier)?.values?.length) return true
+            //     return (
+            //       (value as ListOfStringsWithQualifier)?.qualifier === 'All Of'
+            //         ? (
+            //             !!enduser.tags?.length
+            //           && enduser.tags?.filter(t => (value as ListOfStringsWithQualifier)?.values?.includes(t)).length === (value as ListOfStringsWithQualifier)?.values?.length
+            //         )
+            //         : !!enduser.tags?.find(t => (value as ListOfStringsWithQualifier)?.values?.includes(t))
+            //     )
+            //   })()
+            : (key === exports.UPCOMING_EVENT_COUNT_KEY && typeof value === 'object')
                 ? (() => {
-                    var _a, _b, _d, _e;
-                    const height = parseInt(((_b = (_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) === null || _b === void 0 ? void 0 : _b.toString()) || '0');
-                    const weight = parseInt(((_e = (_d = enduser.weight) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) || '0');
-                    if (!(height && weight))
-                        return false;
-                    const bmi = 703 * weight / (height * height);
+                    var _a, _b;
+                    if (o === null || o === void 0 ? void 0 : o.ignoreUpcomingEvents)
+                        return true;
+                    const templateIds = (_a = value === null || value === void 0 ? void 0 : value['$templateIds']) !== null && _a !== void 0 ? _a : [];
+                    const fromOffset = value === null || value === void 0 ? void 0 : value['$fromOffset'];
+                    const toOffset = value === null || value === void 0 ? void 0 : value['$toOffset'];
+                    const upcomingEventCount = (_b = ((enduser._upcomingEvents || [])
+                        .filter(e => templateIds.length === 0 || templateIds.includes(e.templateId))
+                        .filter(e => e.startTimeInMS >= (Date.now() + (fromOffset || 0))) // by default, from offset should be zero, as this used to be limited to "upcoming events"
+                        .filter(e => !toOffset || (e.startTimeInMS <= (Date.now() + toOffset)))
+                        .length)) !== null && _b !== void 0 ? _b : 0;
                     const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
-                        ? (bmi < parseInt(value['$lt']))
+                        ? (upcomingEventCount < parseInt(value['$lt']))
                         : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
-                            ? (bmi > parseInt(value['$gt']))
+                            ? (upcomingEventCount > parseInt(value['$gt']))
                             : false);
                     return result;
                 })()
-                : key === 'relationships' && typeof value === 'string'
-                    ? (!!((_a = enduser === null || enduser === void 0 ? void 0 : enduser.relationships) === null || _a === void 0 ? void 0 : _a.find(r => r.type === (0, constants_1.get_inverse_relationship_type)(value))))
-                    : key === 'customTypeId'
-                        ? (() => {
-                            const enduserCustomTypeId = enduser.customTypeId;
-                            // Helper function to check if a value represents the default type (Patient)
-                            const isDefaultType = (val) => !val;
-                            if (typeof value === 'string') {
-                                // Direct string comparison
-                                if (isDefaultType(value)) {
+                : key === 'BMI' && typeof value === 'object'
+                    ? (() => {
+                        var _a, _b, _d, _e;
+                        const height = parseInt(((_b = (_a = enduser.height) === null || _a === void 0 ? void 0 : _a.value) === null || _b === void 0 ? void 0 : _b.toString()) || '0');
+                        const weight = parseInt(((_e = (_d = enduser.weight) === null || _d === void 0 ? void 0 : _d.value) === null || _e === void 0 ? void 0 : _e.toString()) || '0');
+                        if (!(height && weight))
+                            return false;
+                        const bmi = 703 * weight / (height * height);
+                        const result = ((value === null || value === void 0 ? void 0 : value['$lt']) !== undefined
+                            ? (bmi < parseInt(value['$lt']))
+                            : (value === null || value === void 0 ? void 0 : value['$gt']) !== undefined
+                                ? (bmi > parseInt(value['$gt']))
+                                : false);
+                        return result;
+                    })()
+                    : key === 'relationships' && typeof value === 'string'
+                        ? (!!((_a = enduser === null || enduser === void 0 ? void 0 : enduser.relationships) === null || _a === void 0 ? void 0 : _a.find(r => r.type === (0, constants_1.get_inverse_relationship_type)(value))))
+                        : key === 'customTypeId'
+                            ? (() => {
+                                const enduserCustomTypeId = enduser.customTypeId;
+                                // Helper function to check if a value represents the default type (Patient)
+                                const isDefaultType = (val) => !val;
+                                if (typeof value === 'string') {
+                                    // Direct string comparison
+                                    if (isDefaultType(value)) {
+                                        return isDefaultType(enduserCustomTypeId);
+                                    }
+                                    return enduserCustomTypeId === value;
+                                }
+                                else if (typeof value === 'object' && value !== null) {
+                                    // Handle operators like $ne, $in, etc.
+                                    const operator = Object.keys(value)[0];
+                                    const operatorValue = Object.values(value)[0];
+                                    if (operator === '$ne') {
+                                        if (isDefaultType(operatorValue)) {
+                                            return !isDefaultType(enduserCustomTypeId);
+                                        }
+                                        return enduserCustomTypeId !== operatorValue;
+                                    }
+                                    // Add other operators as needed
+                                    return false;
+                                }
+                                else if (value === null || value === undefined) {
+                                    // Handle case where condition value is null/undefined - treat as default type
                                     return isDefaultType(enduserCustomTypeId);
                                 }
-                                return enduserCustomTypeId === value;
-                            }
-                            else if (typeof value === 'object' && value !== null) {
-                                // Handle operators like $ne, $in, etc.
-                                const operator = Object.keys(value)[0];
-                                const operatorValue = Object.values(value)[0];
-                                if (operator === '$ne') {
-                                    if (isDefaultType(operatorValue)) {
-                                        return !isDefaultType(enduserCustomTypeId);
-                                    }
-                                    return enduserCustomTypeId !== operatorValue;
-                                }
-                                // Add other operators as needed
                                 return false;
-                            }
-                            else if (value === null || value === undefined) {
-                                // Handle case where condition value is null/undefined - treat as default type
-                                return isDefaultType(enduserCustomTypeId);
-                            }
-                            return false;
-                        })()
-                        // Programs is a derived key over the Enduser.programs list: "has a program named N, and — when a
-                        // status is given — that same program's status is S". Operators are read BY NAME rather than via
-                        // the generic `Object.keys(value)[0]` dispatch below, because $status can be serialised before
-                        // $in/$nin and that dispatch would then pick $status as the operator and fall through to false.
-                        // All comparison is exact string, matching the shipped Order Status Equals / Vital Update filters.
-                        // Narrowed to the two operators this key actually uses, so any other object-valued condition under
-                        // a key named 'Programs' (a custom field an organization happens to have named that) falls through
-                        // to the generic handler below — which is also what the V2 translator does, keeping the two engines
-                        // in agreement.
-                        : (key === 'Programs' && typeof value === 'object' && value !== null
-                            && (typeof value['$in'] === 'string'
-                                || typeof value['$nin'] === 'string'))
-                            ? (() => {
-                                var _a;
-                                const inName = value['$in'];
-                                const isNegated = typeof inName !== 'string';
-                                const name = isNegated ? value['$nin'] : inName;
-                                // A blank name is an unconfigured condition and matches nobody in BOTH directions. Note this is
-                                // a deliberate DIVERGENCE from Journeys, not a copy of it: `{ Journeys: { $nin: '' } }` matches
-                                // everybody, because the blank id is simply absent from enduser.journeys. Failing open on $nin
-                                // would fire a trigger for every patient in the organization, so Programs fails closed instead.
-                                if (!name)
-                                    return false;
-                                const status = value['$status'];
-                                const matchStatus = typeof status === 'string' && status ? status : undefined;
-                                const hasProgram = !!((_a = enduser.programs) === null || _a === void 0 ? void 0 : _a.find(p => ((p === null || p === void 0 ? void 0 : p.name) === name
-                                    && (!matchStatus || (p === null || p === void 0 ? void 0 : p.status) === matchStatus))));
-                                return isNegated ? !hasProgram : hasProgram;
                             })()
-                            : typeof value === 'object'
+                            // Programs is a derived key over the Enduser.programs list: "has a program named N, and — when a
+                            // status is given — that same program's status is S". Operators are read BY NAME rather than via
+                            // the generic `Object.keys(value)[0]` dispatch below, because $status can be serialised before
+                            // $in/$nin and that dispatch would then pick $status as the operator and fall through to false.
+                            // All comparison is exact string, matching the shipped Order Status Equals / Vital Update filters.
+                            // Narrowed to the two operators this key actually uses, so any other object-valued condition under
+                            // a key named 'Programs' (a custom field an organization happens to have named that) falls through
+                            // to the generic handler below — which is also what the V2 translator does, keeping the two engines
+                            // in agreement.
+                            : (key === 'Programs' && typeof value === 'object' && value !== null
+                                && (typeof value['$in'] === 'string'
+                                    || typeof value['$nin'] === 'string'))
                                 ? (() => {
-                                    var _a, _b, _d, _e, _f, _g;
-                                    var _h, _j, _k, _l;
-                                    const k = Object.keys(value)[0];
-                                    const v = Object.values(value)[0];
-                                    if (key === 'Journeys' && (k === '$in' || k === '$nin')) {
-                                        const isInJourney = ((_a = enduser === null || enduser === void 0 ? void 0 : enduser.journeys) === null || _a === void 0 ? void 0 : _a[v]) !== undefined;
-                                        return ((k === '$in' && isInJourney)
-                                            || (k === "$nin" && !isInJourney));
-                                    }
-                                    if (k === '$lt' || k === '$gt') {
-                                        const enduserValue = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key];
-                                        if (typeof enduserValue !== 'number')
-                                            return false;
-                                        const _v = (typeof v === 'number'
-                                            ? v
-                                            : parseInt(v));
-                                        if (isNaN(_v))
-                                            return false;
-                                        return ((k === '$lt' && enduserValue < _v)
-                                            || (k === '$gt' && enduserValue > _v));
-                                    }
-                                    if (k === '$contains' || k === '$doesNotContain') {
-                                        const enduserValue = ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key));
-                                        const contains = (Array.isArray(enduserValue)
-                                            ? !!enduserValue.find((ev) => typeof ev === 'string' && ev.includes(v))
-                                            : typeof enduserValue === 'string'
-                                                ? enduserValue.includes(v)
-                                                : enduserValue === v);
-                                        return ((k === '$contains' && contains)
-                                            || (k === '$doesNotContain' && !contains));
-                                    }
-                                    if (k === '$isSet' || k === '$isNotSet') {
-                                        const enduserValue = ((_j = (_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key]) !== null && _j !== void 0 ? _j : (0, exports.get_enduser_field_value_for_key)(enduser, key));
-                                        const isSet = (Array.isArray(enduserValue)
-                                            ? enduserValue.length > 0
-                                            : !!enduserValue);
-                                        return (k === "$isSet" && isSet) || (k === '$isNotSet' && !isSet);
-                                    }
-                                    // should negate the typeof value === 'string' (defaults to $equals) condition
-                                    if (k === '$ne') {
-                                        const enduserValue = ((_k = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[key]) !== null && _k !== void 0 ? _k : (0, exports.get_enduser_field_value_for_key)(enduser, key));
-                                        return !(enduserValue === v
-                                            || (Array.isArray(enduserValue) && (enduserValue).includes(v)));
-                                    }
-                                    // Find $before/$after operator regardless of key order (resilient to $offsetMs appearing first)
-                                    // Placed at end of operator chain so other operators get evaluated first if they share keys
-                                    const dateOperator = Object.keys(value).find(k => k === '$before' || k === '$after');
-                                    if (dateOperator) {
-                                        const dateValue = value[dateOperator];
-                                        let vDate = dateValue === '$now' ? new Date() : new Date(dateValue);
-                                        if (isNaN(vDate.getTime()))
-                                            return false;
-                                        // Apply offset to comparison date if specified
-                                        const offsetMs = value === null || value === void 0 ? void 0 : value['$offsetMs'];
-                                        if (typeof offsetMs === 'number') {
-                                            vDate = new Date(vDate.getTime() + offsetMs);
-                                        }
-                                        const eDateField = (_l = (_g = enduser.fields) === null || _g === void 0 ? void 0 : _g[key]) !== null && _l !== void 0 ? _l : (0, exports.get_enduser_field_value_for_key)(enduser, key);
-                                        if (!eDateField)
-                                            return false;
-                                        // Handle Date objects (from MongoDB), ISO strings, and MM-DD-YYYY strings
-                                        let eDate;
-                                        if (eDateField instanceof Date) {
-                                            eDate = eDateField;
-                                        }
-                                        else if (typeof eDateField === 'string') {
-                                            eDate = ((eDateField.includes('-') && eDateField.length === 10)
-                                                ? new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)(eDateField))
-                                                : new Date(eDateField));
-                                        }
-                                        else {
-                                            return false;
-                                        }
-                                        if (isNaN(eDate.getTime()))
-                                            return false;
-                                        return ((dateOperator === '$before' && eDate.getTime() < vDate.getTime())
-                                            || (dateOperator === '$after' && eDate.getTime() > vDate.getTime()));
-                                    }
-                                    return false;
+                                    var _a;
+                                    const inName = value['$in'];
+                                    const isNegated = typeof inName !== 'string';
+                                    const name = isNegated ? value['$nin'] : inName;
+                                    // A blank name is an unconfigured condition and matches nobody in BOTH directions. Note this is
+                                    // a deliberate DIVERGENCE from Journeys, not a copy of it: `{ Journeys: { $nin: '' } }` matches
+                                    // everybody, because the blank id is simply absent from enduser.journeys. Failing open on $nin
+                                    // would fire a trigger for every patient in the organization, so Programs fails closed instead.
+                                    if (!name)
+                                        return false;
+                                    const status = value['$status'];
+                                    const matchStatus = typeof status === 'string' && status ? status : undefined;
+                                    const hasProgram = !!((_a = enduser.programs) === null || _a === void 0 ? void 0 : _a.find(p => ((p === null || p === void 0 ? void 0 : p.name) === name
+                                        && (!matchStatus || (p === null || p === void 0 ? void 0 : p.status) === matchStatus))));
+                                    return isNegated ? !hasProgram : hasProgram;
                                 })()
-                                : typeof value === 'string'
-                                    ? (((_g = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key]) !== null && _g !== void 0 ? _g : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === value
-                                        || ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === parseInt(value)
-                                        || (Array.isArray((_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key])
-                                            && ((_f = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _f === void 0 ? void 0 : _f[key]).includes(value))
-                                        || (Array.isArray((0, exports.get_enduser_field_value_for_key)(enduser, key))
-                                            && enduser[key].includes(value)))
-                                    : false);
+                                : typeof value === 'object'
+                                    ? (() => {
+                                        var _a, _b, _d, _e, _f, _g;
+                                        var _h, _j, _k, _l;
+                                        const k = Object.keys(value)[0];
+                                        const v = Object.values(value)[0];
+                                        if (key === 'Journeys' && (k === '$in' || k === '$nin')) {
+                                            const isInJourney = ((_a = enduser === null || enduser === void 0 ? void 0 : enduser.journeys) === null || _a === void 0 ? void 0 : _a[v]) !== undefined;
+                                            return ((k === '$in' && isInJourney)
+                                                || (k === "$nin" && !isInJourney));
+                                        }
+                                        if (k === '$lt' || k === '$gt') {
+                                            const enduserValue = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key];
+                                            if (typeof enduserValue !== 'number')
+                                                return false;
+                                            const _v = (typeof v === 'number'
+                                                ? v
+                                                : parseInt(v));
+                                            if (isNaN(_v))
+                                                return false;
+                                            return ((k === '$lt' && enduserValue < _v)
+                                                || (k === '$gt' && enduserValue > _v));
+                                        }
+                                        if (k === '$contains' || k === '$doesNotContain') {
+                                            const enduserValue = ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                            const contains = (Array.isArray(enduserValue)
+                                                ? !!enduserValue.find((ev) => typeof ev === 'string' && ev.includes(v))
+                                                : typeof enduserValue === 'string'
+                                                    ? enduserValue.includes(v)
+                                                    : enduserValue === v);
+                                            return ((k === '$contains' && contains)
+                                                || (k === '$doesNotContain' && !contains));
+                                        }
+                                        if (k === '$isSet' || k === '$isNotSet') {
+                                            const enduserValue = ((_j = (_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key]) !== null && _j !== void 0 ? _j : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                            const isSet = (Array.isArray(enduserValue)
+                                                ? enduserValue.length > 0
+                                                : !!enduserValue);
+                                            return (k === "$isSet" && isSet) || (k === '$isNotSet' && !isSet);
+                                        }
+                                        // should negate the typeof value === 'string' (defaults to $equals) condition
+                                        if (k === '$ne') {
+                                            const enduserValue = ((_k = (_f = enduser.fields) === null || _f === void 0 ? void 0 : _f[key]) !== null && _k !== void 0 ? _k : (0, exports.get_enduser_field_value_for_key)(enduser, key));
+                                            return !(enduserValue === v
+                                                || (Array.isArray(enduserValue) && (enduserValue).includes(v)));
+                                        }
+                                        // Find $before/$after operator regardless of key order (resilient to $offsetMs appearing first)
+                                        // Placed at end of operator chain so other operators get evaluated first if they share keys
+                                        const dateOperator = Object.keys(value).find(k => k === '$before' || k === '$after');
+                                        if (dateOperator) {
+                                            const dateValue = value[dateOperator];
+                                            let vDate = dateValue === '$now' ? new Date() : new Date(dateValue);
+                                            if (isNaN(vDate.getTime()))
+                                                return false;
+                                            // Apply offset to comparison date if specified
+                                            const offsetMs = value === null || value === void 0 ? void 0 : value['$offsetMs'];
+                                            if (typeof offsetMs === 'number') {
+                                                vDate = new Date(vDate.getTime() + offsetMs);
+                                            }
+                                            const eDateField = (_l = (_g = enduser.fields) === null || _g === void 0 ? void 0 : _g[key]) !== null && _l !== void 0 ? _l : (0, exports.get_enduser_field_value_for_key)(enduser, key);
+                                            if (!eDateField)
+                                                return false;
+                                            // Handle Date objects (from MongoDB), ISO strings, and MM-DD-YYYY strings
+                                            let eDate;
+                                            if (eDateField instanceof Date) {
+                                                eDate = eDateField;
+                                            }
+                                            else if (typeof eDateField === 'string') {
+                                                eDate = ((eDateField.includes('-') && eDateField.length === 10)
+                                                    ? new Date((0, exports.MM_DD_YYYY_to_YYYY_MM_DD)(eDateField))
+                                                    : new Date(eDateField));
+                                            }
+                                            else {
+                                                return false;
+                                            }
+                                            if (isNaN(eDate.getTime()))
+                                                return false;
+                                            return ((dateOperator === '$before' && eDate.getTime() < vDate.getTime())
+                                                || (dateOperator === '$after' && eDate.getTime() > vDate.getTime()));
+                                        }
+                                        return false;
+                                    })()
+                                    : typeof value === 'string'
+                                        ? (((_g = (_b = enduser.fields) === null || _b === void 0 ? void 0 : _b[key]) !== null && _g !== void 0 ? _g : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === value
+                                            || ((_h = (_d = enduser.fields) === null || _d === void 0 ? void 0 : _d[key]) !== null && _h !== void 0 ? _h : (0, exports.get_enduser_field_value_for_key)(enduser, key)) === parseInt(value)
+                                            || (Array.isArray((_e = enduser.fields) === null || _e === void 0 ? void 0 : _e[key])
+                                                && ((_f = enduser === null || enduser === void 0 ? void 0 : enduser.fields) === null || _f === void 0 ? void 0 : _f[key]).includes(value))
+                                            || (Array.isArray((0, exports.get_enduser_field_value_for_key)(enduser, key))
+                                                && enduser[key].includes(value)))
+                                        : false);
 }));
 exports.evaluate_conditional_logic_for_enduser_fields = evaluate_conditional_logic_for_enduser_fields;
+/** The organization's shared numbers (primary + alternates), excluding staff personal lines. */
+const organization_shared_phone_numbers = (organization) => {
+    var _a;
+    return (Array.from(new Set([
+        ...((organization === null || organization === void 0 ? void 0 : organization.twilioNumber) ? [organization.twilioNumber] : []),
+        ...((_a = organization === null || organization === void 0 ? void 0 : organization.twilioNumbers) !== null && _a !== void 0 ? _a : []).filter(n => !!n),
+    ])));
+    /**
+     * The single place a FromPhoneRule's sender condition is evaluated, so further sender conditions can
+     * be added to FromPhoneRuleUserCondition without migrating stored rules. A blank condition (unset,
+     * or a tag list with no values) matches any sender.
+     */
+};
+exports.organization_shared_phone_numbers = organization_shared_phone_numbers;
+/**
+ * The single place a FromPhoneRule's sender condition is evaluated, so further sender conditions can
+ * be added to FromPhoneRuleUserCondition without migrating stored rules. A blank condition (unset,
+ * or a tag list with no values) matches any sender.
+ */
+const from_phone_rule_user_condition_matches = (condition, user) => {
+    var _a;
+    var _b;
+    const tags = condition === null || condition === void 0 ? void 0 : condition.tags;
+    if (!((_a = tags === null || tags === void 0 ? void 0 : tags.values) === null || _a === void 0 ? void 0 : _a.length))
+        return true;
+    const userTags = (_b = user === null || user === void 0 ? void 0 : user.tags) !== null && _b !== void 0 ? _b : [];
+    return (tags.qualifier === 'All Of'
+        ? tags.values.every(t => userTags.includes(t))
+        : tags.values.some(t => userTags.includes(t)));
+};
+exports.from_phone_rule_user_condition_matches = from_phone_rule_user_condition_matches;
+const is_plain_object = (v) => (!!v && typeof v === 'object' && !Array.isArray(v));
+/**
+ * Whether `c` is a compound filter at EVERY depth: each node has exactly one key, `$and` / `$or` hold a
+ * non-empty list of such nodes, and `condition` holds an object with exactly one field. This matters
+ * because evaluate_conditional_logic treats any other node (an unrecognised key, `{}`, an empty `$and`)
+ * as a match wherever it appears, so a malformed child would make the whole condition match everyone.
+ * `{}` is not well-formed here: whether a blank condition means "match all" is the caller's decision.
+ * Nesting deeper than COMPOUND_FILTER_MAX_DEPTH groups is refused, rather than left to overflow the stack.
+ */
+exports.COMPOUND_FILTER_MAX_DEPTH = 100;
+const is_well_formed_compound_filter = (c, depth = 0) => {
+    if (depth > exports.COMPOUND_FILTER_MAX_DEPTH)
+        return false;
+    if (!is_plain_object(c))
+        return false;
+    const keys = Object.keys(c);
+    if (keys.length !== 1)
+        return false;
+    const [key] = keys;
+    const value = c[key];
+    if (key === '$and' || key === '$or') {
+        return Array.isArray(value) && value.length > 0 && value.every(child => (0, exports.is_well_formed_compound_filter)(child, depth + 1));
+    }
+    if (key === 'condition') {
+        return is_plain_object(value) && Object.keys(value).length === 1 && !!Object.keys(value)[0];
+    }
+    return false;
+};
+exports.is_well_formed_compound_filter = is_well_formed_compound_filter;
+/**
+ * Organization.fromPhoneRules, first match wins: the default From number for a new outbound SMS or
+ * call, or undefined when no rule applies (the caller then keeps its own existing fallback order).
+ *
+ * A rule applies when its number is in `allowedNumbers`, its sender condition matches `user`, and its
+ * patient condition matches `enduser`; a rule failing any of the three is skipped and evaluation
+ * continues with the next. A blank patient condition matches any patient (including none); a set one
+ * needs an enduser. A condition that is not a well-formed compound filter at every depth
+ * (is_well_formed_compound_filter), or that cannot be evaluated, counts as no match rather than
+ * matching everyone or throwing, so one malformed stored rule cannot redirect or break every send.
+ * Save-time validation refuses the same shapes; this is the backstop for anything already stored.
+ */
+const resolve_from_phone_rule = ({ rules, user, enduser, allowedNumbers }) => {
+    if (!(rules === null || rules === void 0 ? void 0 : rules.length))
+        return undefined;
+    for (const rule of rules) {
+        try {
+            if (!(rule === null || rule === void 0 ? void 0 : rule.phoneNumber))
+                continue;
+            if (!allowedNumbers.includes(rule.phoneNumber))
+                continue;
+            if (!(0, exports.from_phone_rule_user_condition_matches)(rule.userCondition, user))
+                continue;
+            const condition = rule.enduserCondition;
+            // only unset and {} are blank; any other value ('', 0, false, an array) must be a well-formed filter
+            const conditionIsBlank = condition === undefined || condition === null || (is_plain_object(condition) && (0, exports.object_is_empty)(condition));
+            if (!conditionIsBlank) {
+                if (!(0, exports.is_well_formed_compound_filter)(condition))
+                    continue;
+                if (!enduser)
+                    continue;
+                if (!(0, exports.evaluate_conditional_logic_for_enduser_fields)(enduser, condition))
+                    continue;
+            }
+            return rule.phoneNumber;
+        }
+        catch (err) {
+            continue;
+        }
+    }
+    return undefined;
+};
+exports.resolve_from_phone_rule = resolve_from_phone_rule;
 const string_matches_key_or_value = (value, match) => {
     if (typeof value === 'string') {
         return value === match;
@@ -2715,25 +2850,6 @@ const json_error_string = (s) => {
     }
 };
 exports.json_error_string = json_error_string;
-const validate_enduser_for_gogo = (enduser) => {
-    if (!enduser)
-        return "Enduser is required";
-    if (!enduser.fname)
-        return "First name is required";
-    if (!enduser.lname)
-        return "Last name is required";
-    if (!enduser.phone)
-        return "Phone is required";
-    if (!enduser.addressLineOne)
-        return "Address is required (Line One)";
-    if (!enduser.city)
-        return "Address is required (City)";
-    if (!enduser.state)
-        return "Address is required (State)";
-    if (!enduser.zipCode)
-        return "Address is required (ZIP)";
-};
-exports.validate_enduser_for_gogo = validate_enduser_for_gogo;
 const validate_enduser_for_smart_meter = (enduser) => {
     if (!enduser)
         return "Enduser is required";
@@ -3374,9 +3490,16 @@ const replace_tag_template_values_for_enduser = (tags, enduser, options = {}) =>
             return (_o = (_h = (_g = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _g === void 0 ? void 0 : _g.value) === null || _h === void 0 ? void 0 : _h.toString()) !== null && _o !== void 0 ? _o : '';
         if (tagField === 'weight.unit')
             return (_p = (_j = enduser === null || enduser === void 0 ? void 0 : enduser.weight) === null || _j === void 0 ? void 0 : _j.unit) !== null && _p !== void 0 ? _p : '';
-        const value = (((_k = enduser.fields) === null || _k === void 0 ? void 0 : _k[tagField])
-            || (0, exports.get_enduser_field_value_for_key)(enduser, tagField) // accounts for dotted fields like insurance.payerName
-            || t);
+        // "No value" is undefined, null or '' only: a stored 0 or false must render as itself
+        const has_value = (v) => v !== undefined && v !== null && v !== '';
+        const fromFields = (_k = enduser.fields) === null || _k === void 0 ? void 0 : _k[tagField];
+        const fromKey = (has_value(fromFields)
+            ? undefined
+            : (0, exports.get_enduser_field_value_for_key)(enduser, tagField) // accounts for dotted fields like insurance.payerName
+        );
+        const value = (has_value(fromFields) ? fromFields
+            : has_value(fromKey) ? fromKey
+                : t);
         if (value && typeof value === 'object') {
             if (options.objectToString === 'jsonEscaped') {
                 return JSON.stringify(JSON.stringify(value)).slice(1, -1);

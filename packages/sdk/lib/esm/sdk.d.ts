@@ -382,10 +382,6 @@ export declare const reload_record: <N extends keyof ClientModelForName>(r: Clie
         id: string;
         createdAt: Date;
     };
-    enduser_tasks: import("@tellescope/types-models").EnduserTask & {
-        id: string;
-        createdAt: Date;
-    };
     care_plans: import("@tellescope/types-models").CarePlan & {
         id: string;
         createdAt: Date;
@@ -470,7 +466,6 @@ type Queries = {
         get_available_tests: (args: extractFields<CustomActions['enduser_orders']['get_available_tests']['parameters']>) => (Promise<extractFields<CustomActions['enduser_orders']['get_available_tests']['returns']>>);
         create_lab_order: (args: extractFields<CustomActions['enduser_orders']['create_lab_order']['parameters']>) => (Promise<extractFields<CustomActions['enduser_orders']['create_lab_order']['returns']>>);
         cancel_order: (args: extractFields<CustomActions['enduser_orders']['cancel_order']['parameters']>) => (Promise<extractFields<CustomActions['enduser_orders']['cancel_order']['returns']>>);
-        create_go_go_meds_order: (args: extractFields<CustomActions['enduser_orders']['create_go_go_meds_order']['parameters']>) => (Promise<extractFields<CustomActions['enduser_orders']['create_go_go_meds_order']['returns']>>);
         create_smart_meter_order: (args: extractFields<CustomActions['enduser_orders']['create_smart_meter_order']['parameters']>) => (Promise<extractFields<CustomActions['enduser_orders']['create_smart_meter_order']['returns']>>);
     };
     enduser_encounters: {
@@ -564,7 +559,6 @@ type Queries = {
         confirm_file_upload: (args: extractFields<CustomActions['files']['confirm_file_upload']['parameters']>) => (Promise<extractFields<CustomActions['files']['confirm_file_upload']['returns']>>);
         send_fax: (args: extractFields<CustomActions['files']['send_fax']['parameters']>) => (Promise<extractFields<CustomActions['files']['send_fax']['returns']>>);
         file_download_URL: (args: extractFields<CustomActions['files']['file_download_URL']['parameters']>) => (Promise<extractFields<CustomActions['files']['file_download_URL']['returns']>>);
-        run_ocr: (args: extractFields<CustomActions['files']['run_ocr']['parameters']>) => (Promise<extractFields<CustomActions['files']['run_ocr']['returns']>>);
         push: (args: extractFields<CustomActions['files']['push']['parameters']>) => (Promise<extractFields<CustomActions['files']['push']['returns']>>);
     };
     form_fields: {
@@ -914,7 +908,6 @@ export declare class Session extends SessionManager {
         enduser_problems?: number | undefined;
         enduser_profile_views?: number | undefined;
         enduser_status_updates?: number | undefined;
-        enduser_tasks?: number | undefined;
         enduser_views?: number | undefined;
         endusers?: number | undefined;
         engagement_events?: number | undefined;
@@ -1083,7 +1076,6 @@ export declare class Session extends SessionManager {
         enduser_problems?: number | undefined;
         enduser_profile_views?: number | undefined;
         enduser_status_updates?: number | undefined;
-        enduser_tasks?: number | undefined;
         enduser_views?: number | undefined;
         endusers?: number | undefined;
         engagement_events?: number | undefined;
